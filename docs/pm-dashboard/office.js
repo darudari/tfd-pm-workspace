@@ -1,4 +1,4 @@
-// 오피스 탭: 3D 사무실에서 PM 에이전트 한 명이 책상에 앉아 타자 치는 장면 (three.js, 모양만)
+// 오피스 탭: 3D 사무실에서 비서 "PM될래요" 한 명이 책상에 앉아 타자 치는 장면 (three.js, 모양만)
 import * as THREE from './vendor/three.module.min.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
@@ -23,6 +23,67 @@ if (view && cv) {
   // ---------- 시계 (한국 시간)
   const tick = () => { const c = $('ofclock'); if (c) c.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }); };
   tick(); setInterval(tick, 20000);
+
+  // ---------- 비서 "PM될래요": 실제 데이터로 말풍선·점검 카드 채우기
+  const J = id => { try { return JSON.parse($(id)?.textContent || '{}'); } catch { return {}; } };
+  const D = J('dash-data'), B = J('biz-data');
+  const n = v => Number(v).toLocaleString('ko-KR');
+  const md = s => { const [, m, d] = String(s).slice(0, 10).split('-'); return `${+m}/${+d}`; };
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const kday = off => new Date(Date.now() + off * 864e5).toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+  const today = kday(0), tmr = kday(1);
+  const iga = w => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? '이' : '가'; };
+  const nodes = D.pipeline?.nodes || [];
+  const STAT = { stale: '늦어지고 있어요', failed: '끊겼어요', off: '꺼져 있어요' };
+  const issues = nodes.filter(x => x.status && x.status !== 'ok' && x.status !== 'off');
+  (D.last_run?.errors || []).forEach(e => issues.push({ label: '마지막 수집', status: 'failed', note: String(e) }));
+  // 데이터가 하루 넘게 안 바뀌면 그것도 문제
+  const builtAt = D.pipeline?.checked_at_kst || D.built;
+  const hrs = builtAt ? (Date.now() - new Date(builtAt.replace(' ', 'T') + '+09:00')) / 36e5 : 0;
+  if (hrs > 30) issues.unshift({ label: '대시보드 갱신', status: 'stale', note: `${Math.floor(hrs)}시간째 새 데이터가 없어요`, fix: 'GitHub Actions의 daily-collect 실행 기록 확인' });
+
+  const lines = [];
+  issues.forEach(x => lines.push({ w: 1, t: `${x.label}${iga(x.label)} ${STAT[x.status] || '이상해요'}. 확인할 곳은 오른쪽에 적어뒀어요` }));
+  const st = (D.steam || []).at(-1);
+  if (st?.current_players) lines.push({ t: `지금 동접 ${n(st.current_players)}명이에요 (${md(st.date)} 수집)` });
+  const neg = /7일 비추천 ([\d.]+%)\((\d+)건\)/.exec(D.tiles?.summary || '');
+  if (neg) lines.push({ t: `최근 7일 리뷰 비추천은 ${neg[1]}예요 (${neg[2]}건)` });
+  const up = (D.updates || []).at(-1), rk = B.risk?.latest;
+  if (up) lines.push({ t: `최신 업데이트는 ${up[0]} (${md(up[1])})` + (rk?.version === up[0] ? `, 위험도 ${rk.level} 예상이에요` : '이에요') });
+  const cal = (B.warroom?.calendar || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  if (cal[0]) { const d0 = cal[0].date, same = cal.filter(c => c.date === d0).map(c => c.name.replace(/ \(KST\)/, '')); lines.push({ t: `${d0 === today ? '오늘' : d0 === tmr ? '내일' : md(d0)} 일정: ${same.join(' · ')}` }); }
+  const cc = (B.ccu || []).at(-1);
+  if (cc) lines.push({ t: `${+cc[0].slice(5)}월 평균 동접은 ${n(cc[1])}명이었어요` });
+  if (D.live) lines.push({ t: D.live.lives?.length ? `지금 유튜브 라이브 ${D.live.lives.length}개 진행 중이에요` : `지금 진행 중인 TFD 라이브 방송은 없어요 (${(D.live.checked_at_kst || '').slice(11, 16)} 확인)` });
+  const rc = B.lbx?.reco;
+  if (rc?.descendant) lines.push({ t: `요즘 상위권은 ${rc.descendant}를 많이 써요 (${rc.battle})` });
+  if (!issues.length && nodes.length) lines.push({ t: `자동 수집 ${nodes.length}개 모두 정상이에요` });
+
+  const tag = $('oftag'), tagt = $('oftagt');
+  let li = 0;
+  const say = () => {
+    if (!tag || !lines.length) return;
+    tag.classList.add('fade');
+    setTimeout(() => { const L = lines[li++ % lines.length]; tagt.textContent = L.t; tag.classList.toggle('warn', !!L.w); tag.classList.remove('fade'); }, 350);
+  };
+  say(); setInterval(say, 6000);
+
+  const sb = $('ofst');
+  if (sb) { sb.textContent = issues.length ? `확인 필요 ${issues.length}` : '모두 정상'; sb.classList.toggle('warn', !!issues.length); }
+  const need = $('ofneed');
+  if (need) need.innerHTML = issues.length
+    ? `<p><span class="ofnb">확인 필요</span> PM될래요</p><p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
+    : `<p><span class="ofnb">수집 상태</span> PM될래요</p><p>자동 수집 ${nodes.length}개 모두 정상이에요. ${builtAt ? `(${md(builtAt)} ${builtAt.slice(11, 16)} 확인)` : ''}</p>`;
+  const steps = $('ofsteps');
+  if (steps) {
+    const nx = cal.find(c => c.kind === 'patch');
+    steps.innerHTML = [
+      ['done', '자동 수집 확인', issues.length ? `문제 ${issues.length}개 발견` : `${nodes.length}개 모두 정상`],
+      ['done', '오늘 현황 정리', '동접 · 리뷰 · 라이브 방송'],
+      ['now', nx ? '다음 패치 지켜보기' : '업데이트 반응 지켜보기', nx ? `${nx.name.replace(/ \(KST\)/, '')} · ${md(nx.date)}` : (up ? `${up[0]} 이후 리뷰` : '')],
+      ['', '주간 리포트', '매주 월요일 아침'],
+    ].map(([c, b, s]) => `<li class="${c}"><b>${b}</b><small>${esc(s)}</small>${c === 'now' ? '<span class="ofpb"><i></i></span>' : ''}</li>`).join('');
+  }
 
   let started = false;
   function start() {
