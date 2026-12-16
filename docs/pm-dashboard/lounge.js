@@ -17,23 +17,21 @@ const rank=D.last30&&D.last30.TFD!=null?Object.values(D.last30).filter(v=>v>D.la
 // 데이터 출처
 void '데이터: Steam 동접 '+ccu.length+'개월 · Steam 리뷰 · 넥슨 오픈 API · 패치노트 '+(D.paid||[]).length+'개 · 경쟁작 '+rivals.length+'개';
 // 시즌·업데이트 (출처: Steam 공식 패치노트 1.4.0, 'Patch 1.4.12 Schedule' 공지 12/15)
-const SEASON={no:4,ver:(O.risk&&O.risk.version)||'1.4.11',
- now:'초월 무기 · 메가 던전 카렐의 모선 · 로그라이트 시련 · 신규 계승자 레이븐 · 초월 무기 부스트 유료 판매',
- next:'1.4.12 · 12/17 (한국 시간) · 새 이벤트 패스·상품 · 콘텐츠 개선 · 버그 수정'};
-{const e=$('lbseason');if(e)e.textContent='시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중'}
+// 운영 중 버전: 오늘(한국 시간)까지 나온 마지막 패치, 없으면 리스크 데이터 버전
+const TODAY=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const PV=(W.calendar||[]).filter(c=>c.kind==='patch'&&c.date<=TODAY).map(c=>(c.name.match(/\d+\.\d+\.\d+/)||[])[0]).filter(Boolean).pop();
+const SEASON={no:4,ver:PV||(O.risk&&O.risk.version)||'1.4.11'};
 // 핵심 지표 (실제 데이터)
-{const K=$('lkpi'); K.append(E('h3','lh3big',(+L.slice(0,4))+'년 '+(+L.slice(5))+'월 동접'));
- const g=E('div','lkg');[['월 평균 동접',fmt(last[1])+'명',''],['전월 대비 동접',mom!=null?sg(mom)+'%':'-',''],['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'-',''],['이번 달 비추천 비율',pay?Math.round(pay.neg/pay.reviews*100)+'%':'-','']]
+{const K=$('lkpi'); K.append(E('h3','lh3big','시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중'));
+ const g=E('div','lkg');[[(+L.slice(0,4))+'년 '+(+L.slice(5))+'월 평균 동접',fmt(last[1])+'명',''],['전월 대비 동접',mom!=null?sg(mom)+'%':'-',''],['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'-',''],['이번 달 비추천 비율',pay?Math.round(pay.neg/pay.reviews*100)+'%':'-','']]
   .forEach(([a,b,c])=>{const x=E('div','lk1');x.append(E('p','lkl',a),E('p','lkv2',b));g.append(x)});K.append(g);
- [[(+L.slice(0,4)-1)+'년 '+(+L.slice(5))+'월 동접 대비',sg(yoy)+'%'],
-  ['시즌 4 업데이트',SEASON.now],
-  ['현재 상황','…'],
-  ['다음 업데이트',SEASON.next]]
-  .forEach(([t,x])=>{const p=E('p','lins');const v=E('span',null,x);p.append(E('b',null,t),v);if(t==='현재 상황')v.id='lnow';K.append(p)});
-// 현재 상황: VOC 요약(voc.json voc_take)을 키워드로 — 반복 파밍·성장 체감 부족이 기존 유저 이탈 중심
-$('lnow').textContent='반복 파밍·성장 체감 부족 불만으로 기존 유저 이탈 중';
- 
- const a=E('a','lbtn','사업 KPI에서 자세히');a.href='#biz';K.append(a)}
+ [[(+L.slice(0,4)-1)+'년 '+(+L.slice(5))+'월 동접 대비',sg(yoy)+'%','lyoy'],
+  ['시즌 4 방향성','…','ldir'],
+  ['현재 상황','새 재미를 더하는 방향이지만 반복 파밍·성장 체감 부족이 그대로라 기존 유저가 빠지고 있어요.','lnow']]
+  .forEach(([t,x,id])=>{const p=E('p','lins');const v=E('span',null,x);v.id=id;p.append(E('b',null,t),v);K.append(p)});
+ // 방향성: 업데이트 분석 > 업데이트 내용의 방향성 문장(voc.json patch_take)
+ fetch('voc.json').then(r=>r.json()).then(j=>{if(j.patch_take)$('ldir').innerHTML=j.patch_take}).catch(()=>{});
+}
 // 기획안 예시: 데이터 추천 이벤트로 (이벤트 = 무료 이벤트, BM = 판매 상품)
 const EX={'이벤트':ideas.find(x=>x.id==='less_grind')||ideas[0],'BM · 상품':ideas.find(x=>x.id==='return_pass')||ideas[1]};
 let cur='이벤트';

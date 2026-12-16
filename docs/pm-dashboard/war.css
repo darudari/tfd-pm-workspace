@@ -240,10 +240,9 @@
 #view-lounge .lsub b{color:#fff}#view-lounge .lsub b.lgold{color:#f5b942}
 #view-lounge .lsrc{margin-top:12px;font-size:14px;color:#9aa3b2}
 #view-lounge .lbwrap{border-radius:24px;overflow:hidden;background:linear-gradient(120deg,#1d3557 0%,#2b4a6f 60%,#35577d 100%)}
-#view-lounge .lban{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;background:transparent}
-#view-lounge .lbimg{position:absolute;right:0;top:0;height:100%;width:52%;object-fit:cover;object-position:center 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 35%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 35%);mask-composite:intersect}
-#view-lounge .lbtx{position:relative;padding:40px 44px;max-width:560px}
-#view-lounge .lbeye{margin:0;font-size:15px;font-weight:700;letter-spacing:.1em;color:#cfe0f5}
+#view-lounge .lban{position:relative;overflow:hidden;height:300px;display:flex;align-items:center;justify-content:center;background:#0b0d12}
+#view-lounge .lban::before{content:"";position:absolute;inset:-30px;background:url(img/2074920.jpg) center 30%/cover;filter:blur(22px) brightness(.55)}
+#view-lounge .lbimg{position:relative;height:100%;width:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 #view-lounge .lbh{margin:10px 0 14px;font-size:42px;line-height:1.15;font-weight:800;color:#fff}
 #view-lounge .lbsub{margin:0;font-size:17px;line-height:1.65;color:#eef3fa}
 #view-lounge .lbgo{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:#fff;color:#1d3557;font-weight:800;font-size:15px;border-radius:14px;padding:12px 18px;text-decoration:none}
@@ -268,8 +267,6 @@
 #view-lounge .lins{display:flex;align-items:baseline;gap:8px;margin:0;padding:16px 0;border-top:1px solid #262b35;font-size:20px;line-height:1.6;color:#e6e9ef}
 #view-lounge .lins b{flex:none;min-width:205px;font-size:19px;color:#9aa3b2;font-weight:700}
 #view-lounge .lnote{margin:10px 0 0;font-size:14px;color:#9aa3b2}
-#view-lounge .lbtn{display:inline-block;margin-top:18px;background:transparent;border:1px solid #4a5263;color:#fff;font-weight:700;font-size:15px;border-radius:10px;padding:11px 18px;text-decoration:none;cursor:pointer}
-#view-lounge .lbtn:hover{border-color:#f5b942}
 #view-lounge .lrow{display:flex;gap:10px;margin-top:16px}
 #view-lounge .lrow input{flex:1;background:#0f1217;border:1px solid #3a4150;border-radius:12px;color:#fff;padding:14px 16px;font-size:16px}
 #view-lounge .lrow input::placeholder{color:#7f8897}
@@ -309,8 +306,6 @@
 #view-lounge .lbkpi .lkl{color:#cfe0f5}
 #view-lounge .lbkpi .lins{border-top-color:rgba(255,255,255,.12);color:#eef3fa}
 #view-lounge .lbkpi .lins b{color:#cfe0f5}
-#view-lounge .lbkpi .lbtn{background:#fff;color:#1d3557;border-color:#fff}
-#view-lounge .lbseason{margin:12px 0 0;font-size:26px;font-weight:800;color:#fff}
 
 .lupdx .lkm{margin:4px 0 0;font-size:16px;font-weight:600;line-height:1.5}
 .lupdx .lkm.kbad,.lupdx .lusub.kbad{color:#ff8a80}.lupdx .lkm.kgood,.lupdx .lusub.kgood{color:#7ee0a8}
@@ -338,7 +333,6 @@
 .lupdx .bmc{background:#1d222b;border:1px solid #2a303b;border-radius:12px;padding:14px 16px}
 .lupdx .bmc b{display:block;font-size:20px;color:#f5b041;margin-bottom:4px}
 .lupdx .bmc span{font-size:17px;color:#e6e9ef;line-height:1.5}
-#view-lounge #lpipe .pmap{margin:10px 0 0}
 /* 홈 오른쪽: 디스코드 주간 리포트 */
 #view-office .lside{display:flex;flex-direction:column;gap:10px;background:#171b22;border:1px solid #2a303b;border-radius:24px;padding:22px 22px;color:#e9edf3;text-decoration:none}
 #view-office .lside:hover{border-color:var(--acc)}
