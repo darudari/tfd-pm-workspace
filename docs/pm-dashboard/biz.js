@@ -49,14 +49,14 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
 // 상단 현황 띠
 {const st=$('bops');const R=D.risk&&D.risk.latest;
  const tile=(k,v,s,c)=>{const t=E('span','ot');t.append(E('small',null,k),E('b',c||null,v),E('i',null,s));st.append(t)};
- tile('Slack 주간 리포트',sentOk?'연결됨':'발송 실패',' #tfd-pm · 최근 '+lastSent+' · 다음 '+nextRun(),sentOk?'bg':'bb');
+ tile('디스코드 주간 리포트',sentOk?'연결됨':'발송 실패',' 최근 '+lastSent+' · 다음 '+nextRun(),sentOk?'bg':'bb');
  if(R)tile('다음 패치 리스크',R.version+' '+R.level,'7일 비추천 예측 '+(R.predicted_pp>0?'+':'')+R.predicted_pp+'%p',{'높음':'bb','주의':'bw','낮음':'bg'}[R.level]);
  tile('질문 에이전트','전문 4 · 라우팅','계획 먼저 → 3단 답 · Slack 봇 구현 완료 · 대기','bg');
  tile('요약 엔진',aiOn?'Claude':'규칙 기반',aiOn?'근거 없는 숫자 자동 차단':'Claude 요약 구현 완료 · 대기',aiOn?'bg':'bw');
  st.append(E('span','og','운영 센터 →'))}
 // 설정
 {const dl=$('oset');const row=(k,v,c)=>{dl.append(E('dt',null,k));const dd=E('dd',c||null);if(v instanceof Node)dd.append(v);else dd.textContent=v;dl.append(dd)};
- row('Slack','TFD PM 워크스페이스 · #tfd-pm');
+ row('보내는 곳','디스코드 웹훅 (DISCORD_WEBHOOK_URL)');
  row('주간 리포트','매주 월 09:47 · 다음 '+nextRun());
  row('최근 발송',lastSent+(LS.slack?' · '+LS.slack:''),sentOk?'':'bb');
  row('요약 엔진',(LS.engine||'—')+(aiOn?'':' · Claude 요약은 구현 완료, API 비용 때문에 대기'),aiOn?'':'bw');
@@ -65,7 +65,7 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
  row('질문봇 (Slack)','구현 완료 · 대기 (API 비용) · 대시보드 질문은 지금 작동','bw');
  const sec=E('span');[['SLACK_WEBHOOK_URL',true],['ANTHROPIC_API_KEY',false]].forEach(([n,ok])=>{const x=E('span','sk '+(ok?'on':'idle'),(ok?'✓ ':'○ ')+n+(ok?'':' 대기'));sec.append(x)});row('비밀값 (12/16)',sec);
  const bt=$('obtn');[['지금 리포트 보내기',REPO+'/actions/workflows/weekly_report.yml','Run workflow 누르기'],['발송 시간 바꾸기',REPO+'/edit/main/.github/workflows/weekly_report.yml','cron 줄 수정 (UTC)'],['Claude API 키 넣기',REPO+'/settings/secrets/actions/new','이름 ANTHROPIC_API_KEY'],['실행 기록',REPO+'/actions',''],['Slack 앱 설정','https://api.slack.com/apps','']].forEach(([t,u,h])=>{const a=E('a','obt',t);a.href=u;a.target='_blank';a.rel='noopener';if(h)a.title=h;bt.append(a)})}
-// Slack 리포트 원문·이력
+// 디스코드 리포트 원문·이력
 {const box=$('orep'),hs=$('ohist');const show=i=>{const h=O.history[i];const m=E('div','sm');const av=E('i','av b','AI');const c=E('div');const nm=E('p','nm','tfd-pm ');nm.append(E('span','sapp','앱'),E('small',null,h.date===LS.date&&LS.sent_at?LS.sent_at:h.date));const body=E('div');md(body,h.text);c.append(nm,body);m.append(av,c);box.replaceChildren(m);[...hs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
  if(O.history.length){O.history.forEach((h,i)=>{const b=E('button','oh',h.date.slice(5).replace('-','/'));b.type='button';b.onclick=()=>show(i);hs.append(b)});show(0)}else box.append(E('p','muted','아직 보낸 리포트 없음'))}
 // ===== 바로 물어보기 (AI 서치 구조) =====
@@ -85,7 +85,7 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
    execute:()=>src({median_by_kind:kinds.map(k=>({kind:k.k,median_pct:k.m,n:k.n})),updates:D.paid.map(p=>({version:p[0],date:p[1],kind:p[2],items:p[3],ccu_change_pct:p[4]}))},'유료 상품 업데이트 표')},
   {name:'revenue_signals',description:'매출 대리 지표: 넥슨 IR의 TFD 언급(금액 미공개), Steam 판매 순위. TFD 단독 매출은 없음.',inputSchema:{type:'object',properties:{}},
    execute:()=>src(Object.assign({},A.rev||{},{source:undefined}),'매출 대리 지표')},
-  {name:'weekly_report',description:'이번 주 Slack으로 보낸 주간 사업 리포트 원문.',inputSchema:{type:'object',properties:{}},
+  {name:'weekly_report',description:'이번 주 디스코드로 보낸 주간 사업 리포트 원문.',inputSchema:{type:'object',properties:{}},
    execute:()=>src({text:D.weekly,date:D.weekly_date,engine:D.weekly_engine},'주간 리포트')},
   {name:'patch_risk',description:'다음 패치의 출시 전 리스크 등급: 핵심 변경, 위험 신호별 과거 7일 비추천 영향, 검증 적중률.',inputSchema:{type:'object',properties:{}},
    execute:()=>src({latest:D.risk.latest,effects:D.risk.effects,backtest:D.risk.back},'패치 리스크 점수')},
