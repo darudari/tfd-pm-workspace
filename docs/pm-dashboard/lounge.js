@@ -47,11 +47,9 @@ function ex(){const X=$('lex');X.replaceChildren();const h=E('div','lexh');h.app
  if(PL){const b=PL.parse(it.line,new Date('2026-12-16'));if(/무료/.test(it.line)){b.kind='무료';b.price=0}const q=PL.qaChecklist(b,D).items.filter(i=>!(b.price===0&&/가격 확정/.test(i.check))).slice(0,3);q.forEach(i=>c3.append(E('p',null,'· '+i.area+': '+i.check.slice(0,48))))}
  g.append(c1,c2,c3);X.append(g)}
 if($('lex'))ex();
-if(!location.hash)history.replaceState(null,'','#office');
-const v=$('view-lounge');
-function route(){const on=location.hash==='#lounge';v.hidden=!on;
- if(on){document.querySelectorAll('main > section').forEach(s=>{if(s!==v)s.hidden=true})}}
-addEventListener('hashchange',()=>setTimeout(route,5));setTimeout(route,5);
+// 예전 홈(#lounge)은 이제 홈(#office) 가운데에 들어 있음
+if(!location.hash||location.hash==='#lounge')history.replaceState(null,'','#office');
+addEventListener('hashchange',()=>{if(location.hash==='#lounge')location.replace('#office')});
 
 // 1.4.11 업데이트 분석 (voc.json: Steam 리뷰 원문을 읽고 정리 · compare: 업데이트 전후 리뷰 집계)
 fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare)return;
