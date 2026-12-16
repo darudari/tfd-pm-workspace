@@ -81,13 +81,23 @@ if (view && cv) {
   // ---------- 가운데: 배너 제목 · 패치 분석 흐름
   const nxv = (cal.find(c => c.kind === 'patch')?.name.match(/\d+\.\d+\.\d+/) || [])[0];
   const bt = $('ofbt'); if (bt) bt.textContent = `시즌 4 · ${nxv || (rk ? rk.version : '')} 패치 분석`;
-  const fl = $('offlow');
-  if (fl) fl.innerHTML = [
-    ['📄', '패치노트 읽기', rk ? `${rk.version} · 변경 ${(rk.major_changes || []).length}개` : ''],
-    ['🎯', '리스크 예측', rk ? `7일 비추천 ${rk.predicted_pp > 0 ? '+' : ''}${rk.predicted_pp}%p` : ''],
-    ['📊', '출시 후 반응 측정', D.measured ? `${D.measured.version} · ${D.measured.change7_pp >= 0 ? '+' : ''}${D.measured.change7_pp}%p` : '7일 리뷰'],
-    ['📨', '디스코드 보고', '매주 월요일'],
-  ].map(([e, b, sm]) => `<li><span class="ofemo">${e}</span><b>${b}</b><small>${esc(sm)}</small></li>`).join('');
+  // 배너 오른쪽 숫자 3개
+  const dl = D.daily || [], since = up ? dl.filter(r => r[0] >= up[1]) : [];
+  const negSince = since.reduce((t, r) => t + (+r[2] || 0), 0), allSince = since.reduce((t, r) => t + (+r[1] || 0) + (+r[2] || 0), 0);
+  const stb = $('ofstats');
+  if (stb) stb.innerHTML = [
+    ['지금 동접', st?.current_players ? `${n(st.current_players)}명` : '—'],
+    [up ? `${up[0]} 이후 비추천` : '비추천', allSince ? `${Math.round(negSince / allSince * 100)}%` : '—'],
+    ['7일 비추천 예측', rk ? `${rk.predicted_pp > 0 ? '+' : ''}${rk.predicted_pp}%p` : '—'],
+  ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+  // 아래 상태 줄: 지금 하는 일
+  const nx0 = cal.find(c => c.kind === 'patch');
+  const bar = $('ofbar');
+  if (bar) bar.innerHTML = `<span class="ofme">● PM될래요</span><b>${nx0 ? '다음 패치 지켜보기' : '업데이트 반응 지켜보기'}</b><span>${nx0 ? `${esc(nx0.name.replace(/ \(KST\)/, ''))} · ${md(nx0.date)}` : ''}</span><span class="ofok">${issues.length ? `수집 확인 필요 ${issues.length}` : `자동 수집 ${nodes.length}개 정상`}</span>`;
+  // 3D 화면 위 핀 2개 (보드·노트북 옆)
+  const pin1 = $('ofpin1'), pin2 = $('ofpin2');
+  if (pin1) pin1.innerHTML = `<b>최근 30일 리뷰</b><span>${up ? `${up[0]} 이후 ${n(allSince)}건` : ''}</span>`;
+  if (pin2) pin2.innerHTML = `<b>패치노트 분석</b><span>${rk ? `${rk.version} · 변경 ${(rk.major_changes || []).length}개` : ''}</span>`;
   const steps = $('ofsteps');
   if (steps) {
     const nx = cal.find(c => c.kind === 'patch');
@@ -138,7 +148,7 @@ if (view && cv) {
 
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-    const CDIR = new THREE.Vector3(10, 8.6, 10).normalize(), LOOK = new THREE.Vector3(0, 1.0, 0);
+    const CDIR = new THREE.Vector3(10, 8.6, 10).normalize(), LOOK = new THREE.Vector3(-0.7, 0.9, 0.35);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe3ea, 1.6));
     const sun = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -183,6 +193,24 @@ if (view && cv) {
     add(rbox(0.14, 0.7, 0.8, 0.07), mat(0xffd36e), -0.4, 1.08, 0, chair);
     add(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 12), mid, 0, 0.36, 0, chair);
     add(new THREE.CylinderGeometry(0.4, 0.4, 0.06, 24), mid, 0, 0.08, 0, chair);
+
+    // ---------- 분석 보드: 최근 30일 일별 리뷰 (추천/비추천) 막대
+    const bc = document.createElement('canvas'); bc.width = 640; bc.height = 400;
+    { const g = bc.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 640, 400);
+      g.fillStyle = '#111827'; g.font = 'bold 34px sans-serif'; g.fillText('최근 30일 리뷰', 30, 56);
+      const rows = (D.daily || []).slice(-30), mx = Math.max(1, ...rows.map(r => (+r[1] || 0) + (+r[2] || 0)));
+      const bw = 560 / Math.max(rows.length, 1);
+      rows.forEach((r, i) => { const p = (+r[1] || 0) / mx * 270, q = (+r[2] || 0) / mx * 270, x = 40 + i * bw;
+        g.fillStyle = '#7aa7ff'; g.fillRect(x, 370 - p, bw - 4, p); g.fillStyle = '#ff7a7a'; g.fillRect(x, 370 - p - q, bw - 4, q);
+        if (up && r[0] === up[1]) { g.fillStyle = '#111827'; g.fillRect(x + bw / 2 - 2, 80, 3, 290); g.font = 'bold 24px sans-serif'; g.fillText(up[0], Math.min(x + 8, 520), 100); } });
+    }
+    const btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 4;
+    const board = new THREE.Group(); scene.add(board); board.position.set(-2.3, 0, 0.5); board.rotation.y = Math.PI / 4; // 카메라를 정면으로 봄
+    add(rbox(1.9, 1.22, 0.08, 0.04), mat(0xdfe3ea), 0, 1.75, 0, board);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 1.1), new THREE.MeshBasicMaterial({ map: btex, toneMapped: false })); scr.position.set(0, 1.75, 0.045); board.add(scr);
+    add(rbox(2.4, 0.04, 1.4, 0.02), mat(0xe8ebf1), 0, 0.02, 0.2, board); // 보드 발판
+    add(new THREE.CylinderGeometry(0.05, 0.05, 1.15, 12), mid, 0, 0.58, -0.05, board);
+    add(rbox(0.8, 0.06, 0.5, 0.03), mid, 0, 0.03, -0.05, board);
 
     // ---------- 사람: 넓적한 큰 얼굴 · 큰 귀 · 동그란 눈 (말랑한 장난감 느낌)
     const toy = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4, ...o });
@@ -230,8 +258,8 @@ if (view && cv) {
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false);
-      // 원근 카메라: 책상 묶음(반지름 약 3.4)이 화면에 다 들어오는 거리
-      const a = w / h, t = Math.tan(THREE.MathUtils.degToRad(15)), d = 3.4 / (t * Math.min(1, a));
+      // 원근 카메라: 책상 묶음(반지름 약 3.3)이 화면에 다 들어오는 거리
+      const a = w / h, t = Math.tan(THREE.MathUtils.degToRad(15)), d = 3.3 / (t * Math.min(1, a));
       cam.aspect = a; cam.position.copy(CDIR).multiplyScalar(d).add(LOOK); cam.lookAt(LOOK);
       cam.updateProjectionMatrix();
     };
@@ -244,7 +272,11 @@ if (view && cv) {
       const x = (hp.x + 1) / 2 * stage.clientWidth, y = (1 - hp.y) / 2 * stage.clientHeight;
       if (nameEl) { nameEl.style.left = x + 'px'; nameEl.style.top = y + 'px'; }
       if (tagEl) { tagEl.style.left = x + 'px'; tagEl.style.top = (y - 30) + 'px'; }
+      pin(pin1, scr, -40, -96); pin(pin2, desk, 150, -40);
     };
+    const pp = new THREE.Vector3();
+    const pin = (el, obj, ox, oy) => { if (!el) return; obj.getWorldPosition(pp); pp.project(cam); // ox, oy: 화면 픽셀 오프셋
+      el.style.left = (pp.x + 1) / 2 * stage.clientWidth + ox + 'px'; el.style.top = (1 - pp.y) / 2 * stage.clientHeight + oy + 'px'; };
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => {
       if (view.hidden) return;
