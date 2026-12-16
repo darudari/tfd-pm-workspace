@@ -54,6 +54,5 @@ jobs:
             echo "변경 없음"
           else
             git commit -m "data: $(TZ=Asia/Seoul date +%F) 수집"
-            git pull --rebase --autostash   # 수집이 data 밖 파일을 고쳐도 멈추지 않게. 수집 중에 다른 커밋이 올라와도 push가 거절되지 않게
-            git push
+            for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
           fi

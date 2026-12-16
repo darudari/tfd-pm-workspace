@@ -61,4 +61,4 @@ jobs:
           git add game-reaction-analyzer/reports data/youtube_live.json || true
           git diff --cached --quiet && exit 0
           git commit -m "stream chat analysis $(TZ=Asia/Seoul date +%F' '%H:%M)"
-          git pull --rebase --autostash && git push
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
