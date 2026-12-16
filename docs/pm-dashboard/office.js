@@ -124,9 +124,10 @@ if (view && cv) {
     const R = ROOMS.find(r => r.id === room);
     if (pd && R) pd.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name}</p>${R.rows.map(([k, v, s]) => v === '' ? `<p class="ofsub">${esc(k)}</p>` : `<div class="ofkv${String(v).length > 14 ? ' wide' : ''}"><span>${esc(k)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}<a class="ofgo" href="#${R.id}">${R.name} 전체 보기 →</a></div>`;
     document.querySelectorAll('#view-office .oftabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    drawThread?.();
     ['d', 'r', 's'].forEach(k => { const p = $('ofp-' + k); if (p) p.hidden = k !== tab; });
   };
-  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { room = b.dataset.r; tab = 'd'; draw(); } });
+  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { room = b.dataset.r; draw(); } });
   document.querySelector('#view-office .oftabs')?.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } });
   $('ofsched')?.addEventListener('click', () => { room = 'overview'; tab = 'd'; draw(); });
   const pr = $('ofp-r');
@@ -139,6 +140,45 @@ if (view && cv) {
   }
   const sc = $('ofschedt');
   if (sc && cal[0]) { const d0 = cal[0].date; sc.textContent = `${d0 === today ? '오늘' : d0 === tmr ? '내일' : md(d0)} ${cal.filter(c => c.date === d0).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}`; }
+  // ---------- 스레드: 고른 방마다 PM될래요 메모 + 그 방에 쓰는 데이터 수집 상태
+  const NODE = Object.fromEntries(nodes.map(x => [x.id, x]));
+  const stl = (D.steam || []), st0 = stl.at(-2);
+  const nxp = cal.find(c => c.kind === 'patch');
+  const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
+  const rexp = (B.ai?.timing?.rival_expected || []).filter(r => r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const rec = (B.ai?.timing?.recommend || [])[0];
+  const THREAD = {
+    lounge: { src: ['steam_ccu', 'steam_reviews', 'steam_news'], memo: [
+      st ? `오늘 수집한 동접은 ${n(st.current_players)}명이에요.${st0 ? ` 직전 수집(${md(st0.date)})은 ${n(st0.current_players)}명이었어요. 수집 시각마다 차이가 커서 하루 값만으로는 판단하지 않아요.` : ''}` : '',
+      neg ? `최근 7일 리뷰 비추천은 ${neg[1]}예요 (${neg[2]}건).` : '',
+      nxp ? `${dayWord(nxp.date)} ${nxp.name.replace(/ \(KST\)/, '')}가 있어요. 이후 7일 리뷰를 따로 지켜볼게요.` : ''] },
+    biz: { src: ['steam_ccu', 'actions'], memo: [
+      wk ? `이번 주 판단: ${wk[1].replace(/\*\*/g, '')}` : '',
+      cc && prev ? `${+cc[0].slice(5)}월 평균 동접 ${n(cc[1])}명, 전월보다 ${pct(cc[1], prev[1])}예요.` : '',
+      cal.find(c => c.kind === 'sale' && c.date >= today) ? `다음 판매 일정: ${dayWord(cal.find(c => c.kind === 'sale' && c.date >= today).date)} ${cal.find(c => c.kind === 'sale' && c.date >= today).name}.` : ''] },
+    overview: { src: ['steam_reviews', 'steam_news', 'summary', 'stats'], memo: [
+      up && rk ? `${up[0]}는 패치노트로 보면 위험도 ${rk.level}이에요 (비추천 +${rk.predicted_pp}%p 예상).` : '',
+      D.measured ? `마지막으로 실제로 잰 ${D.measured.version}는 7일 비추천이 ${D.measured.change7_pp >= 0 ? '+' : ''}${D.measured.change7_pp}%p 변했어요.` : '',
+      nxp ? `다음 패치는 ${dayWord(nxp.date)}예요. 7일치 리뷰가 쌓이면 바로 잴게요.` : ''] },
+    stream: { src: [], memo: [
+      D.live ? (lv ? `지금 TFD 라이브 ${lv}개가 진행 중이에요.` : `지금 진행 중인 TFD 라이브는 없어요.`) + (D.live.checked_at_kst ? ` (${String(D.live.checked_at_kst).slice(11, 16)} 확인)` : '') : '',
+      streams.length ? `최근 방송 ${streams.length}개의 채팅 ${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개를 분석했어요.` : '',
+      '업데이트 후 7일 동안은 방송 채팅을 더 자주 모아요.'] },
+    games: { src: ['rivals', 'bungie', 'rival_rep'], memo: [
+      rv.length ? `최근 30일 평균 동접은 TFD가 ${rv.length}개 중 ${rv.findIndex(r => r[0] === 'TFD') + 1}위예요.` : '',
+      rexp ? `다음 경쟁작 업데이트 예상: ${rexp.game} ${md(rexp.date)} (지난 간격으로 추정).` : '',
+      rec ? `겹치지 않는 업데이트 날짜 후보는 ${md(rec.date)}(${rec.weekday})예요.` : ''] },
+  };
+  const ps = $('ofp-s');
+  const drawThread = () => {
+    if (!ps) return;
+    const R = ROOMS.find(r => r.id === room), T = THREAD[room] || { src: [], memo: [] };
+    const bad = T.src.map(id => NODE[id]).filter(x => x && x.status !== 'ok');
+    const memo = [...bad.map(x => `⚠ ${x.label}${iga(x.label)} ${STAT[x.status] || '이상해요'}. ${x.fix || ''}`), ...T.memo.filter(Boolean)];
+    const time = builtAt ? builtAt.slice(11, 16) : '';
+    ps.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name} 스레드</p>${memo.map(m => `<div class="ofmsg${m.startsWith('⚠') ? ' warn' : ''}"><p class="ofwho">PM될래요 <small>${time}</small></p><p>${esc(m)}</p></div>`).join('')}</div>`
+      + (T.src.length ? `<h4 class="ofh">이 방 데이터 수집</h4><div class="ofcard">${T.src.map(id => NODE[id]).filter(Boolean).map(x => `<div class="ofnode"><i class="${x.status === 'ok' ? 'ok' : 'bad'}">${x.status === 'ok' ? '✓' : '!'}</i><span>${esc(x.label)}</span><small>${esc(String(x.last || '').slice(5, 10).replace('-', '/'))}</small></div>`).join('')}</div>` : '');
+  };
   draw();
 
   let started = false;
@@ -260,10 +300,10 @@ if (view && cv) {
     // 닉네임은 머리 바로 위, 말풍선은 그 위에 (3D 머리 위치를 화면 좌표로 바꿔 따라감)
     const nameEl = $('ofname'), tagEl = $('oftag'), hp = new THREE.Vector3();
     const placeTag = () => {
-      head.getWorldPosition(hp); hp.y += 1.08; hp.project(cam);
+      head.getWorldPosition(hp); hp.y += 1.02; hp.project(cam);
       const x = (hp.x + 1) / 2 * stage.clientWidth, y = (1 - hp.y) / 2 * stage.clientHeight;
       if (nameEl) { nameEl.style.left = x + 'px'; nameEl.style.top = y + 'px'; }
-      if (tagEl) { tagEl.style.left = x + 'px'; tagEl.style.top = (y - 34) + 'px'; }
+      if (tagEl) { tagEl.style.left = x + 'px'; tagEl.style.top = (y - 30) + 'px'; }
     };
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => {
