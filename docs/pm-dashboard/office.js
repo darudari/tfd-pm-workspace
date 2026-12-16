@@ -225,7 +225,7 @@ if (view && cv) {
       const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false);
       const a = w / h, hw = Math.max(1.5 * a, 1.85), hh = hw / a; // 책상 묶음이 잘리지 않게 가로 기준으로 맞춤
-      Object.assign(cam, { left: -hw, right: hw, top: hh + 0.3, bottom: -hh + 0.3 });
+      Object.assign(cam, { left: -hw, right: hw, top: hh + 0.75, bottom: -hh + 0.75 });
       cam.updateProjectionMatrix();
     };
     new ResizeObserver(fit).observe(stage); fit();
