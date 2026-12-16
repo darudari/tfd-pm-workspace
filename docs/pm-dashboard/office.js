@@ -95,8 +95,7 @@ if (view && cv) {
   }
 
   // ---------- 홈 카드
-  const rv = Object.entries(B.last30 || {}).sort((a, b) => b[1] - a[1]);
-  const lv = D.live?.lives?.length || 0, streams = D.stream?.streams || [];
+  const lv = D.live?.lives?.length || 0;
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
   // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
   const ICON = {
@@ -108,15 +107,15 @@ if (view && cv) {
     { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
     { r: 'biz', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
-  // 왼쪽 메뉴: 각 화면으로 이동 (보조 줄은 키워드 하나)
+  // 맨 왼쪽 아이콘 메뉴: 각 화면으로 이동
   const MENU = [
-    { h: 'biz', ic: '₩', name: '사업 KPI', sum: cc ? `${+cc[0].slice(5)}월 평균 ${n(cc[1])}명` : '' },
-    { h: 'overview', ic: '◎', name: '업데이트 분석', sum: up ? `${up[0]}${rk ? ` · 위험 ${rk.level}` : ''}` : '' },
-    { h: 'stream', ic: '▶', name: '유튜브 반응', sum: streams.length ? `분석 방송 ${streams.length}개` : '' },
-    { h: 'games', ic: '▦', name: '경쟁작 분석', sum: rv.length ? `${rv.length}개 중 ${rv.findIndex(r => r[0] === 'TFD') + 1}위` : '' },
+    { h: 'biz', ic: '₩', name: '사업 KPI' },
+    { h: 'overview', ic: '◎', name: '업데이트 분석' },
+    { h: 'stream', ic: '▶', name: '유튜브 반응' },
+    { h: 'games', ic: '▦', name: '경쟁작 분석' },
   ];
   const mbox = $('ofmenu');
-  if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofroom big" href="#${m.h}"><span class="ofi">${m.ic}</span><div><b>${m.name}</b><small>${esc(m.sum)}</small></div></a>`).join('');
+  if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofrl-i" href="#${m.h}"><span class="ofi">${m.ic}</span><b>${m.name}</b></a>`).join('');
   const rbox = $('ofrooms');
   if (rbox) rbox.innerHTML = HOME.map(h => `<div class="ofroom big"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></div>`).join('');
 
@@ -224,7 +223,7 @@ if (view && cv) {
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false);
-      const a = w / h, hw = Math.max(1.5 * a, 1.85), hh = hw / a; // 책상 묶음이 잘리지 않게 가로 기준으로 맞춤
+      const a = w / h, hw = Math.max(1.5 * a, 2.25), hh = hw / a; // 책상 묶음이 잘리지 않게 가로 기준으로 맞춤
       Object.assign(cam, { left: -hw, right: hw, top: hh + 0.75, bottom: -hh + 0.75 });
       cam.updateProjectionMatrix();
     };
