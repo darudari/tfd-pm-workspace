@@ -1,5 +1,5 @@
 /* 오피스 탭: 밝은 카드 안에 대화방 목록 · 3D 사무실 · 상세 패널 (모양만, 기능 없음) */
-#view-office .ofw{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:18px;background:#f4f5f7;border-radius:22px;padding:18px;color:#1d2330;min-height:calc(100vh - 40px)}
+#view-office .ofw{display:grid;grid-template-columns:auto minmax(0,1fr) 320px;gap:18px;background:#f4f5f7;border-radius:22px;padding:18px;color:#1d2330;min-height:calc(100vh - 40px)}
 #view-office .ofw button{font:inherit}
 #view-office .ofl,#view-office .ofr{display:flex;flex-direction:column;gap:10px}
 #view-office .ofr{padding-top:56px}
@@ -60,7 +60,9 @@
 #view-office .ofpb i{display:block;height:100%;width:40%;background:#2563eb;border-radius:4px;animation:ofpb 2.4s ease-in-out infinite alternate}
 @keyframes ofpb{to{width:85%}}
 
-#view-office .ofl .ofneed{margin-top:auto}
+#view-office .ofl{flex-direction:row;align-items:flex-end;gap:16px}
+#view-office .ofl #ofmenu{width:200px}
+#view-office .ofpm{width:240px;box-sizing:content-box;display:flex;flex-direction:column;gap:10px;border-left:1px solid #111827;padding-left:16px}
 
 #view-office .ofrisk{display:flex;flex-direction:column;gap:14px;padding:4px 6px 0}
 #view-office .ofrh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
