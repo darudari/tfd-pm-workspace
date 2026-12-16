@@ -1,0 +1,18 @@
+{
+ "appid": 2074920,
+ "author": "siuuuuuuu",
+ "contents": "[p][b]# PDT 10.22.2026(Thu) 00:00 – This issue has been resolved through Patch 1.4.6.[/b][/p][p][/p][h3][b]Greetings, Descendants.[/b][/h3]\n[p][/p]\n[p]We have identified an issue where the screen freezes or the game stops responding during gameplay in certain users’ platform environments.[/p]\n[p][/p]\n[p]We have been investigating this issue on an ongoing basis, and the October 15 update addressed some of the causes we were able to identify.[/p]\n[p]However, we are still receiving reports of the same issue after the update, so we are conducting further analysis into its cause.[/p]\n[p][/p]\n[p]That said, we have not yet been able to pinpoint the exact cause of the issue,[/p]\n[p]and because it is difficult to reproduce consistently even in our internal test environment, the investigation is taking some time.[/p]\n[p][/p]\n[p]To help us analyze the cause more accurately and resolve the issue, we kindly ask Descendants who have experienced the same issue[/p]\n[p]to report the following information to Customer Service.[/p]\n[p][/p]\n[p][b]\\[Information to Include in Your Report][/b][/p]\n[p][b]- Platform where the issue occurred: XBOX Series X, XBOX Series S, Steam[/b][/p]\n[p][b]- Graphics option settings: Whether Frame Generation (FSR FG, etc.) is enabled, and any other graphics settings[/b][/p]\n[p][b]- Circumstances: The content where the issue occurred, when it occurred, and how often it occurs[/b][/p]\n[p][b]- Video footage: A video showing the game freezing (if available)[/b][/p]\n[p][/p]\n[p]Information on whether Frame Generation is enabled can be especially helpful for our analysis, so we would greatly appreciate it if you could include this as well.[/p]\n[p][/p]\n[p]We sincerely apologize for the inconvenience this ongoing issue has caused to your gameplay.[/p]\n[p]The development team recognizes the seriousness of this issue and will do our best to identify the cause and resolve it.[/p]\n[p][/p]\n[p]Thank you.[/p]",
+ "date": 1792130431,
+ "feed_type": 1,
+ "feedlabel": "Community Announcements",
+ "feedname": "steam_community_announcements",
+ "gid": "1846651706680204",
+ "is_external_url": true,
+ "tags": [
+  "mod_reviewed",
+  "ModAct_1911576989_1792132343_0",
+  "mod_require_rereview"
+ ],
+ "title": "(Updated) Notice Regarding the Game Freezing Issue on Certain Platforms",
+ "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706680204"
+}

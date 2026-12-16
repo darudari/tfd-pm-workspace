@@ -1,0 +1,37 @@
+name: YouTube live check
+# 새 업데이트 반응을 보려는 것이라, 최신 업데이트 뒤 7일 동안(scripts/youtube_live.py 가 판단)
+# 저녁 KST 18:05~00:05 에만 매시 확인한다. 한 번에 약 101유닛 → 업데이트 기간에만 하루 최대 약 707유닛.
+# 라이브가 있거나 있던 라이브가 끝났을 때만 커밋한다.
+on:
+  schedule:
+    - cron: "5 9-15 * * *"   # UTC 09~15시 = KST 18~24시, 매시 5분
+  workflow_dispatch:         # 수동 실행은 업데이트 기간이 아니어도 확인
+permissions:
+  contents: write
+concurrency:
+  group: live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Find live streams
+        id: live
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          LIVE_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+        run: python scripts/youtube_live.py
+      - name: Commit
+        if: steps.live.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/youtube_live.json || true
+          git diff --cached --quiet || git commit -m "youtube live check"
+          git pull --rebase --autostash && git push

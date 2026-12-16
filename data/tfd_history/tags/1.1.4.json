@@ -1,0 +1,229 @@
+{
+ "version": "1.1.4",
+ "season_start": false,
+ "summary": "궁극 프레이나와 하드 요격전 '데스 스토커', 침투 작전 최고 난이도(400%), 주말 거점 ETA-0을 추가하고 글러트니 난이도를 낮춘 업데이트",
+ "top3": [
+  "궁극 프레이나 추가",
+  "하드 요격전 데스 스토커·궁극 무기 프로스트 워처 추가",
+  "침투 작전 최고 난이도(400%) 추가"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 프레이나",
+   "detail": "궁극 계승자 추가",
+   "quote": "- Added Ultimate Freyna.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "기존 아모르포스 재료 패턴 12종",
+   "detail": "기존 패턴 획득 불가, AB 변형으로 대체",
+   "quote": "- Amorphous Material Patterns 012, 039, 046, 054, 063, 067, 079, 083, 097, 100, 119, and 127 can no longer be acquired.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 요격전 데스 스토커(하드)",
+   "detail": "신규 하드 요격전, 글러트니 클리어 후 도전 가능",
+   "quote": "- Added new Hard Difficulty Void Intercept Battle, Death Stalker.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 프로스트 워처",
+   "detail": "신규 궁극 무기 추가",
+   "quote": "- New Ultimate Weapon Frost Watcher will be added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "침투 작전 최고 난이도(400%)",
+   "detail": "13개 침투 작전에 최고 난이도 추가",
+   "quote": "- A new Highest Difficulty dungeon has been added to 13 Infiltration Operations.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "최고 난이도 침투 작전 완료 보상",
+   "detail": "완료 보상으로 고정밀 교환 부품 지급",
+   "quote": "- As a completion reward, you will receive High Precision Exchange Components",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "ETA-0",
+   "detail": "금~월 알비온에서 이용 가능한 주말 콘텐츠",
+   "quote": "- ETA-0 is available every Friday through Monday in Albion.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 모듈",
+   "detail": "치명타 피해 그룹에 스킬 위력·총기 공격력 강화 궁극/희귀 모듈 추가",
+   "quote": "- Add new Ultimate and Rare modules.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "헤어 염색",
+   "detail": "머리카락 노출 헤드 스킨 염색 기능·염료 44종 추가",
+   "quote": "- Added the feature to dye the hair of head skins that show hair.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "궁극 프레이나 번들",
+   "detail": "궁극 프레이나 번들·프리미엄 번들 추가",
+   "quote": "- Added the Ultimate Descendant bundles \"Ultimate Freyna Bundle\" and \"Premium Ultimate Freyna Bundle.\"",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "궁극 번들 등장 효과·등 장식",
+   "detail": "신규 번들의 전용 등장 효과·등 장식을 범용 사용 가능하게 변경, 기존 구매분도 범용화 예정",
+   "quote": "we have made the spawn effects and back attachments in the new Ultimate Freyna Bundle available for universal use.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "이벤트 스킨 세트",
+   "detail": "남·여 이벤트 스킨, 버니·글레이 메디컬 서포트 세트 추가",
+   "quote": "- Added the male event skins \"Pumpkin Hunter Set.\"",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "프리미엄 스킨 패키지",
+   "detail": "에이잭스·블레어·엔조 프리미엄 스킨 패키지 추가",
+   "quote": "- Added \"Blair's Incineration Master\" premium skin package.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "할로윈 꾸미기 상품",
+   "detail": "할로윈 메이크업 번들 A·B·C, 등 장식, 감정표현, 스프레이 추가",
+   "quote": "- Added \"Halloween Makeup Bundle A\" makeup bundle.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "할로윈 로그인 이벤트",
+   "detail": "주간 로그인 시 할로윈 감정표현 지급",
+   "quote": "you can receive Halloween-themed emotes each week by logging into the game.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "파티 모집 채팅 탭",
+   "detail": "파티 모집·지원 채팅 탭 추가",
+   "quote": "- Added a tab to the chat. You can post to recruit or apply for a party in this tab.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "네임드 몬스터 면역 기믹",
+   "detail": "시그보어·슈도·토리사르 구체 파괴→소환물 파괴로 변경",
+   "quote": "- Changed the immunity gimmick for some Named Monsters from destroying spheres to destroying summoned objects.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "미션 포기 후 캠프 귀환 조건",
+   "detail": "포기 2회→4회",
+   "quote": "- Changed the condition for returning to camp after aborting missions. (2 aborted missions → 4 aborted missions)",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전 숙련도 경험치",
+   "detail": "총기 숙련도 경험치 추가 지급",
+   "quote": "- Infiltration Operations now reward additional Firearm Proficiency EXP.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "일부 침투 작전 계승자 경험치",
+   "detail": "경험치 증가",
+   "quote": "- Some Infiltration Operations now reward more Descendant EXP.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "최종 메인 퀘스트 보상",
+   "detail": "100레벨 총기·반응로·강화 재료 지급",
+   "quote": "- Fixed the final main quest to reward Level 100 firearms, Reactors, and enhancement materials.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "즉시 재시작",
+   "detail": "전투 종료 후 HUD 재시작 버튼 추가",
+   "quote": "- Added a Restart button to HUD to enable an immediate restart after the end of Intercept Battles, Infiltration Operations, and Special Operations.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "침투 작전 150% 배율",
+   "detail": "잘 쓰이지 않던 150% 삭제",
+   "quote": "- Deleted the underused 150% in Infiltration Operations.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "프레이나 안정제 드롭 미션",
+   "detail": "드롭 미션 변경",
+   "quote": "- Changed the missions that drop Freyna Stabilizers.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "프레이나",
+   "detail": "룸 0 트라우마 부여 시 스킬별 추가 상태이상 부여",
+   "quote": "she now also inflicts Toxic Reaction, Panic, Despair, Decay, or Nightmare depending on the skill used.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "이시에모 '시한폭탄'",
+   "detail": "사격·다른 스킬 사용 중에도 사용 가능",
+   "quote": "- Esiemo can now use the Time Bomb skill while shooting a firearm or using other skills.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "부활 시 실드",
+   "detail": "빈사 상태에서 부활 시 실드 100%",
+   "quote": "- Players now revive with 100% Shield from DBNO (waiting to revive) state.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 필드 반응로 파밍",
+   "detail": "전장별 특정 속성·아르케 반응로 획득",
+   "quote": "- Improved farming by adding Reactors to the Hard difficulty field, allowing you to farm them when needed.",
+   "major": true
+  },
+  {
+   "type": "난이도 하락",
+   "target": "요격전 글러트니",
+   "detail": "HP·공격력 감소, 전멸기 게이지 상승 속도 감소 등",
+   "quote": "- Lowered the difficulty of the Intercept Battle: Gluttony.",
+   "major": true
+  },
+  {
+   "type": "난이도 하락",
+   "target": "요격전 소환 몬스터",
+   "detail": "근접 공격 빈도 감소",
+   "quote": "'Roly-poly' and 'Kingfisher' summoned by Colossi in Intercept Battles now use melee attacks less frequently.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "장비 인벤토리·창고 확장",
+   "detail": "확장 한도 1,000→1,200",
+   "quote": "ㄴ Previously expandable to 1,000, now expandable to 1,200.",
+   "major": false
+  }
+ ]
+}

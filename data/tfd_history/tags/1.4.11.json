@@ -1,0 +1,69 @@
+{
+ "version": "1.4.11",
+ "season_start": false,
+ "tagged_by": "Claude Opus 5.5 (패치노트만 읽고 태깅, 2026-12-16)",
+ "summary": "PvPvE 신규 모드 콜로세움-A와 초월 근접무기 썬더클랩을 추가하고, 근접무기 중심으로 스킬·초월 모듈을 개편했다. 겨울 한정 스킨 번들(외형)을 판매하고 초월 무기 ARMIS의 획득처를 거래로 좁혔다.",
+ "top3": [
+  "PvPvE 신규 모드 콜로세움-A",
+  "초월 근접무기 썬더클랩 추가",
+  "근접무기 중심 스킬·모듈 개편"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "콜로세움-A",
+   "detail": "3대3 PvPvE 신규 모드, 시즌 포인트·주간 목표 보상",
+   "quote": "Added new content, \"Colosseum-A.\"",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "초월 근접무기 썬더클랩",
+   "detail": "신규 초월 무기, 기존 초월 무기 획득처와 데슬린 상점에 추가",
+   "quote": "Added the new Transcendent Melee Weapon \"Thunderclap.\"",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "근접무기 연계 스킬·초월 모듈",
+   "detail": "글레이·블레어·해리스·에이잭스 등 스킬과 초월 모듈을 근접무기 중심으로 개편",
+   "quote": "Adjusted the following \"Gley/Ultimate Gley\" Skill effects.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "겨울 한정 스킨 번들",
+   "detail": "라이더 앤 나이트 등 한정 테마 스킨·이모트·UI 테마 (외형)",
+   "quote": "First Snow Festival Bundle",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "초월 무기 ARMIS",
+   "detail": "상점·미션·몬스터 획득 중단, 거래로만 획득 (레거시)",
+   "quote": "The Transcendent Weapon \"ARMIS\" can no longer be acquired by purchasing it in the Shop, completing missions, or defeating monsters.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "에이잭스 심연의 응시",
+   "detail": "사격 공격력·관통 효과 제거, 근접 공격력·방어로 교체",
+   "quote": "Removed Effect: Penetration 130",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "트리거 모듈 상자 M",
+   "detail": "획득 확률 상향",
+   "quote": "Increased the acquisition chance for \"Trigger Module Loot M.\"",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "퀘스트",
+   "detail": "목표별 필요 횟수 감소, 보상 선택지 확대",
+   "quote": "the required completion count per objective has been reduced.",
+   "major": false
+  }
+ ]
+}

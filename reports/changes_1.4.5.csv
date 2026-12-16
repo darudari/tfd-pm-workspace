@@ -1,0 +1,29 @@
+﻿id,category,target,change,before,after,direction,bm_type,quote,news_gid,note
+1.4.5-01,콘텐츠,맹공(Onslaught),5단계 추가,,,중립,,"""Onslaught"" Stage 5 has been added.",1846651706676368,더 어려운 단계를 추가한 형태
+1.4.5-02,콘텐츠,시련(Trials),"두 번째 던전 추가, 매일 교대로 열림. 보상은 기존과 같음",,,중립,,"A second dungeon for ""Trials"" has been added.",1846651706676368,
+1.4.5-03,아이템,초월 무기 'Monster Hunter',"신규 초월 무기 추가, 기존 획득처에서 획득",,,중립,,"A new Transcendent Weapon ""Monster Hunter"" has been added.",1846651706676368,
+1.4.5-04,보상,로테이션 부스트,매일 지정된 콘텐츠 2종에서 초월 무기 획득 확률 +15%. 기본 확률에 곱하는 방식,,,유리,확률 부스트,A +15% Transcendent Weapon Acquisition Chance Boost is applied to select Zones and content every day.,1846651706676368,더하기가 아니라 곱하기. 예: 맹공 5단계 완료 보상 10.7%는 다른 부스트가 없으면 약 12.3%
+1.4.5-05,공지 정정,이벤트 부스트 적용 방식,이벤트 부스트 계산 방식 개선 항목이 게시 후 취소선으로 철회됨,,,철회,확률 부스트,Improved how drop rates are applied for Event Boosts among Boost Items.,1846651706676368,00:50(PDT) 잘못 기재했다며 철회
+1.4.5-06,보상,초월 무기 획득 공식,획득 확률 계산식에 배틀패스 부스트가 들어 있음이 공지에 드러남,,,중립,배틀패스,External Component Option Rate + Battle Pass Boost + Transcendent Weapon Acquisition Chance Boost,1846651706676368,이번에 새로 생긴 효과인지는 공지만으로 알 수 없음
+1.4.5-07,보상,트리거 모듈 전리품(진화의 요람),획득 확률 상향,8.6%,11.5%,유리,,Cradle of Evolution 8.6%,1846651706676368,종류가 3종에서 4종으로 늘어 1종당 확률은 약 2.9%로 거의 같음
+1.4.5-08,보상,트리거 모듈 전리품(카렐의 모선 일반),획득 확률 상향,36.4%,48.5%,유리,,Karel's Mothership (Normal) 36.4%,1846651706676368,1종당 확률은 약 12.1%로 같음
+1.4.5-09,보상,트리거 모듈 전리품(카렐의 모선 어려움),획득 확률 상향,48.5%,64.7%,유리,,Karel's Mothership (Hard) 48.5%,1846651706676368,1종당 확률은 약 16.2%로 같음
+1.4.5-10,보상,초월 무기 확률(일반),Ship Boarding Point 임무 완료 시 확률 상향,14.5%,15.2%,유리,,will increase from 14.5% to 15.2%,1846651706676368,
+1.4.5-11,보상,초월 무기 확률(어려움),Ship Boarding Point 임무 완료 시 확률 상향,14.5%,16.9%,유리,,will increase from 14.5% to 16.9%,1846651706676368,
+1.4.5-12,보상,코어 보상,여러 콘텐츠에서 코어 등급은 올리고 떨어지는 개수는 줄임,,,판단 불가,,"The tier of Cores dropped when defeating monsters has been upgraded, and the number of drops decreased.",1846651706676368,등급과 개수가 반대로 움직여 총 가치 변화를 알 수 없음
+1.4.5-13,계승자,프레이나 대부분의 독 지속 피해,스킬 계수 약 60% 상향 (대표: Room 0 Trauma),225.8%,361.3%,유리,,Continuous Damage of Room 0 Trauma: Skill Power x 225.8% → 361.3%,1846651706676368,같은 날 얼티밋 프레이나 번들 판매
+1.4.5-14,계승자,프레이나 동조 수치,수치 하향,1.752,1.602,판단 불가,,Synchronization Value is adjusted from 1.752 → 1.602.,1846651706676368,이 값의 의미를 확인하지 못함
+1.4.5-15,공지 정정,프레이나 'Venom Injection' 최대 피해 증가,게시 후 최대치를 낮춰 정정,200%,165%,불리,,Max Damage Increase: 200% 165%,1846651706676368,07:40(PDT) 정정. 게임 수치가 바뀐 것이 아니라 공지 문구가 바뀜
+1.4.5-16,계승자,글레이,'Blood and Iron' 근접 추가 피해 등 전반 상향,"2,161.0%","4,402.5%",유리,,"Additional Damage on Melee Weapon Attack: 2,161.0% → 4,402.5%",1846651706676368,대표 수치 1개만 인용
+1.4.5-17,계승자,엔조,"발동 조건 완화, 드론 피해 등 전반 상향",574.6%,"1,494.0%",유리,,"Combat Drone Damage: Skill Power × 574.6% → 1,494.0%",1846651706676368,대표 수치 1개만 인용
+1.4.5-18,아이템,근접 무기 공격 속도(그림자),기본 공격 속도 상향. 다른 3종도 함께 상향,1.769/s,2.785/s,유리,,Adjusted the base Attack Speed values of the Melee Weapons,1846651706676368,공격 속도 모듈 하향과 함께 봐야 함
+1.4.5-19,아이템,근접 모듈 '공격 속도 증가(Faster Attack Speed)',공격 속도 증가량 하향. 적용 상한도 30%로 설정,Attack Speed Modifier +100%,Attack Speed Modifier +30%,불리,,The max applicable value for the Attack Speed Modifier has been set to 30%.,1846651706676368,그림자에 장착 시 1.769×2=3.54/s → 2.785×1.3=3.62/s로 거의 같음(계산)
+1.4.5-20,시스템,탄약 최대 소지량(일반탄),최대 소지량과 입장 시 소지량 증가,400,600,유리,,Increased the max carry amount for rounds and the carry amount upon entering content as follows.,1846651706676368,
+1.4.5-21,시스템,탄약 드랍 확률,대부분의 콘텐츠에서 탄약이 떨어질 확률 감소,,,불리,,"Decreased the drop chance for Rounds in most content, excluding Intercept Battle.",1846651706676368,소지량 증가와 짝을 이룬 변경
+1.4.5-22,상점,할로윈 패스,칼리버로 사는 30레벨 이벤트 패스 추가. 무료 보상 일부 있음,,,중립,이벤트 패스,"A new Event Pass, the Halloween Pass, has been added.",1846651706676368,배틀패스 화면 안에 별도 패스로 표시. 11/16까지
+1.4.5-23,상점,얼티밋 프레이나 번들,한정 번들 2종 판매,,,중립,한정 번들,"""Ultimate Freyna Descendant Bundle I""",1846651706676368,프레이나 상향과 같은 날
+1.4.5-24,이벤트,33일 출석 이벤트,과거 출석 보상과 바꿀 수 있는 기념품 제공,,,유리,,This 33-day event allows you to use Attendance Memento,1846651706676368,11/23까지
+1.4.5-25,이벤트,주말 부스트,금·토·일 경험치·골드 등 +20%,,,유리,확률 부스트,"Added a Boost Event, ""Descendant's Weekend.""",1846651706676368,10/16~11/15
+1.4.5-26,시스템,거래소 웹 화면,초월 무기 세부 능력과 수치 표시,,,유리,,The Web Marketplace on the official website will be updated.,1846651706676368,
+1.4.5-27,시스템,카렐의 모선: 정복,파티 태그에서 정복 난이도 제거,,,판단 불가,,Karel's Mothership: Conquest,1846651706676368,난이도 자체의 삭제는 공지에 명시되지 않음. 리뷰 1건이 삭제됐다고 말함
+1.4.5-28,버그,레이븐·루나,스킬형 계승자용 초월 무기의 추가 피해가 일부 스킬에 적용되던 문제 수정,,,불리,,"was applied to Raven's ""Law of the Back Alley"" and Luna's ""Battlefield Artist.""",1846651706676368,의도치 않은 이득이 사라짐

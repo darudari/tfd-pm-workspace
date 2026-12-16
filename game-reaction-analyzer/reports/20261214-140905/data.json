@@ -1,0 +1,5527 @@
+{
+ "generated": "20261214-140905",
+ "summary_engine": "규칙 기반",
+ "summary": "**[데모] 신작 '크로노 폴른' 첫 플레이!! 보스까지 간다** : 평균 시청자 1871명, 채팅 1534개. 분위기는 긍정 우세(긍정 39%, 부정 18%). 가장 많이 언급된 평가 항목은 그래픽·연출(285), 기술 문제(265), 가격·과금(86), 자주 나온 단어는 좋다, 보스, 버그, 대박, 컷신, 소름.\n- 8분~11분 채팅 급증: 분당 62개 (평소 13개의 4.8배), 성격: 환호 / 키워드 보스, 연출, 레전드, 사고싶다\n- 32분~34분 채팅 급증: 분당 35개 (평소 14개의 2.5배), 성격: 환호 / 키워드 대박, 보스, 연출, 레전드\n- 57분~59분 채팅 급증: 분당 55개 (평소 16개의 3.4배), 성격: 환호 / 키워드 미쳤다, 컷신, 소름, 보스\n\n**[데모] 크로노 폴른 하드모드 도전** : 평균 시청자 588명, 채팅 882개. 분위기는 긍정 우세(긍정 41%, 부정 8%). 가장 많이 언급된 평가 항목은 난이도(166), 그래픽·연출(155), 밸런스(43), 자주 나온 단어는 보스, 좋다, 난이도, 빡세다, 이번, 가보자.\n- 6분 채팅 급증: 분당 14개 (평소 7개의 2.0배), 성격: 질문 / 키워드 보스, 어디로, 가요, 그래픽\n- 16분~19분 채팅 급증: 분당 27개 (평소 8.5개의 3.2배), 성격: 환호 / 키워드 보스, 대박, 클립, 따라\n- 33분 채팅 급증: 분당 18개 (평소 8개의 2.2배), 성격: 일반 / 키워드 보스, 컨트롤, 좋네, 넓네\n\n방송 비교: 긍정 비율이 가장 높은 방송은 '[데모] 크로노 폴른 하드모드 도전', 부정 비율이 가장 높은 방송은 '[데모] 신작 '크로노 폴른' 첫 플레이!! 보스까지 간다'입니다.",
+ "streams": [
+  {
+   "summary": {
+    "video_id": "demoAAAAAAA",
+    "title": "[데모] 신작 '크로노 폴른' 첫 플레이!! 보스까지 간다",
+    "channel": "데모 채널 A",
+    "status": "종료",
+    "start_ts": 1797257271.015307,
+    "last_error": "",
+    "chat_enabled": true,
+    "minutes_observed": 74,
+    "total_chats": 1534,
+    "unique_chatters": 281,
+    "avg_viewers": 1871,
+    "peak_viewers": 2117,
+    "current_viewers": 1798,
+    "pos_ratio": 0.392,
+    "neg_ratio": 0.177,
+    "hype_ratio": 0.287,
+    "question_ratio": 0.231,
+    "support_events": 0,
+    "top_words": [
+     [
+      "좋다",
+      145
+     ],
+     [
+      "보스",
+      135
+     ],
+     [
+      "버그",
+      90
+     ],
+     [
+      "대박",
+      74
+     ],
+     [
+      "컷신",
+      66
+     ],
+     [
+      "소름",
+      66
+     ],
+     [
+      "타격감",
+      65
+     ],
+     [
+      "괜찮네",
+      65
+     ],
+     [
+      "연출",
+      64
+     ],
+     [
+      "레전드",
+      64
+     ],
+     [
+      "사고싶다",
+      64
+     ],
+     [
+      "캐릭터",
+      60
+     ],
+     [
+      "디자인",
+      60
+     ],
+     [
+      "넓네",
+      60
+     ],
+     [
+      "컨트롤",
+      59
+     ]
+    ],
+    "categories": [
+     [
+      "그래픽·연출",
+      285
+     ],
+     [
+      "기술 문제",
+      265
+     ],
+     [
+      "가격·과금",
+      86
+     ],
+     [
+      "구매 의향",
+      64
+     ],
+     [
+      "스토리",
+      60
+     ],
+     [
+      "난이도",
+      44
+     ],
+     [
+      "밸런스",
+      8
+     ]
+    ]
+   },
+   "timeline": [
+    {
+     "minute": 1,
+     "chats": 21,
+     "unique_chatters": 20,
+     "viewers": 1802,
+     "pos_ratio": 0.429,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.143,
+     "question_ratio": 0.238,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "타격감",
+      "괜찮네",
+      "보스",
+      "캐릭터"
+     ],
+     "categories": {
+      "스토리": 3,
+      "그래픽·연출": 7
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "캐릭터 디자인 좋다",
+      "캐릭터 디자인 좋다",
+      "타격감 괜찮네",
+      "맵 넓네",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 2,
+     "chats": 13,
+     "unique_chatters": 12,
+     "viewers": 1800,
+     "pos_ratio": 0.462,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.077,
+     "question_ratio": 0.231,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "타격감",
+      "괜찮네",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "스토리": 1,
+      "그래픽·연출": 6
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?",
+      "타격감 괜찮네",
+      "컨트롤 좋네",
+      "그래픽 진짜 예쁘다"
+     ]
+    },
+    {
+     "minute": 3,
+     "chats": 10,
+     "unique_chatters": 9,
+     "viewers": 1797,
+     "pos_ratio": 0.4,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.1,
+     "question_ratio": 0.4,
+     "support_events": 0,
+     "top_words": [
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "타격감",
+      "괜찮네"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "타격감 괜찮네",
+      "이거 스팀에 있어요?",
+      "이번 판 가보자",
+      "어디로 가요?",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 4,
+     "chats": 16,
+     "unique_chatters": 14,
+     "viewers": 1794,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.188,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "이번",
+      "가보자",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "그래픽·연출": 6,
+      "스토리": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "타격감 괜찮네",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자",
+      "그래픽 진짜 예쁘다",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 5,
+     "chats": 14,
+     "unique_chatters": 12,
+     "viewers": 1814,
+     "pos_ratio": 0.286,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.071,
+     "question_ratio": 0.214,
+     "support_events": 0,
+     "top_words": [
+      "넓네",
+      "타격감",
+      "괜찮네",
+      "그래픽",
+      "예쁘다"
+     ],
+     "categories": {
+      "그래픽·연출": 5,
+      "스토리": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "맵 넓네",
+      "그래픽 진짜 예쁘다",
+      "보스 언제 나와요?",
+      "타격감 괜찮네",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 6,
+     "chats": 10,
+     "unique_chatters": 10,
+     "viewers": 1808,
+     "pos_ratio": 0.1,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.4,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "타격감",
+      "괜찮네",
+      "스팀에"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "스토리": 1
+     },
+     "samples": [
+      "어디로 가요?",
+      "타격감 괜찮네",
+      "이거 스팀에 있어요?",
+      "타격감 괜찮네",
+      "맵 넓네",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 7,
+     "chats": 10,
+     "unique_chatters": 10,
+     "viewers": 1797,
+     "pos_ratio": 0.3,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.3,
+     "support_events": 0,
+     "top_words": [
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "타격감",
+      "괜찮네"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "캐릭터 디자인 좋다",
+      "타격감 괜찮네",
+      "컨트롤 좋네",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 8,
+     "chats": 62,
+     "unique_chatters": 45,
+     "viewers": 1882,
+     "pos_ratio": 0.774,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.677,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "연출",
+      "레전드",
+      "사고싶다",
+      "갓겜"
+     ],
+     "categories": {
+      "그래픽·연출": 17,
+      "구매 의향": 10
+     },
+     "samples": [
+      "브금 좋다",
+      "클립 따라",
+      "와 미쳤다",
+      "ㅋㅋㅋㅋㅋ",
+      "대박 ㄷㄷㄷ",
+      "보스 연출 레전드"
+     ]
+    },
+    {
+     "minute": 9,
+     "chats": 65,
+     "unique_chatters": 46,
+     "viewers": 2030,
+     "pos_ratio": 0.846,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.785,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "대박",
+      "컷신",
+      "소름",
+      "보스",
+      "연출"
+     ],
+     "categories": {
+      "구매 의향": 7,
+      "그래픽·연출": 19
+     },
+     "samples": [
+      "갓겜 확정",
+      "ㅋㅋㅋㅋㅋ",
+      "이 게임 사고싶다",
+      "보스 연출 레전드",
+      "갓겜 확정",
+      "와 컷신 소름"
+     ]
+    },
+    {
+     "minute": 10,
+     "chats": 51,
+     "unique_chatters": 43,
+     "viewers": 2096,
+     "pos_ratio": 0.765,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.843,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "컷신",
+      "소름",
+      "대박",
+      "미쳤다",
+      "클립"
+     ],
+     "categories": {
+      "그래픽·연출": 12,
+      "구매 의향": 3
+     },
+     "samples": [
+      "클립 따라",
+      "클립 따라",
+      "갓겜 확정",
+      "와 미쳤다",
+      "갓겜 확정",
+      "와 컷신 소름"
+     ]
+    },
+    {
+     "minute": 11,
+     "chats": 34,
+     "unique_chatters": 29,
+     "viewers": 2085,
+     "pos_ratio": 0.412,
+     "neg_ratio": 0.147,
+     "hype_ratio": 0.294,
+     "question_ratio": 0.265,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "좋다",
+      "넓네",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "구매 의향": 2,
+      "그래픽·연출": 6,
+      "스토리": 2,
+      "가격·과금": 8
+     },
+     "samples": [
+      "이 게임 사고싶다",
+      "와 컷신 소름",
+      "보스 연출 레전드",
+      "이 게임 사고싶다",
+      "ㅋㅋㅋㅋㅋ",
+      "클립 따라"
+     ]
+    },
+    {
+     "minute": 12,
+     "chats": 19,
+     "unique_chatters": 19,
+     "viewers": 2048,
+     "pos_ratio": 0.211,
+     "neg_ratio": 0.158,
+     "hype_ratio": 0.105,
+     "question_ratio": 0.421,
+     "support_events": 0,
+     "top_words": [
+      "과금",
+      "심해요",
+      "보스",
+      "타격감",
+      "괜찮네"
+     ],
+     "categories": {
+      "가격·과금": 6,
+      "그래픽·연출": 5
+     },
+     "samples": [
+      "어디로 가요?",
+      "이거 가챠 있음?",
+      "보스 언제 나와요?",
+      "컨트롤 좋네",
+      "타격감 괜찮네",
+      "과금 심해요?"
+     ]
+    },
+    {
+     "minute": 13,
+     "chats": 20,
+     "unique_chatters": 20,
+     "viewers": 2038,
+     "pos_ratio": 0.05,
+     "neg_ratio": 0.35,
+     "hype_ratio": 0.05,
+     "question_ratio": 0.55,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "패스",
+      "비싸네",
+      "과금",
+      "심해요"
+     ],
+     "categories": {
+      "가격·과금": 10,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "패스 비싸네",
+      "과금 심해요?",
+      "패스 비싸네",
+      "이번 판 가보자",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 14,
+     "chats": 13,
+     "unique_chatters": 13,
+     "viewers": 2029,
+     "pos_ratio": 0.231,
+     "neg_ratio": 0.231,
+     "hype_ratio": 0.154,
+     "question_ratio": 0.385,
+     "support_events": 0,
+     "top_words": [
+      "컨트롤",
+      "좋네",
+      "넓네",
+      "현질",
+      "유도"
+     ],
+     "categories": {
+      "가격·과금": 4,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "이번 판 가보자",
+      "컨트롤 좋네",
+      "맵 넓네",
+      "과금 심해요?",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 15,
+     "chats": 11,
+     "unique_chatters": 10,
+     "viewers": 2009,
+     "pos_ratio": 0.273,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.182,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "넓네",
+      "가격",
+      "얼마예요"
+     ],
+     "categories": {
+      "가격·과금": 2,
+      "그래픽·연출": 3
+     },
+     "samples": [
+      "이번 판 가보자",
+      "맵 넓네",
+      "가격 얼마예요",
+      "이거 스팀에 있어요?",
+      "맵 넓네",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 16,
+     "chats": 20,
+     "unique_chatters": 19,
+     "viewers": 1927,
+     "pos_ratio": 0.05,
+     "neg_ratio": 0.6,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.3,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "튕겼네",
+      "출시",
+      "전에",
+      "고쳐야겠다"
+     ],
+     "categories": {
+      "가격·과금": 1,
+      "기술 문제": 13
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "컨트롤 좋네",
+      "가격 얼마예요",
+      "최적화 너무 안 좋다",
+      "렉 심하다",
+      "또 튕겼네"
+     ]
+    },
+    {
+     "minute": 17,
+     "chats": 27,
+     "unique_chatters": 25,
+     "viewers": 1795,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.704,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.296,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "프레임",
+      "떨어지네",
+      "최적화",
+      "좋다"
+     ],
+     "categories": {
+      "기술 문제": 25
+     },
+     "samples": [
+      "최적화 너무 안 좋다",
+      "최적화 너무 안 좋다",
+      "또 튕겼네",
+      "프레임 떨어지네",
+      "또 튕겼네",
+      "최적화 너무 안 좋다"
+     ]
+    },
+    {
+     "minute": 18,
+     "chats": 27,
+     "unique_chatters": 24,
+     "viewers": 1730,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.778,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "프레임",
+      "떨어지네",
+      "최적화",
+      "좋다"
+     ],
+     "categories": {
+      "기술 문제": 26
+     },
+     "samples": [
+      "출시 전에 고쳐야겠다",
+      "최적화 너무 안 좋다",
+      "최적화 너무 안 좋다",
+      "프레임 떨어지네",
+      "버그 뭐임",
+      "버그 뭐임"
+     ]
+    },
+    {
+     "minute": 19,
+     "chats": 28,
+     "unique_chatters": 26,
+     "viewers": 1717,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.643,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.357,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "프레임",
+      "떨어지네",
+      "아님",
+      "출시"
+     ],
+     "categories": {
+      "기술 문제": 25
+     },
+     "samples": [
+      "이거 버그 아님?",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "렉 심하다",
+      "프레임 떨어지네",
+      "프레임 떨어지네"
+     ]
+    },
+    {
+     "minute": 20,
+     "chats": 15,
+     "unique_chatters": 15,
+     "viewers": 1725,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.2,
+     "hype_ratio": 0.067,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "출시",
+      "전에",
+      "고쳐야겠다",
+      "캐릭터"
+     ],
+     "categories": {
+      "기술 문제": 3,
+      "스토리": 2,
+      "그래픽·연출": 1,
+      "난이도": 1
+     },
+     "samples": [
+      "이거 버그 아님?",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "출시 전에 고쳐야겠다",
+      "렉 심하다",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 21,
+     "chats": 13,
+     "unique_chatters": 12,
+     "viewers": 1773,
+     "pos_ratio": 0.154,
+     "neg_ratio": 0.154,
+     "hype_ratio": 0.077,
+     "question_ratio": 0.462,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "스팀에",
+      "이번",
+      "가보자",
+      "개사기네"
+     ],
+     "categories": {
+      "밸런스": 2,
+      "난이도": 2,
+      "스토리": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "이거 스팀에 있어요?",
+      "이거 스팀에 있어요?",
+      "이번 판 가보자",
+      "아이템 뭐 샀어요?",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 22,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 1789,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.083,
+     "question_ratio": 0.417,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "그래픽",
+      "예쁘다",
+      "컨트롤"
+     ],
+     "categories": {
+      "난이도": 3,
+      "스토리": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "난이도 빡세다",
+      "너무 어렵다",
+      "캐릭터 디자인 좋다",
+      "보스 언제 나와요?",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 23,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 1802,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.25,
+     "support_events": 0,
+     "top_words": [
+      "넓네",
+      "어렵다",
+      "죽었네",
+      "어디로",
+      "가요"
+     ],
+     "categories": {
+      "난이도": 5,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "너무 어렵다",
+      "어디로 가요?",
+      "컨트롤 좋네",
+      "또 죽었네 ㅋㅋ",
+      "맵 넓네",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 24,
+     "chats": 15,
+     "unique_chatters": 13,
+     "viewers": 1808,
+     "pos_ratio": 0.133,
+     "neg_ratio": 0.067,
+     "hype_ratio": 0.133,
+     "question_ratio": 0.4,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "하드모드임",
+      "타격감",
+      "괜찮네",
+      "어렵다"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "난이도": 8,
+      "밸런스": 1
+     },
+     "samples": [
+      "타격감 괜찮네",
+      "보스 언제 나와요?",
+      "너무 어렵다",
+      "보스 언제 나와요?",
+      "보스 개사기네",
+      "너무 어렵다"
+     ]
+    },
+    {
+     "minute": 25,
+     "chats": 9,
+     "unique_chatters": 9,
+     "viewers": 1802,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.111,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "어디로",
+      "가요",
+      "브금",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "밸런스": 1,
+      "난이도": 1,
+      "스토리": 1
+     },
+     "samples": [
+      "브금 좋다",
+      "보스 개사기네",
+      "맵 넓네",
+      "어디로 가요?",
+      "난이도 빡세다",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 26,
+     "chats": 19,
+     "unique_chatters": 19,
+     "viewers": 1783,
+     "pos_ratio": 0.316,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.105,
+     "question_ratio": 0.526,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "어디로",
+      "가요",
+      "좋다",
+      "이번"
+     ],
+     "categories": {
+      "스토리": 1,
+      "그래픽·연출": 4
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "어디로 가요?",
+      "이번 판 가보자",
+      "이거 스팀에 있어요?",
+      "보스 언제 나와요?",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 27,
+     "chats": 17,
+     "unique_chatters": 17,
+     "viewers": 1780,
+     "pos_ratio": 0.176,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.059,
+     "question_ratio": 0.412,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "넓네",
+      "아이템",
+      "샀어요",
+      "브금"
+     ],
+     "categories": {
+      "그래픽·연출": 4
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "이번 판 가보자",
+      "아이템 뭐 샀어요?",
+      "아이템 뭐 샀어요?",
+      "이거 스팀에 있어요?",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 28,
+     "chats": 13,
+     "unique_chatters": 13,
+     "viewers": 1804,
+     "pos_ratio": 0.385,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.231,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "타격감",
+      "괜찮네",
+      "캐릭터",
+      "디자인"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 7
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "아이템 뭐 샀어요?",
+      "아이템 뭐 샀어요?",
+      "타격감 괜찮네",
+      "브금 좋다",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 29,
+     "chats": 4,
+     "unique_chatters": 4,
+     "viewers": 1808,
+     "pos_ratio": 0.75,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.25,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "캐릭터",
+      "디자인",
+      "브금",
+      "아이템"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "스토리": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "캐릭터 디자인 좋다",
+      "아이템 뭐 샀어요?",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 30,
+     "chats": 16,
+     "unique_chatters": 16,
+     "viewers": 1810,
+     "pos_ratio": 0.25,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.125,
+     "question_ratio": 0.312,
+     "support_events": 0,
+     "top_words": [
+      "그래픽",
+      "예쁘다",
+      "넓네",
+      "타격감",
+      "괜찮네"
+     ],
+     "categories": {
+      "그래픽·연출": 5,
+      "스토리": 1
+     },
+     "samples": [
+      "그래픽 진짜 예쁘다",
+      "맵 넓네",
+      "타격감 괜찮네",
+      "이번 판 가보자",
+      "맵 넓네",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 31,
+     "chats": 17,
+     "unique_chatters": 16,
+     "viewers": 1794,
+     "pos_ratio": 0.353,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.176,
+     "question_ratio": 0.471,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "보스",
+      "브금",
+      "좋다"
+     ],
+     "categories": {
+      "그래픽·연출": 6
+     },
+     "samples": [
+      "어디로 가요?",
+      "아이템 뭐 샀어요?",
+      "컨트롤 좋네",
+      "타격감 괜찮네",
+      "보스 언제 나와요?",
+      "그래픽 진짜 예쁘다"
+     ]
+    },
+    {
+     "minute": 32,
+     "chats": 35,
+     "unique_chatters": 33,
+     "viewers": 1841,
+     "pos_ratio": 0.686,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.571,
+     "question_ratio": 0.114,
+     "support_events": 0,
+     "top_words": [
+      "대박",
+      "보스",
+      "연출",
+      "레전드",
+      "컷신"
+     ],
+     "categories": {
+      "그래픽·연출": 10,
+      "구매 의향": 3
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "어디로 가요?",
+      "어디로 가요?",
+      "타격감 괜찮네",
+      "어디로 가요?",
+      "컨트롤 좋네"
+     ]
+    },
+    {
+     "minute": 33,
+     "chats": 43,
+     "unique_chatters": 40,
+     "viewers": 1987,
+     "pos_ratio": 0.674,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.837,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "클립",
+      "따라",
+      "대박",
+      "미쳤다",
+      "컷신"
+     ],
+     "categories": {
+      "그래픽·연출": 7,
+      "구매 의향": 3
+     },
+     "samples": [
+      "와 컷신 소름",
+      "클립 따라",
+      "보스 연출 레전드",
+      "대박 ㄷㄷㄷ",
+      "이 게임 사고싶다",
+      "와 미쳤다"
+     ]
+    },
+    {
+     "minute": 34,
+     "chats": 47,
+     "unique_chatters": 42,
+     "viewers": 2072,
+     "pos_ratio": 0.745,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.702,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "사고싶다",
+      "클립",
+      "따라",
+      "미쳤다",
+      "갓겜"
+     ],
+     "categories": {
+      "그래픽·연출": 9,
+      "구매 의향": 9
+     },
+     "samples": [
+      "ㅋㅋㅋㅋㅋ",
+      "와 컷신 소름",
+      "와 미쳤다",
+      "이 게임 사고싶다",
+      "대박 ㄷㄷㄷ",
+      "이 게임 사고싶다"
+     ]
+    },
+    {
+     "minute": 35,
+     "chats": 22,
+     "unique_chatters": 22,
+     "viewers": 2093,
+     "pos_ratio": 0.682,
+     "neg_ratio": 0.045,
+     "hype_ratio": 0.636,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "연출",
+      "레전드",
+      "클립",
+      "따라"
+     ],
+     "categories": {
+      "그래픽·연출": 9,
+      "구매 의향": 3,
+      "스토리": 1,
+      "가격·과금": 1
+     },
+     "samples": [
+      "클립 따라",
+      "와 미쳤다",
+      "와 컷신 소름",
+      "이 게임 사고싶다",
+      "보스 연출 레전드",
+      "ㅋㅋㅋㅋㅋ"
+     ]
+    },
+    {
+     "minute": 36,
+     "chats": 22,
+     "unique_chatters": 21,
+     "viewers": 2053,
+     "pos_ratio": 0.227,
+     "neg_ratio": 0.091,
+     "hype_ratio": 0.136,
+     "question_ratio": 0.455,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "넓네",
+      "보스",
+      "타격감"
+     ],
+     "categories": {
+      "가격·과금": 4,
+      "스토리": 1,
+      "그래픽·연출": 4
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "맵 넓네",
+      "과금 심해요?",
+      "아이템 뭐 샀어요?",
+      "캐릭터 디자인 좋다",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 37,
+     "chats": 17,
+     "unique_chatters": 15,
+     "viewers": 2025,
+     "pos_ratio": 0.118,
+     "neg_ratio": 0.471,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.471,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "패스",
+      "비싸네",
+      "과금"
+     ],
+     "categories": {
+      "가격·과금": 9,
+      "스토리": 1,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "가격 얼마예요",
+      "패스 비싸네",
+      "어디로 가요?",
+      "패스 비싸네",
+      "캐릭터 디자인 좋다",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 38,
+     "chats": 14,
+     "unique_chatters": 14,
+     "viewers": 2016,
+     "pos_ratio": 0.143,
+     "neg_ratio": 0.071,
+     "hype_ratio": 0.143,
+     "question_ratio": 0.429,
+     "support_events": 0,
+     "top_words": [
+      "가격",
+      "얼마예요",
+      "보스",
+      "넓네",
+      "스팀에"
+     ],
+     "categories": {
+      "가격·과금": 4,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "가격 얼마예요",
+      "보스 언제 나와요?",
+      "이거 스팀에 있어요?",
+      "맵 넓네",
+      "가격 얼마예요",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 39,
+     "chats": 9,
+     "unique_chatters": 9,
+     "viewers": 1994,
+     "pos_ratio": 0.222,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.111,
+     "question_ratio": 0.444,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "보스",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "가격·과금": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "컨트롤 좋네",
+      "가격 얼마예요",
+      "맵 넓네",
+      "타격감 괜찮네",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 40,
+     "chats": 22,
+     "unique_chatters": 21,
+     "viewers": 1991,
+     "pos_ratio": 0.045,
+     "neg_ratio": 0.591,
+     "hype_ratio": 0.091,
+     "question_ratio": 0.409,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "심하다",
+      "보스",
+      "과금",
+      "심해요"
+     ],
+     "categories": {
+      "가격·과금": 5,
+      "기술 문제": 10
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "보스 언제 나와요?",
+      "현질 유도 좀 있네",
+      "패스 비싸네",
+      "과금 심해요?",
+      "컨트롤 좋네"
+     ]
+    },
+    {
+     "minute": 41,
+     "chats": 16,
+     "unique_chatters": 16,
+     "viewers": 1846,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.812,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.312,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "심하다",
+      "프레임",
+      "떨어지네",
+      "최적화"
+     ],
+     "categories": {
+      "기술 문제": 15
+     },
+     "samples": [
+      "출시 전에 고쳐야겠다",
+      "프레임 떨어지네",
+      "프레임 떨어지네",
+      "이거 버그 아님?",
+      "최적화 너무 안 좋다",
+      "최적화 너무 안 좋다"
+     ]
+    },
+    {
+     "minute": 42,
+     "chats": 22,
+     "unique_chatters": 21,
+     "viewers": 1764,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.591,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.318,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "프레임",
+      "떨어지네",
+      "아님",
+      "출시"
+     ],
+     "categories": {
+      "기술 문제": 18
+     },
+     "samples": [
+      "프레임 떨어지네",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "출시 전에 고쳐야겠다",
+      "렉 심하다",
+      "이거 버그 아님?"
+     ]
+    },
+    {
+     "minute": 43,
+     "chats": 26,
+     "unique_chatters": 26,
+     "viewers": 1748,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.769,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.346,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "아님",
+      "최적화",
+      "좋다",
+      "프레임"
+     ],
+     "categories": {
+      "기술 문제": 25
+     },
+     "samples": [
+      "버그 뭐임",
+      "이거 버그 아님?",
+      "출시 전에 고쳐야겠다",
+      "프레임 떨어지네",
+      "이거 버그 아님?",
+      "최적화 너무 안 좋다"
+     ]
+    },
+    {
+     "minute": 44,
+     "chats": 18,
+     "unique_chatters": 18,
+     "viewers": 1739,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.5,
+     "hype_ratio": 0.056,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "심하다",
+      "프레임",
+      "떨어지네",
+      "최적화",
+      "좋다"
+     ],
+     "categories": {
+      "기술 문제": 12,
+      "난이도": 1
+     },
+     "samples": [
+      "프레임 떨어지네",
+      "렉 심하다",
+      "프레임 떨어지네",
+      "렉 심하다",
+      "출시 전에 고쳐야겠다",
+      "최적화 너무 안 좋다"
+     ]
+    },
+    {
+     "minute": 45,
+     "chats": 14,
+     "unique_chatters": 14,
+     "viewers": 1766,
+     "pos_ratio": 0.071,
+     "neg_ratio": 0.071,
+     "hype_ratio": 0.214,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "아이템",
+      "샀어요",
+      "타격감",
+      "괜찮네"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "난이도": 1,
+      "밸런스": 1
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "어디로 가요?",
+      "아이템 뭐 샀어요?",
+      "맵 넓네",
+      "타격감 괜찮네",
+      "아이템 뭐 샀어요?"
+     ]
+    },
+    {
+     "minute": 46,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 1785,
+     "pos_ratio": 0.25,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.083,
+     "question_ratio": 0.75,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "죽었네",
+      "하드모드임",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "난이도": 4,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "또 죽었네 ㅋㅋ",
+      "이거 스팀에 있어요?",
+      "이거 하드모드임?",
+      "보스 언제 나와요?",
+      "이거 스팀에 있어요?",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 47,
+     "chats": 15,
+     "unique_chatters": 14,
+     "viewers": 1794,
+     "pos_ratio": 0.267,
+     "neg_ratio": 0.133,
+     "hype_ratio": 0.067,
+     "question_ratio": 0.533,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "아이템",
+      "샀어요",
+      "그래픽",
+      "예쁘다"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "밸런스": 2,
+      "난이도": 3
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "어디로 가요?",
+      "브금 좋다",
+      "그래픽 진짜 예쁘다",
+      "타격감 괜찮네",
+      "보스 개사기네"
+     ]
+    },
+    {
+     "minute": 48,
+     "chats": 18,
+     "unique_chatters": 17,
+     "viewers": 1777,
+     "pos_ratio": 0.556,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.056,
+     "question_ratio": 0.111,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "캐릭터",
+      "디자인",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "난이도": 4,
+      "스토리": 4
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "브금 좋다",
+      "컨트롤 좋네",
+      "너무 어렵다",
+      "맵 넓네",
+      "또 죽었네 ㅋㅋ"
+     ]
+    },
+    {
+     "minute": 49,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 1791,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.25,
+     "support_events": 0,
+     "top_words": [
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "난이도": 2,
+      "그래픽·연출": 2,
+      "스토리": 3
+     },
+     "samples": [
+      "이거 하드모드임?",
+      "타격감 괜찮네",
+      "이번 판 가보자",
+      "너무 어렵다",
+      "캐릭터 디자인 좋다",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 50,
+     "chats": 18,
+     "unique_chatters": 15,
+     "viewers": 1788,
+     "pos_ratio": 0.278,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.056,
+     "question_ratio": 0.444,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "이번",
+      "가보자",
+      "컨트롤"
+     ],
+     "categories": {
+      "스토리": 1,
+      "그래픽·연출": 4
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "컨트롤 좋네",
+      "어디로 가요?",
+      "보스 언제 나와요?",
+      "캐릭터 디자인 좋다",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 51,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 1807,
+     "pos_ratio": 0.417,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.083,
+     "question_ratio": 0.417,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "스팀에",
+      "캐릭터",
+      "디자인",
+      "아이템"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "이거 스팀에 있어요?",
+      "캐릭터 디자인 좋다",
+      "이번 판 가보자",
+      "캐릭터 디자인 좋다",
+      "컨트롤 좋네"
+     ]
+    },
+    {
+     "minute": 52,
+     "chats": 15,
+     "unique_chatters": 15,
+     "viewers": 1812,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.133,
+     "question_ratio": 0.467,
+     "support_events": 0,
+     "top_words": [
+      "그래픽",
+      "예쁘다",
+      "넓네",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "그래픽·연출": 5
+     },
+     "samples": [
+      "맵 넓네",
+      "아이템 뭐 샀어요?",
+      "컨트롤 좋네",
+      "그래픽 진짜 예쁘다",
+      "브금 좋다",
+      "보스 언제 나와요?"
+     ]
+    },
+    {
+     "minute": 53,
+     "chats": 17,
+     "unique_chatters": 17,
+     "viewers": 1812,
+     "pos_ratio": 0.588,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.059,
+     "question_ratio": 0.235,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "캐릭터",
+      "디자인",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "스토리": 5
+     },
+     "samples": [
+      "브금 좋다",
+      "맵 넓네",
+      "캐릭터 디자인 좋다",
+      "컨트롤 좋네",
+      "타격감 괜찮네",
+      "아이템 뭐 샀어요?"
+     ]
+    },
+    {
+     "minute": 54,
+     "chats": 15,
+     "unique_chatters": 15,
+     "viewers": 1814,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.133,
+     "question_ratio": 0.4,
+     "support_events": 0,
+     "top_words": [
+      "타격감",
+      "괜찮네",
+      "이번",
+      "가보자",
+      "스팀에"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "스토리": 1
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "타격감 괜찮네",
+      "이번 판 가보자",
+      "이거 스팀에 있어요?",
+      "그래픽 진짜 예쁘다",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 55,
+     "chats": 19,
+     "unique_chatters": 18,
+     "viewers": 1821,
+     "pos_ratio": 0.421,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.105,
+     "question_ratio": 0.158,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "캐릭터",
+      "디자인",
+      "좋다"
+     ],
+     "categories": {
+      "스토리": 4,
+      "그래픽·연출": 5
+     },
+     "samples": [
+      "이번 판 가보자",
+      "맵 넓네",
+      "아이템 뭐 샀어요?",
+      "캐릭터 디자인 좋다",
+      "타격감 괜찮네",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 56,
+     "chats": 25,
+     "unique_chatters": 25,
+     "viewers": 1809,
+     "pos_ratio": 0.76,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.24,
+     "question_ratio": 0.04,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "캐릭터",
+      "디자인",
+      "사고싶다",
+      "브금"
+     ],
+     "categories": {
+      "그래픽·연출": 5,
+      "스토리": 6,
+      "구매 의향": 4
+     },
+     "samples": [
+      "브금 좋다",
+      "컨트롤 좋네",
+      "이거 스팀에 있어요?",
+      "캐릭터 디자인 좋다",
+      "타격감 괜찮네",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 57,
+     "chats": 55,
+     "unique_chatters": 49,
+     "viewers": 1941,
+     "pos_ratio": 0.727,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.818,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "미쳤다",
+      "컷신",
+      "소름",
+      "보스",
+      "연출"
+     ],
+     "categories": {
+      "그래픽·연출": 17,
+      "구매 의향": 4
+     },
+     "samples": [
+      "클립 따라",
+      "ㅋㅋㅋㅋㅋ",
+      "보스 연출 레전드",
+      "이 게임 사고싶다",
+      "대박 ㄷㄷㄷ",
+      "와 미쳤다"
+     ]
+    },
+    {
+     "minute": 58,
+     "chats": 55,
+     "unique_chatters": 51,
+     "viewers": 2034,
+     "pos_ratio": 0.8,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.727,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "연출",
+      "레전드",
+      "대박",
+      "갓겜"
+     ],
+     "categories": {
+      "그래픽·연출": 18,
+      "구매 의향": 7
+     },
+     "samples": [
+      "대박 ㄷㄷㄷ",
+      "보스 연출 레전드",
+      "이 게임 사고싶다",
+      "와 컷신 소름",
+      "이 게임 사고싶다",
+      "대박 ㄷㄷㄷ"
+     ]
+    },
+    {
+     "minute": 59,
+     "chats": 57,
+     "unique_chatters": 49,
+     "viewers": 2084,
+     "pos_ratio": 0.719,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.754,
+     "question_ratio": 0.018,
+     "support_events": 0,
+     "top_words": [
+      "대박",
+      "사고싶다",
+      "컷신",
+      "소름",
+      "클립"
+     ],
+     "categories": {
+      "그래픽·연출": 13,
+      "구매 의향": 9,
+      "가격·과금": 1
+     },
+     "samples": [
+      "대박 ㄷㄷㄷ",
+      "와 컷신 소름",
+      "이 게임 사고싶다",
+      "ㅋㅋㅋㅋㅋ",
+      "대박 ㄷㄷㄷ",
+      "와 컷신 소름"
+     ]
+    },
+    {
+     "minute": 60,
+     "chats": 13,
+     "unique_chatters": 13,
+     "viewers": 2068,
+     "pos_ratio": 0.308,
+     "neg_ratio": 0.154,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.308,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "좋다",
+      "이번",
+      "가보자",
+      "브금"
+     ],
+     "categories": {
+      "가격·과금": 3,
+      "그래픽·연출": 2,
+      "스토리": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "이번 판 가보자",
+      "현질 유도 좀 있네",
+      "이거 스팀에 있어요?",
+      "브금 좋다",
+      "가격 얼마예요"
+     ]
+    },
+    {
+     "minute": 61,
+     "chats": 21,
+     "unique_chatters": 20,
+     "viewers": 2036,
+     "pos_ratio": 0.048,
+     "neg_ratio": 0.476,
+     "hype_ratio": 0.143,
+     "question_ratio": 0.476,
+     "support_events": 0,
+     "top_words": [
+      "현질",
+      "유도",
+      "있네",
+      "가챠",
+      "보스"
+     ],
+     "categories": {
+      "가격·과금": 13,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "현질 유도 좀 있네",
+      "이거 가챠 있음?",
+      "현질 유도 좀 있네",
+      "이거 가챠 있음?",
+      "타격감 괜찮네",
+      "이거 가챠 있음?"
+     ]
+    },
+    {
+     "minute": 62,
+     "chats": 17,
+     "unique_chatters": 17,
+     "viewers": 2028,
+     "pos_ratio": 0.176,
+     "neg_ratio": 0.176,
+     "hype_ratio": 0.059,
+     "question_ratio": 0.176,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "현질",
+      "유도",
+      "있네"
+     ],
+     "categories": {
+      "가격·과금": 5,
+      "그래픽·연출": 4,
+      "스토리": 1
+     },
+     "samples": [
+      "패스 비싸네",
+      "현질 유도 좀 있네",
+      "현질 유도 좀 있네",
+      "이거 스팀에 있어요?",
+      "그래픽 진짜 예쁘다",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 63,
+     "chats": 11,
+     "unique_chatters": 11,
+     "viewers": 2025,
+     "pos_ratio": 0.273,
+     "neg_ratio": 0.273,
+     "hype_ratio": 0.091,
+     "question_ratio": 0.364,
+     "support_events": 0,
+     "top_words": [
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "보스",
+      "과금"
+     ],
+     "categories": {
+      "가격·과금": 4,
+      "그래픽·연출": 2,
+      "스토리": 2
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "과금 심해요?",
+      "그래픽 진짜 예쁘다",
+      "이거 가챠 있음?",
+      "캐릭터 디자인 좋다",
+      "현질 유도 좀 있네"
+     ]
+    },
+    {
+     "minute": 64,
+     "chats": 11,
+     "unique_chatters": 11,
+     "viewers": 2016,
+     "pos_ratio": 0.182,
+     "neg_ratio": 0.364,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.182,
+     "support_events": 0,
+     "top_words": [
+      "현질",
+      "유도",
+      "있네",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "가격·과금": 5,
+      "기술 문제": 2
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "어디로 가요?",
+      "현질 유도 좀 있네",
+      "컨트롤 좋네",
+      "패스 비싸네",
+      "가격 얼마예요"
+     ]
+    },
+    {
+     "minute": 65,
+     "chats": 33,
+     "unique_chatters": 32,
+     "viewers": 1888,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.788,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.394,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "출시",
+      "전에",
+      "고쳐야겠다",
+      "튕겼네"
+     ],
+     "categories": {
+      "기술 문제": 28
+     },
+     "samples": [
+      "이거 버그 아님?",
+      "버그 뭐임",
+      "버그 뭐임",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "버그 뭐임"
+     ]
+    },
+    {
+     "minute": 66,
+     "chats": 27,
+     "unique_chatters": 27,
+     "viewers": 1798,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.37,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.111,
+     "support_events": 0,
+     "top_words": [
+      "프레임",
+      "떨어지네",
+      "출시",
+      "전에",
+      "고쳐야겠다"
+     ],
+     "categories": {
+      "기술 문제": 23
+     },
+     "samples": [
+      "프레임 떨어지네",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "출시 전에 고쳐야겠다",
+      "프레임 떨어지네",
+      "프레임 떨어지네"
+     ]
+    },
+    {
+     "minute": 67,
+     "chats": 23,
+     "unique_chatters": 23,
+     "viewers": 1749,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.826,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.391,
+     "support_events": 0,
+     "top_words": [
+      "버그",
+      "아님",
+      "심하다",
+      "튕겼네",
+      "최적화"
+     ],
+     "categories": {
+      "기술 문제": 21
+     },
+     "samples": [
+      "또 튕겼네",
+      "버그 뭐임",
+      "이거 버그 아님?",
+      "버그 뭐임",
+      "최적화 너무 안 좋다",
+      "렉 심하다"
+     ]
+    },
+    {
+     "minute": 68,
+     "chats": 27,
+     "unique_chatters": 25,
+     "viewers": 1734,
+     "pos_ratio": 0.037,
+     "neg_ratio": 0.556,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.222,
+     "support_events": 0,
+     "top_words": [
+      "출시",
+      "전에",
+      "고쳐야겠다",
+      "버그",
+      "좋다"
+     ],
+     "categories": {
+      "기술 문제": 19,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "최적화 너무 안 좋다",
+      "출시 전에 고쳐야겠다",
+      "프레임 떨어지네",
+      "최적화 너무 안 좋다",
+      "이거 버그 아님?",
+      "출시 전에 고쳐야겠다"
+     ]
+    },
+    {
+     "minute": 69,
+     "chats": 8,
+     "unique_chatters": 8,
+     "viewers": 1754,
+     "pos_ratio": 0.625,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.125,
+     "support_events": 0,
+     "top_words": [
+      "브금",
+      "좋다",
+      "그래픽",
+      "예쁘다",
+      "스팀에"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "난이도": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "이거 스팀에 있어요?",
+      "맵 넓네",
+      "또 죽었네 ㅋㅋ",
+      "그래픽 진짜 예쁘다",
+      "그래픽 진짜 예쁘다"
+     ]
+    },
+    {
+     "minute": 70,
+     "chats": 11,
+     "unique_chatters": 11,
+     "viewers": 1789,
+     "pos_ratio": 0.455,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.182,
+     "question_ratio": 0.273,
+     "support_events": 0,
+     "top_words": [
+      "죽었네",
+      "보스",
+      "캐릭터",
+      "디자인",
+      "좋다"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 1,
+      "난이도": 3
+     },
+     "samples": [
+      "이번 판 가보자",
+      "보스 언제 나와요?",
+      "캐릭터 디자인 좋다",
+      "어디로 가요?",
+      "맵 넓네",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 71,
+     "chats": 8,
+     "unique_chatters": 8,
+     "viewers": 1795,
+     "pos_ratio": 0.125,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.375,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "컨트롤",
+      "좋네",
+      "타격감"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "난이도": 1
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "아이템 뭐 샀어요?",
+      "타격감 괜찮네",
+      "이번 판 가보자",
+      "너무 어렵다",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 72,
+     "chats": 7,
+     "unique_chatters": 7,
+     "viewers": 1800,
+     "pos_ratio": 0.429,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.143,
+     "support_events": 0,
+     "top_words": [
+      "타격감",
+      "괜찮네",
+      "죽었네",
+      "어디로",
+      "가요"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "난이도": 2
+     },
+     "samples": [
+      "타격감 괜찮네",
+      "또 죽었네 ㅋㅋ",
+      "어디로 가요?",
+      "타격감 괜찮네",
+      "그래픽 진짜 예쁘다",
+      "난이도 빡세다"
+     ]
+    },
+    {
+     "minute": 73,
+     "chats": 11,
+     "unique_chatters": 11,
+     "viewers": 1804,
+     "pos_ratio": 0.273,
+     "neg_ratio": 0.091,
+     "hype_ratio": 0.273,
+     "question_ratio": 0.455,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "넓네",
+      "아이템",
+      "샀어요",
+      "그래픽"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "밸런스": 1,
+      "스토리": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?",
+      "그래픽 진짜 예쁘다",
+      "보스 개사기네",
+      "맵 넓네",
+      "컨트롤 좋네"
+     ]
+    },
+    {
+     "minute": 74,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 1798,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "어렵다"
+     ],
+     "categories": {
+      "난이도": 1
+     },
+     "samples": [
+      "너무 어렵다"
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "minute": 8,
+     "kind": "채팅 급증",
+     "detail": "분당 62개 (평소 13개의 4.8배), 성격: 환호",
+     "keywords": [
+      "보스",
+      "연출",
+      "레전드",
+      "사고싶다",
+      "갓겜",
+      "대박"
+     ],
+     "categories": {
+      "그래픽·연출": 17,
+      "구매 의향": 10
+     },
+     "samples": [
+      "브금 좋다",
+      "클립 따라",
+      "와 미쳤다",
+      "ㅋㅋㅋㅋㅋ",
+      "갓겜 확정"
+     ],
+     "start": 8,
+     "end": 11,
+     "label": "8분~11분"
+    },
+    {
+     "minute": 9,
+     "kind": "시청자 급증",
+     "detail": "1797→2030명 (+13%)",
+     "keywords": [
+      "대박",
+      "컷신",
+      "소름",
+      "보스",
+      "연출",
+      "미쳤다"
+     ],
+     "categories": {
+      "구매 의향": 7,
+      "그래픽·연출": 19
+     },
+     "samples": [
+      "갓겜 확정",
+      "ㅋㅋㅋㅋㅋ",
+      "이 게임 사고싶다",
+      "보스 연출 레전드",
+      "클립 따라"
+     ],
+     "start": 9,
+     "end": 10,
+     "label": "9분~10분"
+    },
+    {
+     "minute": 13,
+     "kind": "부정 반응 집중",
+     "detail": "부정 35% / 채팅 20개",
+     "keywords": [
+      "스팀에",
+      "패스",
+      "비싸네",
+      "과금",
+      "심해요"
+     ],
+     "categories": {
+      "가격·과금": 10,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "패스 비싸네",
+      "과금 심해요?",
+      "패스 비싸네"
+     ],
+     "start": 13,
+     "end": 13,
+     "label": "13분"
+    },
+    {
+     "minute": 16,
+     "kind": "부정 반응 집중",
+     "detail": "부정 60% / 채팅 20개",
+     "keywords": [
+      "버그",
+      "튕겼네",
+      "출시",
+      "전에",
+      "고쳐야겠다",
+      "프레임"
+     ],
+     "categories": {
+      "가격·과금": 1,
+      "기술 문제": 13
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "컨트롤 좋네",
+      "가격 얼마예요",
+      "최적화 너무 안 좋다",
+      "최적화 너무 안 좋다"
+     ],
+     "start": 16,
+     "end": 19,
+     "label": "16분~19분"
+    },
+    {
+     "minute": 17,
+     "kind": "시청자 이탈",
+     "detail": "2009→1795명 (-11%)",
+     "keywords": [
+      "버그",
+      "프레임",
+      "떨어지네",
+      "최적화",
+      "좋다"
+     ],
+     "categories": {
+      "기술 문제": 25
+     },
+     "samples": [
+      "최적화 너무 안 좋다",
+      "최적화 너무 안 좋다",
+      "또 튕겼네",
+      "프레임 떨어지네",
+      "출시 전에 고쳐야겠다"
+     ],
+     "start": 17,
+     "end": 18,
+     "label": "17분~18분"
+    },
+    {
+     "minute": 29,
+     "kind": "채팅 급감",
+     "detail": "분당 4개 (평소 14개)",
+     "keywords": [
+      "좋다",
+      "캐릭터",
+      "디자인",
+      "브금",
+      "아이템"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "스토리": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "캐릭터 디자인 좋다",
+      "아이템 뭐 샀어요?",
+      "캐릭터 디자인 좋다"
+     ],
+     "start": 29,
+     "end": 29,
+     "label": "29분"
+    },
+    {
+     "minute": 32,
+     "kind": "채팅 급증",
+     "detail": "분당 35개 (평소 14개의 2.5배), 성격: 환호",
+     "keywords": [
+      "대박",
+      "보스",
+      "연출",
+      "레전드",
+      "컷신",
+      "클립"
+     ],
+     "categories": {
+      "그래픽·연출": 10,
+      "구매 의향": 3
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "어디로 가요?",
+      "어디로 가요?",
+      "타격감 괜찮네",
+      "와 컷신 소름"
+     ],
+     "start": 32,
+     "end": 34,
+     "label": "32분~34분"
+    },
+    {
+     "minute": 33,
+     "kind": "시청자 급증",
+     "detail": "1794→1987명 (+11%)",
+     "keywords": [
+      "클립",
+      "따라",
+      "대박",
+      "미쳤다",
+      "컷신",
+      "사고싶다"
+     ],
+     "categories": {
+      "그래픽·연출": 7,
+      "구매 의향": 3
+     },
+     "samples": [
+      "와 컷신 소름",
+      "클립 따라",
+      "보스 연출 레전드",
+      "대박 ㄷㄷㄷ",
+      "ㅋㅋㅋㅋㅋ"
+     ],
+     "start": 33,
+     "end": 34,
+     "label": "33분~34분"
+    },
+    {
+     "minute": 37,
+     "kind": "부정 반응 집중",
+     "detail": "부정 47% / 채팅 17개",
+     "keywords": [
+      "어디로",
+      "가요",
+      "패스",
+      "비싸네",
+      "과금"
+     ],
+     "categories": {
+      "가격·과금": 9,
+      "스토리": 1,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "가격 얼마예요",
+      "패스 비싸네",
+      "어디로 가요?",
+      "패스 비싸네"
+     ],
+     "start": 37,
+     "end": 37,
+     "label": "37분"
+    },
+    {
+     "minute": 40,
+     "kind": "부정 반응 집중",
+     "detail": "부정 59% / 채팅 22개",
+     "keywords": [
+      "버그",
+      "심하다",
+      "보스",
+      "과금",
+      "심해요",
+      "프레임"
+     ],
+     "categories": {
+      "가격·과금": 5,
+      "기술 문제": 10
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "보스 언제 나와요?",
+      "현질 유도 좀 있네",
+      "패스 비싸네",
+      "출시 전에 고쳐야겠다"
+     ],
+     "start": 40,
+     "end": 44,
+     "label": "40분~44분"
+    },
+    {
+     "minute": 42,
+     "kind": "시청자 이탈",
+     "detail": "1991→1764명 (-11%)",
+     "keywords": [
+      "버그",
+      "프레임",
+      "떨어지네",
+      "아님",
+      "출시"
+     ],
+     "categories": {
+      "기술 문제": 18
+     },
+     "samples": [
+      "프레임 떨어지네",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "출시 전에 고쳐야겠다"
+     ],
+     "start": 42,
+     "end": 42,
+     "label": "42분"
+    },
+    {
+     "minute": 57,
+     "kind": "채팅 급증",
+     "detail": "분당 55개 (평소 16개의 3.4배), 성격: 환호",
+     "keywords": [
+      "미쳤다",
+      "컷신",
+      "소름",
+      "보스",
+      "연출",
+      "레전드"
+     ],
+     "categories": {
+      "그래픽·연출": 17,
+      "구매 의향": 4
+     },
+     "samples": [
+      "클립 따라",
+      "ㅋㅋㅋㅋㅋ",
+      "보스 연출 레전드",
+      "이 게임 사고싶다",
+      "대박 ㄷㄷㄷ"
+     ],
+     "start": 57,
+     "end": 59,
+     "label": "57분~59분"
+    },
+    {
+     "minute": 58,
+     "kind": "시청자 급증",
+     "detail": "1809→2034명 (+12%)",
+     "keywords": [
+      "보스",
+      "연출",
+      "레전드",
+      "대박",
+      "갓겜"
+     ],
+     "categories": {
+      "그래픽·연출": 18,
+      "구매 의향": 7
+     },
+     "samples": [
+      "대박 ㄷㄷㄷ",
+      "보스 연출 레전드",
+      "이 게임 사고싶다",
+      "와 컷신 소름"
+     ],
+     "start": 58,
+     "end": 58,
+     "label": "58분"
+    },
+    {
+     "minute": 61,
+     "kind": "부정 반응 집중",
+     "detail": "부정 47% / 채팅 21개",
+     "keywords": [
+      "현질",
+      "유도",
+      "있네",
+      "가챠",
+      "보스"
+     ],
+     "categories": {
+      "가격·과금": 13,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "현질 유도 좀 있네",
+      "이거 가챠 있음?",
+      "현질 유도 좀 있네",
+      "이거 가챠 있음?"
+     ],
+     "start": 61,
+     "end": 61,
+     "label": "1:01"
+    },
+    {
+     "minute": 64,
+     "kind": "부정 반응 집중",
+     "detail": "부정 36% / 채팅 11개",
+     "keywords": [
+      "현질",
+      "유도",
+      "있네",
+      "컨트롤",
+      "좋네",
+      "버그"
+     ],
+     "categories": {
+      "가격·과금": 5,
+      "기술 문제": 2
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "어디로 가요?",
+      "현질 유도 좀 있네",
+      "컨트롤 좋네",
+      "이거 버그 아님?"
+     ],
+     "start": 64,
+     "end": 68,
+     "label": "1:04~1:08"
+    },
+    {
+     "minute": 66,
+     "kind": "시청자 이탈",
+     "detail": "2016→1798명 (-11%)",
+     "keywords": [
+      "프레임",
+      "떨어지네",
+      "출시",
+      "전에",
+      "고쳐야겠다"
+     ],
+     "categories": {
+      "기술 문제": 23
+     },
+     "samples": [
+      "프레임 떨어지네",
+      "버그 뭐임",
+      "출시 전에 고쳐야겠다",
+      "출시 전에 고쳐야겠다"
+     ],
+     "start": 66,
+     "end": 66,
+     "label": "1:06"
+    },
+    {
+     "minute": 74,
+     "kind": "채팅 급감",
+     "detail": "분당 1개 (평소 11개)",
+     "keywords": [
+      "어렵다"
+     ],
+     "categories": {
+      "난이도": 1
+     },
+     "samples": [
+      "너무 어렵다"
+     ],
+     "start": 74,
+     "end": 74,
+     "label": "1:14"
+    }
+   ]
+  },
+  {
+   "summary": {
+    "video_id": "demoBBBBBBB",
+    "title": "[데모] 크로노 폴른 하드모드 도전",
+    "channel": "데모 채널 B",
+    "status": "종료",
+    "start_ts": 1797257271.0168805,
+    "last_error": "",
+    "chat_enabled": true,
+    "minutes_observed": 74,
+    "total_chats": 882,
+    "unique_chatters": 189,
+    "avg_viewers": 588,
+    "peak_viewers": 630,
+    "current_viewers": 596,
+    "pos_ratio": 0.413,
+    "neg_ratio": 0.077,
+    "hype_ratio": 0.24,
+    "question_ratio": 0.241,
+    "support_events": 0,
+    "top_words": [
+     [
+      "보스",
+      117
+     ],
+     [
+      "좋다",
+      81
+     ],
+     [
+      "난이도",
+      49
+     ],
+     [
+      "빡세다",
+      49
+     ],
+     [
+      "이번",
+      47
+     ],
+     [
+      "가보자",
+      47
+     ],
+     [
+      "브금",
+      46
+     ],
+     [
+      "어렵다",
+      45
+     ],
+     [
+      "아이템",
+      43
+     ],
+     [
+      "샀어요",
+      43
+     ],
+     [
+      "개사기네",
+      43
+     ],
+     [
+      "어디로",
+      40
+     ],
+     [
+      "가요",
+      40
+     ],
+     [
+      "대박",
+      38
+     ],
+     [
+      "하드모드임",
+      37
+     ]
+    ],
+    "categories": [
+     [
+      "난이도",
+      166
+     ],
+     [
+      "그래픽·연출",
+      155
+     ],
+     [
+      "밸런스",
+      43
+     ],
+     [
+      "스토리",
+      35
+     ],
+     [
+      "구매 의향",
+      35
+     ],
+     [
+      "가격·과금",
+      35
+     ]
+    ]
+   },
+   "timeline": [
+    {
+     "minute": 1,
+     "chats": 6,
+     "unique_chatters": 6,
+     "viewers": 606,
+     "pos_ratio": 0.167,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "스팀에",
+      "캐릭터",
+      "디자인"
+     ],
+     "categories": {
+      "스토리": 1
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "이거 스팀에 있어요?",
+      "캐릭터 디자인 좋다",
+      "이번 판 가보자",
+      "맵 넓네",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 2,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": 605,
+     "pos_ratio": 0.667,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "컨트롤",
+      "좋네",
+      "캐릭터",
+      "디자인"
+     ],
+     "categories": {
+      "스토리": 1
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "컨트롤 좋네",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 3,
+     "chats": 8,
+     "unique_chatters": 7,
+     "viewers": 604,
+     "pos_ratio": 0.375,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.25,
+     "question_ratio": 0.375,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "보스",
+      "아이템",
+      "샀어요",
+      "넓네"
+     ],
+     "categories": {
+      "스토리": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "맵 넓네",
+      "캐릭터 디자인 좋다",
+      "보스 언제 나와요?",
+      "그래픽 진짜 예쁘다",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 4,
+     "chats": 9,
+     "unique_chatters": 8,
+     "viewers": 601,
+     "pos_ratio": 0.222,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.222,
+     "question_ratio": 0.444,
+     "support_events": 0,
+     "top_words": [
+      "그래픽",
+      "예쁘다",
+      "이번",
+      "가보자",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "그래픽 진짜 예쁘다",
+      "이번 판 가보자",
+      "이번 판 가보자",
+      "보스 언제 나와요?",
+      "그래픽 진짜 예쁘다",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 5,
+     "chats": 7,
+     "unique_chatters": 7,
+     "viewers": 599,
+     "pos_ratio": 0.429,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.286,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "넓네",
+      "그래픽",
+      "예쁘다"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "어디로 가요?",
+      "맵 넓네",
+      "그래픽 진짜 예쁘다",
+      "컨트롤 좋네",
+      "브금 좋다",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 6,
+     "chats": 14,
+     "unique_chatters": 13,
+     "viewers": 594,
+     "pos_ratio": 0.286,
+     "neg_ratio": 0.143,
+     "hype_ratio": 0.071,
+     "question_ratio": 0.357,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "어디로",
+      "가요",
+      "그래픽",
+      "예쁘다"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "밸런스": 2,
+      "난이도": 4
+     },
+     "samples": [
+      "어디로 가요?",
+      "그래픽 진짜 예쁘다",
+      "그래픽 진짜 예쁘다",
+      "어디로 가요?",
+      "타격감 괜찮네",
+      "보스 언제 나와요?"
+     ]
+    },
+    {
+     "minute": 7,
+     "chats": 10,
+     "unique_chatters": 9,
+     "viewers": 592,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.2,
+     "question_ratio": 0.3,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "보스",
+      "그래픽",
+      "예쁘다",
+      "브금"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "스토리": 1,
+      "난이도": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "보스 언제 나와요?",
+      "캐릭터 디자인 좋다",
+      "그래픽 진짜 예쁘다",
+      "보스 언제 나와요?",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 8,
+     "chats": 12,
+     "unique_chatters": 11,
+     "viewers": 592,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.083,
+     "hype_ratio": 0.083,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "어렵다",
+      "보스",
+      "어디로",
+      "가요",
+      "개사기네"
+     ],
+     "categories": {
+      "난이도": 3,
+      "밸런스": 1,
+      "스토리": 1,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "너무 어렵다",
+      "어디로 가요?",
+      "너무 어렵다",
+      "보스 개사기네",
+      "컨트롤 좋네",
+      "또 죽었네 ㅋㅋ"
+     ]
+    },
+    {
+     "minute": 9,
+     "chats": 11,
+     "unique_chatters": 10,
+     "viewers": 593,
+     "pos_ratio": 0.545,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.091,
+     "question_ratio": 0.455,
+     "support_events": 0,
+     "top_words": [
+      "브금",
+      "좋다",
+      "스팀에",
+      "죽었네",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "난이도": 3
+     },
+     "samples": [
+      "브금 좋다",
+      "브금 좋다",
+      "보스 언제 나와요?",
+      "이거 스팀에 있어요?",
+      "컨트롤 좋네",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 10,
+     "chats": 7,
+     "unique_chatters": 7,
+     "viewers": 595,
+     "pos_ratio": 0.143,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.714,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "하드모드임",
+      "난이도",
+      "빡세다"
+     ],
+     "categories": {
+      "난이도": 3
+     },
+     "samples": [
+      "어디로 가요?",
+      "이거 하드모드임?",
+      "난이도 빡세다",
+      "컨트롤 좋네",
+      "이거 스팀에 있어요?",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 11,
+     "chats": 10,
+     "unique_chatters": 10,
+     "viewers": 590,
+     "pos_ratio": 0.1,
+     "neg_ratio": 0.2,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.3,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "개사기네",
+      "이번",
+      "가보자",
+      "캐릭터"
+     ],
+     "categories": {
+      "밸런스": 2,
+      "스토리": 1,
+      "난이도": 1
+     },
+     "samples": [
+      "보스 개사기네",
+      "캐릭터 디자인 좋다",
+      "어디로 가요?",
+      "아이템 뭐 샀어요?",
+      "맵 넓네",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 12,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 565,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.5,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "이번",
+      "가보자"
+     ],
+     "categories": {},
+     "samples": [
+      "보스 언제 나와요?",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 13,
+     "chats": 5,
+     "unique_chatters": 5,
+     "viewers": 534,
+     "pos_ratio": 0.4,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.2,
+     "question_ratio": 0.6,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "브금",
+      "좋다",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?",
+      "브금 좋다",
+      "아이템 뭐 샀어요?",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 14,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 520,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 15,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 514,
+     "pos_ratio": 1.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "브금",
+      "좋다"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 16,
+     "chats": 27,
+     "unique_chatters": 26,
+     "viewers": 547,
+     "pos_ratio": 0.593,
+     "neg_ratio": 0.111,
+     "hype_ratio": 0.556,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "대박",
+      "클립",
+      "따라",
+      "개사기네"
+     ],
+     "categories": {
+      "밸런스": 3,
+      "난이도": 6,
+      "그래픽·연출": 4
+     },
+     "samples": [
+      "보스 개사기네",
+      "난이도 빡세다",
+      "갓겜 확정",
+      "또 죽었네 ㅋㅋ",
+      "클립 따라",
+      "클립 따라"
+     ]
+    },
+    {
+     "minute": 17,
+     "chats": 34,
+     "unique_chatters": 29,
+     "viewers": 595,
+     "pos_ratio": 0.441,
+     "neg_ratio": 0.029,
+     "hype_ratio": 0.353,
+     "question_ratio": 0.088,
+     "support_events": 0,
+     "top_words": [
+      "난이도",
+      "빡세다",
+      "보스",
+      "사고싶다",
+      "연출"
+     ],
+     "categories": {
+      "난이도": 16,
+      "구매 의향": 4,
+      "그래픽·연출": 6,
+      "밸런스": 1
+     },
+     "samples": [
+      "난이도 빡세다",
+      "난이도 빡세다",
+      "이거 하드모드임?",
+      "이거 하드모드임?",
+      "이 게임 사고싶다",
+      "와 미쳤다"
+     ]
+    },
+    {
+     "minute": 18,
+     "chats": 27,
+     "unique_chatters": 27,
+     "viewers": 610,
+     "pos_ratio": 0.593,
+     "neg_ratio": 0.074,
+     "hype_ratio": 0.481,
+     "question_ratio": 0.185,
+     "support_events": 0,
+     "top_words": [
+      "대박",
+      "하드모드임",
+      "보스",
+      "난이도",
+      "빡세다"
+     ],
+     "categories": {
+      "구매 의향": 2,
+      "그래픽·연출": 5,
+      "난이도": 8,
+      "밸런스": 2
+     },
+     "samples": [
+      "대박 ㄷㄷㄷ",
+      "이 게임 사고싶다",
+      "와 컷신 소름",
+      "와 컷신 소름",
+      "갓겜 확정",
+      "이거 하드모드임?"
+     ]
+    },
+    {
+     "minute": 19,
+     "chats": 35,
+     "unique_chatters": 32,
+     "viewers": 622,
+     "pos_ratio": 0.6,
+     "neg_ratio": 0.057,
+     "hype_ratio": 0.429,
+     "question_ratio": 0.114,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "연출",
+      "레전드",
+      "하드모드임",
+      "죽었네"
+     ],
+     "categories": {
+      "그래픽·연출": 6,
+      "난이도": 12,
+      "구매 의향": 3,
+      "밸런스": 2
+     },
+     "samples": [
+      "보스 연출 레전드",
+      "이거 하드모드임?",
+      "클립 따라",
+      "보스 연출 레전드",
+      "보스 연출 레전드",
+      "와 미쳤다"
+     ]
+    },
+    {
+     "minute": 20,
+     "chats": 15,
+     "unique_chatters": 12,
+     "viewers": 624,
+     "pos_ratio": 0.6,
+     "neg_ratio": 0.067,
+     "hype_ratio": 0.2,
+     "question_ratio": 0.133,
+     "support_events": 0,
+     "top_words": [
+      "사고싶다",
+      "이번",
+      "가보자",
+      "어디로",
+      "가요"
+     ],
+     "categories": {
+      "구매 의향": 3,
+      "밸런스": 1,
+      "그래픽·연출": 2,
+      "가격·과금": 1
+     },
+     "samples": [
+      "이 게임 사고싶다",
+      "이 게임 사고싶다",
+      "ㅋㅋㅋㅋㅋ",
+      "대박 ㄷㄷㄷ",
+      "이 게임 사고싶다",
+      "보스 개사기네"
+     ]
+    },
+    {
+     "minute": 21,
+     "chats": 7,
+     "unique_chatters": 7,
+     "viewers": 610,
+     "pos_ratio": 0.571,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.286,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "브금",
+      "아이템",
+      "샀어요",
+      "캐릭터"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "스토리": 1
+     },
+     "samples": [
+      "브금 좋다",
+      "아이템 뭐 샀어요?",
+      "캐릭터 디자인 좋다",
+      "컨트롤 좋네",
+      "이거 스팀에 있어요?",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 22,
+     "chats": 11,
+     "unique_chatters": 10,
+     "viewers": 602,
+     "pos_ratio": 0.455,
+     "neg_ratio": 0.091,
+     "hype_ratio": 0.182,
+     "question_ratio": 0.545,
+     "support_events": 0,
+     "top_words": [
+      "컨트롤",
+      "좋네",
+      "좋다",
+      "보스",
+      "스팀에"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "가격·과금": 2,
+      "스토리": 1
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "이거 스팀에 있어요?",
+      "컨트롤 좋네",
+      "브금 좋다",
+      "컨트롤 좋네",
+      "과금 심해요?"
+     ]
+    },
+    {
+     "minute": 23,
+     "chats": 6,
+     "unique_chatters": 6,
+     "viewers": 604,
+     "pos_ratio": 0.167,
+     "neg_ratio": 0.167,
+     "hype_ratio": 0.167,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "보스",
+      "과금",
+      "심해요"
+     ],
+     "categories": {
+      "가격·과금": 2,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "어디로 가요?",
+      "보스 언제 나와요?",
+      "과금 심해요?",
+      "가격 얼마예요",
+      "컨트롤 좋네",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 24,
+     "chats": 6,
+     "unique_chatters": 6,
+     "viewers": 601,
+     "pos_ratio": 0.667,
+     "neg_ratio": 0.167,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "브금",
+      "아이템",
+      "샀어요",
+      "과금"
+     ],
+     "categories": {
+      "가격·과금": 1,
+      "그래픽·연출": 3,
+      "스토리": 1
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "과금 심해요?",
+      "브금 좋다",
+      "그래픽 진짜 예쁘다",
+      "브금 좋다",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 25,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": 606,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.333,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "현질",
+      "유도",
+      "있네",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "가격·과금": 1
+     },
+     "samples": [
+      "현질 유도 좀 있네",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 26,
+     "chats": 5,
+     "unique_chatters": 5,
+     "viewers": 602,
+     "pos_ratio": 0.4,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "타격감",
+      "괜찮네",
+      "그래픽"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "스토리": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "타격감 괜찮네",
+      "그래픽 진짜 예쁘다",
+      "맵 넓네",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 27,
+     "chats": 8,
+     "unique_chatters": 8,
+     "viewers": 602,
+     "pos_ratio": 0.375,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.125,
+     "question_ratio": 0.125,
+     "support_events": 0,
+     "top_words": [
+      "넓네",
+      "브금",
+      "좋다",
+      "컨트롤",
+      "좋네"
+     ],
+     "categories": {
+      "그래픽·연출": 3
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "브금 좋다",
+      "맵 넓네",
+      "맵 넓네",
+      "맵 넓네",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 28,
+     "chats": 8,
+     "unique_chatters": 8,
+     "viewers": 604,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.25,
+     "question_ratio": 0.375,
+     "support_events": 0,
+     "top_words": [
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "보스",
+      "그래픽"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "스토리": 3
+     },
+     "samples": [
+      "그래픽 진짜 예쁘다",
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?",
+      "보스 언제 나와요?",
+      "맵 넓네",
+      "캐릭터 디자인 좋다"
+     ]
+    },
+    {
+     "minute": 29,
+     "chats": 12,
+     "unique_chatters": 11,
+     "viewers": 602,
+     "pos_ratio": 0.25,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.167,
+     "question_ratio": 0.25,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "캐릭터",
+      "디자인",
+      "좋다"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "보스 언제 나와요?",
+      "어디로 가요?",
+      "타격감 괜찮네",
+      "이번 판 가보자",
+      "보스 언제 나와요?"
+     ]
+    },
+    {
+     "minute": 30,
+     "chats": 11,
+     "unique_chatters": 10,
+     "viewers": 600,
+     "pos_ratio": 0.364,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.091,
+     "support_events": 0,
+     "top_words": [
+      "컨트롤",
+      "좋네",
+      "난이도",
+      "빡세다",
+      "넓네"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "난이도": 4
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "맵 넓네",
+      "브금 좋다",
+      "컨트롤 좋네",
+      "난이도 빡세다",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 31,
+     "chats": 14,
+     "unique_chatters": 14,
+     "viewers": 595,
+     "pos_ratio": 0.357,
+     "neg_ratio": 0.071,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.286,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "죽었네",
+      "하드모드임",
+      "브금"
+     ],
+     "categories": {
+      "난이도": 6,
+      "밸런스": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "이번 판 가보자",
+      "또 죽었네 ㅋㅋ",
+      "또 죽었네 ㅋㅋ",
+      "이번 판 가보자",
+      "아이템 뭐 샀어요?",
+      "이거 하드모드임?"
+     ]
+    },
+    {
+     "minute": 32,
+     "chats": 12,
+     "unique_chatters": 11,
+     "viewers": 592,
+     "pos_ratio": 0.083,
+     "neg_ratio": 0.25,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "보스",
+      "개사기네",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "난이도": 1,
+      "밸런스": 3
+     },
+     "samples": [
+      "그래픽 진짜 예쁘다",
+      "이거 스팀에 있어요?",
+      "난이도 빡세다",
+      "보스 개사기네",
+      "보스 개사기네",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 33,
+     "chats": 18,
+     "unique_chatters": 16,
+     "viewers": 592,
+     "pos_ratio": 0.389,
+     "neg_ratio": 0.111,
+     "hype_ratio": 0.056,
+     "question_ratio": 0.278,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "컨트롤",
+      "좋네",
+      "넓네",
+      "개사기네"
+     ],
+     "categories": {
+      "난이도": 4,
+      "그래픽·연출": 3,
+      "밸런스": 2
+     },
+     "samples": [
+      "이거 하드모드임?",
+      "보스 언제 나와요?",
+      "맵 넓네",
+      "타격감 괜찮네",
+      "보스 개사기네",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 34,
+     "chats": 10,
+     "unique_chatters": 9,
+     "viewers": 584,
+     "pos_ratio": 0.2,
+     "neg_ratio": 0.1,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "스팀에",
+      "보스",
+      "개사기네"
+     ],
+     "categories": {
+      "밸런스": 1,
+      "난이도": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "보스 개사기네",
+      "또 죽었네 ㅋㅋ",
+      "그래픽 진짜 예쁘다",
+      "어디로 가요?",
+      "이번 판 가보자",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 35,
+     "chats": 10,
+     "unique_chatters": 10,
+     "viewers": 584,
+     "pos_ratio": 0.4,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.1,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "캐릭터",
+      "디자인",
+      "좋다"
+     ],
+     "categories": {
+      "스토리": 2,
+      "난이도": 1,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "컨트롤 좋네",
+      "캐릭터 디자인 좋다",
+      "아이템 뭐 샀어요?",
+      "어디로 가요?",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 36,
+     "chats": 13,
+     "unique_chatters": 13,
+     "viewers": 582,
+     "pos_ratio": 0.308,
+     "neg_ratio": 0.077,
+     "hype_ratio": 0.077,
+     "question_ratio": 0.462,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "보스",
+      "브금",
+      "좋다"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "난이도": 1,
+      "밸런스": 1
+     },
+     "samples": [
+      "타격감 괜찮네",
+      "이거 하드모드임?",
+      "보스 개사기네",
+      "어디로 가요?",
+      "컨트롤 좋네",
+      "그래픽 진짜 예쁘다"
+     ]
+    },
+    {
+     "minute": 37,
+     "chats": 4,
+     "unique_chatters": 4,
+     "viewers": 546,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.25,
+     "support_events": 0,
+     "top_words": [
+      "브금",
+      "좋다",
+      "아이템",
+      "샀어요",
+      "이번"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자",
+      "브금 좋다",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 38,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 526,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 1.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [
+      "보스"
+     ],
+     "categories": {},
+     "samples": [
+      "보스 언제 나와요?"
+     ]
+    },
+    {
+     "minute": 39,
+     "chats": 5,
+     "unique_chatters": 5,
+     "viewers": 518,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.2,
+     "question_ratio": 0.8,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "이번",
+      "가보자",
+      "보스"
+     ],
+     "categories": {},
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자",
+      "아이템 뭐 샀어요?",
+      "보스 언제 나와요?"
+     ]
+    },
+    {
+     "minute": 40,
+     "chats": 13,
+     "unique_chatters": 13,
+     "viewers": 515,
+     "pos_ratio": 0.231,
+     "neg_ratio": 0.154,
+     "hype_ratio": 0.462,
+     "question_ratio": 0.231,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "이번",
+      "가보자",
+      "개사기네",
+      "아이템"
+     ],
+     "categories": {
+      "밸런스": 2,
+      "난이도": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자",
+      "이번 판 가보자",
+      "보스 언제 나와요?",
+      "클립 따라"
+     ]
+    },
+    {
+     "minute": 41,
+     "chats": 29,
+     "unique_chatters": 26,
+     "viewers": 572,
+     "pos_ratio": 0.414,
+     "neg_ratio": 0.103,
+     "hype_ratio": 0.552,
+     "question_ratio": 0.034,
+     "support_events": 0,
+     "top_words": [
+      "미쳤다",
+      "보스",
+      "갓겜",
+      "확정",
+      "개사기네"
+     ],
+     "categories": {
+      "밸런스": 3,
+      "난이도": 6,
+      "그래픽·연출": 4,
+      "구매 의향": 1
+     },
+     "samples": [
+      "와 미쳤다",
+      "와 미쳤다",
+      "갓겜 확정",
+      "보스 개사기네",
+      "ㅋㅋㅋㅋㅋ",
+      "갓겜 확정"
+     ]
+    },
+    {
+     "minute": 42,
+     "chats": 30,
+     "unique_chatters": 27,
+     "viewers": 608,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.133,
+     "hype_ratio": 0.4,
+     "question_ratio": 0.033,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "어렵다",
+      "개사기네",
+      "갓겜",
+      "확정"
+     ],
+     "categories": {
+      "구매 의향": 1,
+      "난이도": 10,
+      "그래픽·연출": 5,
+      "밸런스": 4
+     },
+     "samples": [
+      "이 게임 사고싶다",
+      "클립 따라",
+      "갓겜 확정",
+      "이거 하드모드임?",
+      "와 컷신 소름",
+      "너무 어렵다"
+     ]
+    },
+    {
+     "minute": 43,
+     "chats": 38,
+     "unique_chatters": 35,
+     "viewers": 624,
+     "pos_ratio": 0.447,
+     "neg_ratio": 0.053,
+     "hype_ratio": 0.447,
+     "question_ratio": 0.053,
+     "support_events": 0,
+     "top_words": [
+      "난이도",
+      "빡세다",
+      "클립",
+      "따라",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "구매 의향": 3,
+      "난이도": 12,
+      "밸런스": 2
+     },
+     "samples": [
+      "클립 따라",
+      "보스 연출 레전드",
+      "ㅋㅋㅋㅋㅋ",
+      "와 미쳤다",
+      "갓겜 확정",
+      "이 게임 사고싶다"
+     ]
+    },
+    {
+     "minute": 44,
+     "chats": 25,
+     "unique_chatters": 25,
+     "viewers": 625,
+     "pos_ratio": 0.56,
+     "neg_ratio": 0.08,
+     "hype_ratio": 0.36,
+     "question_ratio": 0.04,
+     "support_events": 0,
+     "top_words": [
+      "사고싶다",
+      "대박",
+      "보스",
+      "난이도",
+      "빡세다"
+     ],
+     "categories": {
+      "구매 의향": 6,
+      "난이도": 7,
+      "그래픽·연출": 4,
+      "밸런스": 2
+     },
+     "samples": [
+      "대박 ㄷㄷㄷ",
+      "이 게임 사고싶다",
+      "대박 ㄷㄷㄷ",
+      "이 게임 사고싶다",
+      "이 게임 사고싶다",
+      "이거 하드모드임?"
+     ]
+    },
+    {
+     "minute": 45,
+     "chats": 7,
+     "unique_chatters": 7,
+     "viewers": 614,
+     "pos_ratio": 0.286,
+     "neg_ratio": 0.429,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.286,
+     "support_events": 0,
+     "top_words": [
+      "패스",
+      "비싸네",
+      "그래픽",
+      "예쁘다",
+      "과금"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "가격·과금": 3,
+      "스토리": 1
+     },
+     "samples": [
+      "그래픽 진짜 예쁘다",
+      "과금 심해요?",
+      "어디로 가요?",
+      "이번 판 가보자",
+      "캐릭터 디자인 좋다",
+      "패스 비싸네"
+     ]
+    },
+    {
+     "minute": 46,
+     "chats": 8,
+     "unique_chatters": 8,
+     "viewers": 608,
+     "pos_ratio": 0.125,
+     "neg_ratio": 0.375,
+     "hype_ratio": 0.125,
+     "question_ratio": 0.375,
+     "support_events": 0,
+     "top_words": [
+      "과금",
+      "심해요",
+      "이번",
+      "가보자",
+      "캐릭터"
+     ],
+     "categories": {
+      "스토리": 1,
+      "가격·과금": 4
+     },
+     "samples": [
+      "이번 판 가보자",
+      "캐릭터 디자인 좋다",
+      "현질 유도 좀 있네",
+      "가격 얼마예요",
+      "과금 심해요?",
+      "과금 심해요?"
+     ]
+    },
+    {
+     "minute": 47,
+     "chats": 10,
+     "unique_chatters": 9,
+     "viewers": 599,
+     "pos_ratio": 0.1,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.7,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "아이템",
+      "샀어요",
+      "가챠"
+     ],
+     "categories": {
+      "가격·과금": 1,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "어디로 가요?",
+      "아이템 뭐 샀어요?",
+      "어디로 가요?",
+      "이거 가챠 있음?",
+      "그래픽 진짜 예쁘다",
+      "아이템 뭐 샀어요?"
+     ]
+    },
+    {
+     "minute": 48,
+     "chats": 15,
+     "unique_chatters": 15,
+     "viewers": 595,
+     "pos_ratio": 0.2,
+     "neg_ratio": 0.067,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "넓네",
+      "좋다",
+      "어디로"
+     ],
+     "categories": {
+      "스토리": 1,
+      "그래픽·연출": 2,
+      "가격·과금": 2
+     },
+     "samples": [
+      "맵 넓네",
+      "컨트롤 좋네",
+      "캐릭터 디자인 좋다",
+      "어디로 가요?",
+      "맵 넓네",
+      "브금 좋다"
+     ]
+    },
+    {
+     "minute": 49,
+     "chats": 8,
+     "unique_chatters": 8,
+     "viewers": 596,
+     "pos_ratio": 0.25,
+     "neg_ratio": 0.25,
+     "hype_ratio": 0.125,
+     "question_ratio": 0.375,
+     "support_events": 0,
+     "top_words": [
+      "현질",
+      "유도",
+      "있네",
+      "브금",
+      "좋다"
+     ],
+     "categories": {
+      "그래픽·연출": 1,
+      "가격·과금": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "이번 판 가보자",
+      "이거 스팀에 있어요?",
+      "현질 유도 좀 있네",
+      "현질 유도 좀 있네",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 50,
+     "chats": 13,
+     "unique_chatters": 13,
+     "viewers": 604,
+     "pos_ratio": 0.385,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.077,
+     "question_ratio": 0.231,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "타격감",
+      "괜찮네",
+      "브금",
+      "넓네"
+     ],
+     "categories": {
+      "그래픽·연출": 7,
+      "스토리": 1
+     },
+     "samples": [
+      "타격감 괜찮네",
+      "브금 좋다",
+      "캐릭터 디자인 좋다",
+      "브금 좋다",
+      "그래픽 진짜 예쁘다",
+      "맵 넓네"
+     ]
+    },
+    {
+     "minute": 51,
+     "chats": 11,
+     "unique_chatters": 11,
+     "viewers": 606,
+     "pos_ratio": 0.364,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.091,
+     "question_ratio": 0.364,
+     "support_events": 0,
+     "top_words": [
+      "컨트롤",
+      "좋네",
+      "이번",
+      "가보자",
+      "스팀에"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "스토리": 1
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "보스 언제 나와요?",
+      "이번 판 가보자",
+      "그래픽 진짜 예쁘다",
+      "아이템 뭐 샀어요?",
+      "타격감 괜찮네"
+     ]
+    },
+    {
+     "minute": 52,
+     "chats": 8,
+     "unique_chatters": 7,
+     "viewers": 604,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.25,
+     "question_ratio": 0.375,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "컨트롤",
+      "좋네",
+      "그래픽",
+      "예쁘다"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "그래픽 진짜 예쁘다",
+      "보스 언제 나와요?",
+      "컨트롤 좋네",
+      "이번 판 가보자",
+      "컨트롤 좋네",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 53,
+     "chats": 7,
+     "unique_chatters": 7,
+     "viewers": 598,
+     "pos_ratio": 0.429,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.143,
+     "question_ratio": 0.571,
+     "support_events": 0,
+     "top_words": [
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "이거 스팀에 있어요?",
+      "아이템 뭐 샀어요?",
+      "그래픽 진짜 예쁘다",
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?"
+     ]
+    },
+    {
+     "minute": 54,
+     "chats": 9,
+     "unique_chatters": 9,
+     "viewers": 596,
+     "pos_ratio": 0.444,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.111,
+     "question_ratio": 0.222,
+     "support_events": 0,
+     "top_words": [
+      "브금",
+      "좋다",
+      "이번",
+      "가보자",
+      "컨트롤"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "난이도": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "브금 좋다",
+      "컨트롤 좋네",
+      "보스 언제 나와요?",
+      "브금 좋다",
+      "너무 어렵다"
+     ]
+    },
+    {
+     "minute": 55,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 590,
+     "pos_ratio": 0.417,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.167,
+     "support_events": 0,
+     "top_words": [
+      "스팀에",
+      "브금",
+      "좋다",
+      "넓네",
+      "타격감"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "난이도": 2
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "이거 스팀에 있어요?",
+      "타격감 괜찮네",
+      "브금 좋다",
+      "브금 좋다",
+      "컨트롤 좋네"
+     ]
+    },
+    {
+     "minute": 56,
+     "chats": 14,
+     "unique_chatters": 14,
+     "viewers": 591,
+     "pos_ratio": 0.571,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.071,
+     "question_ratio": 0.286,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "어디로",
+      "가요",
+      "브금",
+      "죽었네"
+     ],
+     "categories": {
+      "그래픽·연출": 3,
+      "난이도": 3,
+      "스토리": 2
+     },
+     "samples": [
+      "어디로 가요?",
+      "어디로 가요?",
+      "맵 넓네",
+      "브금 좋다",
+      "이거 하드모드임?",
+      "또 죽었네 ㅋㅋ"
+     ]
+    },
+    {
+     "minute": 57,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 590,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.25,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.25,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "개사기네",
+      "좋다",
+      "스팀에",
+      "캐릭터"
+     ],
+     "categories": {
+      "스토리": 1,
+      "난이도": 3,
+      "그래픽·연출": 3,
+      "밸런스": 3
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "또 죽었네 ㅋㅋ",
+      "브금 좋다",
+      "이거 스팀에 있어요?",
+      "보스 개사기네",
+      "그래픽 진짜 예쁘다"
+     ]
+    },
+    {
+     "minute": 58,
+     "chats": 10,
+     "unique_chatters": 10,
+     "viewers": 588,
+     "pos_ratio": 0.4,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.2,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "하드모드임",
+      "캐릭터",
+      "디자인",
+      "좋다",
+      "보스"
+     ],
+     "categories": {
+      "스토리": 2,
+      "그래픽·연출": 1,
+      "난이도": 4
+     },
+     "samples": [
+      "캐릭터 디자인 좋다",
+      "보스 언제 나와요?",
+      "그래픽 진짜 예쁘다",
+      "캐릭터 디자인 좋다",
+      "이거 하드모드임?",
+      "너무 어렵다"
+     ]
+    },
+    {
+     "minute": 59,
+     "chats": 11,
+     "unique_chatters": 10,
+     "viewers": 590,
+     "pos_ratio": 0.273,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.182,
+     "support_events": 0,
+     "top_words": [
+      "넓네",
+      "스팀에",
+      "난이도",
+      "빡세다",
+      "캐릭터"
+     ],
+     "categories": {
+      "스토리": 1,
+      "난이도": 3,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "이거 스팀에 있어요?",
+      "맵 넓네",
+      "캐릭터 디자인 좋다",
+      "맵 넓네",
+      "이번 판 가보자",
+      "이거 스팀에 있어요?"
+     ]
+    },
+    {
+     "minute": 60,
+     "chats": 16,
+     "unique_chatters": 16,
+     "viewers": 587,
+     "pos_ratio": 0.188,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.062,
+     "question_ratio": 0.562,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "아이템",
+      "샀어요",
+      "좋다"
+     ],
+     "categories": {
+      "난이도": 3,
+      "스토리": 2,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "어디로 가요?",
+      "이거 하드모드임?",
+      "아이템 뭐 샀어요?",
+      "난이도 빡세다",
+      "캐릭터 디자인 좋다",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 61,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": 550,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "이번",
+      "가보자",
+      "브금",
+      "좋다",
+      "아이템"
+     ],
+     "categories": {
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "브금 좋다",
+      "아이템 뭐 샀어요?"
+     ]
+    },
+    {
+     "minute": 62,
+     "chats": 4,
+     "unique_chatters": 4,
+     "viewers": 525,
+     "pos_ratio": 0.25,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.25,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "브금",
+      "좋다",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "브금 좋다",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자"
+     ]
+    },
+    {
+     "minute": 63,
+     "chats": 5,
+     "unique_chatters": 5,
+     "viewers": 516,
+     "pos_ratio": 0.2,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.4,
+     "question_ratio": 0.6,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "아이템",
+      "샀어요",
+      "브금",
+      "좋다"
+     ],
+     "categories": {
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "브금 좋다",
+      "이번 판 가보자",
+      "보스 언제 나와요?",
+      "보스 언제 나와요?"
+     ]
+    },
+    {
+     "minute": 64,
+     "chats": 5,
+     "unique_chatters": 5,
+     "viewers": 519,
+     "pos_ratio": 0.2,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.4,
+     "question_ratio": 0.4,
+     "support_events": 0,
+     "top_words": [
+      "아이템",
+      "샀어요",
+      "이번",
+      "가보자",
+      "클립"
+     ],
+     "categories": {},
+     "samples": [
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자",
+      "아이템 뭐 샀어요?",
+      "ㅋㅋㅋㅋㅋ",
+      "클립 따라"
+     ]
+    },
+    {
+     "minute": 65,
+     "chats": 26,
+     "unique_chatters": 24,
+     "viewers": 567,
+     "pos_ratio": 0.5,
+     "neg_ratio": 0.038,
+     "hype_ratio": 0.308,
+     "question_ratio": 0.038,
+     "support_events": 0,
+     "top_words": [
+      "사고싶다",
+      "어렵다",
+      "난이도",
+      "빡세다",
+      "죽었네"
+     ],
+     "categories": {
+      "구매 의향": 5,
+      "난이도": 11,
+      "밸런스": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "이 게임 사고싶다",
+      "난이도 빡세다",
+      "갓겜 확정",
+      "난이도 빡세다",
+      "보스 개사기네",
+      "대박 ㄷㄷㄷ"
+     ]
+    },
+    {
+     "minute": 66,
+     "chats": 24,
+     "unique_chatters": 23,
+     "viewers": 606,
+     "pos_ratio": 0.458,
+     "neg_ratio": 0.083,
+     "hype_ratio": 0.708,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "클립",
+      "따라",
+      "보스",
+      "연출",
+      "레전드"
+     ],
+     "categories": {
+      "그래픽·연출": 5,
+      "난이도": 3,
+      "밸런스": 2
+     },
+     "samples": [
+      "와 미쳤다",
+      "보스 연출 레전드",
+      "와 컷신 소름",
+      "보스 연출 레전드",
+      "클립 따라",
+      "갓겜 확정"
+     ]
+    },
+    {
+     "minute": 67,
+     "chats": 34,
+     "unique_chatters": 33,
+     "viewers": 621,
+     "pos_ratio": 0.735,
+     "neg_ratio": 0.029,
+     "hype_ratio": 0.471,
+     "question_ratio": 0.029,
+     "support_events": 0,
+     "top_words": [
+      "죽었네",
+      "컷신",
+      "소름",
+      "대박",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 7,
+      "밸런스": 1,
+      "구매 의향": 3,
+      "난이도": 11
+     },
+     "samples": [
+      "와 컷신 소름",
+      "보스 개사기네",
+      "이 게임 사고싶다",
+      "또 죽었네 ㅋㅋ",
+      "이 게임 사고싶다",
+      "대박 ㄷㄷㄷ"
+     ]
+    },
+    {
+     "minute": 68,
+     "chats": 27,
+     "unique_chatters": 27,
+     "viewers": 625,
+     "pos_ratio": 0.593,
+     "neg_ratio": 0.037,
+     "hype_ratio": 0.333,
+     "question_ratio": 0.111,
+     "support_events": 0,
+     "top_words": [
+      "보스",
+      "연출",
+      "레전드",
+      "사고싶다",
+      "어렵다"
+     ],
+     "categories": {
+      "난이도": 10,
+      "그래픽·연출": 6,
+      "구매 의향": 4,
+      "밸런스": 1
+     },
+     "samples": [
+      "또 죽었네 ㅋㅋ",
+      "보스 연출 레전드",
+      "이 게임 사고싶다",
+      "너무 어렵다",
+      "이거 하드모드임?",
+      "보스 연출 레전드"
+     ]
+    },
+    {
+     "minute": 69,
+     "chats": 6,
+     "unique_chatters": 6,
+     "viewers": 619,
+     "pos_ratio": 0.333,
+     "neg_ratio": 0.333,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "컨트롤",
+      "좋네",
+      "과금",
+      "심해요",
+      "어디로"
+     ],
+     "categories": {
+      "가격·과금": 3
+     },
+     "samples": [
+      "컨트롤 좋네",
+      "과금 심해요?",
+      "컨트롤 좋네",
+      "어디로 가요?",
+      "가격 얼마예요",
+      "과금 심해요?"
+     ]
+    },
+    {
+     "minute": 70,
+     "chats": 6,
+     "unique_chatters": 6,
+     "viewers": 606,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.333,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.667,
+     "support_events": 0,
+     "top_words": [
+      "어디로",
+      "가요",
+      "패스",
+      "비싸네",
+      "넓네"
+     ],
+     "categories": {
+      "가격·과금": 2
+     },
+     "samples": [
+      "어디로 가요?",
+      "패스 비싸네",
+      "맵 넓네",
+      "과금 심해요?",
+      "아이템 뭐 샀어요?",
+      "어디로 가요?"
+     ]
+    },
+    {
+     "minute": 71,
+     "chats": 6,
+     "unique_chatters": 6,
+     "viewers": 603,
+     "pos_ratio": 0.833,
+     "neg_ratio": 0.167,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "좋다",
+      "캐릭터",
+      "디자인",
+      "브금",
+      "패스"
+     ],
+     "categories": {
+      "그래픽·연출": 2,
+      "가격·과금": 1,
+      "스토리": 2
+     },
+     "samples": [
+      "브금 좋다",
+      "패스 비싸네",
+      "캐릭터 디자인 좋다",
+      "컨트롤 좋네",
+      "캐릭터 디자인 좋다",
+      "그래픽 진짜 예쁘다"
+     ]
+    },
+    {
+     "minute": 72,
+     "chats": 12,
+     "unique_chatters": 12,
+     "viewers": 602,
+     "pos_ratio": 0.083,
+     "neg_ratio": 0.417,
+     "hype_ratio": 0.167,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [
+      "패스",
+      "비싸네",
+      "보스",
+      "가챠",
+      "이번"
+     ],
+     "categories": {
+      "가격·과금": 6,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "이거 가챠 있음?",
+      "이번 판 가보자",
+      "패스 비싸네",
+      "보스 언제 나와요?",
+      "그래픽 진짜 예쁘다",
+      "패스 비싸네"
+     ]
+    },
+    {
+     "minute": 73,
+     "chats": 10,
+     "unique_chatters": 10,
+     "viewers": 600,
+     "pos_ratio": 0.2,
+     "neg_ratio": 0.2,
+     "hype_ratio": 0.1,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [
+      "가챠",
+      "스팀에",
+      "이번",
+      "가보자",
+      "컨트롤"
+     ],
+     "categories": {
+      "가격·과금": 4,
+      "스토리": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "이거 가챠 있음?",
+      "컨트롤 좋네",
+      "캐릭터 디자인 좋다",
+      "보스 언제 나와요?",
+      "패스 비싸네"
+     ]
+    },
+    {
+     "minute": 74,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 596,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    }
+   ],
+   "moments": [
+    {
+     "minute": 6,
+     "kind": "채팅 급증",
+     "detail": "분당 14개 (평소 7개의 2.0배), 성격: 질문",
+     "keywords": [
+      "보스",
+      "어디로",
+      "가요",
+      "그래픽",
+      "예쁘다"
+     ],
+     "categories": {
+      "그래픽·연출": 4,
+      "밸런스": 2,
+      "난이도": 4
+     },
+     "samples": [
+      "어디로 가요?",
+      "그래픽 진짜 예쁘다",
+      "그래픽 진짜 예쁘다",
+      "어디로 가요?"
+     ],
+     "start": 6,
+     "end": 6,
+     "label": "6분"
+    },
+    {
+     "minute": 12,
+     "kind": "채팅 급감",
+     "detail": "분당 2개 (평소 9.5개)",
+     "keywords": [
+      "보스",
+      "이번",
+      "가보자"
+     ],
+     "categories": {},
+     "samples": [
+      "보스 언제 나와요?",
+      "이번 판 가보자"
+     ],
+     "start": 12,
+     "end": 12,
+     "label": "12분"
+    },
+    {
+     "minute": 13,
+     "kind": "시청자 이탈",
+     "detail": "590→534명 (-9%)",
+     "keywords": [
+      "아이템",
+      "샀어요",
+      "브금",
+      "좋다",
+      "보스"
+     ],
+     "categories": {
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "아이템 뭐 샀어요?",
+      "브금 좋다",
+      "아이템 뭐 샀어요?"
+     ],
+     "start": 13,
+     "end": 13,
+     "label": "13분"
+    },
+    {
+     "minute": 14,
+     "kind": "채팅 급감",
+     "detail": "분당 0개 (평소 9.5개)",
+     "keywords": [
+      "브금",
+      "좋다"
+     ],
+     "categories": {},
+     "samples": [
+      "브금 좋다",
+      "브금 좋다"
+     ],
+     "start": 14,
+     "end": 15,
+     "label": "14분~15분"
+    },
+    {
+     "minute": 16,
+     "kind": "채팅 급증",
+     "detail": "분당 27개 (평소 8.5개의 3.2배), 성격: 환호",
+     "keywords": [
+      "보스",
+      "대박",
+      "클립",
+      "따라",
+      "개사기네",
+      "난이도"
+     ],
+     "categories": {
+      "밸런스": 3,
+      "난이도": 6,
+      "그래픽·연출": 4
+     },
+     "samples": [
+      "보스 개사기네",
+      "난이도 빡세다",
+      "갓겜 확정",
+      "또 죽었네 ㅋㅋ",
+      "난이도 빡세다"
+     ],
+     "start": 16,
+     "end": 19,
+     "label": "16분~19분"
+    },
+    {
+     "minute": 17,
+     "kind": "시청자 급증",
+     "detail": "514→595명 (+16%)",
+     "keywords": [
+      "난이도",
+      "빡세다",
+      "보스",
+      "사고싶다",
+      "연출",
+      "대박"
+     ],
+     "categories": {
+      "난이도": 16,
+      "구매 의향": 4,
+      "그래픽·연출": 6,
+      "밸런스": 1
+     },
+     "samples": [
+      "난이도 빡세다",
+      "난이도 빡세다",
+      "이거 하드모드임?",
+      "이거 하드모드임?",
+      "대박 ㄷㄷㄷ"
+     ],
+     "start": 17,
+     "end": 18,
+     "label": "17분~18분"
+    },
+    {
+     "minute": 25,
+     "kind": "채팅 급감",
+     "detail": "분당 3개 (평소 13개)",
+     "keywords": [
+      "현질",
+      "유도",
+      "있네",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "가격·과금": 1
+     },
+     "samples": [
+      "현질 유도 좀 있네",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자"
+     ],
+     "start": 25,
+     "end": 25,
+     "label": "25분"
+    },
+    {
+     "minute": 33,
+     "kind": "채팅 급증",
+     "detail": "분당 18개 (평소 8개의 2.2배), 성격: 일반",
+     "keywords": [
+      "보스",
+      "컨트롤",
+      "좋네",
+      "넓네",
+      "개사기네"
+     ],
+     "categories": {
+      "난이도": 4,
+      "그래픽·연출": 3,
+      "밸런스": 2
+     },
+     "samples": [
+      "이거 하드모드임?",
+      "보스 언제 나와요?",
+      "맵 넓네",
+      "타격감 괜찮네"
+     ],
+     "start": 33,
+     "end": 33,
+     "label": "33분"
+    },
+    {
+     "minute": 38,
+     "kind": "채팅 급감",
+     "detail": "분당 1개 (평소 11.5개)",
+     "keywords": [
+      "보스"
+     ],
+     "categories": {},
+     "samples": [
+      "보스 언제 나와요?"
+     ],
+     "start": 38,
+     "end": 38,
+     "label": "38분"
+    },
+    {
+     "minute": 38,
+     "kind": "시청자 이탈",
+     "detail": "582→526명 (-10%)",
+     "keywords": [
+      "보스"
+     ],
+     "categories": {},
+     "samples": [
+      "보스 언제 나와요?"
+     ],
+     "start": 38,
+     "end": 38,
+     "label": "38분"
+    },
+    {
+     "minute": 41,
+     "kind": "채팅 급증",
+     "detail": "분당 29개 (평소 11개의 2.6배), 성격: 환호",
+     "keywords": [
+      "미쳤다",
+      "보스",
+      "갓겜",
+      "확정",
+      "개사기네",
+      "어렵다"
+     ],
+     "categories": {
+      "밸런스": 3,
+      "난이도": 6,
+      "그래픽·연출": 4,
+      "구매 의향": 1
+     },
+     "samples": [
+      "와 미쳤다",
+      "와 미쳤다",
+      "갓겜 확정",
+      "보스 개사기네",
+      "이 게임 사고싶다"
+     ],
+     "start": 41,
+     "end": 44,
+     "label": "41분~44분"
+    },
+    {
+     "minute": 41,
+     "kind": "시청자 급증",
+     "detail": "518→572명 (+10%)",
+     "keywords": [
+      "미쳤다",
+      "보스",
+      "갓겜",
+      "확정",
+      "개사기네",
+      "어렵다"
+     ],
+     "categories": {
+      "밸런스": 3,
+      "난이도": 6,
+      "그래픽·연출": 4,
+      "구매 의향": 1
+     },
+     "samples": [
+      "와 미쳤다",
+      "와 미쳤다",
+      "갓겜 확정",
+      "보스 개사기네",
+      "이 게임 사고싶다"
+     ],
+     "start": 41,
+     "end": 43,
+     "label": "41분~43분"
+    },
+    {
+     "minute": 46,
+     "kind": "부정 반응 집중",
+     "detail": "부정 37% / 채팅 8개",
+     "keywords": [
+      "과금",
+      "심해요",
+      "이번",
+      "가보자",
+      "캐릭터"
+     ],
+     "categories": {
+      "스토리": 1,
+      "가격·과금": 4
+     },
+     "samples": [
+      "이번 판 가보자",
+      "캐릭터 디자인 좋다",
+      "현질 유도 좀 있네",
+      "가격 얼마예요"
+     ],
+     "start": 46,
+     "end": 46,
+     "label": "46분"
+    },
+    {
+     "minute": 61,
+     "kind": "채팅 급감",
+     "detail": "분당 3개 (평소 11개)",
+     "keywords": [
+      "이번",
+      "가보자",
+      "브금",
+      "좋다",
+      "아이템"
+     ],
+     "categories": {
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "이번 판 가보자",
+      "브금 좋다",
+      "아이템 뭐 샀어요?"
+     ],
+     "start": 61,
+     "end": 61,
+     "label": "1:01"
+    },
+    {
+     "minute": 62,
+     "kind": "시청자 이탈",
+     "detail": "587→525명 (-11%)",
+     "keywords": [
+      "보스",
+      "브금",
+      "좋다",
+      "아이템",
+      "샀어요"
+     ],
+     "categories": {
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "보스 언제 나와요?",
+      "브금 좋다",
+      "아이템 뭐 샀어요?",
+      "이번 판 가보자"
+     ],
+     "start": 62,
+     "end": 62,
+     "label": "1:02"
+    },
+    {
+     "minute": 65,
+     "kind": "채팅 급증",
+     "detail": "분당 26개 (평소 10.5개의 2.5배), 성격: 환호",
+     "keywords": [
+      "사고싶다",
+      "어렵다",
+      "난이도",
+      "빡세다",
+      "죽었네",
+      "클립"
+     ],
+     "categories": {
+      "구매 의향": 5,
+      "난이도": 11,
+      "밸런스": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "이 게임 사고싶다",
+      "난이도 빡세다",
+      "갓겜 확정",
+      "난이도 빡세다",
+      "와 미쳤다"
+     ],
+     "start": 65,
+     "end": 68,
+     "label": "1:05~1:08"
+    },
+    {
+     "minute": 65,
+     "kind": "시청자 급증",
+     "detail": "516→567명 (+10%)",
+     "keywords": [
+      "사고싶다",
+      "어렵다",
+      "난이도",
+      "빡세다",
+      "죽었네",
+      "클립"
+     ],
+     "categories": {
+      "구매 의향": 5,
+      "난이도": 11,
+      "밸런스": 1,
+      "그래픽·연출": 2
+     },
+     "samples": [
+      "이 게임 사고싶다",
+      "난이도 빡세다",
+      "갓겜 확정",
+      "난이도 빡세다",
+      "와 미쳤다"
+     ],
+     "start": 65,
+     "end": 67,
+     "label": "1:05~1:07"
+    },
+    {
+     "minute": 72,
+     "kind": "채팅 급증",
+     "detail": "분당 12개 (평소 6개의 2.0배), 성격: 부정",
+     "keywords": [
+      "패스",
+      "비싸네",
+      "보스",
+      "가챠",
+      "이번"
+     ],
+     "categories": {
+      "가격·과금": 6,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "이거 가챠 있음?",
+      "이번 판 가보자",
+      "패스 비싸네",
+      "보스 언제 나와요?"
+     ],
+     "start": 72,
+     "end": 72,
+     "label": "1:12"
+    },
+    {
+     "minute": 72,
+     "kind": "부정 반응 집중",
+     "detail": "부정 41% / 채팅 12개",
+     "keywords": [
+      "패스",
+      "비싸네",
+      "보스",
+      "가챠",
+      "이번"
+     ],
+     "categories": {
+      "가격·과금": 6,
+      "그래픽·연출": 1
+     },
+     "samples": [
+      "이거 가챠 있음?",
+      "이번 판 가보자",
+      "패스 비싸네",
+      "보스 언제 나와요?"
+     ],
+     "start": 72,
+     "end": 72,
+     "label": "1:12"
+    },
+    {
+     "minute": 74,
+     "kind": "채팅 급감",
+     "detail": "분당 0개 (평소 11개)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 74,
+     "end": 74,
+     "label": "1:14"
+    }
+   ]
+  }
+ ]
+}

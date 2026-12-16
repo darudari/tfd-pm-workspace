@@ -1,0 +1,229 @@
+{
+ "version": "1.3.34",
+ "season_start": false,
+ "summary": "보이드 요격전을 익스트림·임계점 돌파 체계로 개편하고 돌격 모드 4스테이지를 추가했으며, 계승자 공통 쿨다운·생존 상향과 블레어·세레나 리워크, 이네스 다크 커런트 하향을 적용한 업데이트.",
+ "top3": [
+  "보이드 요격전 개편(어비스·챌린지 삭제, 익스트림·임계점 돌파 신설)",
+  "계승자 공통 스킬 쿨다운 60% 감소와 쿨감 상한 -75%로 하향",
+  "돌격 모드 4스테이지 추가 및 블레어·세레나 상향, 이네스 하향"
+ ],
+ "tags": [
+  {
+   "type": "보상 상향",
+   "target": "트리거 모듈 슬롯 해금 조건",
+   "detail": "결정화 촉매 사용 10→5회, 아르케 튜닝 레벨 Lv.40→Lv.10",
+   "quote": "Unlock condition of Trigger Module Slots is eased.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드 4스테이지 보상",
+   "detail": "웨이브·완료 보상이 3스테이지의 1.4배, 낮은 확률로 정렬 장치 추가",
+   "quote": "Clear each Wave in Onslaught Mode: Stage 4 to get 1.4 times more Additional Rewards and Rewards for mission completion than Stage 3.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드 주간 보너스",
+   "detail": "주간 보너스 대상에 4스테이지 포함 (얼티밋 옵션 2개 보장)",
+   "quote": "The existing Stage 1 to 3 Onslaught Mode Weekly Bonuses also include Stage 4",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "임계점 돌파 보상",
+   "detail": "임계점 구간 해금 1회성 보상(선조 모듈 상자·정렬 장치 등) 및 임계점별 ETA 바우처 50~200",
+   "quote": "Receive the following rewards by unlocking Range. (one-off)",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀 패스 주간 챌린지",
+   "detail": "'보이드 심연 요격전 완료'→'아무 요격전 완료'로 조건 완화",
+   "quote": "Changed Battle Pass Week 1 Challenge \"Complete a Void Abyss Intercept Battle\" to \"Complete an Intercept Battle.\"",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "신규 유저 성장 경로 이벤트",
+   "detail": "하기오스 메인 퀘스트 완료 시 최종 성장 과제 즉시 완료, 하기오스 쉽독 재료 지급",
+   "quote": "Final Growth Chapter's Final Growth 1 Assignment will be completed immediately",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "돌격 모드 연구 가속 수치",
+   "detail": "스테이지별 연구 가속 시간 감소 (1스테이지 14분→10분, 2스테이지 24분→15분, 3스테이지 26분→20분)",
+   "quote": "Stage 2: 24 min → 15 min",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 번들",
+   "detail": "어썸 버거·어썸 서비스 번들, 세레나·얼티밋 블레어 계승자 번들 추가",
+   "quote": "Awesome Burger Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 스킨·꾸미기",
+   "detail": "어썸 서비스/버거 가이 세트, 헤일리·샤렌 메이드복·사관학교 한정 스킨, 메이크업 4종, 무기 스킨, 감정표현 등",
+   "quote": "Hailey's Classic Maid Uniform Set",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "계승자 공통 스킬 쿨다운",
+   "detail": "모든 스킬 쿨다운 60% 감소(최대 0.5초)",
+   "quote": "Descendant's All Skill Cooldown will decrease by 60%. (Up to 0.5s)",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "스킬 쿨다운 감소 상한",
+   "detail": "최대 쿨다운 감소 -90%→-75%",
+   "quote": "Changed the Max Skill Cooldown DOWN from -90% to -75%.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "계승자 공통 구르기/부활",
+   "detail": "구르기 시 군중 제어 면역·받는 피해 10% 감소, 부활 후 5초 무적·은신",
+   "quote": "Incoming Damage Reduction 10%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "블레어/얼티밋 블레어",
+   "detail": "스킬 피해 대폭 상향 (번 테이스트 686.2%→2803%, 거대 화염구 2035.5%→9669%)",
+   "quote": "Giant Fireball Damage: 2035.5% → 9669.0%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "블레어 일부 수치",
+   "detail": "동기화 수치 1.701→1.55, 클래식 셰프 작은 화염구 3084%→1085%, 셰프의 손길 확률 50%→40%, 데들리 퀴진 쿨 28→33초",
+   "quote": "Small Fireball Damage: 3084.0% → 1085.0%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "블레어 킬러 레시피 사거리",
+   "detail": "데들리 피스트 최대 조준 거리 150m→50m, 최대 확장 범위 250%→100%",
+   "quote": "Changed Max Aim Distance: 150m → 50m",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "세레나",
+   "detail": "동기화 수치 0.496→1.177, 디바인 서지 피해 대폭 상향 (충돌 1,198.6%→9,372.8%)",
+   "quote": "Collision Damage 1,198.6% → 9,372.8%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "엔조",
+   "detail": "사격 전문가 효과에 다중 타격 확률 20% 추가",
+   "quote": "Added Multi-Hit Chance to Firing Specialist effect.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "이네스 다크 커런트",
+   "detail": "피해 배율 2.3%→0.69%, 플라즈마 응축 8%→2.4%",
+   "quote": "2.3% → 0.69%% of Caster's Skill Power",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 무기 고유 능력 2종",
+   "detail": "디바인 퍼니시먼트, 파이널 마스터피스 개선",
+   "quote": "Improvements have been made to the Unique Abilities of two Ultimate Weapons.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "임계점 돌파",
+   "detail": "임계점 효과로 거신 강화·계승자 제약을 직접 설정, 높을수록 난이도·보상 상승",
+   "quote": "The higher the Critical Point, the higher the difficulty and the better the rewards.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 요격전: 익스트림 / 임계점 돌파",
+   "detail": "신규 요격전 콘텐츠와 신규 거신 '라바 시타델' (아르케 활성도 81,580 필요)",
+   "quote": "The new Critical Point Breakthrough Colossus \"Lava Citadel\" will make its debut.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "돌격 모드 4스테이지",
+   "detail": "웨이브 사이 던전 전투, 신규 타이런트 3종, 마지막에 거신 등장",
+   "quote": "Unlike Stage 1 to 3, you will be playing a new dungeon battle between Waves.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "돌격 모드 아르케 파라미터",
+   "detail": "1~3티어 10종, 강력한 4티어 2종 추가",
+   "quote": "Added 10 new Tier 1-3 Arche Parameters and 2 Tier 4 Arche Parameters.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "월드 협동 이벤트",
+   "detail": "'Assemble Event I' 전 서버 공동 목표 이벤트",
+   "quote": "A new world co-op event \"Assemble Event I\" will begin.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 모듈",
+   "detail": "세레나 초월 모듈 2종, 트리거 모듈 2종, 희귀 계승자 모듈 20종 추가",
+   "quote": "Rare Tier Descendant Modules are added.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "보이드 요격전 구조",
+   "detail": "어비스·챌린지 난이도 삭제, 하드→익스트림 변경, 리더보드도 임계점 돌파로 대체",
+   "quote": "Removed \"Void Intercept Battle: Abyss\" and \"Void Intercept Battle: Challenge.\"",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "블레어 초월 모듈",
+   "detail": "인센디어리 밤 모듈→플레임 그릴드 스페셜 등 스킬 구성·명칭 변경",
+   "quote": "Incendiary Bomb Module is changed to Flame-Grilled Special.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "얼티밋 무기 코어 타입",
+   "detail": "A-TAMS·나제이스트라의 헌신·트룰리 데들리 아슨 코어 타입 변경 (교체 시 새 타입만 장착)",
+   "quote": "Changed the Core Types of 3 Ultimate Weapons.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "아르케 활성도 정보 화면",
+   "detail": "구성요소별 현재/최대치·계산·성장 방법 확인 화면, 기록 알림 추가",
+   "quote": "Added a screen where you can check Arche Activity Information.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "권장 아르케 활성도",
+   "detail": "기존 콘텐츠에 입장 조건이 아닌 권장 수치 표시",
+   "quote": "Added Recommended Arche Activity in the existing contents.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "이벤트 정보 팝업",
+   "detail": "연구 가속·부스트 이벤트 콘텐츠 목록 통합 표시",
+   "quote": "Event Info pop-up is improved.",
+   "major": false
+  }
+ ]
+}

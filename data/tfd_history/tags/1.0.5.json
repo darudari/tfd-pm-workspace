@@ -1,0 +1,271 @@
+{
+ "version": "1.0.5",
+ "season_start": false,
+ "summary": "궁극 발비·신규 계승자 루나와 하드 보이드 요격전 '글러트니'를 추가하고, 특수 작전 보이드 파편 보상을 약 7배로 늘린 업데이트",
+ "top3": [
+  "신규 계승자 루나·궁극 발비 추가",
+  "하드 요격전 글러트니·궁극 무기 피스메이커 추가",
+  "특수 작전 보이드 파편 획득량 약 7배"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 발비",
+   "detail": "궁극 발비 계승자 추가",
+   "quote": "- Added \"Ultimate Valby.\"",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "루나",
+   "detail": "신규 계승자 루나 추가",
+   "quote": "- Added new Descendant, Luna.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 요격전 글러트니(하드)",
+   "detail": "신규 하드 난이도 요격전 추가",
+   "quote": "- Added new Hard Difficulty Void Intercept Battle, Gluttony.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 피스메이커",
+   "detail": "신규 궁극 무기 추가",
+   "quote": "- Added new Ultimate Weapon Peace Maker.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "기존 아모르포스 재료 패턴(발비·루나용 24종)",
+   "detail": "기존 패턴 획득 불가, AA 변형으로 대체되며 원래 보상 하나가 새 설계도로 교체됨",
+   "quote": "Ultimate Valby's blueprint and Code Materials will replace one of the items available from the original Amorphous.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "루나 번들",
+   "detail": "루나+'풀 파티' 스킨 포함 신규 번들 추가",
+   "quote": "- Added \"New Descendant: Exclusive Luna Bundle\" which includes Luna and the \"Pool Party\" skin.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "궁극 발비 번들",
+   "detail": "프리미엄 궁극 발비 번들·궁극 발비 번들 추가",
+   "quote": "- Added \"Premium Ultimate Valby Bundle\" which includes Ultimate Valby and the \"Vermillion Wave skin,\" and \"Ultimate Valby Bundle.\"",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 기본 계승자 목록",
+   "detail": "루나를 상점 기본 계승자로 판매",
+   "quote": "- Added Luna to the list of standard Descendants in the shop.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "여름 테마 스킨",
+   "detail": "발비·비에사 여름 테마, 남성 여름 테마 세트 추가",
+   "quote": "- Added \"Valby's Summer Theme,\" \"Viessa's Summer Theme,\" and \"Male Summer Theme Set.\"",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "루나 한정 스킨",
+   "detail": "한정 스킨 4종 추가",
+   "quote": "- Added \"Luna's Albion Academy Cadet,\" \"Luna's Classic Maid Uniform,\" \"Luna's Panda,\" and \"Luna's Dinosaur\" limited skins.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "루나 프리미엄 스킨 패키지",
+   "detail": "프리미엄 스킨 패키지 추가",
+   "quote": "- Added \"Luna's Augmented Reality of Madness\" premium skin package.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "루나 헤드 스킨·헤어·메이크업",
+   "detail": "프리미엄 헤드 스킨, 헤어&메이크업, 메이크업 추가",
+   "quote": "- Added Luna's exclusive \"White Mouse\" premium head skin.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "루나 일반 스킨",
+   "detail": "일반 스킨 2종 추가",
+   "quote": "- Added Luna's \"The Ultimate High Feeling\" and \"Volume Up\" standard skins.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "지원 아이템",
+   "detail": "조정 제어축 X30·정밀 조정 제어축 20 지원 아이템 추가",
+   "quote": "- Added \"Adjustment Control Axis X30\" and \"Fine Adjustment Control Axis 20\" support items.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "요격전·침투 작전 중 모듈 교체",
+   "detail": "전투 중 모듈 장착/해제, 프리셋·로드아웃 변경 금지",
+   "quote": "equipping and removing modules, changing presets, and changing loadouts are now prohibited.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "우편함 분실물",
+   "detail": "분실물 일괄 수령 기능 추가",
+   "quote": "- Added a feature to collect all Lost and Found items at once in the Mailbox.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "장비 분해",
+   "detail": "수량 제한 없이 한 번에 분해 가능",
+   "quote": "- Equipment can now be dismantled at once with no quantity limit.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "단발·점사 무기 자동 사격",
+   "detail": "버튼 유지 시 자동 사격 옵션 추가",
+   "quote": "- Added a feature in Game Options that enables some single-shot and burst weapons to fire automatically when the fire button is pressed and held down.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "프리셋 장착 아이템",
+   "detail": "장착 아이템을 부착 아이템으로 등록, 프리셋 저장 시 자동 등록",
+   "quote": "- Saving a preset now automatically registers equipped items as Attached Items.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "모듈 분해 필터",
+   "detail": "중복 모듈 전체 선택 시 필터로 선택 모듈만 분해 등록",
+   "quote": "you can now use a filter to register only the selected modules for dismantling.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "인벤토리 스탯 확인",
+   "detail": "무기·반응로·외장부품 인벤토리에서 주요 스탯 확인",
+   "quote": "- You can now check key stat information in the weapon, reactor, and external component inventories.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "프레이나 '룸 0 트라우마'",
+   "detail": "독 전염 범위 반경 4m→7m",
+   "quote": "- Increased the Poison contagion range of Freyna's Room 0 Trauma from a 4 m radius to a 7 m radius.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "발비 스킬 범위",
+   "detail": "최대 범위 배율 200%→250%",
+   "quote": "- Increased the maximum scaling range of Valby's skills from 200% to 250%.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "블레어 스킬 범위",
+   "detail": "최대 범위 배율 200%→250%",
+   "quote": "- Increased the maximum scaling range of Blair's skills from 200% to 250%.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "비에사 '빙결 구름' 모듈",
+   "detail": "눈보라가 지연 없이 즉시 발동",
+   "quote": "- Changed the blizzard generated by Viessa's \"Glacial Cloud\" module to be triggered instantly without delay.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "인듀어링 레거시",
+   "detail": "치명타 피해 1.7배→2.3배",
+   "quote": "- Increased Enduring Legacy's Critical Hit Damage from 1.7x to 2.3x.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "시크릿 가든",
+   "detail": "치명타 확률 35%→50%, 치명타 피해 1.85배→2.25배",
+   "quote": "- Increased Secret Garden's Critical Hit Rate from 35% to 50% and Critical Hit Damage from 1.85x to 2.25x.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "나자이스트라의 헌신",
+   "detail": "치명타 확률 36%→45%, 치명타 피해 2배→2.25배",
+   "quote": "- Increased Nazeistra's Devotion's Critical Hit Rate from 36% to 45% and Critical Hit Damage from 2x to 2.25x.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "그렉의 반전된 운명 폭격",
+   "detail": "발동 확률 감소(대신 비실드 적 사격 시에도 발동)",
+   "quote": "- Decreased the trigger rate of Bombardment of Greg's Reversed Fate, but now it also triggers when the weapon is fired at unshielded enemies.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "그렉의 반전된 운명 폭격",
+   "detail": "비실드 적에게 사격 시에도 발동하도록 조건 확대",
+   "quote": "but now it also triggers when the weapon is fired at unshielded enemies.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "썬더 케이지 고유 효과",
+   "detail": "다수 적 대상 1.33배 초과 피해 버그 수정(적 수 무관 고정)",
+   "quote": "- Fixed an issue where the Ultimate Weapon Thunder Cage's unique effect would deal more than 1.33x damage when monsters were clustered.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "썬더 케이지 전기 충격파",
+   "detail": "피해 배율 1.33배→2배 고정",
+   "quote": "Instead, Electric Shockwave now deals 2x damage regardless of the number of enemies.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "특수 작전 보이드 파편",
+   "detail": "획득량 약 7배 증가",
+   "quote": "- Increased the amount of Void Shards that can be acquired from Special Operations by about 7 times.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "필드 암호화 금고",
+   "detail": "6개 필드에서 생성 확률 100%",
+   "quote": "Hagios, and Fortress fields now have a 100% chance to spawn Encrypted Vaults at spawn.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "침투 작전 네임드 면역 구체",
+   "detail": "인원수에 따른 HP 증가 비율 및 면역 지속 시간 감소",
+   "quote": "- Lowered the ratio at which the named monster's immunity sphere HP scales with the number of players in Infiltration Operations, and reduced the duration of immunity.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "함정 넉다운",
+   "detail": "함정 피격 시 밀려나는 거리 감소",
+   "quote": "- Reduced the distance you're knocked down when hit by a trap.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "데이터 수집 미션",
+   "detail": "히트박스 확대로 수집 용이",
+   "quote": "- Increased the hit box size in \"data collection\" missions to make it easier to collect data.",
+   "major": false
+  }
+ ]
+}

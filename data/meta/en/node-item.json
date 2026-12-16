@@ -1,0 +1,834 @@
+[
+ {
+  "node_item_description": "When landing a Skill Attack on an enemy with full HP, inflicts Attack Neutralization.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Attack Neutralization\nDuration\t15s\nATK\t-34.8%[x]\nFire ATK\t-34.8%[x]\nChill ATK\t-34.8%[x]\nToxic ATK\t-34.8%[x]\nElectric ATK\t-34.8%[x]",
+    "node_item_effect_name": "Attack Neutralization"
+   }
+  ],
+  "node_item_id": "231003001",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/691e9aafd9a809d552b8daf68dbfeafa",
+  "node_item_name": "Attack Neutralization",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When landing a Skill Attack on an enemy with full HP, inflicts Defense Neutralization.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Defense Neutralization\nDuration\t15s\nDEF\t-50%[x]\nFire Resistance\t-30%[x]\nChill Resistance\t-30%[x]\nToxin Resistance\t-30%[x]\nElectric Resistance\t-30%[x]",
+    "node_item_effect_name": "Defense Neutralization"
+   }
+  ],
+  "node_item_id": "231003002",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/fbe440ae8eeeb8b6304e612e3be4d390",
+  "node_item_name": "Defense Neutralization",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "On skill hit, grants Battlesuit Efficiency Enhancement to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Battlesuit Efficiency Enhancement\nDuration\t15s\nMax Stacks\t4\nDEF\t29.7%[x]\nDEF per Stack\t29.7%[x]",
+    "node_item_effect_name": "Battlesuit Efficiency Enhancement"
+   }
+  ],
+  "node_item_id": "231003003",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/ea2c81421ad7a223d9db07c6c843e67b",
+  "node_item_name": "Battlesuit Efficiency Enhancement",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "On skill hit, grants Arche Efficiency Enhancement to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Arche Efficiency Enhancement\nDuration\t15s\nMax Stacks\t4\nBase Skill Power boost ratio\t2.4%[+]\nBase Skill Power Boost Ratio per Stack\t2.4%[+]",
+    "node_item_effect_name": "Arche Efficiency Enhancement"
+   }
+  ],
+  "node_item_id": "231003005",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/eb9453c277ab96f58a1f7ae96f2e6c1c",
+  "node_item_name": "Arche Efficiency Enhancement",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When reloading, grants Arche Reload to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nCooldown\t30s\n\nArche Reload\nDuration\t15s\nSkill Critical Hit Rate\t85.6%[x]",
+    "node_item_effect_name": "Arche Reload"
+   }
+  ],
+  "node_item_id": "231003007",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4079f2d3b5405f3f06be4b9a333fe280",
+  "node_item_name": "Arche Reload",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When using a Singular Skill, grants Singular Tuning to self.\nWhen using a Fusion Skill, grants Fusion Tuning to self.\nThese effects can be activated multiple times.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Singular Tuning\nDuration\t10s\nSkill Effect Range\t34.2%[+]\n\nFusion Tuning\nDuration\t10s\nSkill Duration UP\t13.5%[+]",
+    "node_item_effect_name": "Singular Fusion Tuning"
+   }
+  ],
+  "node_item_id": "231003010",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/fd4902491f1c082ffc5a8a71071599ba",
+  "node_item_name": "Singular Fusion Tuning",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When using a Singular Skill, grants Singular Tuning to self.\nWhen using a Tech Skill, grants Tech Tuning to self.\nThese effects can be activated multiple times.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Singular Tuning\nDuration\t10s\nSkill Effect Range\t34.2%[+]\n\nTech Tuning\nDuration\t10s\nSkill Power\t4.7%[+]",
+    "node_item_effect_name": "Singular Tech Tuning"
+   }
+  ],
+  "node_item_id": "231003011",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/082c419d1435e9232f66da8b3225c130",
+  "node_item_name": "Singular Tech Tuning",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When using a Singular Skill, grants Singular Tuning to self.\nWhen using a Dimension Skill, grants Dimension Tuning to self.\nThese effects can be activated multiple times.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Singular Tuning\nDuration\t10s\nSkill Effect Range\t34.2%[+]\n\nDimension Tuning\nDuration\t10s\nSkill Cost\t-5.6%[+]",
+    "node_item_effect_name": "Singular Dimension Tuning"
+   }
+  ],
+  "node_item_id": "231003012",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/ca4aad17595845e2bdff9bc36fc43b1c",
+  "node_item_name": "Singular Dimension Tuning",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When using a Fusion Skill, grants Fusion Tuning to self.\nWhen using a Tech Skill, grants Tech Tuning to self.\nThese effects can be activated multiple times.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fusion Tuning\nDuration\t10s\nSkill Duration UP\t13.5%[+]\n\nTech Tuning\nDuration\t10s\nBase Skill Power boost ratio\t4.7%[+]",
+    "node_item_effect_name": "Fusion Tech Tuning"
+   }
+  ],
+  "node_item_id": "231003013",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a4b2e2a203936919b1b4b576990db3e3",
+  "node_item_name": "Fusion Tech Tuning",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When using a Fusion Skill, grants Fusion Tuning to self.\nWhen using a Dimension Skill, grants Dimension Tuning to self.\nThese effects can be activated multiple times.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fusion Tuning\nDuration\t10s\nSkill Duration UP\t13.5%[+]\n\nDimension Tuning\nDuration\t10s\nSkill Cost\t-5.6%[+]",
+    "node_item_effect_name": "Fusion Dimension Tuning"
+   }
+  ],
+  "node_item_id": "231003014",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/48c8588fd41a686394317841c2fac3f1",
+  "node_item_name": "Fusion Dimension Tuning",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When using a Tech Skill, grants Tech Tuning to self.\nWhen using a Dimension Skill, grants Dimension Tuning to self.\nThese effects can be activated multiple times.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Tech Tuning\nDuration\t10s\nBase Skill Power boost ratio\t4.7%[+]\n\nDimension Tuning\nDuration\t10s\nSkill Cost\t-5.6%[+]",
+    "node_item_effect_name": "Tech Dimension Tuning"
+   }
+  ],
+  "node_item_id": "231003015",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/b42b937aa72ca5c53f834a26368cc65c",
+  "node_item_name": "Tech Dimension Tuning",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When remaining Shield is above a certain percentage of Max Shield, increases Skill Power. This effect does not apply if the Max Shield value is 1.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nTrigger Condition\tMax Shield x 50% or higher\nBase Skill Power boost ratio\t9.5%[+]",
+    "node_item_effect_name": "Shield Enhanced Arche"
+   }
+  ],
+  "node_item_id": "231003019",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/8af9c3e30a7eede092c496c6a869fc8e",
+  "node_item_name": "Shield Enhanced Arche",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When remaining Shield is above a certain percentage of Max Shield, increases Skill Critical Hit Damage. This effect does not apply if the Max Shield value is 1.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nTrigger Condition\tMax Shield x 50% or higher\nSkill Critical Hit Damage\t42.8%[x]",
+    "node_item_effect_name": "Arche Overheat Shield"
+   }
+  ],
+  "node_item_id": "231003020",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/f6c9dffade975afd374059d5d8bbdba8",
+  "node_item_name": "Arche Overheat Shield",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When attacking enemies with the fourth skill, grants Final Preparations to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nCooldown\t30s\n\nFinal Preparations\nDuration\t15s\nSkill Power\t9.5%[+]\nSkill Effect Range\t68.4%[+]",
+    "node_item_effect_name": "Final Preparations"
+   }
+  ],
+  "node_item_id": "231003023",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/6ddc0c1319a4851533041ba1e170b74a",
+  "node_item_name": "Final Preparations",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When attacking enemies inflicted with Burn, applies additional Skill Power.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Attacking enemies inflicted with Burn\nBase Skill Power boost ratio\t9.5%[+]",
+    "node_item_effect_name": "Burn Vulnerability"
+   }
+  ],
+  "node_item_id": "231003025",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/2de09723b9d6e587b36fa4f19deaeb27",
+  "node_item_name": "Burn Vulnerability",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When attacking enemies inflicted with Frostbite, applies additional Skill Power.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Attacking enemies inflicted with Frostbite\nBase Skill Power boost ratio\t9.5%[+]",
+    "node_item_effect_name": "Frostbite Vulnerability"
+   }
+  ],
+  "node_item_id": "231003026",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/f5f5f336e01b83003735b35d4e6f8b94",
+  "node_item_name": "Frostbite Vulnerability",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When attacking enemies inflicted with Electrocution, applies additional Skill Power.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Attacking enemies inflicted with Electrocution\nBase Skill Power boost ratio\t9.5%[+]",
+    "node_item_effect_name": "Electrocution Vulnerability"
+   }
+  ],
+  "node_item_id": "231003027",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/0c154c6bcd96528e17ea5965a0fcd542",
+  "node_item_name": "Electrocution Vulnerability",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When attacking enemies inflicted with Poison, applies additional Skill Power.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Attacking enemies inflicted with Poison\nBase Skill Power boost ratio\t9.5%[+]",
+    "node_item_effect_name": "Poison Vulnerability"
+   }
+  ],
+  "node_item_id": "231003028",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/2c5504e1ecb37e43964255b69a4d80c5",
+  "node_item_name": "Poison Vulnerability",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When defeating an enemy, has a chance to grant Non-Attribute Cohesion to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Non-Attribute Cohesion\nTrigger Rate\t50%\nDuration\t10s\nMax Stacks\t3\nNon-Attribute Skill Power Boost Ratio\t6.4%[+]\nNon-Attribute Skill Power Boost Ratio per Stack\t6.4%[+]",
+    "node_item_effect_name": "Non-Attribute Cohesion"
+   }
+  ],
+  "node_item_id": "231003029",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/143d1bba29c148db11388d4ac223aaa8",
+  "node_item_name": "Non-Attribute Cohesion",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When defeating an enemy, has a chance to grant Fire Cohesion to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fire Cohesion\nTrigger Rate\t50%\nDuration\t10s\nMax Stacks\t3\nFire Skill Power Boost Ratio\t6.4%[+]\nFire Skill Power Boost Ratio per Stack\t6.4%[+]",
+    "node_item_effect_name": "Fire Cohesion"
+   }
+  ],
+  "node_item_id": "231003030",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/b8745b1f1457e53d593a257aaf7afe81",
+  "node_item_name": "Fire Cohesion",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When defeating an enemy, has a chance to grant Chill Cohesion to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Chill Cohesion\nTrigger Rate\t50%\nDuration\t10s\nMax Stacks\t3\nChill Skill Power Boost Ratio\t6.4%[+]\nChill Skill Power Boost Ratio per Stack\t6.4%[+]",
+    "node_item_effect_name": "Chill Cohesion"
+   }
+  ],
+  "node_item_id": "231003031",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4b972082dfb9fe2da272024293b99337",
+  "node_item_name": "Chill Cohesion",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When defeating an enemy, has a chance to grant Electric Cohesion to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Electric Cohesion\nTrigger Rate\t50%\nDuration\t10s\nMax Stacks\t3\nElectric Skill Power Boost Ratio\t6.4%[+]\nElectric Skill Power Boost Ratio per Stack\t6.4%[+]",
+    "node_item_effect_name": "Electric Cohesion"
+   }
+  ],
+  "node_item_id": "231003032",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/35cd13677dea809bd1856dcef8d13459",
+  "node_item_name": "Electric Cohesion",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When defeating an enemy, has a chance to grant Toxin Cohesion to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Toxin Cohesion\nTrigger Rate\t50%\nDuration\t10s\nMax Stacks\t3\nToxic Skill Power Boost Ratio\t6.4%[+]\nToxic Skill Power Boost Ratio per Stack\t6.4%[+]",
+    "node_item_effect_name": "Toxin Cohesion"
+   }
+  ],
+  "node_item_id": "231003033",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a0144bdb3736c806fcb5b32d70b88e29",
+  "node_item_name": "Toxin Cohesion",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When taking Fire damage from an enemy, grants Fire Element Adaptation to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fire Element Adaptation\nDuration\t15s\nMax Stacks\t5\nFire Resistance\t685[+]\nFire Resistance per Stack\t685[+]",
+    "node_item_effect_name": "Fire Element Adaptation"
+   }
+  ],
+  "node_item_id": "231003034",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/984e882f423573c929a77607ec651bfc",
+  "node_item_name": "Fire Element Adaptation",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When taking Chill damage from an enemy, grants Chill Element Adaptation to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Chill Element Adaptation\nDuration\t15s\nMax Stacks\t5\nChill Resistance\t685[+]\nChill Resistance per Stack\t685[+]",
+    "node_item_effect_name": "Chill Element Adaptation"
+   }
+  ],
+  "node_item_id": "231003035",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a76a0ddfc9009685de7fc4a5c592ee7f",
+  "node_item_name": "Chill Element Adaptation",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When taking Electric damage from an enemy, grants Electric Element Adaptation to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Electric Element Adaptation\nDuration\t15s\nMax Stacks\t5\nElectric Resistance\t685[+]\nElectric Resistance per Stack\t685[+]",
+    "node_item_effect_name": "Electric Element Adaptation"
+   }
+  ],
+  "node_item_id": "231003036",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d5e4fb7dabc3cead1c6ee1f0c3677304",
+  "node_item_name": "Electric Element Adaptation",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When taking Toxic damage from an enemy, grants Toxic Element Adaptation to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Toxic Element Adaptation\nDuration\t15s\nMax Stacks\t5\nToxin Resistance\t685[+]\nToxin Resistance per Stack\t685[+]",
+    "node_item_effect_name": "Toxic Element Adaptation"
+   }
+  ],
+  "node_item_id": "231003037",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/e6e99fda3dd2b5c76f855bd55dab90a8",
+  "node_item_name": "Toxic Element Adaptation",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "On Skill hit, inflicts Arche Chain Catalyst on the target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemy inflicted with Arche Chain Catalyst\nDuration\t10s\nNon-Attribute Skill Resistance Reduction\tNon-Attribute Skill Power Boost Ratio X 12.5%\nMax Reduction\t20.0%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Arche Chain Catalyst"
+   }
+  ],
+  "node_item_id": "231003038",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/10c2ae9bdc92d8b09ead809c6b935f62",
+  "node_item_name": "Arche Chain Catalyst",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "On Skill hit, inflicts Fire Chain Catalyst on the target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemy inflicted with Fire Chain Catalyst\nDuration\t10s\nFire Skill Resistance Reduction\tFire Skill Power Boost Ratio X 12.5%\nMax Reduction\t20.0%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Fire Chain Catalyst"
+   }
+  ],
+  "node_item_id": "231003039",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d13075e264025f40c36d58f52ab1e9a7",
+  "node_item_name": "Fire Chain Catalyst",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "On Skill hit, inflicts Chill Chain Catalyst on the target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemy inflicted with Chill Chain Catalyst\nDuration\t10s\nChill Skill Resistance Reduction\tChill Skill Power Boost Ratio X 12.5%\nMax Reduction\t20.0%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Chill Chain Catalyst"
+   }
+  ],
+  "node_item_id": "231003040",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/07d33ef90178e592d4480327f3ea0f86",
+  "node_item_name": "Chill Chain Catalyst",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "On Skill hit, inflicts Toxic Chain Catalyst on the target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemy inflicted with Toxin Chain Catalyst\nDuration\t10s\nToxic Skill Resistance Reduction\tToxic Skill Power Boost Ratio X 12.5%\nMax Reduction\t20.0%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Toxin Chain Catalyst"
+   }
+  ],
+  "node_item_id": "231003041",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/cb7e1af9ecface5b63f3fe9edf698ccd",
+  "node_item_name": "Toxin Chain Catalyst",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "On Skill hit, inflicts Electric Chain Catalyst on the target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemy inflicted with Electric Chain Catalyst\nDuration\t10s\nElectric Skill Resistance Reduction\tElectric Skill Power Boost Ratio X 12.5%\nMax Reduction\t20.0%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Electric Chain Catalyst"
+   }
+  ],
+  "node_item_id": "231003042",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/80b498572206014c797354be53ec8946",
+  "node_item_name": "Electric Chain Catalyst",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "Each time a debuff is inflicted on a target, grants Arche Concentration to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Arche Concentration\nDuration\t10s\nMax Stacks\t3\nSkill Critical Hit Damage\t12.5%[x]\nSkill Critical Hit Damage Increase per Stack\t12.5%[x]",
+    "node_item_effect_name": "Arche Concentration"
+   }
+  ],
+  "node_item_id": "231003043",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/84d48d03bfd85dc9804684ce54adaad3",
+  "node_item_name": "Arche Concentration",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "Each time a debuff is inflicted on a target, grants Arche Maximization to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Arche Maximization\nDuration\t10s\nMax Stacks\t3\nSkill Critical Hit Rate\t11.5%[x]\nSkill Critical Hit Rate Increase per Stack\t11.5%[x]",
+    "node_item_effect_name": "Arche Maximization"
+   }
+  ],
+  "node_item_id": "231003044",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/595e319e852d5f42c5058b94b9d51ea9",
+  "node_item_name": "Arche Maximization",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When buffing or healing allies, grants Recovery Amplification Wave to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Information\nCooldown\t20s\n\nRecovery Amplification Wave\nDuration\t10s\nHP Heal Modifier\t0.097[+]\nOutgoing Shield Recovery Modifier\t0.097[+]",
+    "node_item_effect_name": "Recovery Amplification Wave"
+   }
+  ],
+  "node_item_id": "231003045",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4cd1c947d80a4f1382555c0eef7e1218",
+  "node_item_name": "Recovery Amplification Wave",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When inflicting a debuff on a target with a skill, inflicts Non-Attribute Impairment on the target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Non-Attribute Impairment\nDuration\t10s\nOutgoing Damage Modifier Decrease\tNon-Attribute Skill Power Boost Ratio X 5.9%\nMax Reduction\t12.8%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Non-Attribute Impairment"
+   }
+  ],
+  "node_item_id": "231003046",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/bb16ec3b4be4253f648afb32112d5a16",
+  "node_item_name": "Non-Attribute Impairment",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When inflicting a debuff on a target with a skill, inflicts Fire Impairment on the target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Fire Impairment\nDuration\t10s\nOutgoing Damage Modifier Decrease\tFire Skill Power Boost Ratio X 5.9%\nMax Reduction\t12.8%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Fire Impairment"
+   }
+  ],
+  "node_item_id": "231003047",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/039a776871cabd5d2c0c3b464cf9deae",
+  "node_item_name": "Fire Impairment",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When inflicting a debuff on a target with a skill, inflicts Chill Impairment on the target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Chill Impairment\nDuration\t10s\nOutgoing Damage Modifier Decrease\tChill Skill Power Boost Ratio X 5.9%\nMax Reduction\t12.8%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Chill Impairment"
+   }
+  ],
+  "node_item_id": "231003048",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/883f34c2d0d66e13991fc4baae7145d2",
+  "node_item_name": "Chill Impairment",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When inflicting a debuff on a target with a skill, inflicts Toxic Impairment on the target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Toxic Impairment\nDuration\t10s\nOutgoing Damage Modifier Decrease\tToxic Skill Power Boost Ratio X 5.9%\nMax Reduction\t12.8%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Toxic Impairment"
+   }
+  ],
+  "node_item_id": "231003049",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/50010f197695ed98413cc012d8850e51",
+  "node_item_name": "Toxic Impairment",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When inflicting a debuff on a target with a skill, inflicts Electric Impairment on the target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Enemies inflicted with Electric Impairment\nDuration\t10s\nOutgoing Damage Modifier Decrease\tElectric Skill Power Boost Ratio X 5.9%\nMax Reduction\t12.8%\nCooldown Against Same Target\t30s",
+    "node_item_effect_name": "Electric Impairment"
+   }
+  ],
+  "node_item_id": "231003050",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/17d14309e30351c66b9bd4095f88bd20",
+  "node_item_name": "Electric Impairment",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "Singular Skill Power Boost Ratio increases proportionally to the amount of HP consumed.\nThis effect is not applied when Max HP is 1.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nSingular Skill Power Boost Ratio\tMissing HP Ratio x 32.5%\nMax Increase\t17.1%",
+    "node_item_effect_name": "Singular Damage Conversion"
+   }
+  ],
+  "node_item_id": "231003051",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/f8244b0e889b0b361408ee0320388cf0",
+  "node_item_name": "Singular Damage Conversion",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "Dimension Skill Power Boost Ratio increases proportionally to the amount of HP consumed.\nThis effect is not applied when Max HP is 1.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nDimension Skill Power Boost Ratio\tMissing HP Ratio x 32.5%\nMax Increase\t17.1%",
+    "node_item_effect_name": "Dimension Damage Conversion"
+   }
+  ],
+  "node_item_id": "231003052",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a24d8152b9eaa1ace1920045f8940ebc",
+  "node_item_name": "Dimension Damage Conversion",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "Tech Skill Power Boost Ratio increases proportionally to the amount of HP consumed.\nThis effect is not applied when Max HP is 1.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nTech Skill Power Boost Ratio\tMissing HP Ratio x 32.5%\nMax Increase\t17.1%",
+    "node_item_effect_name": "Tech Damage Conversion"
+   }
+  ],
+  "node_item_id": "231003053",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/c76554a304edcacc2bd24c1fd231b1af",
+  "node_item_name": "Tech Damage Conversion",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "Fusion Skill Power Boost Ratio increases proportionally to the amount of HP consumed.\nThis effect is not applied when Max HP is 1.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nFusion Skill Power Boost Ratio\tMissing HP Ratio x 32.5%\nMax Increase\t17.1%",
+    "node_item_effect_name": "Fusion Damage Conversion"
+   }
+  ],
+  "node_item_id": "231003054",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/18ee0af5b75873cde1333416aae49e43",
+  "node_item_name": "Fusion Damage Conversion",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When buffing allies with a Rhythm type skill, grants Fight Song to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fight Song\nDuration\t5s\nMax Stacks\t5\nMax MP\t10[+]",
+    "node_item_effect_name": "Fight Song"
+   }
+  ],
+  "node_item_id": "231003062",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/72534b3fa18abf36cc2ffb8ed23ba933",
+  "node_item_name": "Fight Song",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When recovering allies with a Healing type skill, grants Mixed Enhancer Healing to allies except self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Mixed Enhancer Healing\nDuration\t8s\nSkill Critical Hit Rate\t5%[x]\nSkill Critical Hit Damage\t10%[x]",
+    "node_item_effect_name": "Mixed Enhancer Healing"
+   }
+  ],
+  "node_item_id": "231003063",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/8bab291fb2eeec38ca78a74458db0a5a",
+  "node_item_name": "Mixed Enhancer Healing",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When buffing allies with a Supply type skill, grants Rapid Supply Support to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Rapid Supply Support\nDuration\t5s\nCooldown\t10s\nFire Rate\t10%[x]",
+    "node_item_effect_name": "Rapid Supply Support"
+   }
+  ],
+  "node_item_id": "231003064",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4d98a2ccb51457b7c04065d5dcee2be2",
+  "node_item_name": "Rapid Supply Support",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When landing a Critical Hit with an Aimed Shot type skill, grants Chill Focus Aiming to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Chill Focus Aiming\nDuration\t10s\nChill Skill Power Boost Ratio\t10%[+]\nWeak Point Damage\t9%[x]",
+    "node_item_effect_name": "Chill Focus Aiming"
+   }
+  ],
+  "node_item_id": "231003065",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/3f88336b401c1b4132acf8c34e2cf714",
+  "node_item_name": "Chill Focus Aiming",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When using an Emission type skill, grants Induced Arche Eruption to self every second.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Induced Arche Eruption\nDuration\t5s\nCooldown\t10s\nMax Stacks\t3\nSkill Power Modifier Increase per Stack\t10%[+]",
+    "node_item_effect_name": "Induced Arche Eruption"
+   }
+  ],
+  "node_item_id": "231003066",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/90dc1f6fa719ac77d98d8cece4b74e27",
+  "node_item_name": "Induced Arche Eruption",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When using a Barrier type skill, grants Reinforced Barrier Tactics to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Reinforced Barrier Tactics\nDuration\t10s\nMax Stacks\t3\nSkill Critical Hit Rate Increase per Stack\t-20%[x]\nBase Skill Power Boost Ratio per Stack\t7%[+]",
+    "node_item_effect_name": "Reinforced Barrier Tactics"
+   }
+  ],
+  "node_item_id": "231003067",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/15c8ba941a199806939e324fb264ac18",
+  "node_item_name": "Reinforced Barrier Tactics",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When using an Emission type skill, grants Electric Release to self every second.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Electric Release\nDuration\t10s\nCooldown\t20s\nMax Stacks\t5\nElectric Skill Power Boost Ratio per Stack\t4%[+]",
+    "node_item_effect_name": "Electric Release"
+   }
+  ],
+  "node_item_id": "231003068",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/9d2c9a46d00f496f19be7443d6ad954b",
+  "node_item_name": "Electric Release",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When using an Installation type skill, recovers MP.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nMP Recovery per Skill Use\t10[+]",
+    "node_item_effect_name": "Recover MP"
+   }
+  ],
+  "node_item_id": "231003069",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/c9cdb28151b205dff79535ed68cf6a86",
+  "node_item_name": "Recover MP",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When using a Piercing Projectile type skill, grants a stack of Inflict Piercing Wound to self per target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Inflict Piercing Wound\nDuration\t3s\nMax Stacks\t8\nSkill Critical Hit Damage Increase per Stack\t3%[x]",
+    "node_item_effect_name": "Inflict Piercing Wound"
+   }
+  ],
+  "node_item_id": "231003070",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/97ca63930ae102df7e60c63e299463ef",
+  "node_item_name": "Inflict Piercing Wound",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When using a Piercing Projectile type skill, grants a stack of Maximize Piercing Wound to self per target hit.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Maximize Piercing Wound\nDuration\t3s\nMax Stacks\t4\nSkill Critical Hit Damage Increase per Stack\t2%[x]",
+    "node_item_effect_name": "Maximize Piercing Wound"
+   }
+  ],
+  "node_item_id": "231003071",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/7c8ad20a3e48d534918203a65599f374",
+  "node_item_name": "Maximize Piercing Wound",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "When using a Clash type skill to attack a target inflicted with Poison, grants Venomous Spike to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Venomous Spike\nDuration\t3s\nSkill Effect Range\t12%[+]",
+    "node_item_effect_name": "Venomous Spike"
+   }
+  ],
+  "node_item_id": "231003072",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/65435fde1782e89871b6cfe45c043410",
+  "node_item_name": "Venomous Spike",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When attacking with a Ground DoT type skill, inflicts Putrid Zone on the hit target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Putrid Zone\nDuration\t3s\nMax Stacks\t5\nToxin Resistance Increase per Stack\t-7%[x]\nMovement Speed Increase per Stack\t-3%[x]",
+    "node_item_effect_name": "Putrid Zone"
+   }
+  ],
+  "node_item_id": "231003073",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/c4d0c0b9efbad60acdc58a178d1042c6",
+  "node_item_name": "Putrid Zone",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "When using a Destruction type skill, grants Exploding Gunpowder Cache to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Exploding Gunpowder Cache\nDuration\t3s\nMax Stacks\t10\nFire Skill Power Boost Ratio per Stack\t2.5%[+]",
+    "node_item_effect_name": "Exploding Gunpowder Cache"
+   }
+  ],
+  "node_item_id": "231003074",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/90bb06e0ffefcc68776d80b967ef6376",
+  "node_item_name": "Exploding Gunpowder Cache",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When using a Ground DoT type skill, grants Fusion Zone to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fusion Zone\nDuration\t5s\nMax Stacks\t5\nFusion Skill Modifier per Stack\t5%[+]",
+    "node_item_effect_name": "Fusion Zone"
+   }
+  ],
+  "node_item_id": "231003075",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/cdbb462e50ab53730dc35a74905d2043",
+  "node_item_name": "Fusion Zone",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "While a Global DoT type skill is active, grants Wide Range Battery to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Wide Range Battery\nSkill Cost\t-5%[+]",
+    "node_item_effect_name": "Wide Range Battery"
+   }
+  ],
+  "node_item_id": "231003076",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/546869498bcd40ae459616e9d5c91049",
+  "node_item_name": "Wide Range Battery",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "When using an HP Absorption type skill, grants Survival Instinct to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Survival Instinct\nDuration\t5s\nCooldown\t10s\nMovement Speed\t15%",
+    "node_item_effect_name": "Survival Instinct"
+   }
+  ],
+  "node_item_id": "231003077",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d68891c0c9c639a2306d368f5b679256",
+  "node_item_name": "Survival Instinct",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "Using a Slow type skill to attack a target inflicted with Frostbite increases Skill Critical Hit Damage.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Basic Info\nSkill Critical Hit Damage\t40%[x]",
+    "node_item_effect_name": "Steady Hands"
+   }
+  ],
+  "node_item_id": "231003078",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d352e5a0bf68dc246d716a07c62c7d46",
+  "node_item_name": "Steady Hands",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "When using a Clash type skill, grants Activate Thrust to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Activate Thrust\nDuration\t5s\nCooldown\t10s\nMovement Speed\t5%",
+    "node_item_effect_name": "Activate Thrust"
+   }
+  ],
+  "node_item_id": "231003079",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/be5e98a98016864cc08c475b1e4d85ce",
+  "node_item_name": "Activate Thrust",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When using a Tow type skill, inflicts Fiery Forced Rally on the hit target.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Fiery Forced Rally\nAdditional Fire Damage after 1s\tSkill Power x 550%[+]\nCooldown\t10s",
+    "node_item_effect_name": "Fiery Forced Rally"
+   }
+  ],
+  "node_item_id": "231003080",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/98e97c78f74de60fa1b28dd3f91bf385",
+  "node_item_name": "Fiery Forced Rally",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "When attacking with an Overshield type Skill, grants Corrosion Barrier to self.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "Corrosion Barrier\nDuration\t10s\nToxic Skill Power Boost Ratio\t22%[+]",
+    "node_item_effect_name": "Corrosive Overshield"
+   }
+  ],
+  "node_item_id": "231003081",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/0131c4a65ce9d0a2a9f3952654e886f3",
+  "node_item_name": "Corrosive Overshield",
+  "node_item_socket_type": "SocketType_D"
+ }
+]

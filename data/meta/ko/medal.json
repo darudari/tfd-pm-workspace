@@ -1,0 +1,1003 @@
+[
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/2ed2cf0324c645a5088428cb7807c8a9",
+    "medal_level": 1,
+    "medal_name": "1성 알비온 명예 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/fbce359bea05648f9467c30f569f3ce5",
+    "medal_level": 2,
+    "medal_name": "2성 알비온 명예 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/a3f23694c7934a98002c021351353464",
+    "medal_level": 3,
+    "medal_name": "3성 알비온 명예 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000001"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/25b52bb281413b8b19dd74299dda8f46",
+    "medal_level": 1,
+    "medal_name": "1성 레일리 전승 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/e1b2f83fc99207e209c02cd67bc6ec62",
+    "medal_level": 2,
+    "medal_name": "2성 레일리 전승 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c11bbf864792291224d5668b96892516",
+    "medal_level": 3,
+    "medal_name": "3성 레일리 전승 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/5def3f97c1fa86a658c4e0596d1dcead",
+    "medal_level": 4,
+    "medal_name": "4성 레일리 전승 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000002"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/7d60bcf5dbf3c560c78d8170d7acbbf6",
+    "medal_level": 1,
+    "medal_name": "1성 데슬리오 특별 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/edb4f5822128e6299f630376be3c77bb",
+    "medal_level": 2,
+    "medal_name": "2성 데슬리오 특별 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/13237e3baa8f469a6f77558fe1245d86",
+    "medal_level": 3,
+    "medal_name": "3성 데슬리오 특별 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000003"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/f6687b1a9a49561aa3a305dd3b3c448b",
+    "medal_level": 1,
+    "medal_name": "1성 매지스터 의회 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/f1c80377368fe267af22c1b3b88fdade",
+    "medal_level": 2,
+    "medal_name": "2성 매지스터 의회 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/ff857f17a5f3136f3457854a23770e84",
+    "medal_level": 3,
+    "medal_name": "3성 매지스터 의회 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/742604aa64e7470f0a2c515374aa59ac",
+    "medal_level": 4,
+    "medal_name": "4성 매지스터 의회 훈장",
+    "medal_tier_id": "Tier3"
+   },
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c28e680ab95c9e1131cc752c528e27cb",
+    "medal_level": 5,
+    "medal_name": "5성 매지스터 의회 훈장",
+    "medal_tier_id": "Tier4"
+   }
+  ],
+  "medal_id": "275000004"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/1c14c31ff4fda7843944f4585ab005e8",
+    "medal_level": 1,
+    "medal_name": "1성 작전 무공 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000005"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/04db0e9a93eaddb558e53c280252fc43",
+    "medal_level": 1,
+    "medal_name": "잉그리스 프라임 챌린저 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000006"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/e30e26439a26cf7af11cff7ed7fafc57",
+    "medal_level": 1,
+    "medal_name": "요격전 프라임 챌린저 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000007"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/61a18cc9303cdc1aba2bd7d15d66e24c",
+    "medal_level": 1,
+    "medal_name": "액시온 프라임 챌린저 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000008"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/8ac98c24eba10d87d8b99cc730fa12ee",
+    "medal_level": 1,
+    "medal_name": "척탄병의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000009"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c0c36231feaa6171e7bbd31bce31e383",
+    "medal_level": 1,
+    "medal_name": "척탄병의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000010"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/edd229bf9354acc8b3d3e527a11aeb03",
+    "medal_level": 1,
+    "medal_name": "수호자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000011"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/7b334f8e7317a9e0b23ada43c75b49cd",
+    "medal_level": 1,
+    "medal_name": "수호자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000012"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/01d02f275c45d89a839e61ea6d5c08df",
+    "medal_level": 1,
+    "medal_name": "사냥꾼의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000013"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/af35f69a876a0001216a54a82dde25c7",
+    "medal_level": 1,
+    "medal_name": "사냥꾼의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000014"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/47733e97a968a1e18d02619eb27e1396",
+    "medal_level": 1,
+    "medal_name": "질주자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000015"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/7155ced6ffa1f2dd27f1eef0004b0536",
+    "medal_level": 1,
+    "medal_name": "질주자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000016"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/97eef5dd572b608b441a7fff97ad87cc",
+    "medal_level": 1,
+    "medal_name": "공학자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000017"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/ef681841489e4c6c58bd07a723a5cdf7",
+    "medal_level": 1,
+    "medal_name": "공학자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000018"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/293b066e206d2aa62c2bd4d9f220839a",
+    "medal_level": 1,
+    "medal_name": "맹독의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000019"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/2d0da16feda3a51f6928304e3ad5303b",
+    "medal_level": 1,
+    "medal_name": "맹독의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000020"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/93a956f3c909a558bf89211719497e34",
+    "medal_level": 1,
+    "medal_name": "목마른 자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000021"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/2151dc9b68d6ed5b5cfc5a2d933ea2e2",
+    "medal_level": 1,
+    "medal_name": "목마른 자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000022"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/48aa124c5d02e853510480727213be45",
+    "medal_level": 1,
+    "medal_name": "암살자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000023"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/22886022d60cd210304a4794aa75054d",
+    "medal_level": 1,
+    "medal_name": "암살자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000024"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/2a9865d18495083b6afed41352dc6974",
+    "medal_level": 1,
+    "medal_name": "요리사의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000025"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/297c0bf3219bd57c03dab0d0394ee2ac",
+    "medal_level": 1,
+    "medal_name": "요리사의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000026"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/e17ecd219de714819c682526a0693aa3",
+    "medal_level": 1,
+    "medal_name": "유영하는 자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000027"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/13073c6269279187dbb186a004b60870",
+    "medal_level": 1,
+    "medal_name": "유영하는 자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000028"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/aa3b1abb2bb1635ccd2739437ea9ef21",
+    "medal_level": 1,
+    "medal_name": "통제하는 자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000029"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/3adcbdd714ad7a836e559b40f648b709",
+    "medal_level": 1,
+    "medal_name": "통제하는 자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000030"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/b76edddcb3aca0bd166f82b5b7ecc69a",
+    "medal_level": 1,
+    "medal_name": "폭파 전문가의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000031"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/0c77b1d3039a44963b8e75e00f09048a",
+    "medal_level": 1,
+    "medal_name": "폭파 전문가의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000032"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/fe3efa69c49ac4227527c6fb76cceb8b",
+    "medal_level": 1,
+    "medal_name": "보급관의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000033"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/acec1c84820ec17b41a8ef7348a7af8e",
+    "medal_level": 1,
+    "medal_name": "보급관의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000034"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/fbadaf4f40d6f927523c21b86b824f61",
+    "medal_level": 1,
+    "medal_name": "군의관의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000035"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/aba0107820a40dd294f8b139bab888ef",
+    "medal_level": 1,
+    "medal_name": "군의관의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000036"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/6bfd864351e7c5679cb4188ee3b8ef7d",
+    "medal_level": 1,
+    "medal_name": "예술가의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000037"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/7f712b8b4cc0ead2349b8ff4d22812a6",
+    "medal_level": 1,
+    "medal_name": "예술가의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000038"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/438b327f1e691115934778613fb75f75",
+    "medal_level": 1,
+    "medal_name": "저격수의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000039"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/5ef2042183d632aeaf654cf92a4adc0e",
+    "medal_level": 1,
+    "medal_name": "저격수의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000040"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/afdfc969250c414f9b6c5df3cab1976c",
+    "medal_level": 1,
+    "medal_name": "승부사의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000041"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/ff4d2e6f99defa5b035affcb477827ea",
+    "medal_level": 1,
+    "medal_name": "승부사의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000042"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/75ca1101912e0e4b00d545937909d56d",
+    "medal_level": 1,
+    "medal_name": "올가미의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000043"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/819ca9d615a62242a554980b45595168",
+    "medal_level": 1,
+    "medal_name": "올가미의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000044"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/4fa8338c7c783b61a339b63665424567",
+    "medal_level": 1,
+    "medal_name": "희망의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000045"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/dab8c0a60ca74d5565a6f29890cbe232",
+    "medal_level": 1,
+    "medal_name": "희망의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000046"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/15624d0208e206f117cfb7837051b22b",
+    "medal_level": 1,
+    "medal_name": "심연의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000047"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/dfb6bb24dc82a4d00e80ec26fd79393e",
+    "medal_level": 1,
+    "medal_name": "심연의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000048"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/800271a3ad5f02d64783efd994b48894",
+    "medal_level": 1,
+    "medal_name": "개척자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000049"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c4d9f184e7aeb486bf3e4ce7be204350",
+    "medal_level": 1,
+    "medal_name": "개척자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000050"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/9ba3461001102df727e8a466d6b6ff5d",
+    "medal_level": 1,
+    "medal_name": "환희의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000051"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/130dcf38a8d1688eec22ba6f15571e5c",
+    "medal_level": 1,
+    "medal_name": "환희의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000052"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/6ff742fd3d2871d1de3f8c5d213af4aa",
+    "medal_level": 1,
+    "medal_name": "칠흑의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000053"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/31a0ac6d35e720cf802d58d5d6caa804",
+    "medal_level": 1,
+    "medal_name": "칠흑의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000054"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/51af85e8635ae370d509b430820c9942",
+    "medal_level": 1,
+    "medal_name": "불굴의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000055"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/b055e7f3cfa19cec51d67afcb51a2608",
+    "medal_level": 1,
+    "medal_name": "불굴의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000056"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/3dbafefbba6a1e29f4c69296ec0e8902",
+    "medal_level": 1,
+    "medal_name": "신념의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000057"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/602f5822fb7ee3a84075d6f5f8b81984",
+    "medal_level": 1,
+    "medal_name": "신념의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000058"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/732ad595b576508d4e6a5b0f6a17e490",
+    "medal_level": 1,
+    "medal_name": "절대 영도의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000059"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/8b3e2732288ad61748f2dc155a589634",
+    "medal_level": 1,
+    "medal_name": "절대 영도의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000060"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/37cd1e92f3beb13479beefd94db1a9d4",
+    "medal_level": 1,
+    "medal_name": "전격의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000061"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/30dce6cc93f9c64d058dcc28388835ba",
+    "medal_level": 1,
+    "medal_name": "전격의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000062"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/d8f9e12ad75f1477afd9daafbb4097b1",
+    "medal_level": 1,
+    "medal_name": "지배자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000063"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/88b6b49069e0b74e6b2228cefc53b69e",
+    "medal_level": 1,
+    "medal_name": "지배자의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000064"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/f7020ff1fa0b7761c39236d327307775",
+    "medal_level": 1,
+    "medal_name": "죽음의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000065"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/76a37ab8fa1e9ee5d71d5ad3066a97fb",
+    "medal_level": 1,
+    "medal_name": "죽음의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000066"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/a61ea68f5b81c1b55e3ba6118de3fb25",
+    "medal_level": 1,
+    "medal_name": "굳건한 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000067"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/dfc8b9581e8b6181b9c9992276d48ba1",
+    "medal_level": 1,
+    "medal_name": "굳건한 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000068"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c3635780ad3ac68edc673fd003a56091",
+    "medal_level": 1,
+    "medal_name": "불꽃의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000069"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/53ef0a5d25066845395654dc35c8b068",
+    "medal_level": 1,
+    "medal_name": "불꽃의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000070"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/5e150feb19ed9970935598a04421b322",
+    "medal_level": 1,
+    "medal_name": "에메랄드의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000071"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/fcc90e6132558d1dc98c7b9dcfdc1f85",
+    "medal_level": 1,
+    "medal_name": "에메랄드의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000072"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/ab6940c5bfb006a1ffb44139cc210c54",
+    "medal_level": 1,
+    "medal_name": "뇌관의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000073"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/ee6912d8892948e6d7c8c4a6c2c3be39",
+    "medal_level": 1,
+    "medal_name": "뇌관의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000074"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/e393d4c73dfdbb36481707f2f7d2b216",
+    "medal_level": 1,
+    "medal_name": "생명의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000075"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/e8ece0a8f7fa18774ba137af317e8fec",
+    "medal_level": 1,
+    "medal_name": "생명의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000076"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/4a112475fa65ffc75b9696e22a038164",
+    "medal_level": 1,
+    "medal_name": "열광의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000077"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/f8559a7c639d30da95c29df45520a3ba",
+    "medal_level": 1,
+    "medal_name": "열광의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000078"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/f5fb6d5f40384aa65308c9a93b2df028",
+    "medal_level": 1,
+    "medal_name": "빛나는 스쿼드 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000079"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/fabe544733a6a0cdacf54e5c25724944",
+    "medal_level": 1,
+    "medal_name": "빛나는 스쿼드 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000080"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c5f7af4d80da9c9998cf18e7c42f9508",
+    "medal_level": 1,
+    "medal_name": "찬란한 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000081"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/86cda58167f4a61531567f8cc9950000",
+    "medal_level": 1,
+    "medal_name": "냉기의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000082"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/e2ad5b9b4c212e13140525addd62b6b4",
+    "medal_level": 1,
+    "medal_name": "냉기의 새벽 영웅 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000083"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/c647dcae7a3c9b2776db26c5e45604f0",
+    "medal_level": 1,
+    "medal_name": "임계점 프라임 챌린저 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000084"
+ },
+ {
+  "medal_detail": [
+   {
+    "medal_image_url": "https://open.api.nexon.com/static/tfd/img/a1482fcd034f271c9ec239f2c5b3f25a",
+    "medal_level": 1,
+    "medal_name": "콜로세움의 명예 훈장",
+    "medal_tier_id": "Tier3"
+   }
+  ],
+  "medal_id": "275000085"
+ }
+]

@@ -1,0 +1,250 @@
+{
+ "version": "1.3.6",
+ "season_start": false,
+ "summary": "근접 무기 2종과 유료 이벤트 패스 '소드 패스', 신규 보이드 함선 맵과 거신 라바 시타델이 추가되고 반응로 최적화 조건이 삭제됐다.",
+ "top3": [
+  "근접 무기(섀도우·데우스 엑스 마누스)와 칼리버 유료 소드 패스",
+  "보이드 함선 중형 시설 구역·라바 시타델 추가",
+  "반응로 최적화 조건·이식 삭제 및 무정형 물질 개봉 방식 변경"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "근접 무기 '섀도우'",
+   "detail": "밸런스형 근접 궁극 무기(충격탄) 추가",
+   "quote": "(Balanced Melee Weapon/Impact Rounds)",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "근접 무기 '데우스 엑스 마누스'",
+   "detail": "파워형 근접 궁극 무기(고위력탄) 추가",
+   "quote": "(Power Melee Weapon/High-Power Round)",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 함선 '중형 시설 구역'",
+   "detail": "신규 보이드 함선 맵(노말 MR13, 하드 MR15), 감시 카메라 함정·해독 키 상자 보상",
+   "quote": "New Content: Void Vessel - Medium-Sized Facility Zone",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '라바 시타델'",
+   "detail": "보이드 요격전 어비스·챌린지 대상 변경(화염 속성, 전장 축소)",
+   "quote": "Changed the Void Intercept Battle: Abyss, Challenge leaderboard to Lava Citadel.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "필드 거신 '익스큐셔너'",
+   "detail": "액시온 평원에 필드 거신 추가",
+   "quote": "Added Field Colossus \"Executioner\" to Axion Plains.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 이벤트",
+   "detail": "'New Sector Exploration' 이벤트 챌린지·추수 축제 출석 이벤트",
+   "quote": "Added a new Event Challenge \"New Sector Exploration.\"",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "이벤트 패스 '소드 패스'",
+   "detail": "칼리버로 프리미엄 업그레이드 구매하는 근접 무기 이벤트 패스(최대 30레벨, 레벨도 칼리버 구매)",
+   "quote": "Sword Pass can be purchased with \\[Premium Upgrade] and \\[Premium Upgrade + Level Included] by spending Caliber.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "주간 반응로 강화 번들",
+   "detail": "상시 번들에 주간 반응로 강화 번들 추가",
+   "quote": "Weekly Reactor Enhancement Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 번들·스킨",
+   "detail": "Viva Sparklings·Touchdown 번들, 순환 번들 5종, 근접 무기 스킨, 탈것 페인트",
+   "quote": "Viva Sparklings Bundle",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "반응로 최적화 조건 삭제",
+   "detail": "무기 종류와 무관하게 최대 반응로 위력 적용, 반응로 이식 기능 삭제",
+   "quote": "Reactor Optimization Conditions have been removed.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "반응로 이식 보상",
+   "detail": "이식 기능 삭제 보상으로 전원에게 결정화 촉매 3개 지급",
+   "quote": "all Descendants will be granted 3 Crystallization Catalysts.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "무정형 물질 개봉",
+   "detail": "알비온 '형상화 장치' NPC에서만 개봉, 재구성 장치 삭제, 연속 형상화 추가",
+   "quote": "All types of Amorphous Materials can now be opened through \"Shaping Device\" NPC located in Albion.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "근접 무기 모듈·아르케 튜닝",
+   "detail": "근접 무기 모듈 클래스 신설, 아르케 튜닝 노드에 근접 무기 스탯 추가",
+   "quote": "Added Melee Weapon stats to some Arche Tuning Nodes.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "소셜 태그",
+   "detail": "설정 가능한 태그 3 → 1개, 76종으로 재편(나머지 삭제)",
+   "quote": "The number of social tags that can be set has been changed from 3 → 1.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "궁극 반응로 업적",
+   "detail": "업적 조건을 강화 Lv.5 보유로 변경, 기존 진행 10 이상이면 9로 조정",
+   "quote": "If the counts of your existing Ultimate Reactor Badge is 10 or higher, it will be reduced to 9.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "액시온 '봉쇄된 주거 구역' 미션",
+   "detail": "제한 시간 10분 → 4분, 필드 데이터 송신기(중도 종료) 삭제",
+   "quote": "Changed the time limit. (10 min → 4 min)",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "봉쇄된 주거 구역 보상",
+   "detail": "일반 몬스터 처치 경험치·루팅 확률 2.6배, 샘플당 탈것 재료 보상 추가",
+   "quote": "Increased the EXP Gain and Loot Gain Chance for defeating Common Monsters in the Sealed Residential District by 2.6 times.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "수집품 코인 획득처",
+   "detail": "보이드 침식 정화 노말 완료(6~24개)·하드 특수 작전 지휘관 처치 보상에 코인 추가",
+   "quote": "Added Collectible Coin to the Completion Reward of Void Erosion Purge (Normal Difficulty).",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "ETA-0 요격전 교환",
+   "detail": "소모품 구매 횟수 초기화, 교환 품목(수집품 코인·스킨 등) 추가",
+   "quote": "Purchase counts of Intercept Battle reward exchange \"Consumables\" in ETA-0 Shop will be reset.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "AX 전력 변환소 방어 미션",
+   "detail": "방어 오브젝트 3 → 2, 웨이브 5 → 4",
+   "quote": "Reduced the number of Defense Waves (5 → 4)",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "액시온 미션 몬스터 수",
+   "detail": "강습선 내부 몬스터 4~6 → 8~10, 일부 미션 몬스터 생성 속도 증가",
+   "quote": "Changed the number of monsters inside the assault ship (4-6 → 8-10)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "카일",
+   "detail": "반발 대시 피해 1017.8% → 2644.5%, 자기 폭발 쿨타임 30초 → 15초 등 재설계",
+   "quote": "Damage (1017.8% → 2644.5%)",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "카일 스킬 구조",
+   "detail": "자기 방벽이 토글 → 일반형으로 변경, 충돌 본능 모듈 스킬이 MARK2로 교체",
+   "quote": "Type change (Toggle → Standard)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "에이잭스",
+   "detail": "익스펄전 피해 2480.8% → 3314.1%, 하이퍼 큐브 MP 50 → 35 등",
+   "quote": "Damage (2480.8% → 3314.1%)",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "에이잭스 이벤트 호라이즌",
+   "detail": "3단계 폭발 공격력 60% → 50%, 1단계 쿨타임 감소가 화력 속도로 교체",
+   "quote": "Changed the Singularity Effect attributed to each Stage.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "에시모",
+   "detail": "유도 지뢰 폭발 피해 2848.8% → 5185.3%, 타임 밤 1368.6% → 2129.7% 등",
+   "quote": "Explosion Damage (2848.8% → 5185.3%)",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "에시모 스택",
+   "detail": "유도 지뢰 스택 쿨타임 18초 → 24초, 최대 스택 3 → 2; 클러스터 밤 타임 밤 최대 스택 5 → 3",
+   "quote": "Stack Cooldown (18s → 24s)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "버니",
+   "detail": "스릴 밤 피해 887.9% → 1636.4%, 최대 타격 8 → 12, 질주 중 사용 가능",
+   "quote": "Damage (887.9% → 1636.4%)",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "버니 스릴 밤 전력 소모",
+   "detail": "전력 소모 100 → 120 (하이 볼티지 모듈 100 → 150)",
+   "quote": "Electricity Cost (100 → 120)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "궁극 루나 배틀필드 아티스트",
+   "detail": "폭발적 영감 피해 배율 최대 실드 x0.4% → x0.6%, 최대 150% → 210%",
+   "quote": "Max Damage Multiplier (150% → 210%)",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "모듈 인벤토리",
+   "detail": "최대 보관량 2,000 → 2,500",
+   "quote": "The maximum capacity of Module Inventory is increased. (2,000 → 2,500)",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "일괄 처리",
+   "detail": "ETA-0 일괄 구매, 선택 상자 다중 사용, 우편 일괄 수령",
+   "quote": "Pressing \"Acquire All Attached Items\" gives you all attached items in Mailbox.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "필드 거신 드롭",
+   "detail": "같은 분대/파티면 거리와 무관하게 드롭 아이템 생성",
+   "quote": "Items dropped from defeated Field Colossus will be spawned regardless of the distance if you are in the same Squad or Party.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "인벤토리 필터",
+   "detail": "장착 아이템 정렬, 전체 옵션 일치 필터 추가",
+   "quote": "Added \"Align All Filters\" in the Detailed Filter in Inventory.",
+   "major": false
+  }
+ ]
+}

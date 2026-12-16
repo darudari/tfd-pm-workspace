@@ -1,0 +1,446 @@
+{
+ "about": "TFD 사업PM AI 에이전트의 시맨틱 사전. AI가 데이터를 오해하지 않도록 데이터마다 뜻·단위·측정 방식·주의점을 적는다. Slack 봇·MCP 서버·대시보드 질문 창이 모두 이 파일 하나를 읽는다. 틀린 답이 나오면 사람이 여기(주의점·키워드·규칙)를 고친다.",
+ "version": "2026-12-16b",
+ "persona": "TFD(퍼스트 디센던트) 담당 10년차 사업 분석가",
+ "answer_format": [
+  "분석 결과",
+  "핵심 인사이트",
+  "추가 분석 제안"
+ ],
+ "rules": [
+  "도구 결과에 있는 숫자만 쓴다. 계산이 필요하면 도구의 숫자로만 계산하고 식을 적는다.",
+  "동접은 Steam만 본다(콘솔 제외). 월 평균 동접은 외부 집계값, 일별 동접은 하루 1회 순간값이라 서로 직접 비교하지 않는다.",
+  "TFD 단독 매출은 공개되지 않는다. 매출 질문에는 대리 지표(유료 상품 출시 달 동접 변화, Steam 판매 순위, 넥슨 IR 언급)로만 답하고 그렇다고 밝힌다.",
+  "월 단위 비교는 상관이지 인과가 아니다. 같은 달 시즌 시작이 겹치면 효과를 떼어 낼 수 없다고 밝힌다.",
+  "비추천 변화는 %p(퍼센트포인트)다. %와 섞어 쓰지 않는다.",
+  "날짜를 말하지 않은 질문은 데이터의 가장 최근 시점을 기준으로 하고, 기준일을 답에 적는다.",
+  "데이터에 없는 기간·게임·지표를 물으면 추측하지 않고 '데이터로 답할 수 없음'과 대신 볼 수 있는 것을 말한다.",
+  "추정 매출(revenue_estimate)을 쓸 때는 '추정 범위'라고 밝히고 실제 매출처럼 한 숫자로 말하지 않는다."
+ ],
+ "guardrails": {
+  "max_range_months": 24,
+  "data_start": {
+   "tfd_ccu_monthly": "2024-07-01",
+   "daily_ccu": "2026-12-11",
+   "season_index": "2025-07-01",
+   "paid_updates": "2024-07-01",
+   "revenue_proxy": "2024-07-01",
+   "update_reaction": "2024-07-02",
+   "patch_risk": "2024-07-02",
+   "rival_ccu": "2026-02-01",
+   "rival_updates": "2024-07-01",
+   "warroom_cases": "2024-07-01",
+   "monetization_voice": "2026-09-01"
+  },
+  "out_of_scope": [
+   "실제 매출액",
+   "매출액",
+   "ARPU",
+   "ARPPU",
+   "결제자 수",
+   "DAU",
+   "MAU",
+   "리텐션 원본",
+   "콘솔",
+   "PS5",
+   "Xbox",
+   "모바일"
+  ],
+  "out_of_scope_reply": "공개 데이터라 이 지표는 없어요. 대신 볼 수 있는 것: 동접(Steam), 유료 상품 출시 달 동접 변화, 업데이트 후 비추천 변화.",
+  "general_words": [
+   "우리",
+   "TFD",
+   "퍼디",
+   "퍼스트 디센던트",
+   "게임",
+   "지표",
+   "상황",
+   "요약",
+   "브리핑",
+   "리포트"
+  ],
+  "off_topic_reply": "게임 데이터와 관련 없는 질문이라 답하지 않아요. 예: '이번 패치 위험해?', '최근 동접 어때?'"
+ },
+ "datasets": [
+  {
+   "id": "tfd_ccu_monthly",
+   "name": "TFD 월 평균 동접",
+   "file": "data/external/tfd_ccu_monthly.csv",
+   "grain": "월",
+   "columns": {
+    "month": "YYYY-MM",
+    "avg": "월 평균 동시접속자(명)",
+    "peak": "월 최고 동시접속자(명)",
+    "source": "집계 출처"
+   },
+   "measured": "외부 집계 사이트 값을 손으로 옮김. 2026-01까지 steambase, 2026-02부터 tracker.gg",
+   "caveats": [
+    "Steam만, 콘솔 제외",
+    "2026-02 두 출처 차이 약 6%",
+    "출시 첫 달(2024-07)은 출시 효과로 매우 높음"
+   ],
+   "keywords": [
+    "동접",
+    "동시접속",
+    "CCU",
+    "접속",
+    "유저 수",
+    "플레이어",
+    "이탈",
+    "전년",
+    "추이"
+   ]
+  },
+  {
+   "id": "daily_ccu",
+   "name": "TFD 일별 동접(자체 수집)",
+   "file": "data/steam/daily_summary.csv",
+   "grain": "일",
+   "columns": {
+    "date": "수집일",
+    "current_players": "수집 순간 동시접속자(명)"
+   },
+   "measured": "매일 09:17 KST 한 번 Steam API로 잰 순간값",
+   "caveats": [
+    "2026-12-11부터라 짧음",
+    "하루 1회 순간값이라 월 평균과 직접 비교 금지"
+   ],
+   "keywords": [
+    "일별",
+    "하루",
+    "일간",
+    "주간 동접",
+    "7일 동접"
+   ]
+  },
+  {
+   "id": "season_index",
+   "name": "시즌 효과 지수",
+   "file": "data/external/tfd_ccu_monthly.csv",
+   "grain": "시즌×월",
+   "columns": {
+    "index": "시즌 시작 전월 동접 = 100"
+   },
+   "measured": "시즌 3(2025-08), 시즌 4(2026-08) 시작 전월 대비 월 평균 동접",
+   "caveats": [
+    "시즌 2개뿐이라 일반화 주의"
+   ],
+   "keywords": [
+    "시즌",
+    "시즌 효과",
+    "유지율",
+    "두 달",
+    "리텐션"
+   ]
+  },
+  {
+   "id": "paid_updates",
+   "name": "유료 상품 업데이트 표",
+   "file": "reports/paid_updates.csv",
+   "grain": "업데이트",
+   "columns": {
+    "kind": "패스·콜라보·번들·기타 (AI가 패치노트에서 분류)",
+    "items": "유료 상품 이름",
+    "ccu_change_pct": "출시 달 월 평균 동접의 전월 대비 변화(%)"
+   },
+   "measured": "패치노트의 과금 핵심 변경을 AI가 태깅 → 그 달 동접 변화와 연결",
+   "caveats": [
+    "월 단위 상관",
+    "시즌 시작 달은 시즌 효과가 섞임",
+    "같은 달 여러 업데이트는 같은 값"
+   ],
+   "keywords": [
+    "패스",
+    "배틀패스",
+    "콜라보",
+    "번들",
+    "패키지",
+    "유료",
+    "과금",
+    "상품",
+    "BM",
+    "매출"
+   ]
+  },
+  {
+   "id": "revenue_proxy",
+   "name": "매출 대리 지표",
+   "file": "data/external/nexon_ir_notes.csv, data/steam/topsellers.csv",
+   "grain": "분기·주",
+   "columns": {
+    "nexon_ir": "넥슨 실적 발표의 TFD 언급",
+    "topsellers": "Steam 주간 판매 순위(US·KR)"
+   },
+   "measured": "IR은 손으로 옮김, 판매 순위는 매주 월요일 수집",
+   "caveats": [
+    "TFD 단독 매출액 없음",
+    "TFD는 판매 순위 상위권 밖일 수 있음(무료 게임)",
+    "추정 매출은 공개 벤치마크 가정으로 낸 범위(낮게~높게 약 15배). 답에 '추정·가정'과 계산식을 반드시 밝힌다"
+   ],
+   "keywords": [
+    "매출",
+    "수익",
+    "IR",
+    "실적",
+    "판매 순위",
+    "돈",
+    "추정 매출",
+    "매출 추정",
+    "매출 범위",
+    "얼마 벌",
+    "수익 추정"
+   ]
+  },
+  {
+   "id": "update_reaction",
+   "name": "업데이트 후 반응(비추천 변화)",
+   "file": "reports/tfd_history.csv",
+   "grain": "업데이트",
+   "columns": {
+    "change7_pp": "직전 14일 대비 직후 7일 Steam 비추천 비율 변화(%p)",
+    "rank7": "평소 날짜 대비 순위(0~100, 90 이상 = 악화)"
+   },
+   "measured": "자체 수집 Steam 리뷰 일별 집계. 적용일 당일은 제외",
+   "caveats": [
+    "동접 이탈의 선행지표지 동접 자체가 아님",
+    "큰 업데이트('Update x.y.z' 공지)만"
+   ],
+   "keywords": [
+    "반응",
+    "비추천",
+    "리뷰",
+    "불만",
+    "평가",
+    "선행지표"
+   ]
+  },
+  {
+   "id": "patch_risk",
+   "name": "패치 리스크 점수",
+   "file": "reports/patch_risk.json",
+   "grain": "패치",
+   "columns": {
+    "level": "높음·주의·낮음",
+    "predicted_pp": "7일 비추천 변화 예측(%p)",
+    "reasons": "위험 신호별 과거 영향"
+   },
+   "measured": "AI가 패치노트에서 뽑은 변경 유형 × 과거 23개 패치 영향. leave-one-out 검증",
+   "caveats": [
+    "검증: 낮음 14% vs 높음·주의 44%가 실제 악화 — 완벽하지 않음",
+    "새 패치는 AI 태깅이 있어야 점수가 나옴"
+   ],
+   "keywords": [
+    "패치",
+    "업데이트",
+    "위험",
+    "리스크",
+    "다음 패치",
+    "이번 패치",
+    "1.4"
+   ]
+  },
+  {
+   "id": "rival_ccu",
+   "name": "경쟁작 동접",
+   "file": "data/external/rival_ccu_monthly.csv, data/external/rival_ccu_last30.csv",
+   "grain": "게임×월",
+   "columns": {
+    "avg": "월 평균 동접",
+    "avg30": "최근 30일 평균"
+   },
+   "measured": "tracker.gg 값을 손으로 옮김",
+   "caveats": [
+    "2026-02부터만",
+    "장르가 비슷한 루트슈터 5종만"
+   ],
+   "keywords": [
+    "경쟁작",
+    "경쟁",
+    "데스티니",
+    "Destiny",
+    "워프레임",
+    "Warframe",
+    "디비전",
+    "Division",
+    "보더랜드",
+    "Borderlands",
+    "원스 휴먼",
+    "Once Human",
+    "다른 게임",
+    "장르",
+    "비교"
+   ]
+  },
+  {
+   "id": "rival_updates",
+   "name": "경쟁작 업데이트 공지",
+   "file": "data/rivals/<appid>/news_index.csv",
+   "grain": "공지",
+   "columns": {
+    "date": "공지일",
+    "title": "제목",
+    "kind": "update·hotfix·빈칸(기타)"
+   },
+   "measured": "매일 Steam 공지 수집, 제목 규칙으로 업데이트 분류",
+   "caveats": [
+    "본문 없이 제목만",
+    "분류는 제목 규칙이라 틀릴 수 있음",
+    "다음 업데이트 날짜는 과거 간격으로 낸 추정"
+   ],
+   "keywords": [
+    "업데이트 시기",
+    "출시 시점",
+    "언제",
+    "일정",
+    "타이밍",
+    "경쟁작 업데이트",
+    "뉴스",
+    "충돌",
+    "언제가 좋",
+    "시기",
+    "날짜 추천",
+    "타이밍",
+    "언제 하",
+    "날짜",
+    "언제로",
+    "잡을까",
+    "출시일"
+   ]
+  },
+  {
+   "id": "warroom_cases",
+   "name": "라이브 이벤트 사례 도서관",
+   "file": "reports/warroom/cases.json",
+   "grain": "이벤트",
+   "columns": {
+    "kind": "상품 형식",
+    "ccu_change_pct": "출시 달 동접 변화(%)",
+    "neg7_pp": "7일 비추천 변화(%p)",
+    "lessons": "배운 점",
+    "range": "예상 효과 범위(10~90% 구간)"
+   },
+   "measured": "과거 유료 상품 업데이트 + 사람이 등록한 회고",
+   "caveats": [
+    "규칙 기반 유사도",
+    "회고 등록 전에는 과거 업데이트만",
+    "예상 범위는 월 단위 상관, 과거 검증 적중률을 함께 밝힌다"
+   ],
+   "keywords": [
+    "이벤트",
+    "작전방",
+    "패키지",
+    "기획",
+    "복귀",
+    "설",
+    "연휴",
+    "프로모션",
+    "할인",
+    "출시해도",
+    "사례",
+    "예상 효과",
+    "효과 범위",
+    "효과 얼마",
+    "얼마나 오를",
+    "qa",
+    "테스트",
+    "체크리스트",
+    "테스트 케이스"
+   ]
+  },
+  {
+   "id": "monetization_voice",
+   "name": "과금 반응 (리뷰 속 과금 언급)",
+   "file": "data/steam/reviews/",
+   "grain": "월",
+   "columns": {
+    "neg_pay_pct": "비추천 리뷰 중 과금 언급 비율(%)",
+    "pos_pay_pct": "추천 리뷰 중 과금 언급 비율(%)",
+    "reviews": "그 달 수집 리뷰 수"
+   },
+   "measured": "Steam 리뷰 본문에서 과금 관련 단어(영·한·중·일) 규칙 매칭",
+   "caveats": [
+    "매출 금액이 아니라 과금 불만의 크기",
+    "2026-09부터 수집, 달마다 리뷰 수 다름",
+    "단어 매칭이라 반어·문맥은 못 읽음"
+   ],
+   "keywords": [
+    "과금",
+    "현질",
+    "pay to win",
+    "p2w",
+    "가격 불만",
+    "비싸",
+    "과금 불만",
+    "과금 반응",
+    "bm 반응"
+   ]
+  }
+ ],
+ "agents": [
+  {
+   "id": "kpi",
+   "name": "KPI 에이전트",
+   "role": "동접·시즌·유료 상품·매출 대리 지표",
+   "datasets": [
+    "tfd_ccu_monthly",
+    "daily_ccu",
+    "season_index",
+    "paid_updates",
+    "revenue_proxy",
+    "monetization_voice"
+   ],
+   "tools": [
+    "ccu_monthly",
+    "ccu_daily",
+    "season_effect",
+    "paid_item_impact",
+    "revenue_signals",
+    "weekly_report",
+    "monetization_voice",
+    "revenue_estimate"
+   ]
+  },
+  {
+   "id": "patch",
+   "name": "패치 리스크 에이전트",
+   "role": "다음 패치 위험도·과거 업데이트 반응",
+   "datasets": [
+    "patch_risk",
+    "update_reaction"
+   ],
+   "tools": [
+    "patch_risk",
+    "update_reaction"
+   ]
+  },
+  {
+   "id": "market",
+   "name": "경쟁작·시점 에이전트",
+   "role": "경쟁작 동접·업데이트 동향, 출시 시점 제안",
+   "datasets": [
+    "rival_ccu",
+    "rival_updates"
+   ],
+   "tools": [
+    "rival_compare",
+    "rival_updates",
+    "update_timing"
+   ]
+  },
+  {
+   "id": "warroom",
+   "name": "작전방 사례 에이전트",
+   "role": "이벤트 기획 점검·비슷한 과거 사례",
+   "datasets": [
+    "warroom_cases",
+    "paid_updates"
+   ],
+   "tools": [
+    "similar_events",
+    "event_check",
+    "expected_effect",
+    "qa_checklist"
+   ]
+  }
+ ]
+}

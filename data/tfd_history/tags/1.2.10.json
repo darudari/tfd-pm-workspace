@@ -1,0 +1,321 @@
+{
+ "version": "1.2.10",
+ "season_start": false,
+ "summary": "시즌 2 에피소드 2 '비욘드 더 보이드'로 신규 필드 시그마 섹터, 계승자 세레나, 아르케 튜닝 성장 시스템, 궁극 무기 4종과 새 배틀패스를 추가한 대형 업데이트",
+ "top3": [
+  "신규 필드 시그마 섹터 강하 작전·계승자 세레나",
+  "아르케 튜닝 성장 시스템 도입",
+  "궁극 무기 4종·다중 타격 스탯·새 배틀패스"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "메인 퀘스트 '시그마 섹터'",
+   "detail": "첫 철심 파괴 이후 이야기 메인 퀘스트 추가",
+   "quote": "- Added the main quest, which takes place after the Descendant Corps destroyed the first Ironheart.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "시그마 섹터 강하 작전",
+   "detail": "신규 필드(2개 구역, 일반·고위험 난이도, 신규 적 '결함체')",
+   "quote": "ㄴ A new field, Sigma Sector, is added.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "시그마 섹터 메인 퀘스트 보상",
+   "detail": "에너지 활성체 1개와 +5 모듈 다수 지급",
+   "quote": "ㄴ Upon completing ‘Operation Unbelievable’: 1 Energy Activator, Nimble Fingers +5, Skill Expansion +5, HP Amplification +5",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "고가치 유물(오늘의 보너스)",
+   "detail": "고위험 구역별 하루 1회, 하루 최대 2개로 제한",
+   "quote": "- You can obtain 1 High-Value Relic for today's bonus, with a maximum of 2 per day.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "고가치 유물 교환",
+   "detail": "레이나에게서 경험치 부스트·장비/창고 슬롯(각 100개 한도)으로 교환",
+   "quote": "- Equipment Slots +1 (Purchase limit of 100)",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "세레나",
+   "detail": "신규 계승자 추가(시그마 섹터에서 파밍)",
+   "quote": "- Added a new Descendant, Serena Antonietta.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 외장부품",
+   "detail": "시그마 섹터에서 획득하는 신규 외장부품",
+   "quote": "- Added new External Components.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "모듈 설정 이식",
+   "detail": "일반 계승자의 최대 용량·소켓 타입을 광자 이식기로 궁극 계승자에게 이전",
+   "quote": "- Added the Module Settings Implant System, which allows the transfer of Module Settings applied to the Normal Descendant to the Ultimate Descendant.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "아르케 튜닝",
+   "detail": "고유 아르케 인자 레벨로 얻는 포인트로 노드를 활성화하는 계승자 성장 시스템",
+   "quote": "- Added the Arche Tuning System that enhances your Descendant's abilities. ",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "하드 특수 작전 경험치 구조",
+   "detail": "중간 구간 경험치 제거·감소, 웨이브 몬스터 처치 경험치로 이동(총량 동일 또는 소폭 증가)",
+   "quote": "- The EXP granted in each middle section of Special Operations on Hard Difficulty has been removed or reduced",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "심연 요격전 리더보드",
+   "detail": "클리어 시간 기준 리더보드 추가",
+   "quote": "- Added a leaderboard to Void Intercept Battle (Abyss).",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 4종",
+   "detail": "말레볼런트(배틀패스), 트룰리 데들리 아슨, 에이션트 나이트, A-TAMS",
+   "quote": "Four New Ultimate Weapons",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "무기 연사력",
+   "detail": "연사력 상한 2000으로 제한",
+   "quote": "- Capped the Fire Rate of weapons at 2000.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "다중 타격 스탯",
+   "detail": "신규 스탯 '다중 타격 피해' 및 관련 모듈 그룹 추가",
+   "quote": "- Added a new stat, Multi-Hit Damage.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "심연 요격전 '토멘터'",
+   "detail": "심연 거신을 전기 속성 토멘터로 교체",
+   "quote": "- The Colossus in the Void Intercept Battle (Abyss) has been changed to Tormentor.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "포토 모드",
+   "detail": "포토 모드 추가",
+   "quote": "- Added Photo Mode.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "커스터마이즈 로드아웃 슬롯",
+   "detail": "기본 3슬롯, 최대 2슬롯 추가 구매",
+   "quote": "- Three customization loadout slots are provided by default, and up to two slots can be purchased additionally.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "눈썹·수염 염색",
+   "detail": "헤어 염료로 눈썹·수염 염색",
+   "quote": "- Added a feature that enables dyeing your Descendant's eyebrows and beard.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "펠로우 '베스퍼스 사냥개'",
+   "detail": "신규 펠로우(보이드 함선 하드), 자동 탄약 보충 능력",
+   "quote": "- Added a new Fellow, Vespers Hunting Dog.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "펠로우 '하기오스 양치기견'",
+   "detail": "기존 펠로우 능력 변경, 재료 드롭 위치 일반으로 이동",
+   "quote": "- Changed the abilities of the existing Fellow, Hagios Sheepdog.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "하기오스 양치기견 목표 보상(보이드 함선 하드)",
+   "detail": "업데이트 전 설정한 목표 보상 진행도 더 이상 증가 안 함",
+   "quote": "- If Hagios Sheepdog was set as a Target Reward in Void Vessel (Hard) before the update, progress will no longer increase.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화",
+   "detail": "일부 효과 유지·일부 변경, 공격형 항목 추가 및 조건 완화",
+   "quote": "- Some of the more useful Inversion effects have been retained, while the effects of some others have been changed.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "시즌 2 에피소드 2 배틀패스",
+   "detail": "신규 배틀패스·공급 상점·보너스 상점",
+   "quote": "- Battle Pass Season 2 Episode 2 - \"Beyond the Void\" has been added.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "배틀패스 주간 도전",
+   "detail": "주간 도전 8→6개, 도전별 경험치 증가, 공급 코인 총량 소폭 증가",
+   "quote": "ㄴ Decreased the number of Weekly Battle Pass Challenges from 8 to 6.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "로그인 이벤트 '비욘드 시그마 섹터'",
+   "detail": "14일 로그인 시 궁극 버니 구매권 또는 헤일리 스킨 상자 선택",
+   "quote": "ㄴ Complete the login event to get your Reward. You can choose either Ultimate Bunny Purchase Ticket or Hailey's Skin Box!",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "이벤트 도전 '세레나의 비밀 작전 지원'",
+   "detail": "1차 일일 과제로 매일 결정화 촉매 획득",
+   "quote": "ㄴ Don't miss out on the 1st Challenge Tasks where you can obtain Crystallization Catalysts every day!",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 UI 개편",
+   "detail": "추천/인기 디자인, 페이지형 표시, 계승자 필터, 구매 이력 기반 추천 테마",
+   "quote": "- Based on the purchase and play history, you will be presented with 3 featured themes.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "샤렌 진화형 스킨",
+   "detail": "결정화 촉매 소켓 지정 횟수로 단계 해금되는 진화형 스킨 추가",
+   "quote": "- Added Sharen Evolving Skin.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "헤드·바디 스킨 판매 위치",
+   "detail": "일부 스킨을 상점에서 내리고 커스터마이즈 화면에서 직접 구매",
+   "quote": "- Some head and body skins that were previously sold in the shop have been removed from the shop and can now be purchased directly from the customization screen.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "반응로 이식",
+   "detail": "다른 반응로의 첫 번째 최적화 조건에도 이식 가능",
+   "quote": "- You can now transplant optimization conditions of reactors to other reactors' first optimization condition.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "ETA-0·한정 무기 상점 엑스카바",
+   "detail": "엑스카바 설계도 ETA-0·한정 무기 상점 추가, 아나이스 제작 연구 추가",
+   "quote": "- Added \"EXCAVA\" blueprint to the items list available at ETA-0.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "일반 킹스턴·불모지 필드 미션",
+   "detail": "점령·폭파·탈취 등 진행 시간 단축",
+   "quote": "- Shortened the Occupation/Explosion/Seizure/Kuiper Destruction Mission progress time.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "지휘관 셀디르 돌진 사격",
+   "detail": "위력 감소",
+   "quote": "- The power of Commander Celdir's Charging Shot skill has been reduced.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "난이도 보상(로테이션)",
+   "detail": "일부 반응로 종류·외장부품 드롭 지역 변경",
+   "quote": "- Changed some of the types of reactors that can be obtained and the area where External Components are dropped.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "전술 소총 코어",
+   "detail": "시크릿 가든·그렉의 반전된 운명 전술 증강 코어에 연사력 옵션 추가",
+   "quote": "- Changes were made to add Fire Rate option to Tactical Rifles (Secret Garden, Greg's Reversed Fate) with Tactical Augmentation Cores.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "계승자 구매 조건",
+   "detail": "버니·프레이나 등 구매 시 재료 파밍·연구 서브 퀘스트 요구 제거",
+   "quote": "- Changes were made to remove the requirement to farm relevant materials or complete Research Sub Quests when purchasing Descendants such as Bunny, Freyna, and others.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "이벤트 상점",
+   "detail": "여러 개 일괄 구매·보유 수량 표시",
+   "quote": "- Improvements were made to allow purchase multiple items from Event Shop.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "암호화 금고",
+   "detail": "전장별 항상 1~2개 생성, 로컬 맵 표시",
+   "quote": "ㄴ Changed the number of Encrypted Vaults in battlefields from 0 to 2 vaults to 1 to 2 vaults at all times.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "ETA 바우처·심연 요격전 교환 보상",
+   "detail": "기존 ETA 바우처 초기화, 토멘터 스킨·등 장식으로 교체",
+   "quote": "ㄴ Existing ETA vouchers will be reset.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "프리미엄 ETA 바우처",
+   "detail": "신규 설계도 판매 시 프리미엄 ETA 바우처 획득",
+   "quote": "- You can obtain \"Premium ETA Vouchers\" when selling the following new Blueprints at ETA-0 Shop.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "철심 입자(시그마 섹터 일반)",
+   "detail": "시그마 섹터 일반에서 획득 가능",
+   "quote": "- Improved to allow Ironheart Particles (Inversion Reinforcement EXP) to be obtained in Sigma Sector (Normal).",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "철심 입자(보이드 함선 하드)",
+   "detail": "획득량 감소",
+   "quote": "- Reduced the amount of Ironheart Particles (Inversion Reinforcement EXP) obtained from Void Vessel (Hard).",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "심연 요격전 모듈 드롭",
+   "detail": "2→3개",
+   "quote": "- Increased the number of Modules dropped in Void Abyss Intercept Battle from 2 to 3.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "펠로우 설계도 획득 확률",
+   "detail": "펠로우 장착 여부와 무관하게 동일 확률로 변경",
+   "quote": "- The chances of obtaining blueprints and codes for the Fellow in the Void Vessel have been changed to be the same regardless of whether you have the Fellow equipped.",
+   "major": false
+  }
+ ],
+ "season_note": "에피소드 시작(시즌 2 에피소드 2)이라 다른 버전과 같은 기준으로 false로 고침 (2026-12-13)"
+}

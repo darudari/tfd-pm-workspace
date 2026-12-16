@@ -1,0 +1,334 @@
+{
+ "version": "1.3.18",
+ "season_start": false,
+ "summary": "신규 계승자 디아와 하드 침투 작전 '노출된 수중 기지', 에피소드 3 배틀패스를 추가하고 카일·글레이를 재조정하며 HQ 지령 퀘스트를 도입한 업데이트",
+ "top3": [
+  "신규 계승자 디아·신규 무기·노출된 수중 기지 추가",
+  "카일 스킬 피해 약 30% 감소 및 글레이 개편(공개 수치 대비 하향)",
+  "HQ 지령 퀘스트 도입과 에피소드 3 배틀패스 추가"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 계승자 디아",
+   "detail": "냉기 창술 계승자 디아와 초월 모듈 2종(Blooming Ecstasy, Chill Brand) 추가",
+   "quote": "Added a new Descendant, Dia.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 얼티밋 무기 E-Buster·Eye of the Typhoon",
+   "detail": "SMG E-Buster(엔트로피 탄환), 빔 라이플 Eye of the Typhoon(태풍/폭풍 모드) 추가",
+   "quote": "E-Buster (SMG/General Rounds)",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "침투 작전 '노출된 수중 기지'",
+   "detail": "하드 침투 작전 추가, 디아 설계도 10%·E-Buster 설계도 15%·초월 모듈 5% 등 보상",
+   "quote": "Added \"Exposed Underwater Base\" to Infiltration Operation: Hard.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "메인 퀘스트·서브 퀘스트",
+   "detail": "수중 기지·알파 구출 이후 메인 퀘스트(스킵 불가 연출 포함)와 초대형 수용체 서브 퀘스트 추가",
+   "quote": "The main quest about the secrets of the Underwater Base and the story after the Descendant Corps' decisive battle to rescue Alpha has been added.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '인퍼널 워커'",
+   "detail": "보이드 요격전 어비스 챌린지 리더보드를 인퍼널 워커로 교체",
+   "quote": "The Void Intercept Battle: Abyss Challenge leaderboard has been changed to Infernal Walker.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "라운지 방문·앉기",
+   "detail": "다른 계승자 라운지 방문, 리액션 남기기, 라운지에서 앉기 추가",
+   "quote": "You can now visit other Descendants' Lounges.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 모듈·트리거 모듈",
+   "detail": "얼티밋 모듈 3종(Arche Resonator 등), 트리거 모듈 3종 추가",
+   "quote": "3 new Modules have been added.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "HQ 지령 퀘스트",
+   "detail": "원하는 퀘스트를 골라 연구 재료(계승자·무기·펠로우)를 보상으로 받는 신규 시스템, 특별 지령 72시간마다 교체",
+   "quote": "A new HQ Order Quest system that allows you to select and accept quests you want and obtain desired rewards has been added.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "배틀패스 '감춰진 진실'",
+   "detail": "에피소드 3 신규 배틀패스 추가",
+   "quote": "A new Battle Pass, \"Unveiled Truth,\" has been added for Episode 3.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스 챌린지 조건·경험치",
+   "detail": "일부 시즌 챌린지 완료 조건 완화, 시즌·주간 챌린지 배틀패스 EXP 소폭 증가",
+   "quote": "Decreased the completion requirements for some Seasonal Challenges.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "배틀패스 주간 챌린지 수",
+   "detail": "주간 챌린지 개수를 6개로 축소(개별 EXP는 소폭 증가)",
+   "quote": "Reduced the number of Weekly Challenges to 6.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 신규 상품",
+   "detail": "프리미엄 디아 성장 번들, 디아 성장 번들, 디아 프리미엄 스킨, 댄스 나이트 스킨, 차량 스킨·도색 등 추가",
+   "quote": "Premium Dia Growth Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "판매 종료·연장 상품",
+   "detail": "얼티밋 버니 성장 번들, 계승자 구매권 A/B/C 판매 종료, 얼티밋 프레이나 스타터 팩 판매 기간 연장",
+   "quote": "The Ultimate Bunny Growth Bundle, Descendant Purchase Ticket A, Descendant Purchase Ticket B, and Descendant Purchase Ticket C are no longer available.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "카일 전체 스킬 피해",
+   "detail": "모든 스킬 피해 약 30% 감소(최대 실드 비례 최대 88.4% 증가로 보완)",
+   "quote": "Reduced the damage of all skills by about 30%.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "카일 실드 비례 피해·Superconductive Bombing MARK 2",
+   "detail": "최대 실드 비례 피해 최대 +88.4%, 폭격 연사 약 50% 증가",
+   "quote": "However, skill damage increases by up to 88.4% in proportion to Max Shield.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "글레이/얼티밋 글레이 스킬 구조",
+   "detail": "생명력 획득·소모 구조 전면 조정, 초월 모듈 신규 스킬(Plunder, Slaughter, Rampage 등) 추가, 데브 라이브 공개 수치에서 하향 조정됨",
+   "quote": "During the final stages of balance testing prior to the update, we identified that Gley was exhibiting overpowered performance.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "글레이 Frenzied·Massacre 등",
+   "detail": "Frenzied HP 소모 10% → 5%, 폭발 공격력 50% → 80%, Massacre 추가 피해 68.9% → 505.9% 등",
+   "quote": "Additional Damage: 68.9% → 505.9%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이 Life Siphon",
+   "detail": "생명력 소모 3 → 20, 최대 확장 범위 300% → 200%",
+   "quote": "Power of Life Cost: 3 → 20",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이 Life Sphere 최대 생성 수",
+   "detail": "1,000 → 10",
+   "quote": "Max Spawned: 1,000 → 10",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이 Massacre 최소 사용 조건",
+   "detail": "생명력 3 → 50",
+   "quote": "Minimum Use Condition (Power of Life): 3 → 50",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이 Super Senses 치명타·약점 피해",
+   "detail": "화기 치명타 피해 30% → 15%, 약점 피해 30% → 15%",
+   "quote": "Firearm Critical Hit Damage: 30% → 15%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이 Explosive Life·Demonic Modification 사용 조건",
+   "detail": "Explosive Life 생명력 소모 2 → 10, Demonic Modification 최소 사용 조건 1 → 20",
+   "quote": "Power of Life Cost: 2 → 10",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "유진 Stop Overreacting",
+   "detail": "최대 HP 증가 120% → 130%, 지속시간 10초 → 30초",
+   "quote": "Max HP Increase: 120% → 130%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "엔조 Firing Specialist",
+   "detail": "발동에 필요한 준비 효과 3 → 2",
+   "quote": "Prep Effects required to trigger ‘Firing Specialist’: 3 → 2",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "계승자 동기화 수치",
+   "detail": "글레이 1.213 → 0.858 하향, 레픽·카일·루나·헤일리·넬 상향(수치 용도는 노트에 설명 없음)",
+   "quote": "Gley: 1.213 → 0.858",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화(Inversion Reinforcement) 효과",
+   "detail": "시즌 3 에피소드 3에 맞춰 일부 효과 유지, 일부 효과 교체(시즌 효과는 신규 무기·디아 전용으로 변경)",
+   "quote": "Some useful Inversion Reinforcement effects have been retained, while others have been changed.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 무기 해머 앤 앤빌·클레어보이언스·그렉의 반전된 운명",
+   "detail": "해머 앤 앤빌 멀티히트 피해 0.09배 → 0.20배, 고유 능력 개선, 빔 라이플 충전 개선",
+   "quote": "Increased the Multi-Hit Damage of the Ultimate Weapon \"Hammer and Anvil\" from 0.09x to 0.20x.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "월 크래셔 트리거 모듈 드랍 풀",
+   "detail": "확정 보상 24종 중 5개 → 27종 중 5개(신규 3종 추가로 특정 모듈 확률 희석)",
+   "quote": "(After) Obtain 5 from 27 Trigger Module types",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "트리거 모듈 선택 상자 B",
+   "detail": "기존 24종 + 신규 3종에서 선택 가능한 상자로 교체",
+   "quote": "The content reward for obtaining the Trigger Module Selection Box has been changed to Trigger Module Selection Box B.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "선조 모듈 상자 구성",
+   "detail": "선조 모듈 상자에 디아 전용 'Delightful Resolution' 추가(기존 모듈 확률 희석)",
+   "quote": "The content reward for obtaining Ancestors Module Loot now also contains the new Descendant Dia's Ancestors Module \"Delightful Resolution.\"",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "시그마 섹터 보상",
+   "detail": "고위험 미션에 디아 설계도 10%·초월 모듈 5%, 지휘관 처치 시 재료 추가",
+   "quote": "New rewards have been added to Sigma Sector.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "노말 전장 미션 경험치·골드",
+   "detail": "아그나 사막 등 노말 전장 몬스터 처치 시 계승자·화기 EXP와 골드 약 33% 증가",
+   "quote": "Increased the Descendant & Firearm EXP and Gold gained from defeating monsters in the Agna Desert, White-night Gulch, Hagios, and Fortress Battlefield Missions on Normal Difficulty by about 33%.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "주말 부스트 이벤트 '계승자의 주말'",
+   "detail": "주말 48시간 침투·시그마 EXP/숙련도 +20%, 특수 작전·균열 추적 골드/쿠이퍼 +20%",
+   "quote": "Boost event \"Descendant's Weekend\" has been added.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "선조 모듈 재조정 할인 이벤트",
+   "detail": "주말 동안 재조정에 필요한 초전도 냉각 장치 50% 감소",
+   "quote": "During the event period, the number of Superconductive Cooling Units required for Ancestors Module Readjustment is reduced by 50% on weekends.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "연구 가속 주간 이벤트",
+   "detail": "가속 대상 콘텐츠 완료 시 진행 중인 모든 연구 시간 가속, 신규·복귀 +20%",
+   "quote": "Research time acceleration event \"Accelerate Research Week\" has been added.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "익스터미네이터 설계도 구매",
+   "detail": "Deslin에서 서포트 코인으로 익스터미네이터 설계도 구매 가능",
+   "quote": "The following blueprints can be purchased with Support Coins through 'Deslin - Trade Limited Weapon.'",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "로그인 이벤트 '진실을 향한 발걸음'·초보자 이벤트",
+   "detail": "35일 출석 이벤트(디아 스킨 세트 등), MR 12 이하 대상 12챕터 '전장 지원 작전' 이벤트",
+   "quote": "New login event \"Steps Toward the Truth\" has been added.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "보이드 침식 정화 챌린지",
+   "detail": "몬스터 레벨 260 → 400, 군단 변경(어둠의 군단 → 진실의 교단)",
+   "quote": "Changed the monster level from 260 to 400.",
+   "major": true
+  },
+  {
+   "type": "난이도 하락",
+   "target": "챔피언 특수 효과",
+   "detail": "군단 회복·무적 대상 최대 5마리로 제한, 챔피언 처치 시 무적 몬스터도 사망",
+   "quote": "The number of monsters receiving the Recovery effect is limited to 5.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "비전투 몬스터 회복",
+   "detail": "몬스터의 비전투 HP·실드 회복을 0으로 변경",
+   "quote": "Changed the HP Recovery and Shield Recovery of monsters out of combat to 0.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "킹스턴 통신 중계기 미션",
+   "detail": "엘리트 불구스를 일반 불구스로 변경",
+   "quote": "Changed the Elite Vulgus in the Kingston Communications Repeater mission on the Kingston Battlefield to Normal Vulgus.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "모듈 보관 한도·중첩 표시",
+   "detail": "모듈 인벤토리 최대 2,500 → 10,000, 강화/분해/조합 화면에서 중첩 표시",
+   "quote": "Changed the maximum module inventory capacity to 10,000 (previously 2,500).",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "ETA-0 연구 중간재 판매",
+   "detail": "계승자·펠로우·무기 연구 중간 아이템을 ETA-0 상점에 판매 가능",
+   "quote": "Intermediate items for researching Descendants, Fellows, and Weapons can now be sold to ETA-0 Shop.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "선조·트리거 모듈 분해 UI",
+   "detail": "전체 선택, 검색, 재조정 횟수 정렬, 첨부 아이템 등록 추가",
+   "quote": "You can now select all modules at once on the Dismantle Ancestors Modules screen.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "서브 퀘스트 정리·요구 완화",
+   "detail": "서브 퀘스트 순차 진행, 중복 서브 퀘스트 완료 처리, 포트리스 전장 미션 요구 수 감소",
+   "quote": "Acceptance requirements for some sub quests have been adjusted to prevent too many sub quests from appearing at once.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "라이브러리 추적 슬롯",
+   "detail": "추적 슬롯 기본 전체 해금(숙련도 무관)",
+   "quote": "Library - Tracking On slots are now all unlocked by default.",
+   "major": false
+  }
+ ]
+}

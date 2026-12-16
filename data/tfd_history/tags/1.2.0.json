@@ -1,0 +1,348 @@
+{
+ "version": "1.2.0",
+ "season_start": true,
+ "summary": "시즌 2 '보이드 체이서'를 시작하며 신규 계승자 킬런·궁극 샤렌, 보이드 함선·심연 요격전, 펠로우와 목표 보상(천장) 시스템, 반응로 5티어 강화를 추가한 대형 업데이트",
+ "top3": [
+  "시즌 2 시작: 보이드 함선·심연 요격전·킬런·궁극 샤렌",
+  "목표 보상(천장) 시스템과 펠로우 도입",
+  "반응로 최대 강화 5티어·최적화 조건 무기군 단위로 개편"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "에피소드 '보이드 체이서'",
+   "detail": "시즌 2 신규 메인 퀘스트 에피소드",
+   "quote": "- “Void Chaser,” the new episode of Season 2, adds a new main quest and various content related to the Void and Colossus.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 함선 조사 작전",
+   "detail": "신규 콘텐츠(신규 지휘관, 무작위 경로, 데이터 금고)",
+   "quote": "- The new content, the “Void Vessel Investigation Operation,” can be started after completing the “Unidentified Void Vessel Exploration Operation.”",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "킬런",
+   "detail": "신규 계승자 추가(보이드 함선에서 파밍)",
+   "quote": "- The new Descendant “Keelan” is added.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 샤렌",
+   "detail": "궁극 계승자 추가",
+   "quote": "- “Ultimate Sharen” is added.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "기존 아모르포스 재료 패턴(궁극 샤렌·해머 앤 앤빌용)",
+   "detail": "기존 패턴 획득 불가, AC 변형으로 대체",
+   "quote": "- Amorphous Material Patterns 003, 005, 016, 051, 077, 086, 093, 101, 109, 110-Variant AA, 117, and 124 can no longer be acquired.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 볼티아",
+   "detail": "배틀패스로 획득하는 신규 궁극 무기",
+   "quote": "- You can acquire Voltia Equipment from Battle Pass.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 해머 앤 앤빌",
+   "detail": "아모르포스 재료로 획득하는 신규 궁극 무기",
+   "quote": "New Ultimate Equipment: Hammer and Anvil",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "궁극 보조장치 '헌터' 세트",
+   "detail": "보이드 함선 지휘관 처치로 획득하는 신규 장비 세트",
+   "quote": "- “Hunter” set, a new Ultimate Accessory is added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "'전투 숙련' 그룹 궁극 총기 모듈",
+   "detail": "기존 궁극 모듈과 함께 장착 가능한 신규 모듈",
+   "quote": "- New Ultimate Firearm Modules are added to the newly added “Battle Proficiency” Group, not the existing “Special Mod” Group.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "펠로우",
+   "detail": "신규 동반자(모듈 드롭률 증가, 자동 줍기, 자동 분해), 강화 아이템으로 성장",
+   "quote": "- A new Fellow “Hagios Sheepdog” has been added.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화",
+   "detail": "일부 수치 향상·효과 변경, 공격형 항목 추가 및 달성 조건 완화",
+   "quote": "- Aggressive items have been added along with the existing defensive items and achievement conditions were eased so that you can select items to situations.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "목표 보상(천장)",
+   "detail": "일정 횟수 실패 시 지정 아이템 획득 보장, 최대 4개 지정",
+   "quote": "- Target Reward system has been added for guaranteed item acquisition.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 심연 요격전 '인퍼널 워커'",
+   "detail": "강화된 심연 거신 추가(숙련도 18 필요)",
+   "quote": "- “Infernal Walker” has been added with the Void Abyss Intercept Battle.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "품질 인증 ETA 바우처",
+   "detail": "시즌 종료 시 삭제",
+   "quote": "- Quality Certified ETA Voucher is removed at the end of the season.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "하드 특수 작전",
+   "detail": "자원 방어(요새)·지뢰 봉쇄(화이트나이트 협곡) 하드 난이도 추가",
+   "quote": "- Hard Difficulty Resource Defense/Mine Blockade Special Operation have been added.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "반응로 강화 한도",
+   "detail": "100레벨 궁극 반응로 5티어까지 강화, 3~5티어에 차원 분석기 필요",
+   "quote": "- You can level up Level 100 Ultimate Tier Reactor to Tier 5.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "시즌 1 배틀패스 재화",
+   "detail": "남은 공급 코인·보너스 코인 소멸",
+   "quote": "- Unused Bonus Coins will expire and cannot be recovered.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "시즌 2 배틀패스",
+   "detail": "새 배틀패스 시작(볼티아, 볼티아 무기 스킨, 헤드 스킨 등)",
+   "quote": "- Season 2 Battle Pass will start anew.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "시즌 2 보너스 상점",
+   "detail": "코드 브레이커·코드 분석기 추가",
+   "quote": "- In addition to items sold in the previous season, Code Breaker and Code Analyzer have been added.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "공용 스킨",
+   "detail": "구매한 모든 공용 스킨을 모든 세트 계승자에 사용 가능",
+   "quote": "- All common skins purchased will be available to all set Descendants.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점",
+   "detail": "할인 이벤트 및 상품 추가(재판매 포함)",
+   "quote": "- In-shop discount events",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "고급 형상 안정제",
+   "detail": "1~5순위 보상 드롭률을 뒤집는 신규 안정제(아나이스 이벤트 상점·ETA-0 상점)",
+   "quote": "- Added Advanced Shape Stabilizers 1-8.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "링 메뉴",
+   "detail": "3페이지로 확장, 다양한 명령 빠른 실행",
+   "quote": "- The Ring Menu has been expanded to three pages, with additional functionality for quickly executing various commands in addition to emotes and sprays.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "필드·침투 작전 미션",
+   "detail": "호위·방어·다중 암살·점령 미션 소요 시간 단축 및 간소화",
+   "quote": "ㄴ Reduced missions with 2 or more consecutive occupations to 1 occupation or replaced with Extermination.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "인베이전 퀘스트 미션",
+   "detail": "몬스터 레벨·수 감소 등 난이도 하향",
+   "quote": "- Lowered the difficulty of missions in Invasion quests so that they don't block progression.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "페인트(도색)",
+   "detail": "기본 스킨·첨부물 도색, 계승자별 개별 저장",
+   "quote": "ㄴ The same common skin can be painted and saved in different colors for each Descendant that equips it.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "매치메이킹",
+   "detail": "지연시간 범위 축소·동일 플랫폼 우선 매칭(크로스플레이 옵션 보류)",
+   "quote": "ㄴ Added a logic that prioritizes same-platform matching for matchmaking requests.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "핑 시스템",
+   "detail": "화면 핑 표시 기능 추가",
+   "quote": "- Added a ping system that allows you to display pins on the screen or see the pins of your squad members while playing.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "특수 작전 중간 평가 보상",
+   "detail": "아모르포스 재료·형상 안정제 증가, 코드 분석기 추가, 골드는 몬스터 드롭으로 이동(총량 소폭 증가)",
+   "quote": "ㄴ More Amorphous Materials and Shape Stabilizers can be obtained.",
+   "major": true
+  },
+  {
+   "type": "난이도 하락",
+   "target": "요격전 행드맨",
+   "detail": "최소 매칭 인원 1명, 전멸기 게이지 감소 개선 등",
+   "quote": "ㄴ Adjusted the minimum matching number of players for 'Hanged Man' to 1.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "요격전 그레이브·스왐프·프로스트 워커",
+   "detail": "유도 투사체 추적 약화",
+   "quote": "so that they are less likely to follow the Descendant.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "무기 질주 속도",
+   "detail": "기관총·정찰 소총·저격·런처·고유 무기 질주 속도 증가(최대치 상한 설정)",
+   "quote": "Increased Sprint Speed for the Machine Gun, Scout Rifle, Sniper Rifle, and Launcher.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "질주·달리기 속도 상한",
+   "detail": "최대 질주·달리기 속도 제한(기존 최대보다는 높게)",
+   "quote": "ㄴ Capped the maximum Sprint Speed and Running Speed.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "파이톤·클레어보이언스",
+   "detail": "총기 공격력 증가",
+   "quote": "- Increased Firearm ATK of Python and Clairvoyance.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "궁극 무기 고유 능력 기본 정보",
+   "detail": "0~3 강화 단계의 감소 스탯을 최종 단계 기준으로 맞춤",
+   "quote": "- Adjusted the reduced stats in the 'Basic Information' included in the Unique Abilities of all Ultimate Weapons to align with final enhancement level.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "일부 계승자 스킬",
+   "detail": "일부 계승자 스킬 성능 재조정(상세 공식 사이트)",
+   "quote": "- Readjusted the skill performance of some Descendants.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "궁극 반응로 최적화 조건",
+   "detail": "특정 무기→무기군 11종 조건으로 변경, 중복 시 이식 비용 환불",
+   "quote": "- Changed the Optimization Conditions for Ultimate tier Reactors from \"when using [weapon]\" to 11 types of \"when using xx weapon class.\"",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "반응로 난이도 보상(로테이션)",
+   "detail": "라운드 조건 제거, 조건 추가, 모두 궁극 등급으로 변경",
+   "quote": "- Changed all Reactors that drop as Difficulty Level Rewards to Ultimate tier.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "반응로 고정 파밍",
+   "detail": "하드 미션·전초기지·융합로 반응로 드롭률 증가",
+   "quote": "- Increased the drop rate of Reactors outside of Difficulty Level Rewards (Rotation Rewards) in Hard Missions, Outposts, and Fusion Reactors.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "소모품 슬롯 확장",
+   "detail": "소모품 슬롯 상한 제거, 확장에 쓴 캘리버 환불",
+   "quote": "- Removed the cap on the number of Consumable Slots. Calibers spent to expand the number of Consumable Slots will be refunded.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "동시 연구 수",
+   "detail": "5→7",
+   "quote": "- Increased the number of Research that can be conducted simultaneously from 5 to 7.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "모듈 조합 자동 선택",
+   "detail": "4개 자동 선택·4배수 전체 선택",
+   "quote": "- Added Auto Select, which allows selecting all 4 modules at once when combining modules, and Select All, an option that allows selecting multiple sets of modules in multiples of 4 at once.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "창고-인벤토리 이동",
+   "detail": "'모두 이동' 기능 추가",
+   "quote": "- Added the 'Move All' option that allows moving a large number of items between Storage and Inventory at once.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 융합로 보상",
+   "detail": "조각 사용 추가 보상을 제거하고 주 보상에 포함",
+   "quote": "- Removed the additional reward for using Void Shards in the Void Fusion Reactor, instead added the removed reward to the main rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "궁극 장비 연구 퀘스트",
+   "detail": "집행자·그렉의 반전된 운명 연구 재료 1개씩 지급",
+   "quote": "- A new quest, 'Ultimate Equipment Research', will drop one item each for the Executor and Greg's Reversed Fate research.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "초보자 '최고의 모듈' 퀘스트",
+   "detail": "하드 진입 계승자에게 모듈 지급 연속 퀘스트 추가",
+   "quote": "- Added the \"Best Module\" consecutive quest, which provides Modules to Descendants who enter Hard Difficulty.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "글레이·엔조 연구 재료",
+   "detail": "일반 난이도에서 반복 획득 가능",
+   "quote": "- Adjusted Normal Difficulty missions to allow repeated acquisition of items required for Gley and Enzo research.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "일반·지휘관 몬스터 빔 공격",
+   "detail": "회피 가능",
+   "quote": "- Beam attacks from Common/Commander monsters can now be dodged.",
+   "major": false
+  }
+ ]
+}

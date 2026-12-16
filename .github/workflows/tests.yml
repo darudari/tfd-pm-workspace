@@ -1,0 +1,16 @@
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["scripts/pm_tools.py", "scripts/mcp_server.py", "scripts/slack_agent.py", "scripts/warroom.py", "scripts/warroom_agents.py", "tests/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "mcp>=2.3" "anthropic>=2.20" pytest
+      - run: python -m pytest tests -q

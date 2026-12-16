@@ -1,0 +1,397 @@
+{
+ "version": "1.4.3",
+ "season_start": false,
+ "summary": "신규 던전 '진화의 요람'과 얼티밋 헤일리를 추가하고, 초월 무기·모듈을 칼리버로 사고파는 라운지 거래를 열었으며, 여러 콘텐츠의 무기·모듈·반응로 드롭 수를 줄이는 대신 분해 재료를 늘렸다.",
+ "top3": [
+  "신규 던전 진화의 요람·얼티밋 헤일리 추가",
+  "라운지 보관함 거래·초월 무기 거래(칼리버 최소가) 도입",
+  "레픽·루나·헤일리 리밸런스 및 전용 무기 스킬 코어 효과 개편"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "진화의 요람",
+   "detail": "8개 전투 구역·무작위 시작 위치, 지휘관 '분리된 타르보스', 신규 기믹 2종",
+   "quote": "Added a new content, \"Cradle of Evolution.\"",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "라운지 보관함 거래",
+   "detail": "다른 플레이어 라운지를 방문해 등록된 아이템을 구매하는 비동기 거래",
+   "quote": "Lounge Storage Trade is an asynchronous trading feature that allows other players to visit your Lounge and purchase items you have listed.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "카렐의 모선 정복 랭킹 2단계",
+   "detail": "팀/솔로 랭킹 2단계 시작",
+   "quote": "Karel's Mothership Conquest Ranking Run Phase 1 has ended, and Phase 2 is now beginning.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 트리거 모듈",
+   "detail": "Freezing Breakthrough 추가",
+   "quote": "Added 1 new Trigger Module.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "얼티밋 헤일리",
+   "detail": "신규 얼티밋 계승자, 전용 초월 모듈 2종(진화의 요람 17.1%)",
+   "quote": "New Descendant: Ultimate Hailey",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "초월 무기 거래",
+   "detail": "개인 거래·라운지 거래로 초월 무기 거래 가능, 24시간 거래 보호, 거래로 얻은 무기는 귀속·기본 품질 경험치 없음",
+   "quote": "Transcendent Weapons can be traded via Private Trading or Lounge Storage Trade.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "전용 무기 스킬 개편",
+   "detail": "코어별 추가 효과 제거, 일부 효과를 기본 기능으로 편입, 초월 무기 품질 기반 추가 피해 추가(글레이·헤일리·발비)",
+   "quote": "Eliminated the Additional Effect per Core for Exclusive Weapon Skills and some effects have been changed or incorporated as default Skill features.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "계승자 미션 보드 주간 콘텐츠",
+   "detail": "'카렐의 모선 & 진화의 요람'으로 통합, 주 최대 5회, 하드 클리어 시 3회분 지급",
+   "quote": "Changed the \"Karel's Mothership: Hard\" Weekly Content in the Descendant Mission Board as follows.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "온슬로트 이탈 페널티",
+   "detail": "이탈 기준 재정의, 일일 누적 이탈 수에 따라 매칭 지연 페널티",
+   "quote": "The penalty system for repeated Desertion in Onslaught will be changed as follows.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "매칭 신청",
+   "detail": "매칭 콘텐츠 참여 중 다른 매칭 콘텐츠 동시 신청 불가",
+   "quote": "While participating in matchmade content, you will no longer be able to apply for entry into other matchmade content simultaneously.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "개인 거래 수수료",
+   "detail": "트리거 모듈 500,000→200,000 골드, 조상 모듈 1,500,000→500,000 골드, 초월 무기 1,000,000 골드 신설",
+   "quote": "Changed the Private Trading Fee and added a Transcendent Weapon fee.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "초월 무기 최소 거래가(칼리버)",
+   "detail": "품질 구간별 최소 거래가 100/200/400/600 칼리버",
+   "quote": "Transcendent Weapons have a minimum trade price based on the Quality of the equipment being traded.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "조상·트리거 모듈 최소 거래가",
+   "detail": "기존 모듈 최소 거래가 개당 10 칼리버",
+   "quote": "the minimum trade price for existing Ancestors and Trigger Modules is set to 10 Caliber per item.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "거래 허가증(Trade Permit)",
+   "detail": "거래로 귀속된 초월 무기 귀속 해제에 필요, 상점 상품으로 추가",
+   "quote": "A bound Transcendent Weapon can be traded after being unbound using a \"Trade Permit.\"",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "라운지 거래 보관함 슬롯",
+   "detail": "거래 보관함 슬롯을 수수료로 확장(재화 명시 없음)",
+   "quote": "Trade Storage Slots can be expanded by paying a fee.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "라운지 판매 수수료",
+   "detail": "판매 대금 수령 시 10% 거래 수수료",
+   "quote": "A Trade Fee of 10% is applied when acquiring your Sales Proceeds.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "거래 최대 입력 금액",
+   "detail": "10,000 칼리버 → 25,000 칼리버",
+   "quote": "ㄴ After: 25,000 Caliber",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "얼티밋 헤일리·동양 테마 번들/스킨",
+   "detail": "얼티밋 헤일리 스페셜 번들, 동양 계승자 번들 등 한정 번들·스킨 다수 신규",
+   "quote": "[p align=\"center\"]Ultimate Hailey Special Bundle",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "모듈 구매 상점(아카이브 파편)",
+   "detail": "모듈 가격 일반 5→15, 레어 10→20, 얼티밋 15→25 아카이브 파편, 월 2회 구매 제한",
+   "quote": "5x Archive Shard → 15x Archive Shard",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "침투 작전: 하드(100%/400%) 무기·모듈 드롭",
+   "detail": "드롭 무기·모듈 수 감소(분해 재료·쿠이퍼 증가)",
+   "quote": "Decreased the drop count for dropped Modules.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "침투 작전 400%·보이드 함선·액시온 침투 무기 분해 재료",
+   "detail": "무기 분해 재료 드롭 빈도 감소(1회 드롭량은 증가)",
+   "quote": "Decreased the drop frequency for dropped Weapon Dismantling Materials.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "마지스터 연구소 외부 부품",
+   "detail": "외부 부품 장신구 드롭 제거(완료 보상에 분해 재료 추가)",
+   "quote": "Eliminated External Components ",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "반응로 드롭(시그마 고위험·액시온 평원·보이드 함선 등)",
+   "detail": "드롭 반응로 수 감소(완료 보상에 반응로 분해 재료 추가)",
+   "quote": "Decreased the drop count for dropped Reactors.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "모듈 상점 가격 기준",
+   "detail": "모듈 구매 상점 구매에 월간 구매 제한 2회 적용",
+   "quote": "Monthly purchase limit: 2",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "드롭 분해 재료·쿠이퍼",
+   "detail": "침투 작전 하드에서 무기 분해 재료·쿠이퍼 드롭량 증가",
+   "quote": "Increased the quantity of dropped Weapon Dismantling Materials.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "브리치 추적 완료 보상",
+   "detail": "계승자/무기 경험치 268,800, 아르케 튜닝 경험치 1,890 등 완료 보상 추가",
+   "quote": "The following rewards will be added when completing a \"Breach Tracking\" Mission.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "브리치 추적 고밀도 차원석",
+   "detail": "고밀도/뒤틀린 무정형 차원석 추가(기존의 10배 보상, 연구 가속)",
+   "quote": "Added the following Amorphous Dimensional Stone rewards to \"Breach Tracking\" Missions.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "브리치 추적 초월 무기",
+   "detail": "완료 시 품질 251~400 초월 무기 5.00% 확률",
+   "quote": "Added Transcendent Weapon rewards when completing a \"Breach Tracking\" Mission.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "계승자 미션 보드 주간 보상 횟수",
+   "detail": "카렐의 모선 & 진화의 요람 주간 보상 최대 주 5회",
+   "quote": "Up to 5 times per week",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "조상 모듈 인벤토리",
+   "detail": "조상 모듈 슬롯 +50(최대 450)",
+   "quote": "Ancestors Module Slots: Increased by 50 from the current amount",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "레이븐 '뒷골목의 법칙'",
+   "detail": "칙령당 추가 피해 최대 실드×0.13%→0.20%, 최대 배율 280%→420%",
+   "quote": "Max Damage Multiplier: 280% → 420%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "레픽/얼티밋 레픽",
+   "detail": "수류탄 투척 폭발 피해 2884.1%→7557.0%, 오버킬 폭발 3824.4%→7560% 등",
+   "quote": "Explosion DMG: 2884.1% → 7557.0%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "루나/얼티밋 루나",
+   "detail": "무대 장악 피해 193.4%→373.8%, 각 공연 지속 14.5초→18초 등 전반 상향",
+   "quote": "DMG: 193.4% → 373.8%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "헤일리",
+   "detail": "냉기 탄 469%→703.5%, 스톰 스네어 보호막 추가·빔 피해 대폭 증가 등",
+   "quote": "DMG 469% → 703.5%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "초월 무기 5종 고유 효과",
+   "detail": "ARMIS·성난 빛·스톰 케이지·악의 지배자·황제의 근위창 효과·수치 상향(예: 스톰 케이지 번개 폭발 3,780%→7,890%)",
+   "quote": "Adjusted the unique effect values of the Transcendent Weapons \"ARMIS,\" \"Raging Light,\" \"Storm Cage,\" \"Malicious Dominator,\" and \"Emperor's Guard Lance.\"",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "속성 초월 무기 → 전용 무기",
+   "detail": "초월 무기 스킬 위력 증폭률이 계승자 전용 무기에도 적용",
+   "quote": "The Skill Power Amplification Rate of Transcendent Weapons will now also apply to Descendant Exclusive Weapons.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 계승자 모듈",
+   "detail": "Improve Driveshaft 15%→100% 확률, Walk a Tightrope HP 50%→80% 조건 등 개선",
+   "quote": "Improved some Ultimate tier Descendant Modules.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "글레이 전용 무기 코어 효과",
+   "detail": "코어 기반 화기 공격력 80%→250% 증가",
+   "quote": "Increased the Firearm ATK from an 80% to a 250% increase effect based on Core.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "레이븐 '섀도우 샷'",
+   "detail": "범위 내 오브젝트 공격 불가",
+   "quote": "Updated \"Shadow Shot\" so that it no longer attacks objects within range.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "레픽 '견인 수류탄'",
+   "detail": "재사용 대기 10초→13초(2회 충전으로 변경)",
+   "quote": "Cooldown: 10s → 13s",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "레픽 '오버킬'·'폭발 중첩'",
+   "detail": "지속 피해 시간 4초→3초, 폭발 중첩 수류탄 충전 수 9→6",
+   "quote": "Grenade charge count: 9 → 6",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "루나 일부 효과",
+   "detail": "퍼펙트 피치·라르고 등 최대 중첩 13→5, 익사이팅 서지 지속 14.5초→10초, 팬 서비스 스킬 위력 감소 8%→30%, 리믹스 쿨다운 6초→15초",
+   "quote": ": Skill Power reduction 8% → 30%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "루나 '배틀필드 아티스트' 중첩당 효과",
+   "detail": "치명타 확률/배율 중첩당 15%→5%(기본 30% 추가), 탄창 중첩당 25%→20%",
+   "quote": "ㄴ Firearm Critical Hit Rate: Base 30% added, per stack 15% → 5%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "헤일리 전용 무기 코어 효과",
+   "detail": "코어 기반 치명타 피해·약점 피해 제거, 냉기 공격력 184%→112%",
+   "quote": "Chill ATK: 184% → 112%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이·발비 전용 무기 코어 효과",
+   "detail": "글레이 약점 피해·콜로서스 추가 공격력 제거, 발비 스킬 위력 배율·연사·범위 코어 효과 제거",
+   "quote": "Eliminated the Skill Power Modifier based on Core.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "모듈 'Intimidation Release'",
+   "detail": "항상 DEF 85% 추가 피해 → 20% 확률로 110%",
+   "quote": "20% chance",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "지휘관 에테를릭",
+   "detail": "모든 부위 공격 가능, 약점 화기 추가 피해",
+   "quote": "this has been changed so that all Parts can now be attacked with Firearms and Skills.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "지휘관 쿨란",
+   "detail": "머리 위 회전 오브젝트 HP·DEF·비행 반경 감소",
+   "quote": "Decreased the HP and DEF of the object orbiting above the head of the Commander \"Khulan,\" and its flight radius and altitude have also been decreased.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "요격전",
+   "detail": "콜로서스 처치 순간부터 무적 부여",
+   "quote": "In Intercept Battles, Descendants will be granted Invincibility from the moment a Colossus is defeated, preventing them from dying.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "월드맵 단축 버튼",
+   "detail": "시련·온슬로트 버튼을 하위 버튼으로 묶음",
+   "quote": "Grouped the shortcut buttons for \"Trials\" and \"Onslaught\" on the World Map and are now displayed as sub-buttons.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "소모품 드롭",
+   "detail": "HP/MP 오브·탄약 드롭 수 제한 완화, 바닥에 더 오래 유지",
+   "quote": "Relaxed the drop count limit for Consumables dropped by monsters (HP and MP Orbs, Rounds), allowing dropped Consumables to remain on the ground for longer.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "초월 무기 분실물",
+   "detail": "줍지 않은 초월 무기는 분실물 보관함으로 전송",
+   "quote": "If you move to another map without picking up a dropped Transcendent Weapon, it will now be sent to Lost and Found.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "HQ 지령 바로가기",
+   "detail": "연구소 UI에 지령 퀘스트 태그·바로가기",
+   "quote": "Updated the Research Institute UI to display Order Quest tags on rewards for HQ Standing and Special Orders.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "피해 표시 통합 옵션",
+   "detail": "모든 피해를 합산해 일정 간격으로 표시하는 옵션",
+   "quote": "Added a damage display option that consolidates all damage and combines it into a single value displayed at regular intervals.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "초월 무기 툴팁",
+   "detail": "보조 능력 세부 옵션 표시, 재조정 가이드 추가",
+   "quote": "Sub Ability detailed Options will be displayed in the Transcendent Weapon item tooltip. However, descriptive explanations will not be shown.",
+   "major": false
+  }
+ ]
+}

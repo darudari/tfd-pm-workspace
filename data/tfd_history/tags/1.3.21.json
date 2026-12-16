@@ -1,0 +1,215 @@
+{
+ "version": "1.3.21",
+ "season_start": false,
+ "summary": "하드 침투 작전 '군단 연구소'와 근접 무기 'Crime and Punishment'를 추가하고 무기 레벨 전수 개편, 샤렌 재설계, 칼리버 할인 쿠폰을 도입한 업데이트",
+ "top3": [
+  "군단 연구소·Crime and Punishment·아이스 메이든 추가",
+  "무기 레벨 전수 개편과 선조 모듈 재조정 등급 보장 도입",
+  "샤렌 재설계 및 침공 저지 콘텐츠 삭제"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "침투 작전 '군단 연구소'",
+   "detail": "하드 침투 작전 추가, 신규 특수 몬스터 3종, 'Crime and Punishment' 설계도 15%·킬런 초월 모듈 5% 보상",
+   "quote": "\"Legion Laboratory\" is added to Infiltration Operation: Hard.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "얼티밋 무기 'Crime and Punishment'",
+   "detail": "밸런스형 근접 무기(고유 능력 Final Verdict) 추가",
+   "quote": "Crime and Punishment (Balanced Melee Weapon/Impact Rounds)",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '아이스 메이든'",
+   "detail": "보이드 요격전 어비스 챌린지 리더보드를 아이스 메이든으로 교체",
+   "quote": "The Void Intercept Battle: Abyss Challenge Leaderboard has been changed to Ice Maiden.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "킬런 초월 모듈·트리거 모듈·근접 모듈",
+   "detail": "킬런 초월 모듈 2종, 트리거 모듈 2종(Tactical Disruption, Bloody Deployment), 근접 무기 모듈 6종 추가",
+   "quote": "2 new Transcendent Modules of Keelan have been added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "이벤트 상점 '모듈 마스터 상점'·출석 이벤트",
+   "detail": "마스터 토큰(일일 최대 1,000)으로 보상 교환하는 이벤트 상점, 35일 출석 이벤트 추가",
+   "quote": "Added a new Event Shop, \"Module Master Shop.\"",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "무기 레벨 전수",
+   "detail": "재료 무기 불필요, '내 최고 무기 레벨' 기준 전수, 얼티밋 무기 획득 시 최고 레벨로 지급",
+   "quote": "Material weapons are no longer required for Level Transmission.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "계승자 미션 보드",
+   "detail": "이벤트·일일·주간 '오늘의 보너스' 콘텐츠를 한눈에 확인하고 바로 입장",
+   "quote": "\"Descendant Mission Board\" is added for you to check Events, Daily and Weekly content at a glance.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "선조 모듈 재조정 등급 보장",
+   "detail": "정렬 장치 사용 시 옵션 하나의 등급(레어/얼티밋 이상) 보장, 장치는 이벤트로 획득",
+   "quote": "Readjusting Ancestors Modules using \"Alignment Device\" now guarantees the option Tier.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "다른 침투 지원",
+   "detail": "다른 액시온 침투 작전 지원 옵션, 성공 시 5% 확률로 선조 모듈 상자 추가, 주간 보너스 인정",
+   "quote": "Successfully completing a mission through Other Infiltration Support provides a 5% chance to acquire additional Ancestors Module Loot.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 함선 가정된 함교 구역",
+   "detail": "하드 완료 시 Crime and Punishment 설계도 15%, 킬런 초월 모듈 5%, 지휘관 재료·근접 모듈 추가",
+   "quote": "Added new rewards to Void Vessel - Assumed Bridge Zone.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "트리거 모듈 선택 상자 C",
+   "detail": "기존 27종 + 신규 2종에서 선택 가능한 상자로 교체",
+   "quote": "The content reward for obtaining the Trigger Module Selection Box has been changed to Trigger Module Selection Box C.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "월 크래셔 트리거 모듈 드랍 풀",
+   "detail": "확정 보상 27종 중 5개 → 29종 중 5개(신규 2종 추가로 특정 모듈 확률 희석)",
+   "quote": "(After) Obtain 5 from 29 Trigger Module types",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "침공 저지(Disrupt Invasions) 콘텐츠",
+   "detail": "침공 저지 콘텐츠 삭제로 플레이 불가(400% 하드 침투는 유지)",
+   "quote": "Disrupt Invasions content has been removed and are no longer playable.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "칼리버 할인 쿠폰",
+   "detail": "칼리버 구매 상품에 쓰는 할인 쿠폰 기능과 쿠폰함 추가(상품당 1장, 최소 금액 조건)",
+   "quote": "Added Discount Coupon feature that can be used for purchasing Caliber.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 신규 상품",
+   "detail": "리본 어쌔신 번들·스킨 세트, 프레이나 바이퍼 슈트, 무기 스킨, 도색 번들 등 추가",
+   "quote": "The Reborn Assassins Bundle",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "샤렌/얼티밋 샤렌 스킬 구조",
+   "detail": "암살 대상·매복 구조로 개편, Cutoff Beam 돌진형(Clash)으로 변경, 초월 모듈 'Void Domination' → 'Focused Edge'",
+   "quote": "Transcendent Module ‘Void Domination’ is changed to ‘Focused Edge’.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "샤렌 스탯·스킬 피해",
+   "detail": "최대 HP 약 50%(얼티밋 약 70%) 증가, Flash Shortsword 289.7% → 2,259%, 스킬 비용 20 → 15",
+   "quote": "Damage: 289.7% → 2,259%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "트리거 모듈 Tactical Disruption 쿨타임",
+   "detail": "데브 라이브 시연 대비 쿨타임을 5초로 조정(대신 스킬 위력 상향)",
+   "quote": "the Developer’s Team has adjusted the Cooldown of the Tactical Disruption Trigger Module to 5 seconds.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "레픽/얼티밋 레픽",
+   "detail": "치명타율 15% → 20%, Overkill 발사 간격 1.3초 → 1초, Nerve Infiltration 거신/지휘관 추가 공격력 6000",
+   "quote": "Critical Hit Rate: 15% → 20%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "레픽 Grenade Throw 폭발 지연",
+   "detail": "견인 기능 추가와 함께 수류탄 폭발 지연 1.2초 → 1.8초",
+   "quote": "Granade explosion delay (1.2s → 1.8s)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "글레이 Maximize Lethality",
+   "detail": "추가 스킬 범위 30% 증가 효과 신규",
+   "quote": "New Effect: Additional Skill Range Increase 30%",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "계승자 동기화 수치",
+   "detail": "샤렌 1.169 → 0.745(수치 용도는 노트에 설명 없음)",
+   "quote": "Sharen: 1.169 → 0.745",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 무기 빛의 파동·킹스가드 랜스",
+   "detail": "두 무기 고유 능력 개선(Solar Halo·Aureole, Guardian Lance)",
+   "quote": "Improvements have been made to the Unique Abilities of two Ultimate Weapons.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "근접 모듈 Overpower(파워)",
+   "detail": "툴팁과 불일치하던 수치 수정: 지속 5초 → 10초, 치명타 피해 37.7% → 110.5%(버그 수정)",
+   "quote": "Fixed an issue where the applied value of \"Overpower,\" a Power Melee Weapon Ultimate Tier Module, does not match the Module Tooltip's description.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "전술 소총 연사 속도",
+   "detail": "다른 무기군과 같은 연사 속도 상한 적용(한도 초과 버그 수정)",
+   "quote": "Fixed an issue where Tactical Rifle's Fire Rate exceeds its limit.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "스탯 정보·스킬 툴팁",
+   "detail": "주요 성장 화면에서 스탯 정보 접근, 스킬 툴팁에 예상 피해 표시",
+   "quote": "Improvements were made to display expected Damage based on the current Descendant's stats.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "추천 파티 로직",
+   "detail": "같이 플레이할 가능성이 높은 태그의 파티까지 추천",
+   "quote": "Improved the logic so that you can check a more diverse range of parties in the Recommended Party.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "특수 작전 노말 해금 조건",
+   "detail": "'침투 작전 완료' → '메인 퀘스트 완료'",
+   "quote": "Changed the unlocking condition of Normal Difficulty Special Operation from \"Complete an Infiltration Operation\" to \"Complete the Main Quest.\"",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "질주 카메라 시야",
+   "detail": "원거리·근접 무기 질주 시 카메라를 뒤로 배치해 시야 확대",
+   "quote": "Placed the Sprint Camera further out so that you can have a wider view while holding a Ranged Weapon and Sprinting.",
+   "major": false
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TFD 업데이트 반응 트래커</title>
+<meta name="claude:search" content="AI 챗봇을 결합한 게임 VOC 통합 분석 대시보드. 퍼스트 디센던트 Steam 리뷰를 스팀 API와 게임 오픈 API(넥슨, Bungie)로 매일 자동 수집하고 업데이트 전후 유저 반응을 비교합니다. 첫 화면에는 제목과 숫자 타일, 매일 자동 수집·업데이트 전후 반응·AI 챗봇 세 카드, 업데이트 전후 비교(불만 주제 막대, 인용 리뷰, 주별 추세)가 있습니다. 왼쪽 메뉴로 게임별 보기(루트슈터 6종 카드, 이미지 자리), 상세 데이터, 파이프라인 상태(수집 흐름도와 끊긴 곳)로 갑니다. 오른쪽에 출처를 검사하는 챗봇. 어두운 유리 느낌 카드에 금색 강조, 데이터는 파랑·주황."><link rel="stylesheet" href="style.css"></head><body>
+<div class="app">
+<nav class="side" aria-label="화면">
+ <div class="brand"><span class="logo">V</span><div><b>VOC 대시보드</b><small>The First Descendant</small></div></div>
+ <a href="#overview" id="tab-overview"><i>◎</i>한눈에 보기</a>
+ <a href="#insight" id="tab-insight"><i>💡</i>인사이트</a>
+ <a href="#report" id="tab-report"><i>📋</i>분석 리포트</a>
+ <a href="#games" id="tab-games"><i>▦</i>경쟁작 비교</a>
+ <a href="#stream" id="tab-stream"><i>▶</i>방송 반응</a>
+ <a href="#chat" id="tab-chat"><i>✦</i>VOC 챗봇</a>
+ <a href="#detail" id="tab-detail"><i>≡</i>원본 데이터</a>
+ <a href="#pipeline" id="tab-pipeline"><i>⇄</i>파이프라인 상태 <span id="pipebadge"></span></a>
+ <div class="sidefoot"><div id="status"></div><div class="muted" id="sub"></div></div>
+</nav>
+<main>
+<section id="view-pipeline" hidden>
+ <div class="panel"><h2>파이프라인</h2><div class="plegend"><span><i class="lg ok"></i>정상</span><span><i class="lg stale"></i>늦음</span><span><i class="lg failed"></i>끊김</span><span><i class="lg off"></i>안 켬</span></div><p class="muted pchk" id="pnote"></p>
+  <div class="pmap"><svg id="pmap" viewBox="0 0 1000 670" role="img" aria-label="파이프라인 흐름도: 데이터 출처, 매일 자동 수집, 검증·저장, 분석, 보여주기"></svg></div>
+  <div class="pdrill" id="pdrill"><div class="ptabs" id="ptabs" role="tablist" aria-label="세부 흐름"></div><p class="muted pdnote" id="pdnote"></p><div class="pdmap"><svg id="pdsvg" viewBox="0 0 1000 300" role="img" aria-label="세부 흐름"></svg></div></div>
+  <p class="psum" id="psum"></p>
+  <details class="pdet"><summary>끊긴 곳 · 단계별 상태 자세히</summary><div class="issues" id="issues"></div><div class="scroll"><table><thead><tr><th>단계</th><th>상태</th><th>마지막 데이터</th><th class="n">건수</th><th>메모 · 고치는 곳</th></tr></thead><tbody id="ptab"></tbody></table></div></details>
+ </div>
+<div class="panel papi"><p class="eyebrow">데이터 출처</p><h2>데이터 출처 API</h2><p class="muted">GitHub Actions가 매일 09:17(KST)에 아래 API를 차례로 불러 저장소에 쌓아요. Steam API는 키 없이, 넥슨·Bungie·YouTube는 API 키로 불러요.</p><div class="scroll"><table class="rtab"><thead><tr><th>출처</th><th>API</th><th>받아오는 데이터</th><th>쌓인 양</th></tr></thead><tbody><tr><td><b>Steam 리뷰</b></td><td><code>IUserReviewsService/GetAppReviews</code></td><td>리뷰 원문, 추천 여부, 작성 시점 플레이 시간, 일별 추천·비추천 수</td><td>집계 112,627건(893일) · 원문 1,425건</td></tr><tr><td><b>Steam 공지</b></td><td><code>ISteamNews/GetNewsForApp</code></td><td>패치노트 제목·본문·날짜 → 업데이트 날짜와 변경 내용</td><td>TFD 업데이트 27개</td></tr><tr><td><b>Steam 동접</b></td><td><code>ISteamUserStats/GetNumberOfCurrentPlayers</code></td><td>현재 동시접속자 수</td><td>하루 1번</td></tr><tr><td><b>Steam 업적</b></td><td><code>ISteamUserStats/GetGlobalAchievementPercentagesForApp</code></td><td>업적별 달성률 → 진행도·이탈 지점</td><td>TFD 업적 24개</td></tr><tr><td><b>넥슨 오픈 API · 메타</b></td><td><code>/static/tfd/meta/*</code></td><td>계승자·무기·모듈 데이터(한/영). 매일 덮어쓰고 git 기록을 버전 이력으로 씀</td><td>파일 56개</td></tr><tr><td><b>넥슨 오픈 API · 리더보드</b></td><td><code>/tfd/v1/leaderboard/* · /tfd/v1/recommendation/module</code></td><td>보이드 요격전·침식 정화 상위 기록, 추천 모듈 → 계승자 사용 비율</td><td>하루 약 80개 표</td></tr><tr><td><b>경쟁작 5종</b></td><td><code>위 Steam API 4개를 같은 방식으로</code></td><td>Destiny 2 · Warframe · Division 2 · Borderlands 4 · Once Human 업데이트 반응</td><td>게임 5개</td></tr><tr><td><b>Bungie API</b></td><td><code>Destiny2/Stats/PostGameCarnageReport · Manifest</code></td><td>Destiny 2 엔드게임 장비 메타 (TFD 메타 집중도와 비교)</td><td>하루 1번</td></tr><tr><td><b>YouTube Data API v3</b></td><td><code>search.list · videos.list</code></td><td>진행 중인 라이브 방송 찾기, 방송 정보 → 방송 반응 분석</td><td>하루 약 101유닛</td></tr></tbody></table></div></div>
+</section>
+<section id="view-overview">
+<section class="hero">
+ <h1>AI 챗봇을 결합한 게임 VOC 통합 분석 대시보드</h1>
+<div class="cards" id="cards">
+ <article class="card"><p class="eyebrow">핵심 기능 ①</p><h3>매일 자동 수집</h3><b class="big" id="c1big" hidden></b><p class="cap" id="c1sub" hidden></p><div class="runs" id="c1runs"></div><div class="srcs" id="c1src"></div></article>
+ <article class="card"><p class="eyebrow">핵심 기능 ②</p><h3>업데이트 전후 반응 비교</h3><b class="big" id="c2big" hidden></b><p class="cap" id="c2sub" hidden></p><div id="c2spark"></div><a class="more" href="#detail">전후 비교 자세히 →</a></article>
+ <article class="card"><p class="eyebrow">핵심 기능 ③</p><h3>라이브 방송 반응 분석</h3><div id="c3spark"></div><a class="more" href="#stream">방송 반응 자세히 →</a></article>
+ <article class="card"><p class="eyebrow">핵심 기능 ④</p><h3>AI 챗봇</h3><div class="qa" hidden><div class="q" id="c4q"></div><div class="a" id="c4a"></div></div><button type="button" class="primary" id="c4go" hidden>챗봇에게 물어보기 →</button></article>
+</div>
+</section>
+<section class="ov3" id="ov3">
+ <p class="ov3q">업데이트가 나올 때마다 보는 질문 <b>"이번 업데이트 뒤 반응이 평소보다 나빠졌나? 왜? 우리만 그런가?"</b></p>
+ <div class="ov3grid">
+  <article class="panel o3" id="o3a"><h2>① 반응 변화</h2><div class="o3body" id="o3a_b"><p class="muted">불러오는 중…</p></div><a class="more" href="#report">시즌 전후 →</a></article>
+  <article class="panel o3" id="o3b"><h2>② 원인</h2><div class="o3body" id="o3b_b"><p class="muted">불러오는 중…</p></div><a class="more" href="#report">리뷰 반응 →</a></article>
+  <article class="panel o3" id="o3c"><h2>③ 경쟁작 비교</h2><div class="o3body" id="o3c_b"><p class="muted">불러오는 중…</p></div><a class="more" href="#games">경쟁작 비교 →</a></article>
+ </div>
+</section>
+<section class="panel" id="ovpipe"><h2 style="margin:0">파이프라인</h2>
+ <div class="plegend"><span><i class="lg ok"></i>정상</span><span><i class="lg stale"></i>늦음</span><span><i class="lg failed"></i>끊김</span><span><i class="lg off"></i>안 켬</span></div>
+ <div class="pmap"><svg id="pmap2" viewBox="0 0 1000 670" role="img" aria-label="파이프라인 흐름도"></svg></div>
+ <a class="more" href="#pipeline">상태 · 세부 흐름 자세히 →</a>
+</section>
+</section>
+<section id="view-insight" hidden>
+<div class="pagehead"><p class="eyebrow">TFD · 2026-12-14 기준</p><h2 class="h1">인사이트</h2></div>
+<section class="panel iflow"><h2>핵심: 보상 하향 = 최대 악재</h2><div class="fsteps"><div class="fs"><span class="fn">사실</span><div class="vs"><div><b class="up">+6.5%p</b><small>보상 하향 있음</small></div><div><b class="dn">-0.5%p</b><small>없음</small></div></div></div><div class="fa">→</div><div class="fs"><span class="fn">해석</span><p class="kw">획득보다 <em>손실</em>에 민감</p></div><div class="fa">→</div><div class="fs"><span class="fn">판단</span><p class="kw">시즌 5 보상 하향 제외</p><p class="kw2">대체 보상 · 2주 전 공지</p><p class="goal">목표 <b>7일 ≤ +10%p</b> <small>기존 평균 +22</small></p></div></div></section>
+<h2 class="insh"><span class="idef">🛡️</span>방어</h2><div class="insgrid"><a class="ins idef" href="#report"><h3>시즌 시작 패치</h3><ul class="inums"><li><span>1.1.0</span><b class="up">+15.3%p</b></li><li><span>1.3.0</span><b class="up">+24.0%p</b></li><li><span>1.4.0</span><b class="up">+26.6%p</b></li></ul><p class="act"><b>방어</b>사전 공개 · 첫 주 핫픽스</p></a><a class="ins idef" href="#report"><h3>보상 하향</h3><ul class="inums"><li><span>있음</span><b class="up">+6.5%p</b></li><li><span>없음</span><b class="dn">-0.5%p</b></li><li><span>1.3.9 입자 감소</span><b class="up">+14.2%p</b></li></ul><p class="act"><b>방어</b>대체 보상 동시 지급</p></a><a class="ins idef" href="#games"><h3>유료 패스 + 성능</h3><ul class="inums"><li><span>소드 패스</span><b class="up">+10.2%p</b></li><li><span>초월 부스트 BP</span><b class="up">+26.6%p</b></li><li><span>외형 번들</span><b class="dn">-0.1%p</b></li></ul><p class="act"><b>방어</b>외형 · 시간 단축만</p></a></div>
+<h2 class="insh"><span class="iapp">✅</span>적용</h2><div class="insgrid"><a class="ins iapp" href="#report"><h3>파밍 완화</h3><ul class="inums"><li><span>1.2.14 파편 폐지</span><b class="dn">-35.1%p</b></li><li><span>1.1.4 난이도↓</span><b class="dn">-6.2%p</b></li><li><span>1.1.6 웨이브↓</span><b class="dn">-3.6%p</b></li></ul><p class="act"><b>적용</b>시즌 중간 완화 패치</p></a><a class="ins iapp" href="#report"><h3>밸런스 단독 패치</h3><ul class="inums"><li><span>성능 하향만</span><b class="">6회</b></li><li><span>악화</span><b class="dn">0회</b></li></ul><p class="act"><b>적용</b>보상 · 과금과 분리</p></a><a class="ins iapp" href="#games"><h3>첫 1주 집중</h3><ul class="inums"><li><span>7일</span><b class="up">+6.3%p</b></li><li><span>14일</span><b class="up">+3.5%p</b></li></ul><p class="act"><b>적용</b>1주 안에 핫픽스</p></a></div>
+<h2 class="insh"><span class="inow">⚠️</span>위험 신호</h2><div class="insgrid two"><a class="ins inow" href="#detail"><h3>불만 최고치</h3><ul class="inums"><li><span>1.4.9 직전</span><b class="up">42.5%</b></li><li><span>평소</span><b class="">32~39%</b></li></ul><p class="act"><b>대응</b>1.4.0 불만 먼저 대응</p></a><a class="ins inow" href="#report"><h3>불만 주제</h3><ul class="ibars rb"><li><span>파밍</span><i style="--w:20"></i><b>17%</b></li><li><span>운영·소통</span><i style="--w:17.6"></i><b>15%</b></li><li><span>버그</span><i style="--w:16.5"></i><b>14%</b></li><li><span>과금</span><i style="--w:15.3"></i><b>13%</b></li><li><span>반복</span><i style="--w:12.9"></i><b>11%</b></li></ul><p class="act"><b>대응</b>파밍 · 소통 우선</p></a></div>
+</section>
+<section id="view-report" hidden>
+<div class="pagehead"><p class="eyebrow">Steam 비추천 비율 기준</p><h2 class="h1">분석 리포트</h2></div>
+<section class="panel"><h2>① 시즌 시작 전후</h2><div class="spgrid"><div class="sp"><div class="sph"><b>1.1.0</b><span class="tagk">역전 강화</span><span class="dl up">+15.3%p</span></div><div class="spb"><span>직전</span><i><em class="g" style="width:48.0%"></em></i><b>38.4%</b></div><div class="spb"><span>직후</span><i><em class="bad" style="width:67.125%"></em></i><b>53.7%</b></div></div><div class="sp"><div class="sph"><b>1.3.0</b><span class="tagk">아르케 트리거</span><span class="dl up">+24.0%p</span></div><div class="spb"><span>직전</span><i><em class="g" style="width:37.375%"></em></i><b>29.9%</b></div><div class="spb"><span>직후</span><i><em class="bad" style="width:67.25%"></em></i><b>53.8%</b></div></div><div class="sp"><div class="sph"><b>1.4.0</b><span class="tagk">초월 무기 유료 부스트</span><span class="dl up">+26.6%p</span></div><div class="spb"><span>직전</span><i><em class="g" style="width:40.625%"></em></i><b>32.5%</b></div><div class="spb"><span>직후</span><i><em class="bad" style="width:73.875%"></em></i><b>59.1%</b></div></div><div class="sp"><div class="sph"><b>1.2.14</b><span class="tagk">파밍 완화 (참고)</span><span class="dl dn">-35.1%p</span></div><div class="spb"><span>직전</span><i><em class="g" style="width:92.375%"></em></i><b>73.9%</b></div><div class="spb"><span>직후</span><i><em class="ok" style="width:48.375%"></em></i><b>38.7%</b></div></div></div></section>
+<section class="panel"><h2>② 변경 유형별 7일 변화</h2><div class="tylg"><span><i class="up"></i>있을 때</span><span><i class="g"></i>없을 때</span><span class="ax">%p</span></div><div class="tyc"><div class="tyr"><span>시즌 시작</span><div class="tyb"><i><em class="up" style="width:48.0%;left:50%"></em></i><i><em class="g" style="width:4.6%;left:50%"></em></i></div><b class="up">+24.0</b><b class="g">+2.3</b></div><div class="tyr"><span>보상 하향</span><div class="tyb"><i><em class="up" style="width:13.0%;left:50%"></em></i><i><em class="g" style="width:1.0%;right:50%"></em></i></div><b class="up">+6.5</b><b class="g">-0.5</b></div><div class="tyr"><span>성능 상향</span><div class="tyb"><i><em class="up" style="width:12.6%;left:50%"></em></i><i><em class="g" style="width:1.2%;right:50%"></em></i></div><b class="up">+6.3</b><b class="g">-0.6</b></div><div class="tyr"><span>신규 캐릭터·무기</span><div class="tyb"><i><em class="up" style="width:12.6%;left:50%"></em></i><i><em class="g" style="width:4.2%;right:50%"></em></i></div><b class="up">+6.3</b><b class="g">-2.1</b></div><div class="tyr"><span>편의 개선</span><div class="tyb"><i><em class="up" style="width:10.6%;left:50%"></em></i><i><em class="g" style="width:5.6%;left:50%"></em></i></div><b class="up">+5.3</b><b class="g">+2.8</b></div><div class="tyr"><span>성능 하향</span><div class="tyb"><i><em class="up" style="width:7.200000000000001%;left:50%"></em></i><i><em class="g" style="width:5.6%;left:50%"></em></i></div><b class="up">+3.6</b><b class="g">+2.8</b></div><div class="tyr"><span>난이도 하락</span><div class="tyb"><i><em class="dn" style="width:9.8%;right:50%"></em></i><i><em class="g" style="width:8.6%;left:50%"></em></i></div><b class="dn">-4.9</b><b class="g">+4.3</b></div></div></section>
+<section class="panel"><h2>③ 리뷰 반응 <small>9/9~12/13</small></h2><div class="rv3"><div><h3>월별 비추천</h3><div class="mcols"><div class="mc"><b>32.3%</b><i style="height:80.74999999999999%"></i><span>9월</span></div><div class="mc"><b>35.4%</b><i style="height:88.5%"></i><span>10월</span></div><div class="mc"><b>28.3%</b><i style="height:70.75%"></i><span>11월</span></div><div class="mc"><b>32.3%</b><i style="height:80.74999999999999%"></i><span>12월</span></div></div></div><div><h3>불만 주제</h3><ul class="ibars rb"><li><span>파밍</span><i style="--w:20"></i><b>17%</b></li><li><span>운영·소통</span><i style="--w:17.6"></i><b>15%</b></li><li><span>버그</span><i style="--w:16.5"></i><b>14%</b></li><li><span>과금</span><i style="--w:15.3"></i><b>13%</b></li><li><span>반복</span><i style="--w:12.9"></i><b>11%</b></li></ul></div><div class="vet"><h3>비추천 중 기존 유저</h3><div class="donut" style="--p:41"><b>41%</b></div><small>100시간+</small></div></div><div class="quotes"><blockquote><p>almost moving into a P2W situation with trans weapons</p><cite>과금 · 1,965시간</cite></blockquote><blockquote><p>Monetization ramping faster than content</p><cite>과금 · 718시간</cite></blockquote><blockquote><p>The grind is long. The shop is longer.</p><cite>파밍 · 136시간</cite></blockquote><blockquote><p>거 운영 잘 좀 합시다</p><cite>운영 · 174시간</cite></blockquote></div></section>
+</section>
+<section id="view-games" hidden>
+ <div class="pagehead"><p class="eyebrow">루트슈터 6종</p><h2 class="h1">TFD vs 경쟁작</h2><p class="muted">카드를 누르면 그 게임의 업데이트 주기와 업데이트 뒤 반응을 봅니다. 규모가 달라 동접·리뷰 수 같은 절대값은 비교하지 않고 변화율만 나란히 봅니다.</p></div>
+ <div class="gcards" id="gcards"></div>
+ <section class="panel gdetail" id="gdetail" hidden>
+  <div class="gbanner" id="gbanner"></div>
+  <div class="gstats" id="gstats"></div>
+  <h3 class="sub">14일 비추천 비율</h3><div class="legend" id="rvlegend"></div><div class="chart" id="rvchart"><div class="tip" id="rvtip" hidden></div></div><p class="muted">선은 그날까지 14일을 합친 비추천 비율입니다. 세로 눈금은 업데이트(위 TFD, 아래 고른 게임). 스팀 어워드 기간은 비워 뒀습니다.</p>
+ </section>
+ <section class="panel" id="rival" hidden><h2>6종 비교표</h2>
+  <p class="muted" id="rvnote">규모가 달라 동접·리뷰 수 같은 절대값은 비교하지 않고, 업데이트 주기와 업데이트 뒤 비추천 비율이 얼마나 변했는지만 봅니다.</p>
+  <div class="scroll"><table><thead><tr id="rvhead"><th>최근 1년</th></tr></thead><tbody id="rvtab"></tbody></table></div>
+    <div id="bg" hidden><h2 style="margin-top:18px">메타 집중도 · TFD vs Destiny 2</h2>
+   <p class="muted" id="bgnote"></p><div class="grid" style="gap:16px"><div class="s4"><b>TFD 보이드 요격전 4인 상위 파티</b><div class="ibars" id="bgt"></div></div><div class="s4"><b>D2 엔드게임 PvE 무기</b><div class="ibars" id="bgw"></div></div><div class="s4"><b>D2 엔드게임 PvE 클래스</b><div class="ibars" id="bgc"></div></div></div></div>
+  <details><summary>업데이트별 반응 표</summary><div class="grid" style="gap:16px"><div class="s6 scroll"><table><thead><tr><th>TFD 업데이트</th><th class="n">직전 14일</th><th class="n">7일 변화</th><th class="n">14일 변화</th></tr></thead><tbody id="rvo"></tbody></table></div><div class="s6 scroll"><table><thead><tr><th id="rvrname">비교 게임 업데이트</th><th class="n">직전 14일</th><th class="n">7일 변화</th><th class="n">14일 변화</th></tr></thead><tbody id="rvr"></tbody></table></div></div></details>
+ </section>
+
+</section>
+<section id="view-stream" hidden>
+ <div class="pagehead"><p class="eyebrow">방송 반응</p><h2 class="h1">방송 채팅 반응</h2><p class="muted" id="srnote"></p></div>
+ <section class="panel" id="srempty" hidden><p class="muted">아직 분석한 방송이 없습니다. game-reaction-analyzer로 방송을 분석하면 여기에 나옵니다.</p></section>
+ <section class="panel" id="srcmp"><h2>방송 비교</h2><div class="scroll"><table><thead><tr><th>방송</th><th class="n">평균 시청자</th><th class="n">채팅</th><th class="n">긍정</th><th class="n">부정</th><th class="n">환호</th><th class="n">질문</th><th class="n">주요 순간</th></tr></thead><tbody id="srtab"></tbody></table></div></section>
+ <section class="panel" id="srone">
+  <div class="filters" id="srpick"></div>
+  <div class="gstats" id="srstats"></div>
+  <h3 class="sub">분당 채팅</h3><div class="legend"><span><i style="background:#5b9cf0"></i>분당 채팅</span><span><i style="background:#f5b544"></i>채팅 급증</span></div><div class="chart" id="srchat"><div class="tip" id="srtip" hidden></div></div>
+  <h3 class="sub">동시 시청자</h3><div class="chart" id="srview"></div>
+  <div class="ucgrid" style="margin-top:8px"><div><h3 class="sub">게임 평가 항목 언급</h3><div class="bars cat" id="srcat"></div><h3 class="sub">자주 나온 단어</h3><div class="srcs" id="srwords"></div></div>
+  <div><h3 class="sub">주요 순간</h3><div id="srmom"></div></div></div>
+ </section>
+</section>
+<section id="view-chat" hidden></section>
+<section id="view-detail" hidden>
+ <div class="pagehead"><p class="eyebrow">원본 데이터</p><h2 class="h1">일별 수집 데이터</h2><p class="muted">첫 화면을 받치는 원자료입니다. 일별 리뷰 추이, 구간 통계, 리더보드 메타, 공지, 비추천 리뷰, 수집 기록.</p></div>
+<section class="panel" id="uc"><h2>업데이트 전후 반응</h2>
+ <p class="muted">업데이트 직전 14일과 직후 14일의 Steam 리뷰를 비교합니다(업데이트 당일은 뺌). 주제는 비추천 리뷰에 나온 낱말로 셌기 때문에 대략적인 비율입니다.</p>
+ <div class="filters" id="ucpick"></div>
+ <div class="ucgrid"><div><div class="kpis" id="uckpi"></div><h3 class="sub">비추천 리뷰 중 주제 언급 비율</h3><div class="legend"><span><i style="background:#8b93a3"></i>직전 14일</span><span><i style="background:#e8673f"></i>직후</span></div><div id="ucbars"></div></div>
+ <div class="sumbox"><h3 class="sub">요약</h3><div id="ucsum"></div><div id="ucq"></div><div id="uccite"></div><button type="button" id="ucai" hidden>AI로 다시 요약 (출처 검사)</button><div id="ucaiout"></div></div></div>
+ <h3 class="sub" style="margin-top:20px">주별 추천·비추천 리뷰 수 (최근 52주)</h3><div class="legend"><span><i style="background:#5b9cf0"></i>추천</span><span><i style="background:#e8673f"></i>비추천</span><span class="muted">세로선: 업데이트 (굵은 선은 시즌 시작)</span></div>
+ <div class="chart" id="wk"><div class="tip" id="wktip" hidden></div></div>
+</section>
+<div class="grid">
+ <div class="tiles" id="tiles"></div>
+
+ <section class="panel s12"><h2>Steam 리뷰 추이</h2>
+  <p class="muted">막대는 그날 올라온 리뷰 수, 선은 그날까지 7일을 합친 비추천 비율입니다. 금색 세로선은 업데이트(굵은 선은 시즌 시작)입니다. 마지막 날은 아직 하루가 끝나지 않았을 수 있습니다.</p>
+  <div class="filters" id="range"></div>
+  <div class="legend"><span><i style="background:#5b9cf0"></i>추천</span><span><i style="background:#e8673f"></i>비추천</span><span><i style="background:#e6e9ef;height:2px;vertical-align:3px"></i>7일 비추천 비율</span></div>
+  <div class="chart" id="trend"><div class="tip" id="tip" hidden></div></div>
+  <details><summary>표로 보기</summary><div class="scroll"><table><thead><tr><th>날짜</th><th class="n">추천</th><th class="n">비추천</th><th class="n">7일 비추천 비율</th></tr></thead><tbody id="trendTable"></tbody></table></div></details>
+ </section>
+
+ <section class="panel s12" id="stats"><h2>구간 비교</h2>
+  <p class="muted">통계(리뷰 수, 비추천 비율, 동접 등)를 마일스톤 사이 구간마다 계산합니다. 마일스톤은 업데이트 날짜와 직접 정한 날(스팀 어워드 기간, 수집 시작일)이고, 같은 날짜는 여러 구간이 함께 씁니다. 시작일은 포함하고 끝일은 뺍니다.</p>
+  <div class="pick2"><label>비교 구간 A <select id="wa"></select></label><label>기준 구간 B <select id="wb"></select></label></div>
+  <div class="grid" style="gap:16px"><div class="s7"><div class="scroll"><table><thead><tr><th>통계</th><th class="n">A</th><th class="n">B</th><th class="n">A − B</th><th class="n">쓴 날짜 수 (A / B)</th></tr></thead><tbody id="stab"></tbody></table></div>
+   <h2 style="margin-top:16px">계승자 사용 비율</h2><div class="filters" id="sboards"></div><div class="scroll"><table><thead><tr><th>계승자</th><th class="n">A</th><th class="n">B</th><th class="n">A − B</th></tr></thead><tbody id="spick"></tbody></table></div><p class="muted" id="spnote"></p></div>
+  <div class="s5"><h2>업데이트 구간별 비추천 비율</h2><p class="muted">이름을 누르면 구간 A로 고릅니다. 주황은 A, 파랑은 B.</p><div class="wbars" id="wbars"></div></div></div>
+  <details><summary>마일스톤 목록</summary><div class="scroll"><table><thead><tr><th>id</th><th>날짜</th><th>이름</th><th>종류</th><th>메모</th></tr></thead><tbody id="mtab"></tbody></table></div><p class="muted" id="mnote"></p></details>
+ </section>
+
+ <section class="panel s7"><h2>상위 파티 계승자 사용 비율</h2>
+  <p class="muted" id="pickNote">넥슨 오픈 API 리더보드 상위 파티 중 그 계승자가 한 명 이상 들어간 파티의 비율입니다. 오른쪽 끝 숫자는 첫 수집일 대비 변화입니다.</p>
+  <div class="filters" id="boards"></div><div class="ibars" id="picks"></div>
+ </section>
+
+ <section class="panel s5"><h2>최근 Steam 공지</h2><div id="news"></div></section>
+
+ <section class="panel s7"><h2>최근 비추천 리뷰</h2><p class="muted">언어 · 리뷰 쓸 때 플레이 시간. 원문 앞 240자만 보여 줍니다.</p><div id="neg"></div></section>
+
+ <section class="panel s5"><h2>수집 기록</h2><p class="muted">GitHub Actions 매일 09:17 수집 + 수동 실행. 최근 10번.</p>
+  <div class="scroll"><table><thead><tr><th>실행 시각</th><th>상태</th><th class="n">새 리뷰</th><th class="n">공지</th><th class="n">리더보드</th></tr></thead><tbody id="runs"></tbody></table></div></section>
+</div>
+<p class="muted" style="margin-top:18px">리뷰 원문이 들어 있으니 공개 공유하지 마세요.</p>
+</section>
+</main>
+<aside class="chat" aria-label="챗봇">
+ <div class="live" id="live" hidden></div>
+ <div class="chathead"><span class="ai">AI</span><div><h2>VOC 챗봇</h2></div></div>
+ <div class="log" id="log"><div class="msg bot"><div>자주 묻는 질문은 바로 답합니다.</div><div class="chips" id="chips"></div></div></div>
+ <div class="usage" id="usage"></div>
+ <form id="ask"><div class="row"><label for="q" style="position:absolute;left:-9999px">질문</label><textarea id="q" rows="1" placeholder="예: 최근 한국어 리뷰 불만은?"></textarea><button id="send" type="submit" disabled>보내기</button></div><div class="cstat" id="cstat">불러오는 중…</div></form>
+</aside></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script id="dash-data" type="application/json">__DATA__</script>
+<script src="app.js"></script></body></html>

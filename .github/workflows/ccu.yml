@@ -1,0 +1,29 @@
+name: Steam CCU samples
+# 월 평균 동접을 Steam API로 직접 내기 위해 3시간마다(하루 8번) 지금 동접을 쌓는다.
+# TFD + 경쟁작 5종, 하루 1번 Steam 동접 순위도 같이. 키 없음 · 비용 0원.
+on:
+  schedule:
+    - cron: "40 */3 * * *"   # UTC 0,3,…,21시 40분 = KST 9:40, 12:40, … 6:40
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ccu
+  cancel-in-progress: false
+jobs:
+  ccu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/ccu_sample.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/steam/ccu_samples.csv data/steam/most_played.csv data/steam/ccu_monthly_api.csv
+          git diff --cached --quiet || git commit -m "steam ccu sample"
+          git pull --rebase --autostash && git push

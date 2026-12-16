@@ -1,0 +1,424 @@
+{
+ "as_of": "2026-10-15",
+ "cases": [
+  {
+   "id": "1.0.5",
+   "date": "2024-07-31",
+   "kind": "번들",
+   "title": "루나 번들",
+   "features": [],
+   "ccu_change_pct": null,
+   "neg7_pp": 1.9,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "동접 미측정 · 7일 비추천 +1.9%p",
+   "lessons": [
+    "특이 신호 없음"
+   ]
+  },
+  {
+   "id": "1.1.0",
+   "date": "2024-08-29",
+   "kind": "패스",
+   "title": "인베이전 시즌 배틀패스",
+   "features": [
+    "시즌 시작"
+   ],
+   "ccu_change_pct": -57,
+   "neg7_pp": 15.3,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -57% · 7일 비추천 +15.3%p",
+   "lessons": [
+    "7일 비추천 +15.3%p → 출시 후 1주 핫픽스·보상 대기",
+    "출시 달 동접 -57% → 같은 형식이라도 시기·구성 다시 확인",
+    "시즌 효과는 두 달 → +1~2개월 차 후속 상품"
+   ]
+  },
+  {
+   "id": "1.1.4",
+   "date": "2024-10-10",
+   "kind": "번들",
+   "title": "궁극 프레이나 번들 / 궁극 번들 등장 효과·등 장식",
+   "features": [],
+   "ccu_change_pct": -44,
+   "neg7_pp": -6.2,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -44% · 7일 비추천 -6.2%p",
+   "lessons": [
+    "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+   ]
+  },
+  {
+   "id": "1.1.6",
+   "date": "2024-10-30",
+   "kind": "번들",
+   "title": "'트위스티드 워십' 번들",
+   "features": [],
+   "ccu_change_pct": -44,
+   "neg7_pp": -3.6,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -44% · 7일 비추천 -3.6%p",
+   "lessons": [
+    "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+   ]
+  },
+  {
+   "id": "1.2.0",
+   "date": "2024-12-05",
+   "kind": "패스",
+   "title": "시즌 2 배틀패스 / 소모품 슬롯 확장",
+   "features": [
+    "시즌 시작",
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 35,
+   "neg7_pp": null,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +35%",
+   "lessons": [
+    "출시 달 동접 +35% → 같은 형식 재사용 후보",
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+    "시즌 효과는 두 달 → +1~2개월 차 후속 상품"
+   ]
+  },
+  {
+   "id": "1.2.10",
+   "date": "2025-03-13",
+   "kind": "패스",
+   "title": "시즌 2 에피소드 2 배틀패스 / 상점 UI 개편",
+   "features": [],
+   "ccu_change_pct": 29,
+   "neg7_pp": -3.0,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +29% · 7일 비추천 -3.0%p",
+   "lessons": [
+    "출시 달 동접 +29% → 같은 형식 재사용 후보"
+   ]
+  },
+  {
+   "id": "1.2.18",
+   "date": "2025-05-22",
+   "kind": "번들",
+   "title": "주간 에너지 활성체 번들 / 월간 결정화 촉매 번들",
+   "features": [
+    "보상 하향"
+   ],
+   "ccu_change_pct": -14,
+   "neg7_pp": -2.0,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -14% · 7일 비추천 -2.0%p",
+   "lessons": [
+    "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+   ]
+  },
+  {
+   "id": "1.2.20",
+   "date": "2025-06-19",
+   "kind": "기타",
+   "title": "출석 기념품",
+   "features": [],
+   "ccu_change_pct": 3,
+   "neg7_pp": -5.7,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +3% · 7일 비추천 -5.7%p",
+   "lessons": [
+    "특이 신호 없음"
+   ]
+  },
+  {
+   "id": "1.3.0",
+   "date": "2025-08-07",
+   "kind": "콜라보",
+   "title": "시즌 3 배틀패스 / 니어 오토마타 콜라보 상품",
+   "features": [
+    "보상 하향",
+    "시즌 시작",
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 60,
+   "neg7_pp": 24.0,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +60% · 7일 비추천 +24.0%p",
+   "lessons": [
+    "7일 비추천 +24.0%p → 출시 후 1주 핫픽스·보상 대기",
+    "출시 달 동접 +60% → 같은 형식 재사용 후보",
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지",
+    "시즌 효과는 두 달 → +1~2개월 차 후속 상품"
+   ]
+  },
+  {
+   "id": "1.3.3",
+   "date": "2025-09-04",
+   "kind": "번들",
+   "title": "궁극 루나 번들 / 라운지 상품",
+   "features": [],
+   "ccu_change_pct": -34,
+   "neg7_pp": -0.9,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -34% · 7일 비추천 -0.9%p",
+   "lessons": [
+    "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+   ]
+  },
+  {
+   "id": "1.3.6",
+   "date": "2025-10-01",
+   "kind": "패스",
+   "title": "이벤트 패스 '소드 패스'",
+   "features": [
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": -26,
+   "neg7_pp": 10.2,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -26% · 7일 비추천 +10.2%p",
+   "lessons": [
+    "7일 비추천 +10.2%p → 출시 후 1주 핫픽스·보상 대기",
+    "출시 달 동접 -26% → 같은 형식이라도 시기·구성 다시 확인",
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로"
+   ]
+  },
+  {
+   "id": "1.3.9",
+   "date": "2025-11-06",
+   "kind": "콜라보",
+   "title": "신규 배틀패스 / 베요네타 콜라보 상품",
+   "features": [
+    "보상 하향",
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 28,
+   "neg7_pp": 14.2,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +28% · 7일 비추천 +14.2%p",
+   "lessons": [
+    "7일 비추천 +14.2%p → 출시 후 1주 핫픽스·보상 대기",
+    "출시 달 동접 +28% → 같은 형식 재사용 후보",
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+   ]
+  },
+  {
+   "id": "1.3.12",
+   "date": "2025-12-04",
+   "kind": "기타",
+   "title": "상점 신규 상품",
+   "features": [],
+   "ccu_change_pct": -18,
+   "neg7_pp": null,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -18%",
+   "lessons": [
+    "특이 신호 없음"
+   ]
+  },
+  {
+   "id": "1.3.18",
+   "date": "2026-02-05",
+   "kind": "패스",
+   "title": "배틀패스 '감춰진 진실' / 상점 신규 상품",
+   "features": [],
+   "ccu_change_pct": 43,
+   "neg7_pp": 7.4,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +43% · 7일 비추천 +7.4%p",
+   "lessons": [
+    "출시 달 동접 +43% → 같은 형식 재사용 후보"
+   ]
+  },
+  {
+   "id": "1.3.21",
+   "date": "2026-03-12",
+   "kind": "기타",
+   "title": "칼리버 할인 쿠폰",
+   "features": [
+    "보상 하향"
+   ],
+   "ccu_change_pct": -31,
+   "neg7_pp": 4.3,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -31% · 7일 비추천 +4.3%p",
+   "lessons": [
+    "출시 달 동접 -31% → 같은 형식이라도 시기·구성 다시 확인",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+   ]
+  },
+  {
+   "id": "1.3.25",
+   "date": "2026-04-16",
+   "kind": "기타",
+   "title": "상점 신규 상품",
+   "features": [],
+   "ccu_change_pct": -17,
+   "neg7_pp": -2.2,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -17% · 7일 비추천 -2.2%p",
+   "lessons": [
+    "특이 신호 없음"
+   ]
+  },
+  {
+   "id": "1.3.28",
+   "date": "2026-05-21",
+   "kind": "패스",
+   "title": "배틀 패스 / 배틀 패스 보상 무기 / 상점 얼티밋 계승자",
+   "features": [
+    "보상 하향",
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 3,
+   "neg7_pp": 6.3,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +3% · 7일 비추천 +6.3%p",
+   "lessons": [
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+   ]
+  },
+  {
+   "id": "1.3.31",
+   "date": "2026-06-18",
+   "kind": "콜라보",
+   "title": "에반게리온 콜라보 상품 / 성장 지원 얼티밋 무기 선택 상자",
+   "features": [
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 10,
+   "neg7_pp": -0.5,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +10% · 7일 비추천 -0.5%p",
+   "lessons": [
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로"
+   ]
+  },
+  {
+   "id": "1.3.34",
+   "date": "2026-07-15",
+   "kind": "번들",
+   "title": "신규 번들",
+   "features": [],
+   "ccu_change_pct": -2,
+   "neg7_pp": 3.0,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -2% · 7일 비추천 +3.0%p",
+   "lessons": [
+    "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+   ]
+  },
+  {
+   "id": "1.4.0",
+   "date": "2026-08-20",
+   "kind": "패스",
+   "title": "S4E1 배틀패스 프리미엄 / 초월 무기 획득 부스트(30%) 상점 판매 / 초월 무기 성장 재료 상점 판매",
+   "features": [
+    "보상 하향",
+    "시즌 시작",
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 34,
+   "neg7_pp": 26.6,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +34% · 7일 비추천 +26.6%p",
+   "lessons": [
+    "7일 비추천 +26.6%p → 출시 후 1주 핫픽스·보상 대기",
+    "출시 달 동접 +34% → 같은 형식 재사용 후보",
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지",
+    "시즌 효과는 두 달 → +1~2개월 차 후속 상품"
+   ]
+  },
+  {
+   "id": "1.4.3",
+   "date": "2026-09-17",
+   "kind": "기타",
+   "title": "초월 무기 최소 거래가(칼리버) / 거래 허가증(Trade Permit)",
+   "features": [
+    "보상 하향",
+    "유료 성능 상품"
+   ],
+   "ccu_change_pct": 12,
+   "neg7_pp": 6.7,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 +12% · 7일 비추천 +6.7%p",
+   "lessons": [
+    "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+    "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+   ]
+  },
+  {
+   "id": "1.4.5",
+   "date": "2026-10-15",
+   "kind": "패스",
+   "title": "할로윈 패스",
+   "features": [],
+   "ccu_change_pct": -45,
+   "neg7_pp": 8.3,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "출시 달 동접 -45% · 7일 비추천 +8.3%p",
+   "lessons": [
+    "출시 달 동접 -45% → 같은 형식이라도 시기·구성 다시 확인"
+   ]
+  },
+  {
+   "id": "1.4.11",
+   "date": "2026-12-10",
+   "kind": "번들",
+   "title": "겨울 한정 스킨 번들",
+   "features": [],
+   "ccu_change_pct": null,
+   "neg7_pp": null,
+   "target": "",
+   "origin": "auto",
+   "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+   "result": "동접 미측정",
+   "lessons": [
+    "특이 신호 없음"
+   ]
+  }
+ ]
+}

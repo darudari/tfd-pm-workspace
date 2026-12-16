@@ -1,0 +1,5 @@
+id,label,start,end,auto
+updates,업데이트 사이 구간 (자동),,,update
+s4,시즌 4 전체,u1.4.0,now,
+award,스팀 어워드 추천 기간,award_start,award_end,
+since_lb,리더보드 수집 이후,lb_start,now,

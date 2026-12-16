@@ -1,0 +1,222 @@
+{
+ "version": "1.2.14",
+ "season_start": false,
+ "summary": "궁극 블레어, 보이드 침식 정화 도전 난이도, 반응로·외장부품 옵션 강화와 메달 시스템을 추가하고 보이드 파편 체계를 폐지하며 각종 파밍 조건을 완화한 업데이트",
+ "top3": [
+  "궁극 블레어 추가",
+  "반응로·외장부품 옵션 강화 시스템 추가",
+  "보이드 파편/융합로 조각 요구 폐지 및 동일 무기 고유 능력·코어 공유"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 블레어",
+   "detail": "궁극 계승자 추가",
+   "quote": "- Added a new Ultimate Descendant, Ultimate Blair.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "기존 아모르포스 재료 패턴(궁극 블레어용 12종)",
+   "detail": "기존 패턴 획득 불가, AC 변형으로 대체",
+   "quote": "- Amorphous Material Patterns 013, 029, 036, 042, 056, 075, 082, 093-Variant AC, 105, 106, 113-Variant AA, and 115-Variant AA can no longer be acquired.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 침식 정화: 도전",
+   "detail": "5단계 개인 전용 고난이도, 최초 클리어 보상(코어 X티어 등), 에피소드마다 초기화",
+   "quote": "- Void Erosion Purge: Challenge consists of 5 stages.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 외장부품",
+   "detail": "시그마 섹터·심연 요격전에서 획득하는 외장부품 5종",
+   "quote": "- Fire Brand, Plague, Enlightened Mage, and Shell Crusher can be obtained in Sigma Sector.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "반응로·외장부품 옵션 강화",
+   "detail": "재료로 옵션 수치 강화, 시도마다 재료 증가(5회 이후 고정), 낮은 확률 대성공",
+   "quote": "- Added a system that allows enhancing the options of Reactors and External Components.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "메달 시스템",
+   "detail": "뛰어난 업적 달성 시 지급되는 명예 보상",
+   "quote": "- Added a Medal system.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "초보자 가이드 퀘스트",
+   "detail": "신규 유저용 가이드 퀘스트 추가",
+   "quote": "- Added 'Beginner’s Guide’ for new Descendants who want to enjoy The First Descendant. ",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 모듈",
+   "detail": "시그마 섹터·하드 요격전·모듈 조합으로 획득",
+   "quote": "- Added new modules.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점",
+   "detail": "신규 상품 추가",
+   "quote": "- Added new products.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "이벤트 도전 2종",
+   "detail": "'블레어의 잉그리스 보호'·'주간 화력 지원' 이벤트",
+   "quote": "(2) A new Event Challenge \"Weekly Firepower Support\" begun.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "일반 필드·침투 작전",
+   "detail": "챔피언 스킬 방해·MP 흡수 제거, 미션 목표 시간 단축 및 요구 수량 감소",
+   "quote": "- Champion monsters no longer use Skill Interruption or MP Leech. ",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "보이드 파편·융합로",
+   "detail": "융합로에 보이드 조각 불필요, 보이드 조각 획득처 삭제",
+   "quote": "- Void Fusion Reactors no longer require Void Shards.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "고위험 시그마 섹터 경험치",
+   "detail": "총기·계승자 경험치 30,000→160,000",
+   "quote": "- Increased the Firearm EXP and Descendant EXP gained from High-risk Sigma Sector from 30,000 to 160,000.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "시그마 섹터 모듈 드롭",
+   "detail": "에너지 제어 코어 획득 가능, 엘리트 모듈 드롭률 약 1.4배",
+   "quote": "- Increased the drop rate of modules from Elite monsters in Sigma Sector by around 1.4 times.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "고유 아르케 인자 경험치",
+   "detail": "하드 특수 작전에서도 획득",
+   "quote": "- Unique Arche Factor EXP can now be earned in Hard Special Operations.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "보이드 침식 정화 21~30단계",
+   "detail": "유리 속성 스킬 피해 대폭·불리 속성 일부·총기 피해 소폭 증가",
+   "quote": "ㄴ Skill damage for Advantage Attribute Descendants has been significantly increased in Stages 21–30. ",
+   "major": true
+  },
+  {
+   "type": "난이도 하락",
+   "target": "보이드 침식 정화 지원 드론",
+   "detail": "일반·도전 난이도에 지원 드론 추가",
+   "quote": "- Added Support Drones to Normal and Challenge difficulties.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "달성 어려운 업적",
+   "detail": "지원 요청 응답 50→20 등, 고가치 유물 획득 100→1 등 요구치 하향",
+   "quote": "ㄴ Acquire High-Value Relics: 100 → 1, 250 → 5, 500 → 13, 1000 → 25",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "궁극 버니 설계도·코드",
+   "detail": "AD 변형 아모르포스 재료로 교체, 드롭률 증가",
+   "quote": "- Lowered the difficulty of obtaining the blueprints and codes for Ultimate Bunny.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "궁극 무기 고유 능력·코어 해방",
+   "detail": "한 번 강화/해방하면 동일 무기 전체에 적용, 패치 시 레벨 합산·초과 코어 바인더 반환",
+   "quote": "- Unique Ability enhancement or Core unlocking performed once on a weapon will now apply to all identical weapons.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "코어 해방 무기 처분",
+   "detail": "분해·판매·재료로 사용 가능",
+   "quote": "- Firearms with unlocked Core can be dismantled, sold, and used for enhancing Unique Abilities and as materials for Weapon Level Transmission.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "고폭탄 희귀 모듈",
+   "detail": "총기 공격력 모듈에 폭발 공격력 적용",
+   "quote": "- Improved to apply Explosive ATK for Modules that have Firearm ATK Stats from Rare Modules that can be equipped to all High-Power Rounds for Firearms Modules.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "스탯 계산 방식 표시",
+   "detail": "수치 뒤에 합연산/곱연산 표시",
+   "quote": "- Changed to display the calculation method applied (e.g., addition or multiplication) behind the numerical value of the displayed Stats.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "궁극 버니 설계도 판매 시 프리미엄 ETA 바우처",
+   "detail": "코드 15→3, 강화 세포·안정제 10→3, 나선 촉매 5→3",
+   "quote": "ㄴ Ultimate Bunny Code: 15 → 3",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "펠로우 꾸미기",
+   "detail": "등 장식·등장/퇴장 스킨을 공용 스킨으로 변경",
+   "quote": "- Fellow's Back Attachments and Spawn/Despawn Skins are now common skins.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스 일일 도전 '힘을 더 주세요'",
+   "detail": "쿠이퍼 요구량 5000→1000",
+   "quote": "ㄴ Kuiper acquired: 5000 → 1000 ",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스·업적 아르케 튜닝 조건",
+   "detail": "최고 투자 계승자 기준→모든 계승자 튜닝 횟수 합산",
+   "quote": "ㄴ Previously, the highest invested Arche Tuning counts from Descendants were aggregated, but it has been changed to the Tuning counts of all Descendants.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "시그마 섹터 일부 몬스터",
+   "detail": "최적화를 위해 몸 전체를 약점으로 변경",
+   "quote": "- For the purpose of optimization, the entire body area of some monsters in the Sigma Sector is now Weak Point. ",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "초반 퀘스트 보상",
+   "detail": "킹스턴 일반 존 퀘스트에 버니 강화 세포·나선 촉매 보상 추가",
+   "quote": "- Added Quest Rewards for players in the early stages of the game.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "포토 모드",
+   "detail": "포즈 재생/정지·속도, 필터, 카메라 느린 이동 추가",
+   "quote": "- Added Filter option.",
+   "major": false
+  }
+ ]
+}

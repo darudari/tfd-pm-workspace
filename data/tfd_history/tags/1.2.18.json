@@ -1,0 +1,257 @@
+{
+ "version": "1.2.18",
+ "season_start": false,
+ "summary": "아르케 튜닝에 변이 세포 슬롯을 추가하고 심연 요격전을 '아이스 메이든'으로 교체하며 보상 구조를 바꾸고, 파티 모집·코어 변환과 정기 성장 번들을 추가한 업데이트",
+ "top3": [
+  "아르케 튜닝 변이 세포 슬롯 추가(설정 초기화)",
+  "심연 요격전 아이스 메이든·보상 구조 개편",
+  "보이드 함선·시그마 섹터·특수 작전 등 성장 재료 보상 대폭 상향"
+ ],
+ "tags": [
+  {
+   "type": "시스템 개편",
+   "target": "아르케 튜닝 변이 세포",
+   "detail": "신규 노드·변이 세포 슬롯 추가, 해금에 분열 촉진제 100개, 추출에 ARC 유전자 가위 100개",
+   "quote": "- A new Node is added to Arche Tuning, and \"Mutant Cell Slot\" is also added.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "아르케 튜닝 설정 초기화",
+   "detail": "업데이트 후 아르케 튜닝 설정·프리셋 초기화(공지 내용 수정됨)",
+   "quote": "ㄴ After the 1.2.18 update, all Arche Tuning settings and presets will be reset, excluding the Unique Arche Factor Level and the number of Arche Tunings.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "스킬 딜러 계승자(변이 세포)",
+   "detail": "변이 세포로 스킬 위력·치명타 등 추가 효과 부여",
+   "quote": "The newly adopted Arche Tuning \"Mutant Cell\" is designed to enhance the battle efficiency of Skill Dealer Descendants.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "심연 요격전 '아이스 메이든'",
+   "detail": "냉기 속성 신규 심연 거신",
+   "quote": "- Colossus \"Ice Maiden\" will be appearing in Void Intercept Battle: Abyss.",
+   "major": true
+  },
+  {
+   "type": "난이도 상승",
+   "target": "아이스 메이든 HP·실드",
+   "detail": "기존 심연 거신보다 HP·실드 증가",
+   "quote": "- Ice Maiden’s HP and Shield have been increased higher than Colossus in Void Intercept Battle: Abyss.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "심연 요격전 파티 배율",
+   "detail": "파티 HP·실드 배율 4인 3.23배→2배 등",
+   "quote": "3.23 times to Solo entry → 2 times",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "심연 요격전 보상",
+   "detail": "모듈 3→6, 외장부품 8→16, ETA 바우처 4~155→30~800",
+   "quote": "- Rewards of defeating the Colossus of Void Intercept Battle: Abyss have been changed.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "심연 요격전 성장 재료 보상",
+   "detail": "나노 화합물·양자 결정·이온 가속기 등 8종 보상 삭제(ETA 바우처로 교환 가능)",
+   "quote": "ㄴ The following reward has been deleted.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "파티 모집/참가",
+   "detail": "소셜 탭에 조건 기반 파티 모집·빠른 참가 추가",
+   "quote": "- Party tab has been added to the right side of Social tab.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "무기 옵션 다중 타격",
+   "detail": "무기 옵션에 다중 타격 확률·피해 추가",
+   "quote": "- Multi-Hit Chance and Multi-Hit Damage options have been added to Weapon Options.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "동일 무기 모듈 로드아웃",
+   "detail": "같은 무기 여러 개에 개별 모듈 로드아웃 설정",
+   "quote": "- Changes were made to allow set individual Module Loadout setting for each weapon if you have many of the same Weapon.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 침식 정화: 도전 리더보드 순위 보상",
+   "detail": "솔로 1~100위에 한정 메달 지급",
+   "quote": "- Added ranking rewards to the Void Erosion Purge: Challenge Leaderboard.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "계승자 보기",
+   "detail": "다른 유저의 장비·커스터마이즈 정보 확인",
+   "quote": "- Added a View Descendant button to the User Info popup.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "코어 변환",
+   "detail": "10단계 코어 3개+50,000골드로 다른 증강 타입 코어 1개로 변환",
+   "quote": "- Added the Core Conversion system.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화 로드아웃",
+   "detail": "로드아웃 3슬롯 추가, 업데이트 후 기존 설정 초기화",
+   "quote": "- After Update 1.2.18, all your Inversion Reinforcement settings except for Inversion Reinforcement levels and points will be reset",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 스킨·꾸미기 상품",
+   "detail": "길디드 데스 블로섬 번들/세트, 감정표현, 등장 효과, 이사이브 추가",
+   "quote": "Gilded Death Blossom Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "주간 에너지 활성체 번들",
+   "detail": "정기형 성장 번들 추가",
+   "quote": "Weekly Energy Activator Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "월간 결정화 촉매 번들",
+   "detail": "정기형 성장 번들 추가",
+   "quote": "Monthly Crystallization Catalyst Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "주간 무기 재조정·반응로 이식 번들",
+   "detail": "정기형 성장 번들 추가",
+   "quote": "Weekly Reactor Implant Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "월간 무기 강화 번들",
+   "detail": "정기형 성장 번들 추가",
+   "quote": "Monthly Weapon Upgrade Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 카테고리 명칭",
+   "detail": "콘셉트 스킨→테마 스킨 등 카테고리 이름 변경",
+   "quote": "- Renamed some categories in the Shop.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "28일 로그인 이벤트 '알비온 특별 파견'",
+   "detail": "로그인 일수에 따라 결정화 촉매 등 지급",
+   "quote": "ㄴ Added 28-Day Login Event.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "미션 주 보상 모듈 드롭",
+   "detail": "필드 미션·보이드 파편·융합로·전초기지 모듈 드롭률 100%",
+   "quote": "- Changed the drop rates to 100% for Common, Rare, Ultimate, and Transcendent tier modules in the main rewards for content completion.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "보이드 함선 스토리·일반",
+   "detail": "벌구스 레벨 35→29(보상 장비 레벨 유지)",
+   "quote": "- Adjusted the level of Vulgus that appear in Void Vessel Story Mode and Normal difficulty from 35 to 29.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 함선 일반 보상",
+   "detail": "해독 키 4→6, 특수 재료 상자 보상 2배, 설계도 드롭률 증가",
+   "quote": "ㄴ Increased the number of Decryption Keys obtained upon completing a mission from 4 to 6.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 함선 퀘스트·하드 보상",
+   "detail": "메인 퀘스트 보상에 모듈·외장부품 추가, 하드 지휘관 처치 시 무빙 포트리스 지급",
+   "quote": "ㄴ Two each of the Auxiliary Power, Sensor, Memory, and Processor of the External Component \"Moving Fortress.\"",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "시그마 섹터 보상",
+   "detail": "완료 보상에 양자 결정·나노 화합물 추가/증가(3,000→6,000)",
+   "quote": "- Increased the rewards for Sigma Sector.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "일반 침투 작전 장비 레벨",
+   "detail": "보상 장비 레벨 상향(예: 5~7→9~10)",
+   "quote": "- Increased the levels of equipment obtainable from Infiltration Operations on Normal difficulty as below.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "400% 침투 작전 보이드 심연 파편",
+   "detail": "40→150",
+   "quote": "- Increased the amount of Void Abyss Fragments that can be obtained by completing a 400% Infiltration Operation from 40 to 150.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 특수 작전 양자 인큐베이터",
+   "detail": "웨이브별 4배(예: 10→40, 100→400)",
+   "quote": "- Increased the amount of Quantum Incubators that can be obtained as part of the interim rewards for each wave of Special Operations on Hard difficulty as below.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "세레나 '속죄의 심판'",
+   "detail": "최대 HP 비례 추가 피해 상한 312%(최대 HP 39,000 기준)",
+   "quote": "ㄴ Above 39,000 Max HP, the additional damage is capped at 312%.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "메달 업적",
+   "detail": "신규 메달 업적 추가, 기록 수집 배지 요구 130→129",
+   "quote": "Added 1 Medal Award.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "알비온 기본 진입 위치",
+   "detail": "두 진입 위치 중 기본값 지정",
+   "quote": "- You can now designate one of two entry locations as the Default Entry Location when entering Albion.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "아모르포스 재료 개봉처 목록",
+   "detail": "획득 정보 창에 개봉처 목록·위치 바로가기 추가",
+   "quote": "- Added a List of Opening Sites for Amorphous Materials in the Acquisition Info window.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "품질 인증 ETA 바우처 보유 한도",
+   "detail": "600→1500",
+   "quote": "- Increased the maximum possession limit for Quality Certified ETA Vouchers from 600 to 1500.",
+   "major": false
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "version": "1.3.3",
+ "season_start": false,
+ "summary": "라운지와 수집품 시스템, 궁극 루나와 신규 펠로우가 추가되고 레픽·버니·프레이나·블레어 등 계승자 재조정과 라운지 관련 유료 상품이 출시됐다.",
+ "top3": [
+  "라운지·수집품 시스템 추가",
+  "궁극 루나·펠로우 스노위 슬레드 독 추가",
+  "레픽 등 계승자 리밸런스와 트리거 모듈 루트 확률 상향"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "라운지",
+   "detail": "계승자·펠로우·탈것·수집품을 배치·감상하는 휴식 공간 추가, 침실 확장에 골드 100만 필요",
+   "quote": "The Lounge is a place where Descendants can relax and take breaks between missions.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "수집품",
+   "detail": "장식품·피규어·트로피·디오라마·라운지 포즈 추가, 수집품 코인으로 상자 구매·교환",
+   "quote": "Collectibles are items that can be placed in the Lounge for viewing.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 이벤트",
+   "detail": "'Sing Along with Luna' 등 이벤트 챌린지 2종과 출석 이벤트 추가",
+   "quote": "Added 2 new Event Challenges 'Sing Along with Luna' and 'Collectible Merchants Collec-T & Edi-T Have Arrived!'.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "액시온 평원 서브 퀘스트",
+   "detail": "메인 퀘스트 완료자 대상 신규 서브 퀘스트 추가",
+   "quote": "Added a new Sub Quest in Axion Plains.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 루나",
+   "detail": "신규 궁극 계승자 추가, 액시온 평원 미션 보상으로 설계도 획득",
+   "quote": "Added a new Ultimate Descendant, Ultimate Luna.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "펠로우 '스노위 슬레드 독'",
+   "detail": "모듈 드롭 확률 증가·자동 줍기 등 능력을 가진 신규 펠로우",
+   "quote": "A new Fellow \"Snowy Sled Dog\" has been added.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "펠로우 커스터마이즈 로드아웃 슬롯",
+   "detail": "기본 3개, 슬롯 확장마다 100 칼리버(최대 5개)",
+   "quote": "Each slot expansion costs 100 Caliber.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "궁극 루나 번들",
+   "detail": "궁극 루나 스페셜 번들·번들 및 스킨 판매",
+   "quote": "Ultimate Luna Special Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "라운지 상품",
+   "detail": "상점에 라운지 카테고리 신설, 디오라마·피규어·장식품·포즈·라운지 의상 번들 판매",
+   "quote": "Added 'Lounge' category.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "펠로우 상품",
+   "detail": "스노위 슬레드 독 토탈 번들, 펠로우 성장 번들, 펠로우 스킨·장식 판매",
+   "quote": "Snowy Sled Dog Total Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "기타 신규 번들·스킨",
+   "detail": "세레나 고대 천사 번들, 순환 번들 5종, 탈것 페인트 등 추가",
+   "quote": "Serena's Ancient Angel Bundle",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "트리거 모듈 루트",
+   "detail": "미션 보상 확률 25% → 33%, 월 크래셔 4~22 → 5~29, 안정화 보상 1 → 2",
+   "quote": "Chance to obtain as Axion Plains mission completion reward: 25% → 33%",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "액시온 평원 보상",
+   "detail": "미션 보상에 루나/펠로우 설계도·변이 세포 상자·루나 모듈 등 추가",
+   "quote": "New rewards have been added for clearing Axion Plains missions.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "특수 몬스터·필드 오브젝트 드롭",
+   "detail": "신규 궁극 모듈 3종·펠로우 강화 설계도/재료 랜덤 드롭 추가",
+   "quote": "Added random drop rewards for defeating special monsters.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스 일일 과제",
+   "detail": "몬스터·지휘관 처치 요구 수 감소",
+   "quote": "Reduced the number of monster defeats with specific ammunition for Assignments.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "차원 균열 기여도 계산",
+   "detail": "같은 회차는 최고 기여도만 반영, 나머지는 버림",
+   "quote": "Only the highest contribution will be reflected in the final result, no matter how many times you play the same round. The rest will be discarded.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "레픽",
+   "detail": "수류탄 투척 폭발 피해 1170.8% → 2884.1%, 범위 5m → 7m, 오버킬 피해 상향",
+   "quote": "Explosion Damage: 1170.8% → 2884.1%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "레픽 오버클럭",
+   "detail": "쿨타임 20초 → 30초, MP 20 → 40, 지속 20초 → 10초, 스킬 위력 +20% 삭제(치명 피해·이속으로 교체)",
+   "quote": "Cooldown: 20s → 30s",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "레픽 모듈",
+   "detail": "익스플로시브 스택 장전 수 25 → 9, 신경 침투 수류탄 쿨타임 6초 → 20초, 파이어암 마스터 무기 교체 효과 삭제",
+   "quote": "Grenade Charge Capacity: 25 → 9",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "버니",
+   "detail": "맥시멈 파워 Lv.1 피해 1107.2% → 3543%, 스릴 밤 최대 타격 6 → 8 등",
+   "quote": "Lv.1 Damage 1107.2% → 3543%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "프레이나",
+   "detail": "독성 계열 지속 피해 약 20% 상향, 부패에 이동속도 감소 25% 추가",
+   "quote": "Room 0 Trauma Continuous Damage 188.2% → 225.8%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "블레어",
+   "detail": "화상 지속 피해 80.9% → 121.3%, 화염 지대 피해 상향 등",
+   "quote": "Burn Continuous Damage 80.9% → 121.3%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "블레어 블레이즈 업",
+   "detail": "스택 쿨타임 12초 → 14초",
+   "quote": "Stack Cooldown 12s → 14s",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "루나",
+   "detail": "무대 스킬 범위 8m → 12m",
+   "quote": "Range: 8m → 12m",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "ERASER",
+   "detail": "분해 효소 범위 레벨별 최대 4m → 8m, 재장전 2.4초 → 2.2초",
+   "quote": "Adjusted the Degrading Enzyme range and Reloading time of 'ERASER,' an Ultimate Weapon.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "인벤토리 검색·상세 필터",
+   "detail": "무기·반응로·외장부품 인벤토리에 검색·상세 필터 추가",
+   "quote": "Added Search function to Weapons, Reactors, and External Components Inventory.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "추천 파티원",
+   "detail": "모집 조건에 맞는 파티원 추천 기능",
+   "quote": "'Recommended Party Member' allows you to receive recommendations on Party Members that suit your Recruitment Conditions.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "탈것 조작",
+   "detail": "탈것 충돌 시 몬스터 넉백, 탈것↔고유 무기 전환 가능",
+   "quote": "Modified to allow the players to use unique weapons while on a Vehicle.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "상점 UI",
+   "detail": "카테고리 UI 개선, 테마 페이지 추가",
+   "quote": "Improvements were made to the UI of categories and sub-categories in Shop.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "계승자 정보 보기",
+   "detail": "아르케 튜닝·역전 강화·트리거 모듈 표시, 랭커 정보 열람",
+   "quote": "Added some information in View Descendant.",
+   "major": false
+  }
+ ]
+}

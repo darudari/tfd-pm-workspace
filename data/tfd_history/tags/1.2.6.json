@@ -1,0 +1,96 @@
+{
+ "version": "1.2.6",
+ "season_start": false,
+ "summary": "콘텐츠 리더보드와 코어 제작을 추가하고 보이드 침식 정화를 21~30단계로 확장하며 연구소 기능을 개선한 업데이트",
+ "top3": [
+  "콘텐츠·보이드 침식 정화 리더보드 추가",
+  "코어 제작(하위 코어 3개+코어 증폭기) 추가",
+  "보이드 침식 정화 21~30단계 추가"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "콘텐츠 리더보드",
+   "detail": "인원수별·계승자별 상위 100명 리더보드",
+   "quote": "- Added the Leaderboards menu.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 침식 정화 리더보드",
+   "detail": "클리어 단계·시간 기준 순위, 시즌 종료 시 초기화",
+   "quote": "- Added a leaderboard to Void Erosion Purge.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "코어 제작",
+   "detail": "같은 티어 코어 3개+코어 증폭기+골드로 상위 티어 코어 제작",
+   "quote": "- Three Cores of the same tier as the Augmentation type and one Core Amplifier are used to craft one Core of the next tier.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 침식 정화 21~30단계",
+   "detail": "신규 난이도 추가, 높을수록 보상 증가",
+   "quote": "- New difficulties for Void Erosion Purge stages 21 to 30 have been added. ",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 침식 정화 완료 보상",
+   "detail": "코어 증폭기 추가",
+   "quote": "- Added Core Amplifiers to the reward for completing Void Erosion Purge.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "보이드 침식 정화 공명 속성 증폭",
+   "detail": "21단계부터 공격력 증폭 효과 점차 약화, 최종 단계 근처 스킬 공격력 추가 감소",
+   "quote": "ㄴ From stage 21 onwards, the ATK amplification effect gradually weakens. ",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "연구소",
+   "detail": "벌구스 레벨 최대 260, 클리어한 거신 소환, 피해량 확인",
+   "quote": "- You can now summon the Colossi from already completed Intercept Battles in the Laboratory.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "모듈 보유 한도",
+   "detail": "최대 2,000개로 증가",
+   "quote": "- Increased the maximum number of modules that you can own to 2,000.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "이사이브 마커",
+   "detail": "엘리트·일반 몬스터 구분 마커 표시",
+   "quote": "- Using Ecive now displays markers that differentiate Elite and Common monsters. ",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "캘리버 즉시 결제 버튼",
+   "detail": "연구 가속·배틀패스·슬롯·페인트 즉시 구매 버튼에 길게 누르기 적용",
+   "quote": "- Added a hold time to the Purchase button that applies when Caliber is used immediately without moving to the Shop while playing the game.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "콘솔 키보드·마우스",
+   "detail": "콘솔에서 키보드·마우스 지원",
+   "quote": "- (Added) Keyboard and mouse support has been enabled for console devices.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "이사이브",
+   "detail": "의도치 않게 약화된 범위·지속 시간 복구",
+   "quote": "- Fixed the range and duration of Ecive that were unintentionally nerfed.",
+   "major": false
+  }
+ ]
+}

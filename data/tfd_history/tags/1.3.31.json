@@ -1,0 +1,362 @@
+{
+ "version": "1.3.31",
+ "season_start": false,
+ "summary": "신규 침투 작전 '불멸의 요새'·거신 토멘터·얼티밋 무기와 에반게리온 콜라보를 추가하고, 버니 리워크·근접 무기 탄약 제거·각종 파밍 보상(증강 코어·벌구스 칩 등)을 상향한 업데이트.",
+ "top3": [
+  "에반게리온 콜라보 상품·이벤트 추가",
+  "버니/얼티밋 버니 리워크와 MP 회복 상향",
+  "무기 증강 코어 등 파밍 보상 상향 및 근접 무기 탄약 소모 제거"
+ ],
+ "tags": [
+  {
+   "type": "보상 상향",
+   "target": "본부 특별 지령",
+   "detail": "이네스·버니 초월 모듈 획득 퀘스트 추가 (주기당 1회)",
+   "quote": "Added a quest that allows you to obtain Ines and Bunny's Transcendent Modules.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "ETA-0 상점 교환 보급품",
+   "detail": "초월 모듈 선택 상자 A(플라즈마 응축/플라즈마 탄) 추가, 계정당 2회 구매",
+   "quote": "Added a new item \"Transcendent Module Selection Box A\" to the ETA-0 Shop's Exchange Supplies.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "콘텐츠 완료 보상 모듈 확률",
+   "detail": "보이드 함선·시그마 섹터·액시온 침투 작전 등 일부 모듈 획득 확률 20%로 상향",
+   "quote": "The acquisition chance of some modules in the completion rewards for the following content has been increased to 20%.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "액시온 침투 작전 커맨더 희귀 재료",
+   "detail": "차원 분광 프리즘·쿠이퍼 바이오 접착제·비정형 합금강·꿈틀대는 유기물 수량·확률 변경 (5~9개, 일정 확률 36~66개; 이전 수치는 일부만 기재)",
+   "quote": "Changed the quantity and acquisition chance of Kuiper Bio Adhesives, awarded upon defeating the Commander in the Axion Infiltration Operation \"Legion Laboratory.\"",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "다른 침투 지원 미션 보상",
+   "detail": "벌구스 칩 대신 희귀 정렬 장치(확률) + 희귀 기초 재료 5종 중 1종 3~7개 확정 지급",
+   "quote": "Guaranteed to obtain between 3 and 7 units of one of the following 5 Rare Basic Materials:",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드 벌구스 바이오 데이터 칩",
+   "detail": "획득 확률 상향 (1스테이지 8.8%→11.7%, 2스테이지 15%→20%, 3스테이지 16.3%→21%)",
+   "quote": "Stage 1: approx. 8.8% → approx. 11.7%",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드 주간 보너스",
+   "detail": "주간 보너스에 벌구스 바이오 데이터 칩 1개 추가",
+   "quote": "Weekly Content - Added 1 Vulgus Bio Data Chip to the Weekly Bonuses obtainable upon completing Onslaught Mode Missions.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "현상금 작전 싱크 전리품",
+   "detail": "희귀 정렬 장치 3개 확정 + 4% 확률 얼티밋 정렬 장치 추가",
+   "quote": "Opening a loot guarantees additional 3 Rare Alignment Devices.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "무기 증강 코어",
+   "detail": "400% 침투·시그마 섹터·보이드 침식 정화에서 코어 등급·수량 상향 (예: 5개 T3→4개 T4)",
+   "quote": "Increased the tier and amount of Weapon Augmentation Cores obtainable from Infiltration Operation - 400%, Sigma Sector - (Normal/High-risk), and Void Erosion Purge: Normal.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "액시온 평원 차원 에너지 안정화",
+   "detail": "작전 지역 미션으로 더 빠르게 안정화 수치 도달",
+   "quote": "The Dimensional Energy Stabilization Reading in Axion Plains has been adjusted to be reached more quickly through Operational Area Missions.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "시그마 섹터 고립된 사막(고위험)",
+   "detail": "섀클즈 오브 모탈리티 패턴(30%)·제노 플루이드 보상 추가",
+   "quote": "There is a 30% chance to obtain Amorphous Material Pattern: Shackles of Mortality as a mission completion reward.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "시그마 섹터 고립된 사막(고위험)",
+   "detail": "월윈드 비정형 패턴, 차원 분광 프리즘 보상 제거",
+   "quote": "Amorphous Material Pattern: Whirlwind, previously awarded as a mission completion reward.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "다른 침투 지원 미션",
+   "detail": "벌구스 바이오 데이터 칩 획득처 제거",
+   "quote": "Removed Vulgus Bio Data Chips, which had a chance to be obtained as a mission completion reward via the Axion Infiltration Operation \"Other Infiltration Support.\"",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "저등급 무기 증강 코어",
+   "detail": "하위 등급 코어 총 획득량 약 0.26배로 감소, 보이드 침식 정화 10단계는 T5~T7 제거",
+   "quote": "Tier 1 - Total acquisition decreased to approximately 0.26 times the previous amount",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "에반게리온 콜라보 상품",
+   "detail": "풀 컬렉션·레이/마리/아스카 컬렉션 번들, 플러그슈트 스킨, 무기 스킨, 피규어 등 추가",
+   "quote": "Added \"EVANGELION Collaboration\" products to the Shop.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "성장 지원 얼티밋 무기 선택 상자",
+   "detail": "성장 아이템 및 완성/강화 번들 2종 판매 추가",
+   "quote": "Growth Support Ultimate Weapon Selection Box - Complete Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 번들·스킨",
+   "detail": "얼티밋 버니 계승자 번들, 킬런 어비스 하운드 슈트 세트·번들 추가",
+   "quote": "Ultimate Bunny Descendant Bundle",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "버니/얼티밋 버니",
+   "detail": "스킬 치명타율 10%→15%, 라이트닝 이미션 197.8%→652.7%, 초월 모듈 피해 대폭 상향",
+   "quote": "Damage: 197.8% → 652.7%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "얼티밋 버니 초월 모듈 High-Voltage",
+   "detail": "최대 타격 수 4→5 대신 스릴 밤 2383.5%→1698.5%, 라이트닝 이미션 523.5%→396.5%, 중복 타격 시 피해 감소",
+   "quote": "Damage: 2,383.5% → 1,698.5%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "버니 동기화 수치",
+   "detail": "1.853→1.673 (의미는 노트에 설명 없음)",
+   "quote": "Bunny: 1.853 → 1.673",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "발비 초월 모듈 Supply Moisture",
+   "detail": "버블 AoE 피해 1784%→2121%, 쿨다운 60초→5초",
+   "quote": "Damage: 1,784% → 2,121%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "MP 사용 계승자 MP 회복",
+   "detail": "전투 중 MP 회복 0→0.2~0.35 추가, 비전투 0.3→1.2",
+   "quote": "Added and increased MP Recovery In Combat and MP Recovery Out of Combat for Descendants who use MP.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "근접 무기",
+   "detail": "탄약 소모 제거",
+   "quote": "Melee weapons no longer consume ammo.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "근접 무기 스탯",
+   "detail": "섀도우·데우스 엑스 마누스·하이퍼노바 공격력 상향 (데우스 엑스 마누스 238,152→523,934)",
+   "quote": "Melee Weapon ATK (238,152 → 523,934)",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "근접 무기 특정 적 추가 피해",
+   "detail": "특정 군단 엘리트/커맨더 대상 추가 피해 배율 150%→0",
+   "quote": "Additional Damage Multiplier vs. Legion of Immortality Elites (150% → 0)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 무기 고유 능력 5종",
+   "detail": "이레이저·알비온 기병총·데우스 엑스 마누스·하이퍼노바·죄와 벌 개선",
+   "quote": "Improved the Unique Abilities of five Ultimate Weapons.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "이레이저/하이퍼노바 일부 수치",
+   "detail": "이레이저 적 처치 시 분석 획득 제거·최대 중첩 감소, 하이퍼노바 던지기/회수 피해 63.3%→60%",
+   "quote": "Throw/Retrieve damage has decreased. (63.3% → 60%)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "돌격 모드 아르케 파라미터",
+   "detail": "기존 8종 재조정 (예: 근접 무기 강화 88%→264%, 공격 마스터 100%→250%)",
+   "quote": "Rebalanced 8 existing Arche Parameters.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "돌격 모드 긴급 진압 장치",
+   "detail": "폭격 범위·피해 증가",
+   "quote": "Increased the Bombardment range and damage of the Emergency Suppression Device in Onslaught Mode.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "현상금 작전",
+   "detail": "소울 리퍼 그런카·플라우디아 난이도 하향, 2인 매칭 시 일부 미션 난이도·엘리트 HP 하향",
+   "quote": "Lowered the difficulty of the Bounty Operation \"Resurrected Immortality Obliviant\" mission for 2-player matchmaking.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "보이드 침식 정화 사망 페널티",
+   "detail": "일반 20초→10초, 챌린지 48초→36초",
+   "quote": "Reduced the death penalty in Void Erosion Purge in Normal/Challenge difficulties.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "프롤로그 최종 보스",
+   "detail": "특정 스킬로 너무 쉽게 처치되는 문제 수정",
+   "quote": "A fix has been implemented to prevent players from defeating the final boss of the Prologue too easily",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "침투 작전 '불멸의 요새'",
+   "detail": "하드 침투 작전 신규 추가, 커맨더 '관리자'",
+   "quote": "The \"Bastion of Immortality\" is added to Infiltration Operation: Hard.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '토멘터'",
+   "detail": "보이드 요격전 어비스/챌린지 신규 거신, 극성 피뢰침 기믹",
+   "quote": "The Colossus in the Void Intercept Battle: Abyss/Challenge is changed to Tormentor.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "에반게리온 콜라보 이벤트",
+   "detail": "NERV 토큰 수집 챌린지 및 이벤트 상점",
+   "quote": "Added a new Challenge event \"The First Descendant x EVANGELION.\"",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규·복귀 유저 이벤트",
+   "detail": "MR15 이하 스타터 이벤트, 복귀 계승자 챌린지 이벤트",
+   "quote": "Added a new starter-only event \"Battlefield Support Operation\".",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "얼티밋 무기 '섀클즈 오브 모탈리티'",
+   "detail": "핸드 캐논 신규 얼티밋 무기",
+   "quote": "Added 1 new Ultimate Weapon.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 트리거 모듈 2종",
+   "detail": "일렉트릭 디스플레이, 골든 앙상블",
+   "quote": "2 new Trigger Modules have been added.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "버니 초월 모듈 구조",
+   "detail": "슈퍼컨덕터→일렉트릭 링크 변경, 스릴 밤 전력 100% 조건 등 스킬 사용 방식 변경",
+   "quote": "Changed Transcendent Module \"Superconductor\" to \"Electric Link.\"",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "근접 무기 전용 모듈 11종",
+   "detail": "탄약 미소모로 효과가 없어진 모듈 사용 불가·획득 불가, 강화 비용 환급",
+   "quote": "11 types of modules that do not trigger effects due to melee weapons no longer consuming ammo have been rendered unusable.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "돌격 모드 아르케 파라미터",
+   "detail": "'강화된 부활' 대신 고위험·고보상 신규 파라미터 3종 도입",
+   "quote": "Added 3 new Arche Parameters.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "골드·쿠이퍼 드롭 방식",
+   "detail": "여러 콘텐츠에서 획득 확률 절반, 획득량 2배",
+   "quote": "the chance of obtaining Gold and Kuiper Shards is halved but the amount obtained is doubled.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "MP 전투 중 회복",
+   "detail": "피격 시점과 무관하게 전투 내내 적용",
+   "quote": "The MP Recovery In Combat stat will now be applied throughout the battle regardless of when you are hit.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "거래 보호 모드",
+   "detail": "60일 이상 미접속 시 거래 불가, 누적 플레이 시간 충족 시 해제 및 보상",
+   "quote": "Added a Transaction Protection Mode system.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "탄약 보급",
+   "detail": "고위력탄 기본 최대치 50→75, 줍는 탄약량 증가, 지원 드론이 모든 탄약 보급",
+   "quote": "Increased the default maximum capacity for High-Power Rounds from 50 to 75 rounds.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "들고 다니는 아이템",
+   "detail": "허리 뒤 장착으로 들고 있는 동안 전투·구조 가능",
+   "quote": "Holdable items picked up during a mission will now be equipped in a different location",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "본부 특별 지령 현황",
+   "detail": "게임 내 지령 일정·보상 미리 확인",
+   "quote": "Added a Special Orders Status feature",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "선조 모듈 분해 필터",
+   "detail": "'전체 선택에서 제외' 필터 추가",
+   "quote": "Added the 'Exclude from Select All' filter to the Ancestors Module dismantle screen",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "전용 퀘스트 코스튬",
+   "detail": "일부 계승자 전용 퀘스트 보상 코스튬을 모든 계승자 공용으로 변경",
+   "quote": "Changed some cosmetic items previously issued as rewards for Descendant Exclusive Quests to common items that all Descendants can wear.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "시네마틱 다시보기",
+   "detail": "아르케 트레이스에서 메인·계승자 스토리 영상 일괄 재시청",
+   "quote": "Improved the convenience of the Rewatch Cinematics feature.",
+   "major": false
+  }
+ ]
+}

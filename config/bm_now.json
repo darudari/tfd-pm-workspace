@@ -1,0 +1,13 @@
+{
+ "as_of": "2026-12-16",
+ "source": "Steam 공식 공지: 'The First Descendant Update 1.4.11'(12/10), '(In-game) 12.10 (Thu) Event Info', 'Summary of the December 7th Developer Live Stream', 'Patch 1.4.12 Schedule'(12/15)",
+ "selling": [
+  {"name": "첫눈 축제 번들 외 한정 번들", "count": 4, "type": "번들", "until": "2027-01-14"},
+  {"name": "겨울 테마 한정 스킨", "count": 6, "type": "스킨", "until": "2027-01-14"},
+  {"name": "이모트·UI 테마·명함", "count": 3, "type": "꾸미기", "until": "2027-01-14"}
+ ],
+ "cosmetic_only": true,
+ "bundle_push": "스킨 컬렉션 3개 완성 시 1,000 칼리버 할인 쿠폰 (1/13까지)",
+ "next": {"name": "윈터 패스 (이벤트 패스)", "date": "2026-12-17"},
+ "ir": "넥슨 2026년 3분기 IR: 일본 지역 매출 전년 대비 감소 게임으로 언급 · 금액 비공개"
+}

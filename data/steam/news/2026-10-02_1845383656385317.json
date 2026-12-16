@@ -1,0 +1,16 @@
+{
+ "appid": 2074920,
+ "author": "lmx3711",
+ "contents": "[h3][b]Greetings, Descendants.[/b][/h3]\n[p][/p]\n[p]We would like to inform you about the details for The First Descendant Hotfix 1.4.4b.[/p]\n[p][/p]\n[p]This patch will be applied without a client update, allowing immediate access without additional downloads.[/p]\n[p]For Descendants currently in-game, please return to the title screen and reconnect to apply the patch.[/p]\n[p]Please note that if you do not reconnect within 1 hour after the patch, the game may close.[/p]\n[p][/p]\n[p][b]■ Patch Date[/b][/p]\n[p]- 10.02.2026 (Fri) 00:30 PDT[/p]\n[p][/p]\n[p][/p]\n[p][b]■ Platforms[/b][/p]\n[p]- Steam, XBOX, PS5[/p]\n[p][/p]\n[p][b]■ Patch Details[/b][/p]\n[p]- Fixed an issue where Ultimate Yujin's buff would not be removed when changing Loadouts while playing Karel's Mothership.[/p]\n[p]ㄴ Descendant Loadout and module changes will be restricted in Karel's Mothership: Conquest.[/p]\n[p]- Due to the impact of this issue, the Karel's Mothership leaderboard for the Descendant Ultimate Yujin will be reset.[/p]\n[p]ㄴ Leaderboard Reset Schedule: 10.02.2026 (Fri) 01:40 PDT[/p]\n[p]ㄴ Leaderboard Subject to Reset: Karel's Mothership: Conquest – Solo category[/p]\n[p]ㄴ Descendant Subject to Reset: Ultimate Yujin[/p]\n[p]- Fixed an issue where a \"Server connection failed\" notification would occasionally appear when using a Tactical Mobility Teleporter in Axion Plains.[/p]\n[p][/p]\n[p]Thank you.[/p]",
+ "date": 1790927520,
+ "feed_type": 1,
+ "feedlabel": "Community Announcements",
+ "feedname": "steam_community_announcements",
+ "gid": "1845383656385317",
+ "is_external_url": true,
+ "tags": [
+  "patchnotes"
+ ],
+ "title": "The First Descendant Hotfix 1.4.4b",
+ "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656385317"
+}

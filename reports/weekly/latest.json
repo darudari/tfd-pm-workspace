@@ -1,0 +1,160 @@
+{
+ "date": "2026-12-16",
+ "engine": "규칙 기반",
+ "text": "**한 줄 요약**: 🔴 주의 · 동접이 2달 연속 줄고 있어요 (11월 평균 3,260명, 전월 대비 -3.7%)\n**지금 상황**\n- 월 평균 동접: 11월 3,260명 (전월 3,385명) · 9월 6,121명 이후 계속 하락\n- 경쟁작 대비: The Division 2와 비슷한 규모 (위로는 Warframe 74,894명, Destiny 2 11,462명, Once Human 11,158명)\n- Steam 주간 판매 순위(12/8 주): TFD 미국 100위 밖 · 한국 100위 밖 (참고: Warframe 4위)\n**이번 주 있었던 일**\n- 12/10 1.4.11 업데이트\n- 12/11 1.4.11b 핫픽스\n- 12/11 신규 콘텐츠 'Colosseum-A' 공개\n**유저 반응 (선행지표)**\n- 가장 최근 측정한 1.4.5 업데이트 후 7일간 Steam 비추천 비율이 8.3%p 늘었어요 · 역대 업데이트 중 나쁜 쪽 상위 8%\n- 최근 패치 1.4.11 위험도 예측: 낮음 (위험 신호 없음)\n**다음 주 확인할 것**\n- 1.4.12 패치 이후 동접·비추천 변화\n- 동접 데이터가 1주일 넘게 쌓이면 지난주 대비 증감이 자동으로 들어가요",
+ "sent_at": "2026-12-16 16:33",
+ "slack": "보냄(200)",
+ "metrics": {
+  "date": "2026-12-16",
+  "tfd_ccu_7d": {
+   "days_now": 5,
+   "days_prev": 0,
+   "avg_now": 3590,
+   "avg_prev": null
+  },
+  "rival_ccu_7d": {
+   "Destiny 2": {
+    "days_now": 2,
+    "days_prev": 0,
+    "avg_now": 11462,
+    "avg_prev": null
+   },
+   "Warframe": {
+    "days_now": 2,
+    "days_prev": 0,
+    "avg_now": 74894,
+    "avg_prev": null
+   },
+   "The Division 2": {
+    "days_now": 2,
+    "days_prev": 0,
+    "avg_now": 3344,
+    "avg_prev": null
+   },
+   "Borderlands 4": {
+    "days_now": 2,
+    "days_prev": 0,
+    "avg_now": 1563,
+    "avg_prev": null
+   },
+   "Once Human": {
+    "days_now": 2,
+    "days_prev": 0,
+    "avg_now": 11158,
+    "avg_prev": null
+   }
+  },
+  "tfd_ccu_monthly_recent": [
+   {
+    "month": "2026-08",
+    "avg": 5466
+   },
+   {
+    "month": "2026-09",
+    "avg": 6121
+   },
+   {
+    "month": "2026-10",
+    "avg": 3385
+   },
+   {
+    "month": "2026-11",
+    "avg": 3260
+   }
+  ],
+  "latest_update": {
+   "version": "1.4.11",
+   "date": "2026-12-10",
+   "days_since": 6
+  },
+  "latest_measured_reaction": {
+   "version": "1.4.5",
+   "neg7_change_pp": 8.3,
+   "rank_vs_usual": 92
+  },
+  "latest_paid_update": {
+   "version": "1.4.11",
+   "date": "2026-12-10",
+   "kind": "번들",
+   "items": "겨울 한정 스킨 번들"
+  },
+  "steam_top_sellers": {
+   "week_start": "2026-12-08",
+   "ranks": [
+    {
+     "country": "US",
+     "game": "Warframe",
+     "rank": 4
+    },
+    {
+     "country": "US",
+     "game": "Once Human",
+     "rank": 69
+    },
+    {
+     "country": "US",
+     "game": "TFD",
+     "rank": "100위 밖"
+    },
+    {
+     "country": "KR",
+     "game": "Warframe",
+     "rank": 4
+    },
+    {
+     "country": "KR",
+     "game": "Once Human",
+     "rank": 69
+    },
+    {
+     "country": "KR",
+     "game": "TFD",
+     "rank": "100위 밖"
+    }
+   ]
+  },
+  "news_last_7d": [
+   {
+    "date": "2026-12-10",
+    "title": "The First Descendant Update 1.4.11",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-10",
+    "title": "(In-game) 12.10 (Thu) Event Info",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Summary of the December 7th (Mon) Developer Live Stream",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-11",
+    "title": "4/12 (Fri) – 10/12 (Thu) Results of the Crackdown on Abusive Users",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-11",
+    "title": "The First Descendant Hotfix 1.4.11b",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Colosseum-A Out Now! Become the Colossus and Face the Descendants",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-15",
+    "title": "Patch 1.4.12 Schedule for December 16 (Wed)",
+    "paid_or_event": false
+   }
+  ],
+  "next_patch_risk": {
+   "version": "1.4.11",
+   "level": "낮음",
+   "predicted_neg7_pp": 3.0,
+   "risk_signals": []
+  }
+ }
+}

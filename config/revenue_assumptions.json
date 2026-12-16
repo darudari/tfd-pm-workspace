@@ -1,0 +1,25 @@
+{
+ "about": "TFD 월 매출 추정용 가정. 실제 매출은 비공개라 공개 벤치마크 범위로 추정한다. 값은 [낮게, 높게]. 숫자를 바꾸면 대시보드·도구가 같이 바뀐다. Steam(PC)만, 콘솔 제외.",
+ "formula": "월 매출(Steam) = DAU × (MAU/DAU) × 월 결제율 × 월 ARPPU,  DAU = 월 최고 동접 ÷ (최고 동접/DAU 비율)",
+ "currency": "USD",
+ "assumptions": [
+  {"id": "peak_ccu_to_dau", "name": "최고 동접 ÷ DAU", "low": 0.31, "high": 0.12, "unit": "비율",
+   "why": "Roblox 최고 동접/DAU 약 12%~31% (2023~2024). PC 게임 공개 수치가 없어 대신 씀",
+   "source": "https://rowatcher.com/news/why-roblox-s-dau-to-ccu-ratio-is-the-metric-investors-should-watch"},
+  {"id": "dau_mau", "name": "DAU ÷ MAU (고착도)", "low": 0.33, "high": 0.2, "unit": "비율",
+   "why": "20%면 월 이용자가 한 달에 약 6일 접속. 코어 루트슈터는 더 높을 수 있어 33%까지",
+   "source": "https://gamegrowthadvisor.com/glossary/dau-mau/"},
+  {"id": "payer_rate", "name": "월 결제율", "low": 0.02, "high": 0.05, "unit": "MAU 대비",
+   "why": "F2P 월 결제자 2.3%(Swrve), RPG 일 결제 전환 약 3%(GameAnalytics)",
+   "source": "https://blog.playio.co/arppu-mobile-games"},
+  {"id": "arppu", "name": "월 ARPPU", "low": 20, "high": 31, "unit": "USD",
+   "why": "상위 15% 게임 ARPPU 약 $20, 액션·RPG 상위 $27~31 (GameAnalytics)",
+   "source": "https://blog.playio.co/arppu-mobile-games"}
+ ],
+ "caveats": [
+  "가정이 모두 모바일·Roblox 등 다른 시장 수치라 범위가 넓다 (낮게~높게 약 15배)",
+  "Steam만. 콘솔(PS·Xbox) 매출 제외",
+  "실제 매출이 아니라 '공개 자료로 낼 수 있는 범위'. 넥슨 IR은 TFD 금액을 공개하지 않음",
+  "가장 큰 불확실성: 최고 동접→DAU 배수"
+ ]
+}

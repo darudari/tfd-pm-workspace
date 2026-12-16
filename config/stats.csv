@@ -1,0 +1,8 @@
+id,label,unit,source,agg,description
+reviews,리뷰 수,건,steam_reviews_all,sum,하루 리뷰 수 합계
+negative,비추천 수,건,steam_reviews_down,sum,하루 비추천 수 합계
+negative_rate,비추천 비율,%,negative/reviews,ratio,구간 비추천 수 ÷ 구간 리뷰 수
+reviews_per_day,하루 평균 리뷰,건,steam_reviews_all,avg,
+ccu_avg,평균 동접 (수집 순간),명,steam_ccu,avg,하루 한 번 수집한 순간값의 평균
+ccu_max,최대 동접 (수집 순간),명,steam_ccu,max,
+news,Steam 공지 수,건,steam_news,sum,

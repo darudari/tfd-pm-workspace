@@ -1,0 +1,13 @@
+{
+ "appid": 2074920,
+ "author": "siuuuuuuu",
+ "contents": "[h3][b]Greetings, Descendants.[/b][/h3]\n[p][/p]\n[p]We have identified an issue where system memory (RAM) usage increases abnormally during gameplay in certain PC environments.\nThis can lead to frame drops, stuttering, and other performance issues, including preventing the game from running properly.[/p]\n[p]Our development team is currently investigating the cause of this issue.\nWe are currently looking into a potential link with the NVIDIA graphics driver's shader cache.[/p]\n[p]If you are experiencing this issue, please try the following temporary workaround by clearing your NVIDIA shader cache.[/p]\n[p][/p]\n[p][b]■ Temporary Workaround[/b][/p]\n[p]1. Fully exit the game.[/p]\n[p]2. Enter the following path in the Windows File Explorer address bar.[/p]\n[table equalcells=\"1\" colwidth=\"\"][tr][td][p]%USERPROFILE%\\AppData\\Local\\NVIDIA\\DXCache[/p][/td][/tr][/table]\n[p]3. Delete the cache files inside that folder.[/p]\n[p]4. Restart your PC and launch the game again.[/p]\n[p]※ The shader cache will be rebuilt the next time you launch the game, which may cause temporary stuttering.[/p]\n[p]※ If any files cannot be deleted because they are in use, please skip those files.[/p]\n[p]※ This is a temporary workaround and may not produce the same results in all environments.[/p]\n[p][/p]\n[p]Our team understands this is a critical issue and is continuing to investigate in order to identify the cause and resolve it.[/p]\n[p][/p]\n[p]We will keep you updated on our progress in a future notice.[/p]\n[p]We sincerely apologize for the inconvenience this has caused to your gameplay.[/p]\n[p][/p]\n[p]Thank you.[/p]",
+ "date": 1792488712,
+ "feed_type": 1,
+ "feedlabel": "Community Announcements",
+ "feedname": "steam_community_announcements",
+ "gid": "1846651706694447",
+ "is_external_url": true,
+ "title": "Notice regarding abnormally high memory usage in certain PC environments",
+ "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706694447"
+}

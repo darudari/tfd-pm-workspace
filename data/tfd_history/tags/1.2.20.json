@@ -1,0 +1,194 @@
+{
+ "version": "1.2.20",
+ "season_start": false,
+ "summary": "외장부품 코어와 신규 무기 코어(명중 증강 AB)를 추가하고 최초 클리어 보상형 '보이드 요격전: 도전'을 도입하며 상점 정렬·카테고리를 개편한 업데이트",
+ "top3": [
+  "외장부품 코어 시스템 추가",
+  "보이드 요격전: 도전(아이스 메이든) 추가",
+  "명중 증강 코어(변형 AB) 추가"
+ ],
+ "tags": [
+  {
+   "type": "시스템 개편",
+   "target": "외장부품 코어",
+   "detail": "궁극 이상 외장부품에 코어 슬롯 2개, 회복·방어 증강 코어 장착",
+   "quote": "- \"External Component Cores\" that enhance the performances of External Components have been added.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "외장부품 코어 교체",
+   "detail": "교체에 코어 입자 분열기 필요, 기존 효과 유지 시 소모 재료 반환 안 됨",
+   "quote": "ㄴ If you decide to keep the existing effects, the External Component Core and Core Particle Disruptor spent for the replacement are not returned.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "명중 증강 코어(변형 AB)",
+   "detail": "약점 피해·다중 타격 확률/피해 옵션의 신규 무기 코어",
+   "quote": "- \"Hit Augmentation Core (Variant AB)\" that can be equipped to a Weapon's Hit Augmentation Slot has been added.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 침식 정화 완료 보상",
+   "detail": "명중 증강 코어(변형 AB) 추가(기존 코어 확률 유지)",
+   "quote": "ㄴ Hit Augmentation Cores (Variant AB) with different Stages have been added to Mission Completion Rewards.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 요격전: 도전",
+   "detail": "훨씬 강한 아이스 메이든, 개인 매칭 전용, 최초 클리어 보상",
+   "quote": "- Void Intercept Battle: Challenge has been added. Colossus appearing in the Challenge difficulty are much more formidable.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 요격전: 도전 최초 클리어 보상",
+   "detail": "ETA 바우처 600, 무기 코어 140개, 코어 증폭기 800",
+   "quote": "800 Core Amplifiers",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "보이드 요격전: 도전 보상",
+   "detail": "최초 1회만 지급, 보유 한도 초과 ETA 바우처 삭제, 재구성 장치·드롭 보상 없음",
+   "quote": "- Defeating the Colossus does not provide Reconstructed Devices or Drop Rewards.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "콘텐츠 초기화 일정",
+   "detail": "배틀패스·역전 강화·침식 정화 도전 초기화를 06.19→08.07로 변경, 리더보드 재초기화",
+   "quote": "The reset schedule has been changed from PDT 2025.06.19 (Thu) 001959 to PDT 2025.08.07 (Thu) 001959.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "고유 외형 표시 설정",
+   "detail": "세레나 날개·샤렌/제이버 금속 턱 숨기기",
+   "quote": "- \"Show Unique Cosmetics\" function that hides the unique cosmetics of certain Descendants has been added to the Customization UI.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "포토 모드",
+   "detail": "프레임·스티커 꾸미기, 포즈 목록 선택",
+   "quote": "- Added Decorate function.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "캐시 상점 UI",
+   "detail": "가격·할인율·판매 기간 정렬, '특별 번들' 카테고리 신설 등 개편",
+   "quote": "- Added Sort function to all pages of the Cash Shop.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 상품",
+   "detail": "퍼리 컴패니언 번들·세트, 특별 성장 번들, 펠로우 스킨 등 추가",
+   "quote": "Special Growth Bundles",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "출석 기념품",
+   "detail": "놓친 출석 보상을 교환하는 성장 아이템(상점 판매)",
+   "quote": "Attendance Memento",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "지난 출석 보상 교환",
+   "detail": "출석 기념품으로 놓친 날의 출석 보상 교환 가능",
+   "quote": "- Added the Exchange Past Attendance Rewards function.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "'알비온 특별 파견' 로그인 이벤트",
+   "detail": "기간 1주 연장",
+   "quote": "- Extended the \"Albion Special Dispatch\" Login Event period by 1 week.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "'불타는 여름' 출석·훈련 이벤트",
+   "detail": "42일 출석 이벤트(이네스 스킨 상자 등), 1주년 토큰",
+   "quote": "- \"Burning Summer Attendance\" is a 42 days-long event.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "요격전 시작",
+   "detail": "대기 시간 단축, 시작 위치를 거신 근처로",
+   "quote": "- Shortened the standby time for the commencement of Intercept Battles.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "보이드 요격전 사망 횟수",
+   "detail": "사망 횟수 개인별 차감, 소진 시 부활 불가 무기한 빈사 상태",
+   "quote": "- When Death Count runs out, the player enters an indefinite DBNO state without time limit.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "고위험 시그마 섹터 보상",
+   "detail": "트룰리 데들리 아슨 설계도·퓨리나이트 보상 추가",
+   "quote": "- Added the following rewards in Sigma Sector (High-risk).",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 특수 작전 중간 보상 골드",
+   "detail": "골드 부스트 적용",
+   "quote": "- Fixed to apply \"Gold Boost\" to Golds acquired from Interim Review Rewards of Special Operation (Hard).",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "코어 변환 비용",
+   "detail": "50,000골드→20,000골드",
+   "quote": "- Reduced the cost of Gold required for Core Conversion from 50,000 Gold to 20,000 Gold.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "알비온 NPC",
+   "detail": "코어 제작대·보조 작업대 NPC 신설로 기능 분리",
+   "quote": "- Added 2 new NPCs to Albion.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "궁극 모듈 '원소 저항 전투복'",
+   "detail": "받는 피해 보정 최대 -10%, 속성 저항 중첩당 최대 800 상한 추가",
+   "quote": "- Added the max value settings for Incoming Damage Modifier and Attribute Resistance that are applied when equipping Ultimate Tier Descendant Module: \"Elemental Resistance Battlesuit.\"",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "외장부품 '무빙 포트리스' 4세트",
+   "detail": "방어력 비례 받는 피해 감소 최대 -24% 상한",
+   "quote": "- Added the max value of the Incoming Damage Modifier proportional to the DEF of the 4 Set Effects of the \"Moving Fortress.\"",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "메달 업적",
+   "detail": "신규 메달 업적 3종, 최대 메달 레벨 확장",
+   "quote": "- Added 3 new Medal Awards.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "프리셋 슬롯 순서 변경",
+   "detail": "프리셋 슬롯 재정렬 기능",
+   "quote": "- Added Preset Slot Reorder function.",
+   "major": false
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>게임 방송 반응 분석</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--text:#e8eaf0;--mute:#9aa1b1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}header .sub{color:var(--mute);flex:1}
+button{background:#2b5cff;color:#fff;border:0;border-radius:6px;padding:7px 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}a{color:#8ab4ff}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px;padding:16px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;border-top:4px solid}
+h2{font-size:15px;margin:0 0 2px}.mute{color:var(--mute);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.kpi{background:#11141a;border:1px solid var(--line);border-radius:8px;padding:8px}.kpi .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.kpi .l{color:var(--mute);font-size:11px}
+svg{width:100%;height:90px;display:block;background:#11141a;border-radius:6px}
+h3{font-size:12px;color:var(--mute);margin:12px 0 4px;font-weight:600}
+.chip{display:inline-block;background:#232834;border-radius:99px;padding:1px 9px;margin:2px;font-size:12px}
+ul{list-style:none;margin:0;padding:0}li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.k{font-weight:700;margin-right:6px}.err{color:#e5484d;font-size:12px}
+</style></head><body>
+<header><h1>게임 라이브 방송 반응 분석</h1><span class="sub" id="sub"></span>
+<button id="rep">지금 리포트 저장</button><span id="replink"></span></header>
+<main id="grid"></main>
+<script>
+const COLORS=["#3b82f6","#f97316","#10b981","#a855f7","#ef4444"];
+const KC={"채팅 급증":"#f5a524","채팅 급감":"#7a8194","부정 반응 집중":"#e5484d","시청자 급증":"#30a46c","시청자 이탈":"#e5484d"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=v=>Math.round((v||0)*100)+"%";
+function line(rows,key,color){
+ const pts=rows.filter(r=>r[key]!=null);if(pts.length<2)return"";
+ const x0=pts[0].minute,x1=pts[pts.length-1].minute,ys=pts.map(r=>r[key]),y0=Math.min(0,...ys),y1=Math.max(...ys)*1.1||1;
+ return `<polyline fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map(r=>`${(r.minute-x0)/(x1-x0||1)*400},${90-(r[key]-y0)/(y1-y0)*84-3}`).join(" ")}"/>`;
+}
+function card(d,i){
+ const s=d.summary,c=COLORS[i%5],last=d.timeline[d.timeline.length-2]||d.timeline[0]||{};
+ const cats=s.categories.slice(0,6).map(([k,n])=>`<span class="chip">${esc(k)} ${n}</span>`).join("")||"<span class='mute'>아직 없음</span>";
+ const words=s.top_words.slice(0,12).map(([w,n])=>`<span class="chip">${esc(w)} ${n}</span>`).join("");
+ const moms=d.moments.map(m=>`<li><span class="k" style="color:${KC[m.kind]||'#fff'}">${esc(m.label)} ${esc(m.kind)}</span>${esc(m.detail)}<div class="mute">키워드: ${esc(m.keywords.slice(0,5).join(", "))}${m.samples[0]?' · “'+esc(m.samples[0])+'”':''}</div></li>`).join("")||"<li class='mute'>아직 감지된 순간이 없습니다 (최소 4분 필요)</li>";
+ return `<section class="card" style="border-top-color:${c}"><h2>${esc(s.title||s.video_id)}</h2>
+ <div class="mute">${esc(s.channel)} · ${esc(s.status)} · 관측 ${s.minutes_observed}분${s.chat_enabled?"":" · 채팅 꺼짐"}</div>
+ <div class="kpis"><div class="kpi"><div class="l">시청자</div><div class="v">${s.current_viewers??"–"}</div></div>
+ <div class="kpi"><div class="l">직전 1분 채팅</div><div class="v">${last.chats??0}</div></div>
+ <div class="kpi"><div class="l">긍정 / 부정</div><div class="v">${pct(s.pos_ratio)} / ${pct(s.neg_ratio)}</div></div>
+ <div class="kpi"><div class="l">총 채팅</div><div class="v">${s.total_chats}</div></div></div>
+ <h3>분당 채팅 (최근 60분)</h3><svg viewBox="0 0 400 90" preserveAspectRatio="none">${line(d.timeline,"chats",c)}</svg>
+ <h3>게임 평가 항목 언급</h3><div>${cats}</div><h3>자주 나온 단어</h3><div>${words}</div>
+ <h3>최근 주요 순간</h3><ul>${moms}</ul>${s.last_error?`<div class="err">${esc(s.last_error)}</div>`:""}</section>`;
+}
+async function tick(){
+ try{const d=await(await fetch("/api/state")).json();
+  document.getElementById("grid").innerHTML=d.streams.map(card).join("");
+  document.getElementById("sub").textContent=`방송 ${d.streams.length}개 · `+(d.chat_poll_sec?`채팅 ${Math.round(d.chat_poll_sec)}초마다 조회 · 이번 실행 API 사용 ${d.units_used} 유닛`:"데모 모드")+` · 요약 엔진: ${d.summarizer}`;
+  if(d.last_report)document.getElementById("replink").innerHTML=`<a href="/report" target="_blank">최근 리포트 열기</a>`;
+ }catch(e){document.getElementById("sub").textContent="서버 연결 끊김"}}
+document.getElementById("rep").onclick=async e=>{e.target.disabled=true;e.target.textContent="저장 중…";
+ try{await fetch("/api/report",{method:"POST"});}finally{e.target.disabled=false;e.target.textContent="지금 리포트 저장";tick()}};
+tick();setInterval(tick,3000);
+</script></body></html>

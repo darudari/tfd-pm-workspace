@@ -1,0 +1,2121 @@
+(Revised) The First Descendant Update 1.4.9
+# 11.16.2026(Mon) 23:30 PST – Some details in the description of the new Transcendent Weapon “EXCAVA Pulsar” have been revised.
+Greetings, Descendants!
+Here are the details of The First Descendant Update 1.4.9.
+■ Platforms
+- Steam, XBOX, PS5
+■ Update Details
+New Descendant "Monet"
+- Added a new Descendant, Monet.
+ㄴ Default Skill Info
+ㆍ Active 1: Blade of Time
+: Throws a spinning umbrella to attack enemies in a straight line.
+: Catching the returning umbrella decreases the cooldown of Blade of Time and Twist of Fate.
+ㆍ Active 2: Windmill and Knight
+: Spins while holding the umbrella, dealing damage to and pulling in nearby enemies.
+: Can move and jump while attacking.
+: Using "Roll" or "Twist of Fate" while the skill is active leaves an "Echo of Time" at that location.
+※ "Echo of Time" continues the action Monet was performing before it was created.
+ㆍ Active 3: Veil of the Ticking Second
+: Calls down lightning on multiple enemies across a wide area.
+: Decreases the action speed of enemies within range.
+: Using "Roll" or "Twist of Fate" while the skill is active leaves an "Echo of Time" at that location.
+※ "Echo of Time" continues the action Monet was performing before it was created.
+ㆍ Active 4: Twist of Fate
+: When using the skill, recovers a set amount of HP, MP, Shield, and Rounds, and restores stacks of all skills.
+: Temporarily halts the movement of all enemies near the location where the skill was used.
+: Using "Twist of Fate" within a certain period of time after creating an "Echo of Time" moves you to the location of that "Echo of Time."
+ㆍ Passive: Chivalry
+: Phase Regression
+※ Using "Roll" or "Twist of Fate" while "Windmill and Knight" or "Veil of the Ticking Second" is active grants multiple stacks of "Phase Regression."
+※ Movement Speed increases based on the number of stacks.
+: Knight Who Does Not Weep
+※ Using "Roll" or "Twist of Fate" while "Windmill and Knight" or "Veil of the Ticking Second" is active grants "Knight Who Does Not Weep."
+※ While the effect is active, increases DEF and Skill Critical Hit Rate.
+: On Firearm Attack
+※ Consumes one stack of "Phase Regression" at a time to deal additional AoE Damage.
+: Roll
+※ When using Roll, the Firearm is immediately reloaded.
+ㄴ The blueprints required to craft Monet can be obtained from Amorphous Material Pattern: Monet.
+ㆍ There is a chance to acquire Amorphous Material Pattern: Monet when completing the following content.
+: Sigma Sector "Broken Boundary (High-risk Difficulty)"
+※ 20% chance to obtain it as a mission completion reward.
+: Henosis Sanctuary
+※ 25.7% chance to obtain it as a mission completion reward.
+ㄴ The Rare Basic Material "Kairos Particle Crystal" required to craft Monet can be obtained from the following content.
+ㆍ When defeating the final Commander in Maneuvering Operation "Henosis Sanctuary"
+: Can obtain between 4 and 6
+: A chance to obtain between 13 and 17
+ㆍ When defeating the Commander in Sigma Sector "Broken Boundary" (High-risk Difficulty)
+: Can obtain between 1 and 3
+: A chance to obtain between 6 and 7
+- 1 new Transcendent Module exclusive to Monet has been added.
+ㄴ Transcendent Module: "Knight's Lance: Phase Separation"
+ㆍ Active 1: Phase Acceleration
+: Throws three umbrellas to attack enemies in a wide area and inflicts "Phase Suppression," greatly decreasing Movement Speed.
+ㆍ Passive: Knight's Atonement
+: Phase Control
+※ Using "Roll" or "Twist of Fate" while "Windmill and Knight" or "Veil of the Ticking Second" is active grants stacks of "Phase Control."
+※ Movement Speed increases based on the number of stacks.
+※ At max stacks of "Phase Control," gains "Knight's Path."
+: Knight's Path
+※ While the effect is active, increases DEF and Skill Critical Hit Rate.
+※ Automatically reloads while the effect is active.
+: On Firearm Attack
+※ Deals additional AoE Damage.
+※ Deals the same damage to enemies afflicted with "Phase Suppression."
+ㄴ Monet's exclusive Transcendent Module can be obtained by Combining modules.
+ㄴ There is a chance to acquire Monet's exclusive Transcendent Module when completing the following content.
+ㆍ Sigma Sector "Broken Boundary (High-risk Difficulty)"
+: 15% chance to obtain it as a mission completion reward.
+ㆍ Henosis Sanctuary
+: 17.1% chance to obtain it as a mission completion reward.
+New Maneuvering Operation "Henosis Sanctuary"
+- Added a new Maneuvering Operation, "Henosis Sanctuary."
+ㄴ You can enter via the "Maneuvering Operation" button on the right side of the World Map or through the Tactical Transport Control NPC in Albion.
+ㄴ Unlocked when reaching Mastery Rank 18.
+ㄴ "Public Operations" can be started with at least 81,580 Arche Activity.
+ㄴ "Private Operations" can still be started even if your Arche Activity is below the required level.
+- A new Commander, Ashadar The Blasphemer, makes his debut.
+ㄴ A DPS-type boss that pressures the battlefield with wide-area skills like "Blood Spear," requiring careful movement based on his attack range.
+ㄴ Summons clones and goes Berserk if they are not destroyed in time.
+- Weak Point Damage Adjustment Value is not applied to monsters in Henosis Sanctuary.
+- 3 new types of mechanics have been added to Henosis Sanctuary.
+ㄴ These mechanics appear across multiple battles and can be engaged in the following ways.
+ㄴ Purification Altar
+ㆍ When a Purification Altar is activated, a Ritual Circle is created around the Altar. Defeating monsters inside the Ritual Circle grants more Extermination Count and charges the Altar's energy.
+ㆍ When an Altar's energy is fully charged, it explodes and deals damage to nearby monsters.
+ㆍ This mechanic is most effective when monsters are Towed and gathered together.
+ㄴ Malignant Tumor
+ㆍ The Malignant Tumor inflicts "Tumor Infection" on 1 nearby monster at regular intervals.
+ㆍ Monsters afflicted with "Tumor Infection" lose HP. Defeating them grants more Extermination Count, and they explode when killed, dealing damage to nearby monsters.
+ㆍ Attacking the Malignant Tumor with a Toxic Skill triggers a state of Infection Acceleration, allowing it to infect more targets more quickly.
+ㄴ Energy Reactor
+ㆍ Attacking the barrier surrounding the Energy Reactor charges its energy. When fully charged, it generates an Energy Orb.
+ㆍ When destroyed, Energy Orbs grant Combat Support buffs based on their type.
+: Attacking the Energy Reactor with a Unique Weapon returns it to a state where it can recharge faster.
+- Mission completion rewards
+ㄴ Amorphous Material Pattern: Monet
+ㆍ Acquisition chance of 25.7%
+ㄴ "Monet" Transcendent Module "Knight's Lance: Phase Separation"
+ㆍ Acquisition chance of 17.1%
+ㄴ Transcendent Weapon Loot
+ㆍ Quality 271 – 400 can be acquired.
+ㆍ Acquisition chance of 4.25%
+ㄴ 39x Collectible Coin
+ㄴ Ancestors Module Loot
+ㆍ Acquisition chance of 8.6%
+ㄴ 9x Superconductive Cooling Unit
+ㄴ Rare Alignment Device
+ㆍ Acquisition chance of 8.6%
+ㄴ Trigger Module Loot M
+ㆍ Each Trigger Module Loot M allows you to acquire one of five Trigger Modules.
+: "Trigger Module Loot M" is "Trigger Module Loot L" with the new Trigger Module "Negentropy" added.
+ㆍ Acquisition chance of 14.4%
+ㄴ 26x Archive Shard
+- Monster kill rewards
+ㄴ When defeating Common and Elites
+ㆍ Has a very small chance to acquire "Transcendent Weapon Loot." (A Quality 400 Transcendent Weapon can be acquired.)
+ㄴ When defeating Commanders
+ㆍ Has a small chance to acquire "Transcendent Weapon Loot."
+: Quality 271 – 400 can be acquired.
+ㆍ Has a small chance to acquire "Trigger Module Selection Box."
+ㆍ Has a small chance to acquire "Ancestors Module Loot."
+ㆍ Ancestors Module Readjustment Materials (Superconductive Cooling Unit)
+: A small chance to obtain between 40 and 60
+ㆍ Breach Tracking Key
+: Can obtain between 1 and 3
+: Low chance to obtain 15
+ㆍ Archive Shard
+: Can obtain between 5 and 20
+: A small chance to obtain between 196 and 255
+ㆍ Kairos Particle Crystal
+: Can obtain between 4 and 6
+: A chance to obtain between 13 and 17
+- Weekly completion rewards
+ㄴ "Henosis Sanctuary" has been added to the weekly content.
+ㆍ Clear 1 time
+: 100 Merit Tokens can be obtained.
+: 50,000 Kuiper Shards can be obtained.
+- Other Maneuvering Operation Support
+ㄴ When starting a Maneuvering Operation, you can activate the "Accept Other Maneuvering Operation Support" setting.
+ㄴ With Other Maneuvering Operation Support enabled, you may enter a Maneuvering Operation with few Descendants instead of the one you selected.
+ㆍ With Other Maneuvering Operation Support enabled, you enter one of the following two operations.
+: Cradle of Evolution / Henosis Sanctuary
+ㄴ Rewards available from Other Maneuvering Operation Support are as follows.
+ㆍ Rewards acquired from defeating enemies are based on the Maneuvering Operation you play.
+ㆍ Maneuvering Operation Success Rewards are based on the Maneuvering Operation that was "selected."
+: Weekly Bonuses can also be acquired by completing missions through Other Maneuvering Operation Support.
+ㄴ When you accept Other Maneuvering Operation Support, you can acquire the following additional rewards.
+ㆍ 6x "Merit Token"
+ㆍ 10x "Support Coin"
+ㆍ 12x "Standard ETA Voucher"
+ㆍ "Crystallization Catalyst Blueprint"
+: Acquisition chance of 12%
+New Transcendent Weapon "EXCAVA Pulsar"
+- Added the new Transcendent Weapon "EXCAVA Pulsar."
+[table colwidth=",,"]
+[p align="center"]
+Name
+[p align="center"]
+Types
+[p align="center"]
+Description
+[p align="center"]EXCAVA Pulsar
+[p align="center"]
+Assault Rifle / General Rounds
+[p align="center"]
+Pulsar
+[p align="center"]- Hitting enemies with the Firearm builds up Residual Charge, and reaching max stacks grants Voltage Overkill.
+[p align="center"]ㄴ Landing a Critical Hit while Voltage Overkill is active deals Additional Damage.
+[p align="center"]- A Pulse Bolt is fired every set number of shots and periodically deals damage to nearby enemies.
+[p align="center"]ㄴ Pulse Bolts bounce between enemies, excluding 
+(#) 
+Named enemies and Epic Bosses
+Commanders and Colossi
+.
+[p align="center"]- 1 Supercharge Compressed Round is granted every set number of shots. While holding a Compressed Round, pressing the Special Button while firing or aiming launches the Compressed Round.
+[p align="center"]ㄴ A Supercharged Singularity is created where the Supercharge Compressed Round lands.
+[p align="center"]ㄴ If a Compressed Round hits the center of an existing Supercharged Singularity, the round disappears, the Supercharged Singularity's area expands to its maximum range, and its duration is refreshed.
+[p align="center"]ㄴ Dealing damage with a Critical Hit accumulates more shots toward the Pulse Bolt and Compressed Round counters.
+[p align="center"]- The Supercharged Singularity emits a wave at regular intervals, dealing Damage.
+[p align="center"]ㄴ Hitting the Supercharged Singularity's area with the Firearm a certain number of times causes additional waves to be emitted.
+[p align="center"]ㄴ When multiple Supercharged Singularities overlap on a single target, wave damage is reduced.
+- "Malicious Dominator" can no longer be acquired by purchasing it in the Shop, completing missions, or defeating monsters.
+ㄴ Acquisition through trade remains available.
+ㄴ This item is now marked with the "Legacy" label and icon in the Library. The Legacy icon is also displayed in the Weapons List.
+- 2 new products have been added to Deslin's "Purchase Transcendent Weapon" feature.
+[table colwidth=",,,,"]
+[p align="center"]
+Item Name
+[p align="center"]
+Quality
+[p align="center"]
+Contents
+[p align="center"]
+Price
+[p align="center"]
+Purchase Limit
+[p align="center"]\[Range 4] Special Transcendent Weapon Box I
+[p align="center"]301 - 400
+[p align="center"]- Monster Hunter
+[p align="center"]- EXCAVA Pulsar
+[p align="center"]- Unleashed Instinct
+[p align="center"]- Storm Cage
+[p align="center"]- ARMIS
+[p align="center"]- Raging Light
+[p align="center"]- Emperor's Guard Lance
+[p align="center"]1,400x Transcendent Trait Element
+[p align="center"]None
+[p align="center"]\[Range 4] Special Transcendent Weapon Box II
+[p align="center"]301 - 400
+[p align="center"]- Sparky
+[p align="center"]- Frost Blossom
+[p align="center"]- ATR-0 Prototype
+[p align="center"]- Volcanic Heart
+[p align="center"]- Nightmare Launcher
+[p align="center"]1,000x Transcendent Trait Element
+[p align="center"]None
+Trigger Modules
+- The Trigger Module "Negentropy" has been added.
+ㄴ Stores the difference in MP ratio before and after using a Rewind type skill as the "Amplification Rate."
+ㄴ After using a Rewind type skill, gains "Temporal Advantage" and "Negentropy Reaction" effects.
+ㆍ Temporal Advantage: Increases Skill Critical Hit Rate and Skill Critical Hit Damage. (The increase scales with the Amplification Rate.)
+ㆍ Negentropy Reaction: Using an active skill deals AoE Damage around the user. (The damage increase scales with the Amplification Rate.)
+Grappling Hook Improvements
+- The Grappling Hook has been separated into an independent system.
+ㄴ Modules related to the Grappling Hook can no longer be used.
+ㄴ Grappling Hook Loadouts can be saved to Descendant presets.
+- You can access the Grappling Hook screen from the Inventory.
+ㄴ Grappling Hook features are unlocked from the moment an account is created.
+- You can change the maneuver type of the Grappling Hook to alter how it operates.
+ㄴ Available maneuver types include Default Maneuvering, Long-Distance Maneuvering, Multi-Maneuvering, and Mid-Air Maneuvering.
+ㄴ All maneuver types can be selected and used from the start.
+- Leveling up the Grappling Hook unlocks Maneuver Units.
+ㄴ Equip Maneuver Units to enhance the Grappling Hook or gain effects that aid in battle.
+ㄴ Up to 4 Maneuver Units can be equipped.
+- The Grappling Hook can be leveled up to level 20, and Gold is required to level it up.
+ㄴ The Grappling Hook level applies to all maneuver types.
+ㄴ Reaching each higher level earns Mastery Rank EXP.
+ㄴ Arche Activity increases based on the Grappling Hook level.
+ㄴ The level-up cost, Mastery Rank EXP, and Arche Activity based on Grappling Hook level are as follows.
+[table colwidth=",,,"]
+[p align="center"]
+Level
+[p align="center"]
+At the next level 
+[p align="center"]
+Required Gold
+[p align="center"]
+When Reached 
+[p align="center"]
+Mastery Rank EXP
+[p align="center"]
+Arche Activity
+[p align="center"]1
+[p align="center"]166,000
+[p align="center"]-
+[p align="center"]50
+[p align="center"]2
+[p align="center"]333,000
+[p align="center"]580
+[p align="center"]100
+[p align="center"]3
+[p align="center"]500,000
+[p align="center"]1,100
+[p align="center"]150
+[p align="center"]4
+[p align="center"]667,000
+[p align="center"]1,620
+[p align="center"]200
+[p align="center"]5
+[p align="center"]834,000
+[p align="center"]2,140
+[p align="center"]250
+[p align="center"]6
+[p align="center"]1,001,000
+[p align="center"]2,660
+[p align="center"]300
+[p align="center"]7
+[p align="center"]1,168,000
+[p align="center"]3,180
+[p align="center"]350
+[p align="center"]8
+[p align="center"]1,335,000
+[p align="center"]3,700
+[p align="center"]400
+[p align="center"]9
+[p align="center"]1,502,000
+[p align="center"]4,220
+[p align="center"]450
+[p align="center"]10
+[p align="center"]1,669,000
+[p align="center"]4,740
+[p align="center"]500
+[p align="center"]11
+[p align="center"]1,835,000
+[p align="center"]5,260
+[p align="center"]550
+[p align="center"]12
+[p align="center"]2,002,000
+[p align="center"]5,780
+[p align="center"]600
+[p align="center"]13
+[p align="center"]2,169,000
+[p align="center"]6,300
+[p align="center"]650
+[p align="center"]14
+[p align="center"]2,336,000
+[p align="center"]6,820
+[p align="center"]700
+[p align="center"]15
+[p align="center"]2,503,000
+[p align="center"]7,340
+[p align="center"]750
+[p align="center"]16
+[p align="center"]2,670,000
+[p align="center"]7,860
+[p align="center"]800
+[p align="center"]17
+[p align="center"]2,837,000
+[p align="center"]8,380
+[p align="center"]850
+[p align="center"]18
+[p align="center"]3,004,000
+[p align="center"]8,900
+[p align="center"]900
+[p align="center"]19
+[p align="center"]3,171,000
+[p align="center"]9,420
+[p align="center"]950
+[p align="center"]20
+[p align="center"]-
+[p align="center"]10,000
+[p align="center"]1,000
+- Grappling Hook maneuver types and Maneuver Units have been added.
+ㄴ The activated Grappling Hook maneuver type and Maneuver Units can be saved as a loadout.
+ㄴ The performance for each maneuver type is as follows.
+[table colwidth=",,,"]
+[p align="center"]
+Maneuver Type
+[p align="center"]
+Max Uses
+[p align="center"]
+Max Range
+[p align="center"]
+Features
+[p align="center"]Default Maneuvering
+[p align="center"]2 times
+[p align="center"]20m
+[p align="center"]This is the default maneuver type. Maneuver Units cannot be equipped.
+[p align="center"]Long-Distance Maneuvering
+[p align="center"]2 times
+[p align="center"]25m
+[p align="center"]A maneuver type that allows you to move farther than usual.
+[p align="center"]Maneuver Units that apply Tow via the Grappling Hook can be equipped.
+[p align="center"]Multi-Maneuvering
+[p align="center"]3 times
+[p align="center"]18m
+[p align="center"]A maneuver type that allows the Grappling Hook to be used multiple times.
+[p align="center"]Maneuver Units that apply Stun or deal damage to Anti-Void Shield and Anti-Arche Shield via the Grappling Hook can be equipped.
+[p align="center"]Mid-Air Maneuvering
+[p align="center"]1 time
+[p align="center"]20m
+[p align="center"]A maneuver type that allows the Grappling Hook to be attached to objects in the air.
+[p align="center"]Maneuver Units that grant Invincibility to self or apply debuffs to targets via the Grappling Hook can be equipped.
+ㄴ The Maneuver Units that can be equipped for each maneuver type are as follows. 
+\[Details]
+- 3 Modules related to the Grappling Hook have been rendered unusable.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Category
+[p align="center"]
+Module Name
+[p align="center"]1
+[p align="center"]Mid-Air Maneuvering
+[p align="center"]2
+[p align="center"]Long-Distance Maneuvering
+[p align="center"]3
+[p align="center"]Multi-Maneuvering
+- Dismantling the 3 Grappling Hook-related Modules above returns 100% of the Gold and Kuiper Shards spent on enhancement.
+ㄴ The Dismantle screen lists only Kuiper Shards under "Currency Provided upon Dismantlement," but dismantling these Modules also returns Gold.
+- Due to changes to the Grappling Hook system, "Grappling Hook Charge Time Reduction" has been removed from Freyna/Ultimate Freyna's "Venom Baptism," including its base version and all Transcendent Module variants.
+Sub Slot Improvements
+- Equipping a Sub Module no longer increases Module Capacity.
+- Equipping a Sub Module now consumes Module Capacity.
+- Increased Module Capacity by 23 at all Mastery Ranks.
+- 17 new Sub Modules that can be equipped in the Sub Slot have been added.
+[table colwidth=","]
+[p align="center"]
+Module Name
+[p align="center"]
+Effect
+[p align="center"]Extreme Shield
+[p align="center"]Same as the Overwhelming Shield Module
+[p align="center"]Extreme Defense
+[p align="center"]Same as the Overwhelming DEF Module
+[p align="center"]Extreme HP
+[p align="center"]Same as the Overwhelming HP Module
+[p align="center"]Life Collector
+[p align="center"]Same as the HP Collector Module
+[p align="center"]Rage Collector
+[p align="center"]Same as the Potent Collector Module
+[p align="center"]MP Harvest
+[p align="center"]Same as the MP Collector Module
+[p align="center"]Barrier Collector
+[p align="center"]Same as the Shield Collector Module
+[p align="center"]Bio Conversion Shield
+[p align="center"]Same as the Bio Sync Shield Module
+[p align="center"]Emergency Recharge
+[p align="center"]Same as the Conditional Recharge Module
+[p align="center"]Arche Concentration
+[p align="center"]Same as the Arche Concretion Module
+[p align="center"]Will to Protect
+[p align="center"]Same as the An Iron Will Module
+[p align="center"]Current Interruption
+[p align="center"]Same as the Insulated Conductor Module
+[p align="center"]Cold-Resistant Treatment
+[p align="center"]Same as the Antifreeze Solution Module
+[p align="center"]Toxin Neutralization
+[p align="center"]Same as the Perfect Antivenom Module
+[p align="center"]Heat Discharge
+[p align="center"]Same as the Heat Release Module
+[p align="center"]Area Purification
+[p align="center"]Same as the Mass Purification Module
+[p align="center"]Tenacious Curse
+[p align="center"]Same as the Absolute Curse Module
+- 17 new Sub Modules have been added to Silion > Module Combining and Module Purchase Shop.
+Sub Attack System Removal
+- The Sub Attack system has been removed, and Charged Sub Attack and Sub Attack can no longer be used.
+ㄴ Sub Attack has been removed from the options.
+ㄴ Special Button has been added to the options.
+- Pressing the Special Button while using the Grappling Hook now triggers the default Charged Sub Attack action.
+ㄴ Even while using a Melee Weapon, the action can now be performed via the Special Button when using the Grappling Hook.
+- Holding the Special Button while airborne now triggers the default Charged Sub Attack action.
+- 12 Modules related to Sub Attack have been rendered unusable.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Category
+[p align="center"]
+Module Name
+[p align="center"]1
+[p align="center"]Shortsword
+[p align="center"]2
+[p align="center"]Shock Punch
+[p align="center"]3
+[p align="center"]Kicking
+[p align="center"]4
+[p align="center"]Tonfa
+[p align="center"]5
+[p align="center"]Dual Claw
+[p align="center"]6
+[p align="center"]Burst Absorption
+[p align="center"]7
+[p align="center"]Iron Knuckle
+[p align="center"]8
+[p align="center"]HP Plunder
+[p align="center"]9
+[p align="center"]MP Plunder
+[p align="center"]10
+[p align="center"]Gladiator
+[p align="center"]11
+[p align="center"]Weaken Recovery
+[p align="center"]12
+[p align="center"]Continuous Exaltation
+ㄴ The Sub Attack Power and Sub Attack Power Increase Modifier stats have been removed.
+ㄴ Removed Sub Attack Power from the list of random options for Reactors.
+ㄴ Arche Parameters related to Sub Attack no longer appear in Onslaught.
+- Dismantling the 12 Sub Attack-related Modules above returns 100% of the Gold and Kuiper Shards spent on enhancement.
+ㄴ The Dismantle screen lists only Kuiper Shards under "Currency Provided upon Dismantlement," but dismantling these Modules also returns Gold.
+- Updated the requirements for Awards related to Sub Attack.
+ㄴ Total damage dealt with Sub Attacks -> Total damage dealt with Melee Weapons
+ㄴ Total enemies killed with Sub Attacks -> Total enemies killed with Melee Weapons
+ㄴ Existing progress carries over toward the updated requirements.
+- Removed the acquisition sources for the 12 Modules related to Sub Attack that were rendered unusable.
+ㄴ Monster Kill Rewards, Mission Completion Rewards, Quest Completion Rewards, Module Combining, Box Contents, Module Purchase
+Void Intercept Battle: Extreme
+- The Critical Point Breakthrough Colossus is now Ice Maiden.
+ㄴ "Ice Maiden" is a Chill Colossus that requires quicker reactions than other Colossi.
+ㄴ Destroying parts can grant effects that give you an edge in battle.
+ㄴ Depending on the selected "Critical Point" effect, "Ice Maiden" gains stronger or additional skills.
+- Updated some "Critical Point" effects to accommodate various changes to builds and encourage more thoughtful choices.
+ㄴ Added new "Critical Point" effects that encourage different adjustments and strategies depending on the build in use.
+ㄴ Added new "Critical Point" effects to offer a greater challenge.
+ㄴ Replaced and adjusted some "Critical Point" effects to suit the encounter with "Ice Maiden."
+ETA-0 Products Added
+- Added the following items to Exchange Intercept Battle Rewards.
+ㄴ "Frozen One" Skin
+ㆍ Added skins for Raven and Monet.
+ㄴ Back Attachment: Colotoys - Ice Maiden
+ㄴ Period: After the 11.19.2026(Thu) – 02.17.2027(Wed) 22:59 PST
+Leaderboard
+- Void Erosion Purge: Challenge and Void Intercept Battle: Critical Point Breakthrough "Ice Maiden" leaderboards are active during the following period.
+ㄴ Ranking rewards for the above leaderboards have the same conditions, eligibility, and rewards as before. The usage period of the medals is announced separately when the leaderboard rewards are sent.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Leaderboard
+[p align="center"]
+Active Period
+[p align="center"]Void Erosion Purge: Challenge
+[p align="center"]11.17.2026(Tue) update – 02.17.2027(Wed) 23:19:59 PST
+[p align="center"]Void Intercept Battle: Critical Point Breakthrough "Ice Maiden"
+[p align="center"]11.17.2026(Tue) update – 02.17.2027(Wed) 23:19:59 PST
+- Ranking rewards for the Void Erosion Purge: Challenge and Void Intercept Battle: Critical Point Breakthrough "Lava Citadel" leaderboards are scheduled for distribution.
+ㄴ Ranking rewards are distributed via mail based on your rank at the end of the leaderboard period.
+ㄴ Mail is sent sequentially, so delivery times may vary.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Leaderboard
+[p align="center"]
+Ranking Reward
+[p align="center"]Void Erosion Purge: Challenge
+[p align="center"]- Conditions: All platforms, Solo
+[p align="center"]- Recipients: Top 100
+[p align="center"]- Reward: Ingris Prime Challenger Medal (limited-time)
+[p align="center"]ㄴ Available Until: 02.17.2027(Wed) 21:19:59 PST
+[p align="center"]- You can receive the reward for the highest of your Descendant Rankings.
+[p align="center"]Void Intercept Battle: Critical Point Breakthrough "Lava Citadel"
+[p align="center"]- Conditions: All platforms, Solo and 2-4 Player Squads
+[p align="center"]- Recipients: Top 100
+[p align="center"]- Reward: Critical Point Prime Challenger Medal (limited-time)
+[p align="center"]ㄴ Available Until: 02.17.2027(Wed) 21:19:59 PST
+[p align="center"]- You can receive the reward for the highest of your Descendant or Squad Rankings.
+Inversion Reinforcement Improvements
+- Improved the Inversion Reinforcement system by reorganizing it into a tree structure.
+ㄴ Starting from the left and moving to the right, you can select one Inversion effect per column and activate one of the effects linked to the right at each step.
+ㆍ Up to 8 Inversion effects can be active simultaneously.
+ㆍ Reduced the maximum amount of energy you can earn from 30 to 8.
+ㄴ Removed Inversion effect categories and Collection Effects.
+- Reduced the Inversion Reinforcer's maximum level from Lv.30 to Lv.8.
+ㄴ Updated the amount of Ironheart Particles required to reach each level.
+ㄴ Removed regional Ironheart Particle collection.
+ㄴ Adjusted the amount of Ironheart Particles that can be earned from specific content.
+ㆍ The criterion is now the playtime required to complete each mission rather than its difficulty.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Missions
+[p align="center"]
+Before: Ironheart Particle Acquisition Amount
+[p align="center"]
+After: Ironheart Particle Acquisition Amount
+[p align="center"]Sigma Sector - High-risk
+[p align="center"]250
+[p align="center"]720
+[p align="center"]Axion Plains Missions
+[p align="center"]250 (Operational Area +100)
+[p align="center"]720 (Operational Area +100)
+[p align="center"]Bounty Operations
+[p align="center"]670
+[p align="center"]720
+[p align="center"]Sigma Sector - Normal
+[p align="center"]250
+[p align="center"]1,200
+[p align="center"]Medium-Sized Facility Zone - Normal
+[p align="center"]250
+[p align="center"]1,200
+[p align="center"]Axion Plains Infiltration Operations
+[p align="center"]420
+[p align="center"]1,200
+[p align="center"]Breach Tracking
+[p align="center"]420
+[p align="center"]1,200
+[p align="center"]Medium-Sized Facility Zone - Hard
+[p align="center"]420
+[p align="center"]1,200
+[p align="center"]Assumed Bridge Zone - Hard
+[p align="center"]350
+[p align="center"]2,150
+[p align="center"]Cradle of Evolution
+[p align="center"]840
+[p align="center"]2,150
+[p align="center"]Onslaught - Stage 1
+[p align="center"]260
+[p align="center"]1,200
+[p align="center"]Onslaught - Stage 2
+[p align="center"]530
+[p align="center"]2,390
+[p align="center"]Onslaught - Stage 3
+[p align="center"]680
+[p align="center"]2,390
+[p align="center"]Onslaught - Stage 4
+[p align="center"]950
+[p align="center"]1,680
+[p align="center"]Onslaught - Stage 5
+[p align="center"]950
+[p align="center"]1,930
+[p align="center"]Karel's Mothership - Normal
+[p align="center"]945
+[p align="center"]2,390
+[p align="center"]Karel's Mothership - Hard
+[p align="center"]1,260
+[p align="center"]2,390
+- Added 26 new Inversion Reinforcement Nodes.
+[table colwidth=",,,"]
+[p align="center"]
+Category
+[p align="center"]
+Branch
+[p align="center"]
+Node Name
+[p align="center"]
+Effect
+[p align="center"]1
+[p align="center"]Start
+[p align="center"]Inversion Reinforcement
+[p align="center"]Acquires 2 Inversion Energy every 1s When hit, Max HP +7.5%, Max Shield +8%, DEF +9%, and All Attribute Resistance +9% for 10s (Cooldown 20s) When a Transcendent Weapon is equipped, All Movement Speeds +12%
+[p align="center"]2
+[p align="center"]Branch 1
+[p align="center"]Arche Power Injection
+[p align="center"]When a skill hits an enemy, consumes 20 Inversion Energy to grant Base Skill Power +6.5% for 10s (Cooldown 20s)
+[p align="center"]3
+[p align="center"]Branch 1
+[p align="center"]Inversion Firepower Injection
+[p align="center"]On Weapon hit, consumes 20 Inversion Energy to grant Firearm ATK +19% and Melee Weapon ATK +19% for 10s (Cooldown 20s)
+[p align="center"]4
+[p align="center"]Branch 2
+[p align="center"]Emergency MP Recovery
+[p align="center"]When MP is at or below 50%, recovers 2.3% of Max MP every 1s for 4s (Cooldown 30s)
+[p align="center"]5
+[p align="center"]Branch 2
+[p align="center"]Repulsive Shield
+[p align="center"]When Shield is restored to 100%, grants Repulsion Standby When Shield reaches 0 while Repulsion Standby is active, grants Repulsion Repulsion: Grants Immunity to damage and Immobilized for 1.5s When Repulsion activates, removes Repulsion Standby When Repulsion activates, reduces the duration of the next triggered Repulsion by 0.5s When the duration of Repulsion reaches 0.5s, applies a cooldown (Cooldown 7s)
+[p align="center"]6
+[p align="center"]Branch 2
+[p align="center"]Emergency HP Reinforcement
+[p align="center"]When HP is at or below 50%, Max HP +58.5% for 10s (Cooldown 20s)
+[p align="center"]7
+[p align="center"]Branch 2
+[p align="center"]Emergency Shield Restoration
+[p align="center"]When Shield is at or below 50%, recovers 5.3% of Max Shield every 1s for 4s (Cooldown 30s)
+[p align="center"]8
+[p align="center"]Branch 3
+[p align="center"]Circulation Acceleration Activation
+[p align="center"]Inversion Energy Acquisition Cycle -33% When hitting an enemy, All Movement Speeds +16% for 10s (Cooldown 20s)
+[p align="center"]9
+[p align="center"]Branch 3
+[p align="center"]Maintain Arche Output
+[p align="center"]When using skill, acquires 2 Inversion Energy When defeating an enemy, Skill Duration +6.9% for 10s (Cooldown 20s)
+[p align="center"]10
+[p align="center"]Branch 3
+[p align="center"]Energy Erosion Deployment
+[p align="center"]Inversion Energy acquisition per cycle +1 When hitting an enemy, Enemy Incoming Damage Modifier +5% for 10s (Cooldown 20s)
+[p align="center"]11
+[p align="center"]Branch 4
+[p align="center"]Maximize Output
+[p align="center"]Inversion Energy Acquisition Cycle +13% Base Skill Power Boost Ratio +4.5% and Skill Power Modifier +4.5%
+[p align="center"]12
+[p align="center"]Branch 4
+[p align="center"]Maximize Computation
+[p align="center"]Inversion Energy Acquisition Cycle +13% Skill Cost -4% and Skill Cooldown -6%
+[p align="center"]13
+[p align="center"]Branch 4
+[p align="center"]Maximize Precision
+[p align="center"]When landing a Weapon Critical Hit, consumes 20 Inversion Energy to grant Weapon Critical Hit Damage +24.5% for 10s (Cooldown 20s)
+[p align="center"]14
+[p align="center"]Branch 4
+[p align="center"]Maximize Strike
+[p align="center"]On Weapon Multi-Hit, consumes 20 Inversion Energy to grant Multi-Hit Damage +16.5% and Additional Attack Damage +16.5% for 10s (Cooldown 20s)
+[p align="center"]15
+[p align="center"]Branch 5
+[p align="center"]Energy Backflow
+[p align="center"]On Skill hit, consumes 20 Inversion Energy to apply Incoming Damage Modifier +6% to the enemy hit for 10s (Cooldown 20s)
+[p align="center"]16
+[p align="center"]Branch 5
+[p align="center"]Energy Compression
+[p align="center"]On Skill hit, consumes 20 Inversion Energy to grant Skill Critical Hit Damage +19% for 10s (Cooldown 20s)
+[p align="center"]17
+[p align="center"]Branch 5
+[p align="center"]Power Resonance
+[p align="center"]On Weapon hit, consumes 1 Inversion Energy per stack every 2s to acquire Weapon ATK +3.8% per stack and Weak Point Damage +13.5% at max stacks for 5s (up to 5 stacks)
+[p align="center"]18
+[p align="center"]Branch 5
+[p align="center"]Power Substitution
+[p align="center"]When using Roll, consumes 25 Inversion Energy to grant Sprint Speed +25% for 5s (Cooldown 10s)
+[p align="center"]19
+[p align="center"]Branch 6
+[p align="center"]Overflow
+[p align="center"]All Inversion Energy Cost -50% When consuming Inversion Energy, current HP -2% Not applied when current HP is below 3% (However, Shield is consumed instead when Max HP is 1.)
+[p align="center"]20
+[p align="center"]Branch 6
+[p align="center"]Critical Point Compression
+[p align="center"]Energy Backflow's Incoming Damage Modifier +7% Energy Compression's Skill Critical Hit Damage +23%
+[p align="center"]21
+[p align="center"]Branch 6
+[p align="center"]Hyperresonance Liberation
+[p align="center"]Power Resonance's Weapon ATK per Stack +4.5% At Power Resonance's max stacks: Skill Effect Range +7%, recovers 4.5% of Rounds every 5s
+[p align="center"]22
+[p align="center"]Branch 6
+[p align="center"]Full Combustion Engine
+[p align="center"]When acquiring Power Substitution, recovers 1.2% HP and Shield Power Substitution's Sprint Speed increase is enhanced to +50%
+[p align="center"]23
+[p align="center"]Branch 7
+[p align="center"]Energy Phase Reversal
+[p align="center"]On Skill hit, consumes 100 Inversion Energy to grant Attribute Skill Power +24.5% and Skill Critical Hit Damage +25% for 10s (Cooldown 30s)
+[p align="center"]24
+[p align="center"]Branch 7
+[p align="center"]Zero-Point Return Process
+[p align="center"]All Inversion Buff Cooldowns -20%
+[p align="center"]25
+[p align="center"]Branch 7
+[p align="center"]Resonance Override
+[p align="center"]Inversion Energy Acquisition Cycle -33% Inversion Energy acquisition per cycle +1 When Power Resonance is at max stacks, recovers 1% HP and Shield every 5s
+[p align="center"]26
+[p align="center"]Branch 7
+[p align="center"]Causality Inversion Protocol
+[p align="center"]When HP drops to 0 or below, consumes all Inversion Energy and restores HP and Shield to their maximum values After recovery, unable to acquire Inversion Energy for 20s (Cooldown 300s)
+Descendant Rebalance/Improvements
+(1) Esiemo / Ultimate Esiemo
+- Adjusted Synchronization Values.
+ㄴ 1.643 → 1.518
+- Default Skills and Common Changes
+ㄴ Standardized the values across skill levels 1–4 using the skill level 4 values. The same effect now applies at all four levels.
+ㄴ Reduced the Max Shield scaling ratio and increased the Max Damage Increase for skills whose damage scales with Max Shield.
+ㆍ Damage Increase: Max Shield x 0.65% → 0.52%
+ㆍ Max Damage Increase: 195% → 260% (Max Shield required to reach the cap: 30,000 → 50,000)
+ㄴ Time Bomb
+ㆍ Explosion Damage: 2,536.0% → 2,828.0%
+ㆍ Damage Range: 4m → 5m
+ㄴ Guided Landmine
+ㆍ Detection Duration: 40s → 20s
+ㆍ Damage: 6,406.0% → 7,163.0%
+ㄴ Arche Explosion
+ㆍ Madness: Added a Shield Recovery function.
+: Shield Recovery at 3.5% of Max Shield per second
+- Transcendent Module: Cluster Bomb
+ㄴ Cluster Bomb
+ㆍ Explosive Damage: 1,914.0% → 2,068.0%
+ㆍ Explosion Damage Range: 2.5m → 3m
+- Transcendent Module: Explosive Propaganda
+ㄴ Explosive Propaganda
+ㆍ HP: 135% → 200% of the summoner's
+ㆍ DEF: 130% → 200% of the summoner's
+ㆍ Damage: 3,914.0% → 4,944.0%
+- Transcendent Module: Creative Explosion
+ㄴ Creative Explosion
+ㆍ Collision Damage: 777.0% → 1,777.0%
+ㆍ Explosion Damage: 6,360.0% → 9,390.0%
+ㆍ DMG Increase per Bomb: 30% → 50%
+ㆍ Narcissism: Added a Shield Recovery function.
+: Shield Recovery at 3.5% of Max Shield per second
+- Transcendent Module: Rampaging Mad Bomber
+ㄴ Retaliatory Habit
+ㆍ Damage: 2,130.0% → 2,495.0%
+ㄴ Time Bomb
+ㆍ Damage: 2,130.0% → 2,495.0%
+ㆍ Damage Range: 4m → 5m
+ㄴ Rampaging Mad Bomber
+ㆍ Damage: 1,886.0% → 3,572.0%
+ㆍ Enhanced Damage: 5,458.0% → 8,037.0%
+ㆍ DMG Increase per Bomb: 50% → 60%
+ㄴ Arche Explosion
+ㆍ Magic Wand
+: Base Stacks: 15 → 23
+- Transcendent Module: Explosion Maestro
+ㄴ Reactive Bomb
+ㆍ Max Stacks: 4 → 5
+ㆍ Explosion Damage: 1,308.0% → 1,777.0%
+ㄴ Fireworks
+ㆍ Max Attached Bomb Damage: Explosion Damage x 250% → 300%
+ㄴ Grand Finale
+ㆍ Damage: 7,777.0% → 9,999.0%
+(2) Ajax / Ultimate Ajax
+- Adjusted Synchronization Values.
+ㄴ 1.240 → 1.426
+- Default Skills and Common Changes
+ㄴ Standardized the values across skill levels 1–4 using the skill level 4 values. The same effect now applies at all four levels.
+ㄴ Increased the DEF scaling ratio and Max Damage Increase for skills whose damage scales with DEF.
+ㆍ Damage Increase: DEF x 0.05% → 0.06%
+ㆍ Max Damage Increase: 160% → 180% (DEF required to reach the cap: 320,000 → 300,000)
+ㆍ The additional damage dealt by firearm attacks under "Void Acceleration" uses a separate multiplier. (See "Orbit Barrier" below.)
+ㄴ Orbit Barrier
+ㆍ Void Acceleration
+: Changed how "Void Acceleration" is acquired (attacking enemies inflicted with "Void Leakage" using a firearm → gaining it immediately when using a skill)
+: Duration 4s → 10s
+: Max Damage Multiplier 224% → 266% (DEF required to reach the cap: 320,000 → 380,000)
+ㆍ Void Leakage
+: Attacking enemies inflicted with "Void Leakage" using a firearm no longer grants "Void Acceleration."
+: Added the effect "Decreases the target's DEF by 8%"
+ㆍ New Effect: Void Interference
+: Acquired each time the barrier deals Reflection Damage.
+: Max Stacks 10
+: Duration 5s
+※ When the duration expires, stacks are removed one at a time instead of all at once.
+: Effect "Non-Attribute Skill Power Boost Ratio +5% per stack"
+ㄴ Void Walk
+ㆍ Damage: 1,438.6% → 7,147.0%
+ㄴ Expulsion
+ㆍ Damage: 2,349.8% → 8,655.0%
+ㆍ Enhanced Damage: 3,812.3% → 17,475.0%
+- Transcendent Module: Void Charge
+ㄴ Common Changes
+ㆍ Reduced the DEF scaling ratio for skills whose damage scales with DEF and increased the Max Damage Increase.
+ㆍ Damage Increase: DEF x 0.08% → 0.06%
+ㆍ Max Damage Increase: 160% → 192% (DEF required to reach the cap: 200,000 → 320,000)
+ㄴ Orbit Barrier
+ㆍ Void Acceleration
+: Additional damage when attacking with a firearm now scales with Skill Power instead of Firearm (Explosion) Damage.
+※ Additional Damage: Skill Power x 255%
+ㄴ Event Horizon
+ㆍ Singularity
+: Removed the Explosive ATK Increase for each stage.
+: Removed the Fire Rate Increase for each stage.
+: Added Non-Attribute Skill Power for each stage.
+※ Stage 1: 10%
+※ Stage 2: 20%
+※ Stage 3: 35%
+: Added a Skill Effect Range Increase for each stage.
+※ Stage 1: 20%
+※ Stage 2: 30%
+※ Stage 3: 40%
+ㄴ Void Walk
+ㆍ Damage: 2,047.0% → 10,225.0%
+(3) Acquiring Descendants
+- New Descendants can be acquired from both of the following content types for a limited period after launch.
+ㄴ Normal Descendant: Sigma Sector and newly added content
+ㄴ Ultimate Descendant: Axion Plains Infiltration Operations and newly added content
+- Extended the period during which Descendants can be acquired from both content types from about 3 months to about 6 months.
+ㄴ As a result, Raven remains available from Sigma Sector "Isolated Desert (High-risk Difficulty)" after Monet's launch and until the next new Descendant launches.
+- Added Ultimate Hailey-related rewards to the reward pool for the Infiltration Operation "Bastion of Immortality."
+ㄴ When completing the mission
+ㆍ 30% chance to acquire "Amorphous Material Pattern: Ultimate Hailey."
+ㆍ 20% chance to acquire each of the two Transcendent Modules exclusive to Ultimate Hailey.
+ㄴ Upon defeating a Commander
+ㆍ Phase-Tuned Crystals can be obtained.
+: Can obtain between 4 and 8
+: A chance to obtain between 16 and 18
+(4) Common
+- Descendants' Expected Skill Damage now accounts for the "Skill Power Amplification Rate for each attribute."
+- Firearms now use all remaining Rounds to fire a shot when fewer Rounds remain than are normally required per shot.
+ㄴ Before: If fewer Rounds remained than were required for one shot, the firearm either could not fire or reloaded instead.
+ㄴ After: If fewer Rounds remain than are required for one shot, the firearm uses all remaining Rounds to fire.
+- Valby and Ajax now use their unhelmeted voices when wearing Head Skins without helmets, so their voices better match their appearance.
+Special Operations
+- Added a new Special Operation: Hard, "Hagios - Kuiper Mine Blockade."
+ㄴ "Hagios - Kuiper Mine Blockade" consists of 6 waves.
+ㆍ An Interim Review is available after Wave 2 and again after Wave 4.
+ㆍ After Wave 2 and again after Wave 4, you move to a different battlefield to continue the operation.
+ㄴ The number of Pile Drivers that activate depends on how many Descendants participate.
+- Improved the Special Operation: Hard "Fortress - Albion Resource Defense."
+ㄴ Reduced the mission length from 10 waves to 6 waves.
+- Adjusted the recommended Arche Activity to 59,030.
+- Reduced the wait time before Special Operations begin from 30s to 10s.
+- Removed the Special Operation: Hard "White-night Gulch - Kuiper Mine Blockade."
+- Added Mission Completion Rewards to Special Operation: Normal.
+ㄴ 5x Fine Adjustment Control Axis
+ㄴ 8,000x Gold
+- Reworked the rewards for Special Operation: Hard.
+ㄴ "Albion Resource Defense" now yields more Gold, while "Kuiper Mine Blockade" now yields more Kuiper Shards.
+ㄴ Mission Completion Rewards
+ㆍ Transcendent Weapon Loot
+: Quality 201 – 350 can be acquired.
+: Acquisition chance of 2.2%
+ㆍ Kuiper Shards
+: Albion Resource Defense - 30,000
+: Kuiper Mine Blockade - 60,000
+ㄴ Stage Rewards
+ㆍ Upon completing Wave 2, Wave 4, and Wave 6, you can acquire one of the rewards listed below.
+[table colwidth=",,,"]
+[p align="center"]
+Rewards
+[p align="center"]
+Wave 2
+[p align="center"]
+Wave 4
+[p align="center"]
+Wave 6
+[p align="center"]Arche EX-P Serum
+[p align="center"]1
+[p align="center"]1
+[p align="center"]2
+[p align="center"]Standard ETA Voucher
+[p align="center"]2
+[p align="center"]4
+[p align="center"]8
+[p align="center"]Gold
+[p align="center"]100,000
+[p align="center"]200,000
+[p align="center"]400,000
+[p align="center"]Kuiper Shard (Albion Resource Defense)
+[p align="center"]20,000
+[p align="center"]65,000
+[p align="center"]130,000
+[p align="center"]Kuiper Shard (Kuiper Mine Blockade)
+[p align="center"]40,000
+[p align="center"]130,000
+[p align="center"]260,000
+ㄴ Rewards for Defeating Monsters
+ㆍ Upon defeating a Commander
+: There is a small chance of acquiring "Transcendent Weapon Loot." (Quality 201 – 350)
+: There is a 20% chance of obtaining one of 106 Transcendent Modules.
+ㆍ Upon defeating a Common monster
+: There is a very small chance of acquiring "Transcendent Weapon Loot." (Quality 400 Transcendent Weapon can be acquired.)
+- Updated Awards related to Special Operations.
+ㄴ Complete the Interim Review for White-night Gulch Kuiper Mine Blockade on Hard Difficulty → Complete the Infiltration Operation in the White-night Gulch
+Recommended Build
+- Added a "Recommended Build" feature that allows you to view a build for each Descendant.
+ㄴ You can view the Recommended Build under "Build Info" of your Journal.
+ㄴ Provides one build for each Descendant that is most frequently used by players in Infiltration Operations and Sigma Sector.
+ㆍ Separate builds are provided for Normal Descendants and Ultimate Descendants.
+ㄴ Recommended Builds for New Descendants will be added at a later date.
+- You can view the following build information in Recommended Build.
+ㄴ Descendant Modules, Trigger Module, Weapons (including Transcendent Weapon), Weapon Modules, Reactor, External Components, Arche Tuning, Fellow, Arche Activity
+ㄴ Ancestors Module and Inversion Reinforcement are not included.
+ㄴ Equipment Options are displayed as the maximum values that can be obtained.
+ㆍ Transcendent Weapons are displayed based on a Quality of 400.
+ㆍ Transcendent Abilities are displayed as values obtained by distributing 150 points gained from Quality 400 to three specific stats, with 50 points allocated to each.
+- You can save a Recommended Build by pressing the "Save Build" button.
+ㄴ Pressing the button opens the "Saved Builds" tab, where you can select a slot to save the build.
+ㄴ The name of the saved build is displayed as "Recommended Build (Descendant's Name)".
+Saved Builds
+- Added a "Saved Builds" tab to "Build Info" of the Journal, which allows you to view your saved builds in one place.
+ㄴ Saving a build in Recommended Build or View Descendant opens the Saved Builds tab, where you can select a slot to save it.
+ㄴ Saving a build to a slot that already has a saved build overwrites the existing build.
+- Additional items are now saved when you save a build.
+ㄴ Additional items: Reactor, External Components, Fellow, Arche Activity
+- Added a "Saved Builds" button to the Weapons, Reactors, External Components, and Fellows screens.
+ㄴ Pressing the button allows you to view the equipment details of a saved build, and you can switch to another saved build from the list at the top.
+- When you select a saved build, equipment from the saved build that are different from your currently equipped gear will be displayed virtually.
+ㄴ Descendant Modules, Weapon Modules, Weapons, Reactor, External Components
+ㆍ Items are displayed virtually only if the equipped gear differ from those in the saved build.
+ㆍ If the items are the same, they will not be displayed virtually even if their Level, Enhancement Level, Options, or equipped slot differ.
+ㄴ Arche Tuning
+ㆍ The node paths of the saved build and equipped Mutant Cells are displayed virtually.
+ㄴ Inversion Reinforcement
+ㆍ The Inversion Reinforcement node paths of the saved build is displayed virtually.
+ㄴ Fellows are not displayed virtually.
+ㄴ You can turn the virtual display on or off using the "View" button.
+- Selecting virtually displayed equipment allows you to view detailed information, and you can equip it immediately or check how to acquire it.
+ㄴ For Modules, the Modules of the same Enhancement Level are equipped first. If none are available, the Modules with the highest Enhancement Levels are equipped.
+ㄴ For Weapons, Reactors, and External Components, the items with the highest Arche Activity are equipped.
+ㄴ Items in the build that you do not own are not equipped.
+- Selecting a Weapon, Reactor, or an External Component from a saved build will automatically begin the search for items of that name in your Inventory.
+- As before, all saved builds will be reset during update as part of the Inversion Reinforcement reset.
+Quests
+- Added a Descendant Exclusive Story Quest that tells the story of Viessa.
+ㄴ It is the story of how Viessa, who feels the "cold" for the first time in her life following the final confrontation with Karel, tracks down her stolen Arche.
+ㄴ You can begin this quest after completing all main quests and equipping Viessa or Ultimate Viessa.
+ㄴ Completing Viessa's Descendant Quest grants the reward below.
+ㆍ Back Attachment "Ancestors' Incense Burner"
+- Added a sub quest where you can experience a short episode featuring the new Descendant, "Monet."
+ㄴ You can begin this quest after completing the season's main quest, "The Stance of the Magisters."
+ㄴ You can obtain two types of materials used to craft "Monet" as rewards.
+ㆍ Amorphous Material Pattern: Monet
+ㆍ 100x Kairos Particle Crystal
+- Added a sub quest detailing the background story of the new Maneuvering Operation "Henosis Sanctuary."
+ㄴ Dr. Kate discovers an abnormal mutation in the genes of the Vulgus in Henosis Sanctuary that differs from that of the Order of Truth. The Descendant must investigate the cause of this mutation and the circumstances behind the schism between the Vulgus remnants following Karel's death.
+ㄴ You can begin this quest in Albion after completing Viessa's Descendant Quest.
+- The progression section of the main quest has been shortened.
+ㄴ In the "Kingston to Hagios" section of the main quest, the required number of completions for the "Complete Battlefield Missions" quest has been reduced to 1.
+[table colwidth=",,,"]
+[p align="center"]
+Quest Section
+[p align="center"]
+Quests
+[p align="center"]
+Before
+[p align="center"]
+After
+[p align="center"]Kingston
+[p align="center"]Tracking the Vulgus Command Center
+[p align="center"]2 times
+[td rowspan="15"][p align="center"]1 time
+[td rowspan="5"][p align="center"]Sterile Land
+[p align="center"]Diversionary Operation for Infiltration
+[p align="center"]2 times
+[p align="center"]Attack the Vulgus Mining Outpost
+[p align="center"]2 times
+[p align="center"]Deactivating Multiple Security Devices
+[p align="center"]2 times
+[p align="center"]Tracking Ironheart Particles
+[p align="center"]2 times
+[p align="center"]Investigating the Classified Area
+[p align="center"]2 times
+[td rowspan="5"][p align="center"]Vespers
+[p align="center"]Reclaim Vespers Lumber Yard
+[p align="center"]2 times
+[p align="center"]Reclaim Vespers Ruins
+[p align="center"]2 times
+[p align="center"]Prepare Immunity Antibodies
+[p align="center"]2 times
+[p align="center"]Matter of Time
+[p align="center"]2 times
+[p align="center"]Giant Tree Salvage Operation
+[p align="center"]2 times
+[td rowspan="2"][p align="center"]Echo Swamp
+[p align="center"]Take Control of Misty Woods
+[p align="center"]2 times
+[p align="center"]Block the Vulgus Pursuit Squad
+[p align="center"]3 times
+[p align="center"]White-night Gulch
+[p align="center"]Investigate the area around the Order's fortress
+[p align="center"]2 times
+[p align="center"]Hagios
+[p align="center"]Commandeer the Vulgus Forward Base
+[p align="center"]2 times
+ㄴ In the "Kingston to Hagios" section of the main quest, quests that require completing Intercept Battles have been removed.
+ㆍ If you are currently progressing through one of the removed quests, it will automatically change to the subsequent quest after the update.
+ㆍ Accordingly, the unlock conditions for "Intercept Battle: Normal" have been updated.
+ㆍ As a result, the objective of the main quest "Crisis into Opportunity" in the Hagios section has been changed from "Listen to your teammates' conversation" to checking the Record "Inversion Energy Scan Log."
+: Added a new Record, "Inversion Energy Scan Log." 
+\[Details]
+Awards
+- Added new Awards.
+[table colwidth=","]
+[p align="center"]
+Award Name
+[p align="center"]
+Award Requirement
+[p align="center"]Not even a torrential downpour could swallow me.
+[p align="center"]Acquire Monet
+[p align="center"]The Knight Who Does Not Weep
+[p align="center"]Reach Monet Level
+[p align="center"]Sincerity filled Snowflake
+[p align="center"]Complete Viessa Descendant Quest
+[p align="center"]Forgotten Sanctuary
+[p align="center"]Complete the Henosis Sanctuary
+[p align="center"]Arrived on a Pilgrimage.
+[p align="center"]Complete the Henosis Sanctuary
+[p align="center"]As One
+[p align="center"]Complete the Henosis Sanctuary
+[p align="center"]Done with Your Prayers?
+[p align="center"]Defeat enemies during the Henosis Sanctuary Operation
+[p align="center"]That's Enough Preaching
+[p align="center"]Defeat enemies during the Henosis Sanctuary Operation
+[p align="center"]Fading Senses
+[p align="center"]Reach Season 4 Episode 2 Inversion Reinforcement Level
+[p align="center"]Blind Redemption
+[p align="center"]Reach Season 4 Episode 2 Inversion Reinforcement Level
+[p align="center"]Hidden Cost
+[p align="center"]Reach Season 4 Episode 2 Inversion Reinforcement Level
+[p align="center"]Worth Protecting
+[p align="center"]Reach Season 4 Episode 2 Inversion Reinforcement Level
+[p align="center"]The Hill Where Starlight Lingers
+[p align="center"]Complete the Interim Review for the Kuiper Mine Blockade in Hagios on Hard Difficulty
+[p align="center"]You didn't cherish your Kuiper.
+[p align="center"]Complete the Interim Review for the Kuiper Mine Blockade in Hagios on Hard Difficulty
+Attachment Position Adjustment
+- Added a "Position Adjustment" feature to Customize, allowing you to adjust the position, rotation, and size of chest and back attachments.
+ㄴ You can access this feature with the "Adjust Position" button that appears when you select a chest or back attachment on the Customize screen.
+ㄴ The range of adjustment varies depending on the attachment, and some attachments do not support position adjustment.
+- You can adjust the following using the slider or left/right buttons.
+ㄴ Position adjustment: Move left/right, move up/down, move forward/backward
+ㄴ Rotation adjustment: Rotate up/down, rotate left/right, tilt
+ㄴ Size adjustment: Size
+ㄴ You can revert each item to its default value using the "Reset" button.
+- On the "Quick Adjustments" screen, you can adjust the position, rotation, and size all at once using keyboard or gamepad shortcuts.
+ㄴ Can be accessed via the "Quick Adjustments" button on the Adjustment screen.
+ㄴ You can revert the position, rotation, and size to their default values all at once using "Reset Adjustments".
+ㄴ To save changes made on the Quick Adjustments screen, you must return to the Adjustments screen and press "Apply Adjustments."
+- You can save your adjustments by pressing the "Apply Adjustments" button.
+ㄴ Saved separately for each Descendant, Customization Loadout, and attachment.
+ㄴ You can adjust and preview Descendants or attachments you do not own, but saving is only possible for owned items.
+- You can check the appearance of adjusted attachments in "Preview in Field".
+- Adjusted attachments move together based on the chest or back, just as before.
+ㄴ If you make a significant change to an attachment's position, its movement may appear awkward depending on the Descendant's actions.
+ㄴ Depending on the adjusted position, rotation, and size, attachments may appear to overlap with the Descendant's body or other customizations.
+HQ Special Orders
+- Added a new quest schedule for HQ Special Orders. 
+\[Details]
+ㄴ Period: 11.22.2026(Sun) 23:00 - 12.16.2026(Wed) 22:59 PST
+Battle Pass
+(1) Battle Pass
+- A new Battle Pass, "Legacy," has been added for Season 4 Episode 2.
+ㄴ Added new Seasonal/Weekly Challenges.
+- Added 3 types of Battle Pass Upgrade products.
+[table colwidth=",,"]
+[p align="center"]
+Item Name
+[p align="center"]
+Benefits
+[p align="center"]
+Price
+[p align="center"]Premium Upgrade
+[p align="center"]7 types of S4E1 benefits
+[p align="center"]500 Caliber (Same as the current premium upgrade price)
+[p align="center"]Ultimate Upgrade
+[p align="center"]Premium Upgrade + 4 types of new utility benefits
+[p align="center"]1,000 Caliber
+[p align="center"]Ultimate Upgrade Bundle
+[p align="center"]Ultimate Upgrade + 25 Levels
+[p align="center"]2,000 Caliber (50% off Level-Up prices)
+- You can earn the following major rewards after upgrading to Battle Pass Premium.
+[table colwidth=","]
+[p align="center"]
+Achieved Level
+[p align="center"]
+Main Premium Rewards
+[p align="center"]Lv. 1
+[p align="center"]5% Transcendent Weapon Acquisition Boost
+[p align="center"]Lv. 4
+[p align="center"]EXCAVA Outlaw (EXCAVA Pulsar skin)
+[p align="center"]Lv. 28
+[p align="center"]Helios Drive (Orca skin)
+[p align="center"]Lv. 30
+[p align="center"]10% Transcendent Weapon Acquisition Boost
+[p align="center"]Lv. 50
+[p align="center"]15% Transcendent Weapon Acquisition Boost
+[p align="center"]Lv. 68
+[p align="center"]Bizarre Dream Gentleman (Men's Body Skin)
+[p align="center"]Lv. 80
+[p align="center"]20% Transcendent Weapon Acquisition Boost
+[p align="center"]Lv. 100
+[p align="center"]Bizarre Dream Rabbit (Women's Body Skin)
+- You can earn the same Premium benefits as S4E1 after upgrading to Battle Pass Premium.
+[table colwidth=",,"]
+[p align="center"]
+Category
+[p align="center"]
+Premium Benefits
+[p align="center"]
+Description
+[p align="center"]1
+[p align="center"]Earn Premium Rewards
+[p align="center"]- You can earn Premium Rewards.
+[p align="center"]2
+[p align="center"]Maximum Reward Expanded
+[p align="center"]- The maximum number of rewards you can earn is expanded to 104.
+[p align="center"]3
+[p align="center"]Earn Caliber
+[p align="center"]- You can earn up to 300 Caliber.
+[p align="center"]4
+[p align="center"]Bonus Shop Unlocked
+[p align="center"]- The Bonus Shop is unlocked.
+[p align="center"]5
+[p align="center"]Maximum Achievable Level Increased
+[p align="center"]- You can reach up to Lv. 400, and earn 100 Bonus Coins per level up from Lv. 100.
+[p align="center"]6
+[p align="center"]Transcendent Trait Element Acquisition Increase Applied
+[p align="center"]- A 25% increase in Transcendent Trait Element acquisition is applied immediately upon purchase.
+[p align="center"]7
+[p align="center"]Transcendent Weapon Acquisition Increase Applied
+[p align="center"]- A 5% increase in Transcendent Weapon acquisition is applied immediately upon purchase.
+[p align="center"]You can upgrade this Transcendent Weapon Acquisition Increase effect to a maximum of 20% by leveling up the Battle Pass.
+- You can receive the following rewards and benefits after upgrading to Ultimate Upgrade.
+[table colwidth=",,"]
+[p align="center"]
+Category
+[p align="center"]
+Ultimate Utility Benefits
+[p align="center"]
+Description
+[p align="center"]1
+[p align="center"]Battle Pass Exclusive Research Items added
+[p align="center"]- Two Battle Pass exclusive research items have been added to the Research Institute and can now be researched.
+[p align="center"]ㄴ Crystallization Catalyst: 1x Crystallization Catalyst Blueprint, 100x Archive Shard, 187,500 Gold
+[p align="center"]ㄴ Energy Activator: 1x Energy Activator Blueprint, 100x Archive Shard, 750,000 Gold
+[p align="center"]2
+[p align="center"]Maximum Simultaneous Research Increased
+[p align="center"]- The number of research you can conduct simultaneously increases by 2.
+[p align="center"]3
+[p align="center"]Maximum Trade Storage Slots Expanded
+[p align="center"]- The number of asynchronous trade storage slots increases by 10.
+[p align="center"]4
+[p align="center"]Maximum Ancestors Module Slots Expanded
+[p align="center"]- The number of Ancestors Modules you can hold increases by 200.
+(2) Battle Supply Shop
+- You can obtain the following items from the Battle Supply Shop.
+[table colwidth=",,"]
+[p align="center"]
+Page
+[p align="center"]
+Requirement
+[p align="center"]
+Rewards
+[td rowspan="8"][p align="center"]1
+[td rowspan="7"][p align="center"]Lv. 50
+[p align="center"]Boost Support Box
+[p align="center"]Formal (Jayber Makeup)
+[p align="center"]Crystallization Catalyst
+[p align="center"]Technological Prowess (Jayber Head Skin)
+[p align="center"]Technological Prowess (Jayber Body Skin)
+[p align="center"]150x Archive Shard
+[p align="center"]Turret Control Helmet (Jayber Head Skin)
+[p align="center"]Awarded upon obtaining all Lv. 50 rewards
+[p align="center"]Son of the Wind (Jayber Head Skin)
+[td rowspan="8"][p align="center"]2
+[td rowspan="7"][p align="center"]Lv. 100
+[p align="center"]3x Unique Arche Factor EXP Gain +30%
+[p align="center"]Liquefaction Acceleration (Valby Head Skin)
+[p align="center"]Small Dot (Valby Makeup)
+[p align="center"]3x Ultimate Alignment Device
+[p align="center"]Melancholy Day (Valby Head Skin)
+[p align="center"]Purity (Valby Makeup)
+[p align="center"]Soft Cat Beanie (Valby Head Skin)
+[p align="center"]Awarded upon obtaining all Lv. 100 rewards
+[p align="center"]Knight of the Black Flame Dragon (Monet Head Skin)
+(3) Bonus Shop
+- Added boxes to Page 1 that contain some of the customization rewards from the Season 2 Battle Pass.
+[table colwidth=",,,"]
+[p align="center"]
+Category
+[p align="center"]
+Rewards
+[p align="center"]
+Selection Box Contents
+[p align="center"]
+Purchase Limit
+[td rowspan="3"][p align="center"]Page 1
+[p align="center"]S2 Customization Selection Box I
+[p align="center"]- Sterile Land (Sharen Body Skin)
+[p align="center"]- Square Sunglasses (Keelan Head Skin)
+[p align="center"]- Echo (Freyna Body Skin)
+[p align="center"]- Elegant Style (Freyna Head Skin)
+[p align="center"]- 1,300,000 Kuiper Shards
+[p align="center"]4 times
+[p align="center"]S2 Customization Selection Box II
+[p align="center"]- Modified Belief (Dogma 21 skin)
+[p align="center"]- Thunder Injector (Thunder Cage/Storm Cage skin)
+[p align="center"]- Evolution Result No.2 (Vestigial Organ skin)
+[p align="center"]- Ultimate Voltia (Voltia skin)
+[p align="center"]- 1,400,000 Kuiper Shards
+[p align="center"]4 times
+[p align="center"]S2 Customization Selection Box III
+[p align="center"]- Feel the Rhythm (Emote)
+[p align="center"]- Sparring (Emote)
+[p align="center"]- Time and Space (Ecive)
+[p align="center"]- Small Aquarium (Back Attachment)
+[p align="center"]- Cute Nero (Back Attachment)
+[p align="center"]- Curiosity (Spray)
+[p align="center"]- Thinking (Spray)
+[p align="center"]- Vulgus Defeated (Spray)
+[p align="center"]- 1,000,000 Kuiper Shards
+[p align="center"]8 times
+[td rowspan="6"][p align="center"]Page 2
+[td colspan="2"][p align="center"]Weapon EX-P Serum
+[td rowspan="6"][p align="center"]Unlimited
+[td colspan="2"][p align="center"]Refined Weapon EX-P Serum
+[td colspan="2"][p align="center"]Concentrated Weapon EX-P Serum
+[td colspan="2"][p align="center"]Descendant EX-P Serum
+[td colspan="2"][p align="center"]Refined Descendant EX-P Serum
+[td colspan="2"][p align="center"]Concentrated Descendant EX-P Serum
+Shop
+(1) New Products
+- Added new products.
+ㄴ The following products will be available for purchase starting 11.16.2026(Mon) 23:00 PST.
+[table colwidth=",,"]
+[p align="center"]
+Main Category
+[p align="center"]
+Sub Category
+[p align="center"]
+Product Name
+[p align="center"]Starter
+[p align="center"]Starter
+[p align="center"]\[New] Ultimate Freyna Starter Bundle II
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Monet Growth All-in-One Bundle
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Monet Special Bundle
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Ultimate Ajax Descendant Bundle
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Ultimate Esiemo Descendant Bundle
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Fellow Level-Up Bundle II
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Monet's Chrono Fluid Bundle
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Kyle's Abyss Raptor Bundle
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]New Two-Tone Hair Dye Bundle III
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Women's Skin Bundle I
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Women's Skin Bundle II
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Men's Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Viessa Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Bunny Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Freyna Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Gley Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Sharen Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Valby Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Luna Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Hailey Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Ines Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Serena Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Nell Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Harris Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Dia Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Lepic Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Ajax Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Jayber Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Blair Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Enzo Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Kyle Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Esiemo Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Yujin Skin Bundle
+[p align="center"]Special Bundle
+[p align="center"]Black Friday
+[p align="center"]\[Black Friday] Keelan Skin Bundle
+[p align="center"]Descendant
+[p align="center"]Normal Descendant
+[p align="center"]Monet
+[p align="center"]Premium Skin
+[p align="center"]Descendant Skin
+[p align="center"]Monet's Chrono Fluid
+[p align="center"]Premium Skin
+[p align="center"]Descendant Skin
+[p align="center"]Kyle's Abyss Raptor
+[p align="center"]Premium Skin
+[p align="center"]Head Skin
+[p align="center"]Side Ponytail
+[p align="center"]Premium Skin
+[p align="center"]Head Skin
+[p align="center"]Cadet's Resolution
+[p align="center"]Premium Skin
+[p align="center"]Head Skin
+[p align="center"]Hush Braid
+[p align="center"]Premium Skin
+[p align="center"]Makeup
+[p align="center"]Lemonade
+[p align="center"]Premium Skin
+[p align="center"]Makeup
+[p align="center"]Aqua Glitch
+[p align="center"]Cosmetic Item
+[p align="center"]Weapon Skin
+[p align="center"]Nano Voltage
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Garden Crimson Velvet
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Plum Dusk
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Peach Melon
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Mint Prism
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Coral Azure Mist
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Starlight Blue
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Emerald Sand Blonde
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Amethyst Sunset
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Cyber Pop Sugar
+[p align="center"]Customization
+[p align="center"]Hair Dye
+[p align="center"]Lime Deep Blue
+ㄴ The following products will be available for purchase starting 11.25.2026(Wed) 23:00 PST.
+[table colwidth=",,"]
+[p align="center"]
+Main Category
+[p align="center"]
+Sub Category
+[p align="center"]
+Product Name
+[p align="center"]Cosmetic Item
+[p align="center"]Back Attachment
+[p align="center"]Spooky "Surprise Pumpkin"
+[p align="center"]Cosmetic Item
+[p align="center"]Chest Attachment
+[p align="center"]Nightly Messenger
+[p align="center"]Cosmetic Item
+[p align="center"]Emote
+[p align="center"]For Albion!
+[p align="center"]Cosmetic Item
+[p align="center"]Ecive
+[p align="center"]Five-colored Songpyeon
+[p align="center"]Cosmetic Item
+[p align="center"]Ecive
+[p align="center"]Special Harvest Festival Treats
+[p align="center"]Cosmetic Item
+[p align="center"]UI Theme/Name Card
+[p align="center"]Dream Rascal
+[p align="center"]Cosmetic Item
+[p align="center"]UI Theme/Name Card
+[p align="center"]Harvest Festival
+[p align="center"]Fellow
+[p align="center"]Fellow Cosmetic Item
+[p align="center"]Dream Fellow
+Events
+(1) Boost Path: Ultimate Bunny Build Guide Event
+- Period
+ㄴ After the 11.17.2026(Tue) update - 02.17.2027(Wed) 22:59 PST
+- Improvements
+ㄴ The progression of the starter-exclusive event "Boost Path: Ultimate Bunny Build Guide" has been improved.
+ㆍ The event now has two tracks to provide customized Boost Paths based on participation conditions.
+ㆍ The quest structure, layout, and rewards within certain chapters have been improved.
+ㄴ Currencies and consumable rewards previously obtainable through existing Guide Quests have been transferred to Boost Path progression rewards.
+ㄴ When progressing through Boost Path quests related to equipping or enhancing Modules, a Boost Path icon will now be displayed on the relevant Modules in the associated screen, and they will be prioritized in the list.
+- Participation Conditions
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Boost Path
+[p align="center"]
+Participation Conditions
+[p align="center"]Normal Boost Path
+[p align="center"]Mastery Rank 20 or lower, has not yet unlocked Hard difficulty
+[p align="center"]Hard Boost Path
+[p align="center"]Mastery Rank 20 or lower, has unlocked Hard difficulty
+ㄴ If your Mastery Rank is 20 or lower, your Boost Path will be determined based on whether you've unlocked the Hard difficulty and will start automatically.
+ㆍ Once the Boost Path has started, you can continue even if you reach Mastery Rank 21 or higher.
+ㆍ If your Mastery Rank is 21 or higher when you first log in during the event period, you cannot start the Boost Path.
+ㄴ You can only progress through one type of Boost Path during the event period, and you cannot switch to the other Boost Path while it is in progress.
+- Chapter Structure
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Boost Path
+[p align="center"]
+Structure
+[p align="center"]Normal Boost Path
+[p align="center"]- Consists of a total of 13 chapters and 7 Auto Build Setup quests.
+[p align="center"]- Includes the progression from Descendant Bunny to Descendant Ultimate Bunny.
+[p align="center"]Hard Boost Path
+[p align="center"]- Consists of a total of 5 chapters and 4 Auto Build Setup quests.
+[p align="center"]- Includes the progression process for Descendant Ultimate Bunny.
+[p align="center"]- Each chapter covers the progression process after unlocking the Hard difficulty.
+(2) Login Event
+- Added a new Login Event "\[Attendance] Absolute-Zero Medical Support."
+ㄴ This 28-day login event allows you to use Attendance Memento, which can be exchanged for past attendance rewards.
+ㄴ Log in every day to acquire "Viessa's Medical Support Box" skin and a range of growth items.
+ㄴ If you continue to log in after the 21st consecutive day, you'll receive one "Amorphous Material Pattern: Absolute-Zero" every day.
+ㆍ Amorphous Material Pattern: Absolute-Zero is a limited-time item and will be removed from your Inventory after the maintenance on Thursday, 02.18.2027 PST.
+ㄴ Period: After the 11.17.2026(Tue) update - 12.16.2026(Wed) 22:59 PST
+(3) Event Challenges
+- Added a new Event Challenge, "Knight's Limit Breakthrough Mission."
+ㄴ Acquire and level up the new Descendant "Monet" to complete the mission.
+ㄴ You can obtain rewards such as "Monet Transcendent Module Selection Box" and "Monet Ancestors Module Selection Box" for completing the mission.
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+- Added a new Event Challenge, "Reclaimed Frost Blossom Mission."
+ㄴ This Event Challenge commemorates the addition of Viessa's Descendant Story.
+ㄴ Completing the first quest, "Urgent Summons" and the final quest, "Temperature of Power," of Viessa's Descendant Story will reward you with Viessa's makeup "Fresh" and the back attachment "Smuggler's Bag."
+ㄴ Completing the daily login mission 20 times will reward you with the chest attachment "Fanaticism Memento."
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+- Added a new Event Challenge, "Weekly Content Benefit Mission."
+ㄴ Complete the Weekly Content on the Descendant Mission Board to earn additional rewards.
+ㄴ Also available are "Bonus Weekly Content" missions where you can earn superior additional rewards by achieving a higher target count than before.
+ㄴ During the event period, "\[Event] Breach Tracking" will be added to the Descendant Mission Board "Weekly Content Benefits."
+ㆍ You can earn 20 Dimensional Stabilization Keys each time you complete a Breach Tracking mission. (Up to 5 times per week)
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+- Added a new Event Challenge, "Descendant Overhaul Mission."
+ㄴ Complete the mission with the revamped Ajax and Esiemo.
+ㄴ You can also complete the mission with Ultimate Ajax and Ultimate Esiemo.
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+(4) Returning Event
+- Added a new returning player event, "\[Returning] Back to Albion."
+ㄴ Descendants who logged in after 11.15.2026(Sun) 18:00 PST and have not logged in within the last 30 days prior to their login date are eligible.
+ㆍ Eligibility is determined at the start of the event. You will not be able to receive return benefits if you do not log in for 30 days after the event begins.
+ㄴ Complete key seasonal content to earn various growth items including Monet Ancestors Module Selection Box.
+ㄴ Period: After the 11.17.2026(Tue) update - 02.17.2027(Wed) 22:59 PST
+(5) Boost Event
+- Added a Boost Event, "New Transcendent Weapon Launch Event."
+ㄴ A +15% Transcendent Weapon Acquisition Chance Boost applies to specific content daily.
+ㄴ You can check the boosted content under "Content with ongoing events" in the bottom-left corner of the map.
+ㄴ You can earn Kuiper Shards as the Event Challenge reward after completing the boosted content daily.
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+- Added a Boost Event, "Descendant's Weekend."
+ㄴ Boosts will be applied to the following content:
+ㆍ Karel's Mothership & Infiltration Operations & Sigma Sector
+: Descendant EXP, Weapon Proficiency, Unique Arche Factor EXP +20%
+: Excludes Unique Arche Factor EXP from Infiltration Operation Normal and Hard (100%) difficulty.
+ㆍ Special Operations
+: Gold +20%
+ㆍ Breach Tracking
+: Gold, Kuiper Shard +20% (When defeating an enemy)
+ㄴ Period: 11.19.2026(Thu) 23:00 - 12.06.2026(Sun) 22:59 PST
+ㆍ Applied Thursday 23:00 - Sunday 22:59 PST every week.
+(6) Accelerate Research Events
+- Added the Accelerate Research events "\[Weekday] Accelerate Research Week" and "\[Weekend] Accelerate Research Week."
+ㄴ During the event period, the time required for all research will be shortened.
+ㆍ Weekdays (Sun 23:00 - Thu 22:59 PST): 50% acceleration
+ㆍ Weekend (Thu 23:00 - Sun 22:59 PST): 100% acceleration
+ㄴ Complete the Accelerate Research content to shorten the research time.
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+(7) Free Ancestors Module Readjustment Event
+- Added the "Today's Readjustment Benefit" Event.
+ㄴ You can Readjust an Ancestors Module for free once per day.
+ㄴ Period: After the 11.17.2026(Tue) update - 12.09.2026(Wed) 22:59 PST
+(8) Ancestors Module Readjustment Discount Event
+- Added the "Weekend Readjustment Discount" Event.
+ㄴ During the event period, the amount of Gold, Kuiper Shards, and Superconductive Cooling Units required for Ancestors Module Readjustment will decrease by 50%.
+ㄴ Period: 12.03.2026(Thu) 23:00 - 12.06.2026(Sun) 22:59 PST (Weekend)
+(9) Dismantle Ancestors Module Event Shop
+- Added the Event Challenge "Special Dismantle Ancestors Module Week" and the Event Shop "\[Event] Fragment Exchange."
+ㄴ Dismantling Ancestors Modules will allow you to acquire additional Ancestors Module Fragments.
+ㄴ You can access the Event Shop from the NPC BB-On in Albion.
+ㆍ Consume "Ancestors Module Fragments" to exchange for Ancestors Modules of your choice.
+ㆍ Added Monet's Ancestors Module "Knight's Resolution" to the exchange list.
+ㄴ Period: 12.02.2026(Wed) 23:00 - 12.09.2026(Wed) 22:59 PST
+Content Improvements
+(1) Cores
+- After equipping a Core to a Weapon or External Component, you can now re-equip the Core directly from the results screen.
+ㄴ Reassign New Option
+ㆍ You can re-equip a Core by pressing the "Reassign New Options" button on the Core Equip Results screen.
+ㄴ Setting Target Option
+ㆍ On the Equip Core screen or Core Equip Results screen, you can designate one desired option as the Target Option.
+ㆍ If the newly assigned option is the Target Option, it will be automatically selected and applied when you press the Reassign New Option button.
+ㆍ If the existing assigned option and the newly assigned option are identical, the option with the higher effect value will be automatically selected and applied.
+(2) Arche Tuning
+- Added the "Auto-Activate Path" feature to the Arche Tuning Board.
+ㄴ When you select a node that isn't adjacent to any activated nodes, the nodes along the path requiring the least amount of Arche Tuning will be activated all at once.
+ㆍ Selecting an adjacent node will activate only that single node, just as before.
+ㄴ You can check the number of Arche Tuning required for path activation in the node tooltip.
+ㄴ Nodes that were automatically activated can also be deactivated starting from the last one activated, just as before.
+(3) Reactors
+- Random options that do not match your Reactor's Arche type are no longer assigned.
+ㄴ This applies to Reactors newly acquired after the update, and random options on Reactors you already own will remain unchanged.
+- Removed the "HP Heal Modifier Increase" option as a random option for Non-Attribute Reactors.
+ㄴ This option has also been removed from the Reactor Junk filter.
+(4) Total Damage Calculation
+- The method for calculating total damage displayed on the Mission Results screen has been improved.
+ㄴ Damage that exceeds a monster's remaining HP upon its defeat is no longer included in the total damage calculation.
+ㄴ Attribute damage is also adjusted and calculated proportionally to any excluded excess damage.
+(5) Fellows
+- Added a feature that automatically equips a Fellow when you first obtain one.
+- Fellows can no longer be manually unequipped.
+ㄴ If you want to hide your Fellow so it isn't visible, you can configure this in Game Options > Gameplay > View Fellow Setting.
+ㄴ You can now hide or show your Fellow while in Photo Mode.
+- A game guide has been added to the Fellow screen, with a feature that allows viewing the guide again.
+(6) Missions
+- Trials
+ㄴ In Trials, holding down the input button when a Variable Code appears no longer makes a selection immediately.
+ㄴ Improved the Variable Code appearance animation in Trials.
+- Onslaught
+ㄴ The Ancestors Module awarded as a Weekly Bonus benefit upon completing up to Wave 7 of Onslaught Stage 5 is now guaranteed to have 1 Transcendent-tier and 1 Ultimate-tier options.
+ㆍ The changed rewards apply to missions completed after the 11.17.2026(Tue) update.
+: Missions completed before the update will grant the previous rewards, and the change will not be applied retroactively.
+: From the weekly reset on 11.18.2026(Wed) 23:00 PST onward, the changed rewards apply to all missions.
+- Void Erosion Purge
+ㄴ Changed the reward for the first clear of Void Erosion Purge: Challenge.
+[table colwidth=",,,,,"]
+[p align="center"]
+Item
+[p align="center"]
+Stage 1
+[p align="center"]
+Stage 2
+[p align="center"]
+Stage 3
+[p align="center"]
+Stage 4
+[p align="center"]
+Stage 5
+[p align="center"]Ancestors Module Loot
+[p align="center"]1
+[p align="center"]1
+[p align="center"]2
+[p align="center"]2
+[p align="center"]3
+[p align="center"]Superconductive Cooling Unit
+[p align="center"]95
+[p align="center"]130
+[p align="center"]170
+[p align="center"]210
+[p align="center"]250
+[p align="center"]Gold
+[p align="center"]600,000
+[p align="center"]800,000
+[p align="center"]1,000,000
+[p align="center"]1,250,000
+[p align="center"]1,500,000
+[p align="center"]Kuiper Shard
+[p align="center"]200,000
+[p align="center"]300,000
+[p align="center"]450,000
+[p align="center"]600,000
+[p align="center"]1,000,000
+ㄴ Adjusted the Recommended Arche Activity for Void Erosion Purge: Challenge to 80,580.
+ㄴ Changed the legion of Void Erosion Purge: Challenge.
+ㆍ (Before) Order of Truth
+ㆍ (After) Legion of Darkness
+- Void Vessel
+ㄴ Changed some storage box rewards in Void Vessel-072: Assumed Bridge Zone and Medium-Sized Facility Zone.
+ㆍ Special Materials Storage Box
+: The quantity of items obtained has about doubled from before.
+ㆍ Genetic Information Storage Box
+: The acquisition chances for the following 3 blueprints have increased.
+※ Fortified Supplement Blueprint
+※ Special Synthetic Calcium Blueprint
+※ Ultimate Protein Compound Blueprint
+: Gold can no longer be obtained, and the corresponding acquisition chance has been redistributed to the 3 blueprints listed above.
+- Breach Tracking
+ㄴ Changed the contents of the Breach Tracking rewards Shining Amorphous Dimensional Stone and Shining High-density Dimensional Stone.
+ㆍ Removed Frozen Gas Crystals, Kuiper Bio Adhesives, Dimensional Spectral Prisms, and Xeno Fluid.
+ㆍ Added Kuiper Shards and Ancestors Module Loot.
+: Shining Amorphous Dimensional Stone (requires 20 keys)
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Item
+[p align="center"]
+Quantity
+[p align="center"]
+Acquisition Chance
+[p align="center"]Kuiper Shard
+[p align="center"]30,000
+[p align="center"]50%
+[p align="center"]Kuiper Shard
+[p align="center"]70,000
+[p align="center"]17%
+[p align="center"]Kuiper Shard
+[p align="center"]150,000
+[p align="center"]7%
+[p align="center"]Kuiper Shard
+[p align="center"]500,000
+[p align="center"]2%
+[p align="center"]Ancestors Module Loot
+[p align="center"]1
+[p align="center"]13%
+[p align="center"]Ancestors Module Loot
+[p align="center"]2
+[p align="center"]5%
+[p align="center"]Ancestors Module Loot
+[p align="center"]3
+[p align="center"]2%
+[p align="center"]Crystallization Catalyst
+[p align="center"]1
+[p align="center"]4%
+: Shining High-density Dimensional Stone (requires 200 keys)
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Item
+[p align="center"]
+Quantity
+[p align="center"]
+Acquisition Chance
+[p align="center"]Kuiper Shard
+[p align="center"]300,000
+[p align="center"]50%
+[p align="center"]Kuiper Shard
+[p align="center"]700,000
+[p align="center"]17%
+[p align="center"]Kuiper Shard
+[p align="center"]1,500,000
+[p align="center"]7%
+[p align="center"]Kuiper Shard
+[p align="center"]5,000,000
+[p align="center"]2%
+[p align="center"]Ancestors Module Loot
+[p align="center"]10
+[p align="center"]13%
+[p align="center"]Ancestors Module Loot
+[p align="center"]20
+[p align="center"]5%
+[p align="center"]Ancestors Module Loot
+[p align="center"]30
+[p align="center"]2%
+[p align="center"]Crystallization Catalyst
+[p align="center"]10
+[p align="center"]4%
+- Axion Plains
+ㄴ The amount of Vehicle Mods obtained as rewards in the Axion Plains have about doubled.
+ㆍ Affected materials: Specially Treated Alloy, Insulating Nut, Alloy Bearing, High Conductivity Wire
+ㆍ Reward content
+: Axium Drop Zone
+: Axium Mining Area
+: Axion Field Colossus
+: Sealed Residential District (Operational Area) Organic Matter Reward
+: Defeating monsters in Axion Plains
+ㄴ Added Vehicle Mods to the rewards for defeating Commanders in the content listed below.
+ㆍ The rewards for Sigma Sector (High-risk Difficulty) have a chance to drop upon defeating a Commander.
+ㆍ The quantity of materials obtained upon defeating a Commander is as follows.
+[table equalcells="1" colwidth=",,,,"]
+[p align="center"]
+Content
+[p align="center"]
+Specially Treated Alloy
+[p align="center"]
+Insulating Nut
+[p align="center"]
+Alloy Bearing
+[p align="center"]
+High Conductivity Wire
+[p align="center"]Sigma Sector: Broken Boundary
+[p align="center"](High-risk Difficulty) Sigma Sector: Isolated Desert
+[p align="center"](High-risk Difficulty)
+[p align="center"]- Between 18 and 20
+[p align="center"]- A chance to obtain between 65 and 70
+[p align="center"]- Between 9 and 10
+[p align="center"]- A chance to obtain between 33 and 35
+[p align="center"]- Between 2 and 4
+[p align="center"]- A chance to obtain between 14 and 15
+[p align="center"]- Between 2 and 4
+[p align="center"]- A chance to obtain between 14 and 15
+[p align="center"]Cradle of Evolution Henosis Sanctuary
+[p align="center"]- Between 22 and 23
+[p align="center"]- A chance to obtain between 84 and 90
+[p align="center"]- Between 10 and 12
+[p align="center"]- A chance to obtain between 46 and 50
+[p align="center"]- Between 3 and 4
+[p align="center"]- A chance to obtain between 18 and 20
+[p align="center"]- Between 3 and 4
+[p align="center"]- A chance to obtain between 18 and 20
+[p align="center"]- Void Vessel-072: Medium-Sized Facility Zone (Hard)
+[p align="center"]- Infiltration Operations: Supermassive Receptor, Forbidden Sanctuary, Exposed Underwater Base, Legion Laboratory, Bastion of Immortality
+[p align="center"]- Between 25 and 27
+[p align="center"]- A chance to obtain between 102 and 110
+[p align="center"]- Between 12 and 14
+[p align="center"]- A chance to obtain between 51 and 55
+[p align="center"]- 4
+[p align="center"]- A chance to obtain between 23 and 25
+[p align="center"]- 4
+[p align="center"]- A chance to obtain between 23 and 25
+[p align="center"]Karel's Mothership
+[p align="center"](Normal)
+[p align="center"]- Between 54 and 60
+[p align="center"]- A chance to obtain between 195 and 210
+[p align="center"]- Between 27 and 30
+[p align="center"]- A chance to obtain between 99 and 105
+[p align="center"]- Between 6 and 12
+[p align="center"]- A chance to obtain between 42 and 45
+[p align="center"]- Between 6 and 12
+[p align="center"]- A chance to obtain between 42 and 45
+[p align="center"]Karel's Mothership
+[p align="center"](Hard Difficulty)
+[p align="center"]- Between 72 and 80
+[p align="center"]- A chance to obtain between 260 and 280
+[p align="center"]- Between 36 and 40
+[p align="center"]- A chance to obtain between 132 and 140
+[p align="center"]- Between 8 and 16
+[p align="center"]- A chance to obtain between 56 and 60
+[p align="center"]- Between 8 and 16
+[p align="center"]- A chance to obtain between 56 and 60
+- Field Missions
+ㄴ The pacing of field missions frequently played on Normal difficulty has been improved.
+ㆍ Reduced the time spent waiting for monsters and unnecessary movement, allowing players to complete missions more quickly and conveniently.
+[table colwidth=","]
+[p align="center"]
+Regions
+[p align="center"]
+Missions
+[p align="center"]Kingston
+[p align="center"]Vulgus Occupied Buildings
+[p align="center"]Kingston
+[p align="center"]Vulgus Field Generator
+[p align="center"]Vespers
+[p align="center"]Captured Base
+[p align="center"]Vespers
+[p align="center"]Frontline Base
+[p align="center"]Sterile Land
+[p align="center"]High-powered Jammer
+[p align="center"]Sterile Land
+[p align="center"]Kuiper Mine
+[p align="center"]Echo Swamp
+[p align="center"]Verdant Greenery
+[p align="center"]Echo Swamp
+[p align="center"]Hazy Swamp
+[p align="center"]Agna Desert
+[p align="center"]Baggage Transport Base
+[p align="center"]Hagios
+[p align="center"]Vulgus Blockade
+ㄴ The sources of rewards obtained from certain field missions have been changed.
+ㆍ This applies to both Normal and Hard difficulty levels.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Rewards
+[p align="center"]
+Previous Source
+[p align="center"]
+Changed Source
+[p align="center"]Freyna Spiral Catalyst
+[p align="center"]Ruins Underground Entrance
+[p align="center"]Ruins Courtyard
+[p align="center"]Thunder Cage Polymer Syncytium
+[p align="center"]External Reactor
+[p align="center"]Anticipated Ambush Point
+[p align="center"]Thunder Cage Blueprint
+[p align="center"]Logistics Facility
+[p align="center"]Weapon Processing Facility
+[p align="center"]Gley Stabilizer
+[p align="center"]Lakeside
+[p align="center"]Floodplain
+(7) End of the Guide Quests
+- The Guide Quests have ended and are no longer available.
+- The "Guide Quests" tab in the Quest UI and the Guide Quests entry in the map legend are no longer displayed.
+- Guide Quests in progress at the time of the update will be automatically completed, and the rewards for those quests will be awarded.
+ㄴ Subsequent stages of Guide Quests are no longer available.
+(8) Monsters
+- The Dead Bride and Ice Maiden in Intercept Battles are now able to use certain skills even when the target is airborne.
+(9) Collectibles
+- The contents of the Common Collectibles Box and Premium Collectibles Box has been updated.
+ㄴ Common Collectibles Box
+[table colwidth=",,,"]
+[p align="center"]
+Deleted Collectibles
+[p align="center"]
+Tier
+[p align="center"]
+Added Collectibles
+[p align="center"]
+Tier
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Shabby Command Console
+[p align="center"]Common
+[p align="center"]Messy Suitcase
+[p align="center"]Common
+[p align="center"]Plain Command Console
+[p align="center"]Rare
+[p align="center"]Normal Suitcase
+[p align="center"]Rare
+[p align="center"]True Command Console
+[p align="center"]Ultimate
+[p align="center"]Decorated Suitcase
+[p align="center"]Ultimate
+[p align="center"]Bare Terrarium
+[p align="center"]Common
+[p align="center"]Exorcister Mk. 1
+[p align="center"]Common
+ㄴ Premium Collectibles Box
+[table colwidth=",,,"]
+[p align="center"]
+Deleted Collectibles
+[p align="center"]
+Tier
+[p align="center"]
+Added Collectibles
+[p align="center"]
+Tier
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Shabby Command Console
+[p align="center"]Common
+[p align="center"]Messy Suitcase
+[p align="center"]Common
+[p align="center"]Plain Command Console
+[p align="center"]Rare
+[p align="center"]Normal Suitcase
+[p align="center"]Rare
+[p align="center"]True Command Console
+[p align="center"]Ultimate
+[p align="center"]Decorated Suitcase
+[p align="center"]Ultimate
+[p align="center"]Bare Terrarium
+[p align="center"]Common
+[p align="center"]Exorcister Mk. 1
+[p align="center"]Common
+[p align="center"]Plain Terrarium
+[p align="center"]Rare
+[p align="center"]Exorcister Mk. 2
+[p align="center"]Rare
+[p align="center"]Fancy Terrarium
+[p align="center"]Ultimate
+[p align="center"]Exorcister Mk. 2 Deployment Version
+[p align="center"]Ultimate
+(10) Party
+- Added 1 Social Tag.
+ㄴ Maneuvering Operation: Henosis Sanctuary
+ㆍ Also, the "Cradle of Evolution" tag has been renamed to "Maneuvering Operation: Cradle of Evolution."
+(11) Awards
+- Changed the criteria for the Award "Weapon Module Badge."
+ㄴ "Own an Ultimate Weapon assigned with Module Socket Types 50 times (Excluding duplicates)" → "Own a Weapon assigned with Module Socket Types 50 times (Excluding duplicates)"
+ㄴ All weapons now count toward this achievement.
+ㆍ Expanded to include Rare, Ultimate, and Transcendent Weapons.
+(12) Merit Exchange
+- Items available for purchase at the Merit Exchange have been updated.
+ㄴ The 5 items listed below will be removed as of 11.18.2026(Wed) 23:00 PST.
+ㆍ 30% Gold Boost (1-Hour)
+ㆍ 30% Kuiper Shard Boost (1-Hour)
+ㆍ 30% Weapon Proficiency Boost (1-Hour)
+ㆍ 30% Descendant EXP Boost (1-Hour)
+ㆍ 50x Superconductive Cooling Unit
+ㄴ The 4 items listed below will be added as of 11.18.2026(Wed) 23:00 PST.
+ㆍ Rare Alignment Device
+ㆍ Ultimate Alignment Device
+ㆍ Superheated Material
+ㆍ 200x Superconductive Cooling Unit
+- Items available for purchase at the Merit Exchange from 11.18.2026(Wed) 23:00 PST
+[table equalcells="1" colwidth=",,,"]
+[p align="center"]
+Item
+[p align="center"]
+Number of Merit Tokens
+Required per Purchase
+[p align="center"]
+Amount Received per Purchase
+[p align="center"]
+Weekly Purchase Limit
+[p align="center"]Ancestors Module Loot
+[p align="center"]100
+[p align="center"]1
+[p align="center"]5 times
+[p align="center"]Transcendent Trait Element
+[p align="center"]100
+[p align="center"]200
+[p align="center"]10 times
+[p align="center"]Rare Alignment Device
+[p align="center"]100
+[p align="center"]1
+[p align="center"]10 times
+[p align="center"]Ultimate Alignment Device
+[p align="center"]200
+[p align="center"]1
+[p align="center"]5 times
+[p align="center"]Superheated Material
+[p align="center"]300
+[p align="center"]1
+[p align="center"]2 times
+[p align="center"]Superconductive Cooling Unit
+[p align="center"]100
+[p align="center"]200
+[p align="center"]Unlimited
+(13) Deslin - Limited Weapon Trade
+- The following blueprints can be purchased with Support Coins from "Deslin - Limited Weapon Trade" Shop.
+ㄴ Frenzied Locomotive Polymer Syncytium Blueprint
+ㄴ Frenzied Locomotive Synthetic Fiber Blueprint
+ㄴ Frenzied Locomotive Nano Tube Blueprint
+ㄴ Frenzied Locomotive Blueprint
+- The "Deslin - Limited Weapon Trade" Shop is scheduled to close with the 12.10.2026(Thu) update, with this Frenzied Locomotive as its final item.
+ㄴ You can continue to use the Shop as before until it closes.
+ㄴ For more details, please refer to the "
+Advance Notice on Changes to Deslin's Limited Weapons and Support Coin Operations
+" notice.
+(14) UI & UX
+- When creating an account, you can now skip the first mission on the Descendant selection screen and while progressing the first mission.
+- When you don't have enough materials for leveling up or enhancing Descendants/Weapons, you will now see a list of Shop items that includes the necessary progression consumables.
+ㄴ The applicable progression consumables are listed below.
+ㆍ Depending on service availability and regulations in some countries, certain progression consumables may not be available for purchase.
+: Energy Activator
+: Crystallization Catalyst
+: Transcendent Photon Imprinter
+: Transcendent Wave Modulator
+: Sub Wave Modulator
+: Fine Adjustment Control Axis
+: Adjustment Control Axis
+: Precision Ion Accelerator
+: Ion Accelerator
+: Dimension Analyzer
+: Precision Phase Exchanger
+: Phase Exchanger
+- Revised loadout renaming rules to be consistent with the Descendant module loadout renaming rules.
+- Adjusted keyword tags in the Research Institute and Inventory.
+ㄴ Descendants: Monet (newly added), Esiemo, Ajax
+ㄴ Weapon: EXCAVA Pulsar (newly added)
+- Changed the Login Event screen displayed upon first entering Albion to the "Mission Board" screen.
+- Added a theme-based guide feature to the Manual Guide.
+- The sound effects played when obtaining high-value items have been slightly improved.
+(15) Miscellaneous
+- Added a new track to the Lounge Jukebox.
+ㄴ The Great Clash - Season 4 Episode 1 Title Theme
+ㄴ Zero-Point Shadow - Raven Theme
+- Added an option to adjust the volume of PS5 controller speakers.
+ㄴ You can set this under Game Options > Audio > Advanced Sound > "Controller Speakers."
+- DualSense controller speakers are now supported, allowing some sounds to be played through the controller as well.
+ㄴ You can adjust the controller speaker volume in-game under Settings > Audio.
+ㄴ On PCs, this feature is only available when the DualSense is connected via a wired connection.
+- Improved Haptic feedback when using melee weapons and the grappling hook on the DualSense controller.
+- The Companion App features have been improved.
+ㄴ Starting with the new season, Battle Pass-exclusive research features within the app will become available upon purchasing the Battle Pass "Ultimate Upgrade."
+ㄴ The app's Inversion features has been improved to align with the in-game Inversion system overhaul.
+ㆍ More detailed information will be provided through in-app announcements of the Companion App.
+Bug Fixes
+(1) Descendants
+- Fixed an issue where the English and multilingual skill descriptions for Ultimate Hailey's "Extreme Strike" Transcendent Module differed from the actual skill effects.
+- Enhanced the visual representation of the stealth effect when Ultimate Hailey/Hailey uses the "Arctic Silence" skill after equipping the "Camouflaged Sniping" Transcendent Module.
+- Corrected the aiming angle display for the "Meteor Snare" skill of Ultimate Hailey's "Dangerous Distance" Transcendent Module.
+- Fixed an issue where the video for Viessa's "Blizzard" skill differed from the actual movement.
+- Fixed an issue where the video for the "Frost Road" and "Blizzard" skills of Viessa's "Hypothermia" Transcendent Module differed from the actual movement.
+- Fixed an issue where, when Freyna/Ultimate Freyna is equipped with the "Neurotoxin Synthesis" Transcendent Module, some parts of the skill description were not displayed when the language setting was set to a language other than Korean.
+- Fixed an issue where the collision damage from Valby's "Singing Water" module was lower than intended.
+- Fixed an issue where Enzo could not fire his firearm when the magazine capacity was reduced to 1 round while equipped with "Compressed Bullet."
+- Fixed an issue where the video for Enzo's "Start Supply" skill differed from the actual movement.
+- Fixed an issue where the burn damage from Esiemo/Ultimate Esiemo’s "Cluster Bomb" module was lower than intended.
+- Fixed an issue where the turret summon animation did not play when Jayber summons a turret.
+(2) Equipment & Modules
+- Fixed an issue where the resistance effect icon for the Ultimate Weapon "Deus Ex Manus" appeared white.
+- Fixed an issue where the max stack count in the "Enemies' Nightmare" tooltip for the Transcendent Weapon "Nightmare Launcher" was displayed as a percentage.
+(3) Content
+- Fixed an issue where players could not enter the "Grave Walker" Intercept Battle via NPC Seneca after activating the main quest "Intercept Battle: Grave Walker."
+- Fixed an issue where item effects that increase "Gold Gain" and "Kuiper Shard Gain" were not applied to the rewards in the following content:
+ㄴ "Amorphous Dimensional Stones" in Breach Tracking
+ㄴ "Sync Loot" in Bounty Operations
+- Fixed an issue where difficulty adjustment messages repeatedly appeared due to changes in player count during the Cradle of Evolution even though there was no change in the number of participants.
+- Adjusted the recommended Arche Activity for Infiltration Operation: Hard (400%).
+- Fixed an issue where allies could not join the battle if the timing for ally joining overlapped with the timing for respawning after falling to death.
+- Removed invisible walls from certain combat areas in Karel's Mothership.
+- Removed invisible structures from certain combat areas in the Intercept Battles "Storm Hanger" and "Infernal Walker."
+(4) Monsters
+- Fixed the awkward summon animation for the Frost Walker in the "Void Intercept Battle: Extreme."
+(5) UI & UX
+- Fixed an issue where the Weapon Proficiency tooltip in the Inventory did not reflect the updated acquisition method.
+- Fixed an issue where the scroll guide in the module tooltip was not displayed on the Module Board, Purchase Modules, Enhance Modules, and Combine Modules screens.
+- Fixed an issue where the guide for the "Go to Info" key on the Trials Variable Code selection screen did not update correctly when the control device was changed.
+- Fixed an issue where the Wall Crasher icon on the World Map was obscured while the Axion Plains quest was in progress.
+- Fixed an issue where the "Go to Matchmaking Screen" link, which connects to an Intercept Battle, was displayed while matchmaking for the Wall Crasher was in progress.
+- Fixed an issue where the Descendant displayed in the preview when viewing bundle item details in the Cash Shop was shown as the first Descendant in the list.
+- Fixed an issue where the product preview in the Cash Shop did not work while using a game controller.
+(6) Miscellaneous
+- Fixed an issue where lighting would glitch on some display stands when viewing collectibles placed in the Lounge.
+- Fixed an issue where the camera would appear to jump when moving within the Lounge.
+- Fixed an issue where the spawn preview appeared awkward when previewing Descendant skins in Customize.
+- Updated the underwear design for the Sweet Temptation (Demon) skin.
+- Fixed an issue where the dye result for certain parts of the Warm Comfort body skin differed from the paint color.
+Thank you.

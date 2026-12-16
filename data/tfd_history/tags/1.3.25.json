@@ -1,0 +1,236 @@
+{
+ "version": "1.3.25",
+ "season_start": false,
+ "summary": "웨이브 방어 협동 모드 '온슬로트 모드(베타)'를 추가하고 비에사 재설계, 계승자 기본 HP·실드 상향, 변이 세포 장착 방식 개편을 진행한 업데이트",
+ "top3": [
+  "온슬로트 모드(베타) 추가",
+  "비에사 재설계(피해 상향·쿨타임 증가) 및 다수 계승자 기본 HP·실드 상향",
+  "변이 세포를 아이템에서 효과 선택 방식으로 개편"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "온슬로트 모드(베타)",
+   "detail": "3스테이지 웨이브 방어 협동 모드(포탑·바리케이드 설치), 숙련도 18 해금, 스테이지별 선조 모듈 상자 17.5~32.5% 및 주 4회 보너스",
+   "quote": "\"Onslaught Mode\" is a cooperation-based wave defense mode where you hold back advancing monsters.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '스톰 행어'",
+   "detail": "보이드 요격전 어비스 챌린지 리더보드를 스톰 행어로 교체",
+   "quote": "The Void Intercept Battle: Abyss Challenge Leaderboard has been changed to \"Storm Hanger.\"",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 트리거 모듈 2종",
+   "detail": "Firearm Cooling, Gash 추가(군단 연구소 완료 시 10% 확률 상자)",
+   "quote": "2 new Trigger Modules have been added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "이벤트(주사위·온슬로트 준비·출석)",
+   "detail": "에시모 주사위 런, 온슬로트 준비 챌린지·설문 이벤트, 35일 출석 이벤트 추가",
+   "quote": "Added the Dice Event \"Esiemo's Dice Run,\" where you roll Dice and acquire rewards based on where you land.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "다른 침투 지원 선조 모듈 상자 확률",
+   "detail": "5% → 10%",
+   "quote": "from 5% to 10%",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "군단 연구소 완료 보상",
+   "detail": "트리거 모듈 상자 H(10%) 추가",
+   "quote": "Added Completion Rewards for the \"Infiltration Operation: Legion Laboratory\" Mission.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "선조 모듈 분해 이벤트 상점",
+   "detail": "이벤트 기간 선조 모듈 분해 시 조각 1개 획득, 조각으로 새 선조 모듈 교환",
+   "quote": "Dismantling an Ancestors Module during the Event Period will allow you to acquire 1 Ancestors Module Fragment.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "연구 가속 주간 이벤트",
+   "detail": "평일 50%, 주말 100% 연구 가속(마지막 주는 매일 100%)",
+   "quote": "50% acceleration effect applies from Monday 00:00 to Thursday 23:59 PDT",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "균열 추적 - 베스퍼스",
+   "detail": "수집·파괴 목표 삭제 및 처치 수 감소, 일반 몬스터 골드·EXP 획득량 증가",
+   "quote": "increased the Gold Gain when defeating Common Monsters and EXP Gain when defeating monsters.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "아르케 튜닝 변이 세포 장착 방식",
+   "detail": "변이 세포 아이템 장착 → 효과 선택 방식, 보유 변이 세포·상자 및 개방/추출 재료(ARC Genetic Scissors 등) 삭제",
+   "quote": "Changed the method from equipping Mutant Cell items to selecting effects.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "아르케 튜닝 로드아웃",
+   "detail": "3개 → 5개",
+   "quote": "Expanded the number of Loadouts from 3 → 5.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "비에사/얼티밋 비에사 스킬 구조",
+   "detail": "얼음 족쇄 단계 구조 개편, 초월 모듈 Glacial Cloud 구조 변경, 'Cold Cohesion' → 'Frost Bullet'(아르케 Fusion → Tech), Hypothermia 최대 4 → 30단계",
+   "quote": "Changed the Transcendent Module name from \"Cold Cohesion\" → \"Frost Bullet.\"",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "비에사 스킬 피해",
+   "detail": "Frost Shards 1,133.2% → 1,850.5%, Cold Snap 6,589.9% → 8,666.6%, Blizzard 지속 6초 → 8초 등, 모든 스킬 모션 캔슬 추가",
+   "quote": "Damage Skill Power x 1,133.2% → 1,850.5%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "비에사 Ice Sphere 쿨타임",
+   "detail": "15초 → 30초",
+   "quote": "Cooldown: 15s → 30s",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "비에사 Blizzard 쿨타임·MP",
+   "detail": "쿨타임 50초 → 60초, MP 32 → 35",
+   "quote": "Cooldown: 50s → 60s",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "비에사 Cold Snap·Frost Shards 쿨타임",
+   "detail": "Cold Snap 20초 → 22초, Frost Shards 7초 → 8초",
+   "quote": "Cooldown: 20s → 22s",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "비에사 Cold Snap Watch 쿨타임",
+   "detail": "15초 → 18초",
+   "quote": "Cooldown: 15s → 18s",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "비에사 Cold-Bloodedness 지속시간",
+   "detail": "20초 → 15초(스킬 위력 5% → 15%로 상향)",
+   "quote": "Duration: 20s → 15s",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "넬 Gravitic Reversal 쿨타임",
+   "detail": "25초 → 10초",
+   "quote": "Cooldown: 25s → 10s",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "해리스 스킬",
+   "detail": "최대 HP 비례 피해 증가 추가, Waste Disposal 6,006.1% → 7,682%, 최적 상태 지속 8초 → 14초 등",
+   "quote": "Skill Damage: 6,006.1% → 7,682%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "샤렌 스킬 피해·발동 조건",
+   "detail": "매복 상태 조건 없이 추가 효과 발동, Cutoff Beam 2,681% → 4,487.7%, Release Cutting Force 1,799% → 3,498%",
+   "quote": "Skill Damage: 2,681% → 4,487.7%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "계승자 기본 HP·실드",
+   "detail": "기본 HP·실드가 낮은 계승자 다수 상향(예: 버니 HP 648 → 1402)",
+   "quote": "Increased Base HP and Shield for Descendants with low Base HP and Shield.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "계승자 동기화 수치",
+   "detail": "글레이·비에사·샤렌 등 18명 상향(예: 카일 0.756 → 1.904), 수치 용도는 노트에 설명 없음",
+   "quote": "Adjusted Synchronization Values for some Descendants.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 무기 4종",
+   "detail": "피어싱 라이트·시그보어의 증명·익스터미네이터 고유 능력 개선, 빛의 파동 Aureole 피해 145% → 200%",
+   "quote": "Firearm DMG x 145% > Firearm DMG x 200%",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 신규 상품",
+   "detail": "스모키 재즈 라이브·디바 번들, 결정화 촉매 지원 번들, 디바 스킨 세트 등 추가",
+   "quote": "Crystallization Catalyst Support Bundle",
+   "major": true
+  },
+  {
+   "type": "난이도 하락",
+   "target": "지휘관 고로스·그라모스",
+   "detail": "고로스 물리·속성 공격력 감소, 그라모스 돌진 공격 피해 감소",
+   "quote": "Reduced the Physical ATK and Attribute ATK of the Commander \"Goroth.\"",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "균열 추적 - 베스퍼스 목표",
+   "detail": "수집·파괴 목표 삭제, 일부 목표 처치 수 감소",
+   "quote": "Removed the Collection and Destroy Target objectives in \"Breach Tracking - Vespers,\" and reduced the monster defeat count for some objectives.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "전투 이펙트 표시 옵션",
+   "detail": "다른 플레이어의 화기·스킬 이펙트 표시 여부 설정 추가(폭발 이펙트 옵션은 삭제)",
+   "quote": "Added an option to set whether Battle Effects are displayed based on the caster.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "라이브러리 검색·목표 보상",
+   "detail": "라이브러리 전체 검색, 목표 보상 목록·빠른 등록 추가",
+   "quote": "You can search by keyword for all targets within the Library.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "채팅 전체·거래 탭",
+   "detail": "채팅에 '전체'·'거래' 탭과 표시 채널 설정 추가",
+   "quote": "Added \"All\" and \"Trade\" tabs to the Chat tab.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "빠른 참가 로직",
+   "detail": "태그가 달라도 함께 진행 가능성이 높은 파티에 참가해 대기 시간 감소",
+   "quote": "Improved the logic for Quick Join to reduce wait times.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "Deslin 원거리 무기 구매",
+   "detail": "월드 난이도 하드 해금 후 레어 이하 원거리 무기 전부 구매 가능",
+   "quote": "After unlocking World Difficulty Hard, all Ranged Weapons of Rare Tier or below can now be purchased via Deslin in Albion.",
+   "major": false
+  }
+ ]
+}

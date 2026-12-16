@@ -1,0 +1,6 @@
+appid,name,short,update_regex,hotfix_regex,note
+1085660,Destiny 2,D2,is live|now live|update$|dungeon$|every end is a new beginning,hotfix,Steam 공지에 패치노트가 적어 콘텐츠 출시 공지로 셈
+230410,Warframe,WF,free update|update.*(live|available)|is live now,hotfix,
+2221490,The Division 2,TD2,^\[tu,hotfix,Title Update 공지
+1285190,Borderlands 4,BL4,^version \d|update notes,hotfix,시리즈 중 지금 업데이트가 나오는 작품
+2139460,Once Human,OH,^version \d.*update,hotfix,

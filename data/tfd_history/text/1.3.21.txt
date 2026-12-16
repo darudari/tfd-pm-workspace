@@ -1,0 +1,1357 @@
+The First Descendant Update 1.3.21
+Greetings, Descendants!
+[p align="justify"] 
+[p align="justify"]Here are the details on The First Descendant Update 1.3.21.
+[p align="justify"]
+■ Platforms
+[p align="justify"]- Steam, Xbox, PS5
+[p align="justify"]
+■ Update 1.3.21
+[p align="justify"]
+New Infiltration Operation "Legion Laboratory"
+- "Legion Laboratory" is added to Infiltration Operation: Hard.
+[p align="justify"]ㄴ You can enter the "Legion Laboratory" by progressing through the new sub quest "Legion of Breach Research Facility."
+[p align="justify"]ㄴ You can enter the "Legion Laboratory" as follows:
+[p align="justify"]ㆍ \[Map] → \[World Map] → \[Axion Plains] → \[Legion Laboratory]
+[p align="justify"]ㆍ \[Albion] → \[Infiltration Operations Terminal] → \[Infiltration Operation: Hard] → \[Legion Laboratory]
+[p align="justify"]ㆍ \[Axion Plains] → \[Legion Laboratory Beacon]
+[p align="justify"]ㄴ During the mission, new special monsters "Shadow Claw," "Void Discharger," and "Spike Pincer" may spawn randomly.
+[p align="justify"]ㄴ During the mission, monsters with the Champion Special Effect "Bombardment" may spawn randomly.
+[p align="justify"]- Mission completion rewards
+[p align="justify"]ㄴ Trigger Module Loot G (10% acquisition chance)
+[p align="justify"]ㆍ From each Trigger Module Loot G, you can obtain one of two new Trigger Modules.
+[p align="justify"]ㄴ New Ultimate Weapon "Crime and Punishment" Blueprints (15% acquisition chance for each)
+[p align="justify"]ㆍ Crime and Punishment Polymer Syncytium Blueprint
+[p align="justify"]ㆍ Crime and Punishment Synthetic Fiber Blueprint
+[p align="justify"]ㆍ Crime and Punishment Nano Tube Blueprint
+[p align="justify"]ㆍ Crime and Punishment Blueprint
+[p align="justify"]ㄴ Keelan Transcendent Tier Modules (5% acquisition chance for each)
+[p align="justify"]ㆍ Fierce Attack
+[p align="justify"]ㆍ Septic Torrent
+[p align="justify"]ㄴ 45 Collectible Coins
+[p align="justify"]ㄴ 10 Superconductive Cooling Units
+[p align="justify"]- Upon defeating a Commander
+[p align="justify"]ㄴ Rare Basic Material for crafting "Crime and Punishment" (Kuiper Bio Adhesive)
+[p align="justify"]ㆍ Obtain between 6 and 12
+[p align="justify"]ㆍ A small chance to obtain between 40 and 80
+[p align="justify"]ㄴ There is a small chance of obtaining "Trigger Module Selection Box."
+[p align="justify"]ㆍ This reward is not displayed in the Library.
+[p align="justify"]ㄴ There is a small chance of obtaining "Ancestors Module Loot."
+[p align="justify"]ㄴ Ancestors Module Readjustment Materials (Superconductive Cooling Unit)
+[p align="justify"]ㆍ A small chance to obtain between 40 and 60
+[p align="justify"]ㄴ 6 Ultimate Tier Modules (chance to obtain)
+[p align="justify"]ㆍ Balanced Melee Weapon
+[p align="justify"]ㆍ Barrier Collector
+[p align="justify"]ㆍ Honed Edge
+[p align="justify"]ㆍ Barrier Overload
+[p align="justify"]ㆍ Power Melee Weapon
+[p align="justify"]ㆍ Barrier Collector
+[p align="justify"]ㆍ Honed Edge
+[p align="justify"]ㆍ Barrier Overload
+[p align="justify"]ㄴ Dimensional Stabilization Keys
+[p align="justify"]ㆍ Obtain between 1 and 4
+[p align="justify"]ㆍ A small chance to obtain 20
+[p align="justify"]
+Descendant Mission Board
+- "Descendant Mission Board" is added for you to check Events, Daily and Weekly content at a glance.
+[p align="justify"]ㄴ In the Events tab, you can check the events currently in progress.
+[p align="justify"]ㄴ In Daily and Weekly Contents tab, you can check the list of contents that provide Today's Bonus.
+[p align="justify"]ㆍ Today's Bonus is additional reward that can be obtained by completing a mission.
+[p align="justify"]ㆍ You can check reward-providing missions and list of rewards in each Content.
+[p align="justify"]ㆍ You can enter reward-providing missions using the shortcut button.
+[p align="justify"]ㄴ You can also check Today's Bonus info in the icon tooltip of "Mission Board" on top of the Mission Entry Screen.
+[p align="justify"]ㄴ Daily and Weekly Contents that provide Today's Bonus are as follows.
+[table equalcells="1" colwidth=",,,,"]
+[p align="center"]
+Content Title
+[p align="center"]
+Category
+[p align="center"]
+Acquisition Requirements
+[p align="center"]
+No. of Acquisition
+[p align="center"]
+Reward per Mission
+[p align="center"]Sigma Sector Dropoff Operation: High-risk
+[p align="center"]Daily Content
+Play one of the following missions
+- High-risk Sigma Sector: Broken Boundary
+- Sigma Sector High-risk: Isolated Desert
+[p align="center"]Up to 2 times per day
+- Unique Arche Factor EXP 4,000
+- 1 High-Value Relics
+- 300 Premium Collectible Coins
+- 1 Ancestors Module Loot
+[p align="center"]Infiltration Operation: Hard (400%)
+[p align="center"]Daily Content
+Infiltration Operation: Hard (400%)
+[p align="center"]Up to 4 times per day
+- 1,250,000 Gold
+- Unique Arche Factor EXP 1,500
+- Inversion EXP 250
+[p align="center"]Void Vessel-072
+[p align="center"]Daily Content
+Play one of the following missions
+- Assumed Bridge Zone (Normal)
+- Assumed Bridge Zone (Hard)
+- Medium-Sized Facility Zone (Normal)
+- Medium-Sized Facility Zone (Hard)
+[p align="center"]Up to 1 time per day
+1 Crystallization Catalyst Blueprint
+[p align="center"]Infiltration Operation: Hard (Axion Plains)
+[p align="center"]Weekly Content
+Play one of Axion Plains Infiltration Operations
+- Supermassive Receptor
+- Forbidden Sanctuary
+- Exposed Underwater Base
+- Legion Laboratory
+[p align="center"]Up to 20 times per week
+- 30,000 Kuiper Shards
+- Unique Arche Factor EXP 450
+- 200 Premium Collectible Coins
+- 1 Ancestors Module Loot
+[p align="justify"]- You can check "Descendant Mission Board" in two different ways.
+[p align="justify"]ㄴ 1) Using exclusive control keys
+ㄴ 2) Through NPC BB-On in Albion
+[p align="justify"]
+Weapon Level Transmission
+[p align="justify"]- Weapon Level Transmission system is improved.
+[p align="justify"]ㄴ Material weapons are no longer required for Level Transmission.
+[p align="justify"]ㆍ Additional materials, such as Phase Exchanger and Precision Phase Exchanger are still required.
+[p align="justify"]ㄴ Transfer level to a weapon you own, based on "My Highest Weapon Level."
+[p align="justify"]ㆍ "My Highest Weapon Level" is renewed per the highest level of the weapons you acquired.
+[p align="justify"]ㆍ Acquired weapon refers to the weapons acquired through missions and field drops.
+[p align="justify"]ㆍ Weapon equipment/unequipment and moving weapons between Inventory ↔ Storage are not considered as acquisition.
+[p align="justify"]ㄴ "My Highest Weapon Level" can be checked in the Weapon Level Transmission Screen.
+[p align="justify"]ㄴ When acquiring an Ultimate Tier weapon, the acquired weapon's level will match "My Highest Weapon Level."
+[p align="justify"]ㆍ Example) If My Highest Weapon Level is 100 and you acquire "Thunder Cage" from Research or Weapon Selection Box, its weapon level will be at Lv. 100.
+[p align="justify"]ㄴ 
+To register "Initial My Highest Weapon Level" after the update, you must acquire a new weapon.
+[p align="justify"]ㆍ If you do not acquire a new weapon and proceed to acquire a weapon from Research or Weapon Selection Box, the level of the weapon acquired will be at Lv. 1.
+[p align="justify"]
+[p align="justify"]
+Equipment & Modules
+[p align="justify"]
+(1) Weapons
+[p align="justify"]- Crime and Punishment (Balanced Melee Weapon/Impact Rounds)
+[p align="justify"]ㄴ Unique Ability: Final Verdict
+[p align="justify"]ㆍ On hit, increases "Condemnation Gauge."
+[p align="justify"]ㆍ Increasing "Condemnation Gauge" also increases "Condemnation Stage."
+[p align="justify"]ㆍ Pressing Special Attack button triggers "Final Verdict," where the character spins forward, dealing damage to the enemies within the range.
+[p align="justify"]ㆍ On hit, "Final Verdict" triggers Additional Attack, and the damage increases based on the "Condemnation Stage."
+[p align="justify"]ㆍ On hit, "Final Verdict" acquires "Execution" based on the "Condemnation Stage."
+[p align="justify"]ㆍ Dealing Normal Attacks while "Execution" is active, you can consume "Execution" to deal Additional Damage.
+[p align="justify"]
+[p align="justify"]
+(2) 2 New Transcendent Modules
+[p align="justify"]- 2 new Transcendent Modules of Keelan have been added.
+[p align="justify"]ㄴ Fierce Attack
+[p align="justify"]ㆍ Piercing an enemy with Fierce Attack deals Additional Pierce Damage to the target with an afterimage.
+[p align="justify"]ㆍ Using Septic Turbulence quickly moves the character backward and creates an AoE field that inflicts Traction effect.
+[p align="justify"]ㆍ Using Tremor increases Onslaught Stack regardless of Acidic Decay's activation.
+[p align="justify"]ㄴ Septic Torrent
+[p align="justify"]ㆍ Attacking with a melee weapon increases Acidic Infusion Level.
+[p align="justify"]ㆍ Using Hunt makes the character to charge into the target and deals Damage to nearby enemies.
+[p align="justify"]ㆍ Using Septic Torrent deals continuous damage to nearby targets for a certain period of time, and attacking enemies with a melee weapon decreases Additional Damage and Onslaught Stack cooldown.
+[p align="justify"]ㆍ If an enemy within the range has Acidic Decay, Additional Damage and Onslaught Stack increase.
+[p align="justify"]
+(3) Trigger Modules
+[p align="justify"]- 2 new Trigger Modules have been added.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Name
+[p align="center"]
+Effect
+Tactical Disruption
+When a Concealment type skill ends, deals damage to enemies within range. If a Colossus/Commander/Tyrant/Elite is within range, grants Combat Readiness to self.
+If there are no enemies nearby, recovers Rounds for the currently equipped weapon.
+Bloody Deployment
+When HP is consumed by taking damage from enemies or using a skill, gains Blood Drop.
+Blood Drop stacks, and using an Arche Enhancement type skill converts it to Bloody Edge.
+Bloody Edge consumes stacks and deals additional damage during melee attacks.
+[p align="justify"]- The “Concealment” skill type used by the Trigger Module “Tactical Disruption” will be added to certain Descendants’ skills.
+[p align="justify"]ㄴ Sharen / Ultimate Sharen
+[p align="justify"]ㆍ “Active Camouflage” skill
+[p align="justify"]ㆍ “Overcharged Edge” skill from the Transcendent Module “Overcharged Edge”
+[p align="justify"]ㆍ “Infiltration Fire” skill from the Transcendent Module “Release Cutting Force”
+[p align="justify"]ㄴ Ultimate Sharen
+[p align="justify"]ㆍ “Active Camouflage” skill from the Transcendent Module “Ambushed”
+[p align="justify"]ㄴ Hailey
+[p align="justify"]ㆍ “Arctic Silence” skill from the Transcendent Module “Camouflaged Sniping”
+[p align="justify"]- Upon completing an Infiltration Operation - Legion Laboratory mission, there is a 10% chance to obtain a Trigger Module Loot G, which contains 1 of 2 new Trigger Modules.
+[p align="justify"]- The content reward for obtaining the Trigger Module Selection Box has been changed to Trigger Module Selection Box C.
+[p align="justify"]ㄴ Trigger Module Selection Box C
+[p align="justify"]ㆍ This selection box contains 27 existing Trigger Module Selection Box components plus 2 new Trigger Modules.
+[p align="justify"]ㆍ Reward content
+[p align="justify"]ㆍ Axion Plains, Wall Crasher, Void Vessel: Medium-Sized Facility Zone, Supermassive Receptor, Forbidden Sanctuary, Exposed Underwater Base, Legion Laboratory
+[p align="justify"]- New Trigger Modules have been added to Trigger Module-related rewards for defeating "Axion Plains - Wall Crasher."
+[p align="justify"]ㄴ Guaranteed rewards
+[p align="justify"]ㆍ (Before) Obtain 5 from 27 Trigger Module types
+[p align="justify"]ㆍ (After) Obtain 5 from 29 Trigger Module types
+[p align="justify"]ㄴ Trigger Module rewards obtained at a low chance
+[p align="justify"]ㆍ (Before) Acquire 1 of each of 27 Trigger Module types, for a total of 27
+[p align="justify"]ㆍ (After) Acquire 1 of each of 29 Trigger Module types, for a total of 29
+[p align="justify"]
+(4) Modules
+[p align="justify"]- 6 new Modules have been added.
+[table equalcells="1" colwidth=",137,,,"]
+[p align="center"]
+Category
+[td colwidth="137"][p align="center"]
+Tier
+[p align="center"]
+Module Group
+[p align="center"]
+Name
+[p align="center"]
+Effect Description
+[p align="center"]Balanced Melee Weapon
+[td colwidth="137"][p align="center"]Ultimate
+[p align="center"]-
+[p align="center"]Barrier Collector
+[p align="center"]When defeating an enemy, instantly recovers 14.5% of Max Block Gauge at a 12.2% chance
+[p align="center"]Balanced Melee Weapon
+[td colwidth="137"][p align="center"]Ultimate
+[p align="center"]Battle Proficiency
+[p align="center"]Honed Edge
+[p align="center"]When the Maintain Block Gauge is 60% or above while Blocking, increases Melee Weapon Critical Hit Damage by 77.5% of Block Efficiency.
+[p align="center"]Balanced Melee Weapon
+[td colwidth="137"][p align="center"]Ultimate
+[p align="center"]Special Mod
+[p align="center"]Barrier Overload
+[p align="center"]While Blocking, increases Maintain Block Gauge Cost by 60%\[x] and Melee Weapon Additional Attack Damage by 44%\[x].
+[p align="center"]Power Melee Weapon
+[td colwidth="137"][p align="center"]Ultimate
+[p align="center"]-
+[p align="center"]Barrier Collector
+[p align="center"]When defeating an enemy, instantly recovers 14.5% of Max Block Gauge at a 12.2% chance
+[p align="center"]Power Melee Weapon
+[td colwidth="137"][p align="center"]Ultimate
+[p align="center"]Battle Proficiency
+[p align="center"]Honed Edge
+[p align="center"]When the Maintain Block Gauge is 60% or above while Blocking, increases Melee Weapon Critical Hit Damage by 78% of Block Efficiency.
+[p align="center"]Power Melee Weapon
+[td colwidth="137"][p align="center"]Ultimate
+[p align="center"]Special Mod
+[p align="center"]Barrier Overload
+[p align="center"]While Blocking, increases Maintain Block Gauge Cost by 60%\[x] and Melee Weapon Additional Attack Damage by 49%\[x].
+- You can randomly acquire 1 of 6 types upon defeating Commanders in "Infiltration Operation - Legion Laboratory" and "Void Vessel - Assumed Bridge Zone."
+- Can be acquired by Combining modules.
+Content
+[p align="justify"]
+(1) New Colossus "Ice Maiden"
+[p align="justify"]- The Void Intercept Battle: Abyss Challenge Leaderboard has been changed to Ice Maiden.
+ㄴ External Components dropped from Ice Maiden will be changed to items other than "Moving Fortress" in the next patch.
+[p align="justify"]- The Void Intercept Battle: Abyss Challenge leaderboard will be active during the following period.
+[p align="justify"]ㄴ Period: After the 03.12.2026 (Thu) maintenance - 04.16.2026 (Thu) 00:19 PDT
+[p align="justify"]- The Void Intercept Battle: Challenge leaderboard's ranking reward conditions, targets, and rewards are the same as for the previous leaderboard, and the period of use for medals will be announced at the time they are awarded.
+[p align="justify"]
+[p align="justify"]
+(2) Infiltration Operation: Hard (Axion Plains) - Other Infiltration Support
+[p align="justify"]- When starting an Infiltration Operation in Axion Plains, you can activate the "Accept Other Infiltration Support" setting.
+[p align="justify"]- Activating this option allows you to enter different Infiltration Operations than the currently selected Infiltration Operation, with a low number of Descendants.
+[p align="justify"]ㄴ When Other Infiltration Support is activated, you will enter one of the following 4 Operations.
+[p align="justify"]ㆍ Supermassive Receptor
+[p align="justify"]ㆍ Forbidden Sanctuary
+[p align="justify"]ㆍ Exposed Underwater Base
+[p align="justify"]ㆍ Legion Laboratory
+[p align="justify"]- Rewards available from Other Infiltration Support are as follows.
+[p align="justify"]ㄴ Rewards acquired from defeating enemies are based on the Infiltration Operation you play.
+[p align="justify"]ㄴ Infiltration Operation Success Rewards are based on the Infiltration Operation that was selected.
+[p align="justify"]ㆍ Successfully completing a mission through Other Infiltration Support provides a 5% chance to acquire additional Ancestors Module Loot.
+[p align="justify"]ㆍ Weekly Bonuses can be acquired by completing missions through Other Infiltration Support.
+[p align="justify"]
+[p align="justify"]
+(3) Void Vessel - Assumed Bridge Zone
+[p align="justify"]- Added new rewards to Void Vessel - Assumed Bridge Zone.
+[p align="justify"]- Upon completing Hard Difficulty Missions:
+[p align="justify"]ㄴ New Ultimate Weapon "Crime and Punishment" Blueprints (15% acquisition chance for each)
+[p align="justify"]ㆍ Crime and Punishment Polymer Syncytium Blueprint
+[p align="justify"]ㆍ Crime and Punishment Synthetic Fiber Blueprint
+[p align="justify"]ㆍ Crime and Punishment Nano Tube Blueprint
+[p align="justify"]ㆍ Crime and Punishment Blueprint
+[p align="justify"]ㄴ Keelan Transcendent Tier Modules (5% acquisition chance for each)
+[p align="justify"]ㆍ Fierce Attack
+[p align="justify"]ㆍ Septic Torrent
+[p align="justify"]- Upon defeating a Commander
+[p align="justify"]ㄴ Rare Basic Material for crafting "Crime and Punishment" (Kuiper Bio Adhesive)
+[p align="justify"]ㆍ Can obtain between 3 and 9
+[p align="justify"]ㆍ A small chance to obtain between 120 and 140
+[p align="justify"]ㄴ 6 Ultimate Tier Modules (chance to obtain)
+[p align="justify"]ㆍ Balanced Melee Weapon
+[p align="justify"]ㆍ Barrier Collector
+[p align="justify"]ㆍ Honed Edge
+[p align="justify"]ㆍ Barrier Overload
+[p align="justify"]ㆍ Power Melee Weapon
+[p align="justify"]ㆍ Barrier Collector
+[p align="justify"]ㆍ Honed Edge
+[p align="justify"]ㆍ Barrier Overload
+[p align="justify"]
+[p align="justify"]
+(4) Tier Guarantee for Ancestors Module Readjustment
+[p align="justify"]- Readjusting Ancestors Modules using "Alignment Device" now guarantees the option Tier.
+[p align="justify"]ㄴ You can choose to consume Option Tier Guarantee item during an Ancestors Module Readjustment. One Alignment Device is required per readjustment.
+[p align="justify"]ㄴ Only one option's Tier can be guaranteed per each Ancestors Module.
+[p align="justify"]ㆍ Using a Rare Alignment Device readjusts one option of the Ancestors Module to Rare Tier or higher.
+[p align="justify"]ㆍ Using a Ultimate Alignment Device readjusts one option of the Ancestors Module to Ultimate Tier or higher.
+[p align="justify"]- "Alignment Devices" can be acquired through Events.
+[p align="justify"]
+[p align="justify"]
+(5) Removal of Disrupt Invasions Content
+[p align="justify"]- Disrupt Invasions content has been removed and are no longer playable.
+[p align="justify"]ㄴ Infiltration Operation: Hard (400%) which has occurred in the aftermath of the invasion will stay.
+[p align="justify"]
+(6) Infiltration Operation Rewards
+[p align="justify"]- The amount of Ironheart Particles (Inversion Reinforcement EXP) acquired by completing "Infiltration Operation - Exposed Underwater Base" has been adjusted to 420.
+[p align="justify"] 
+[p align="justify"]
+Miscellaneous
+[p align="justify"]
+(1) ETA-0
+[p align="justify"]- Added the following items to Intercept Battle rewards.
+[p align="justify"]ㄴ "Frozen One" Skin
+[p align="justify"]ㄴ Back Attachment: Colotoys - Ice Maiden
+[p align="justify"]ㄴ Period: After the 03.12.2026 (Thu) maintenance - 05.20.2026 (Wed) 23:59 PDT
+[p align="justify"] 
+[p align="justify"]
+(2) Leaderboard Ranking Reward
+[p align="justify"]Ranking reward is given for placing on the Void Intercept Battle: Challenge "Infernal Walker" leaderboard.
+[p align="justify"]- Ranking reward will be distributed via mail based on your rank at the end of the leaderboard period.
+[p align="justify"]- Mail will be sent sequentially, so players may receive their reward at varying times.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Leaderboard
+[p align="center"]
+Ranking Reward
+[p align="center"]Void Intercept Battle: Challenge "Infernal Walker"
+- Conditions: All platforms, Solo and 2-4 Player Squads
+- Recipients: Top 100
+- Reward: Intercept Battle Prime Challenger Medal (limited-time)
+ㄴ Available until: 04.15.2026 (Wed) 22:19:59 (PDT)
+- You can receive the reward for the highest of your Descendant or Squad Rankings.
+[p align="justify"]
+(3) HQ Special Orders
+[p align="justify"]- Added a new quest schedule for HQ Special Orders.
+[p align="justify"]ㄴ Period: 03.13.2026 (Fri) 00:00 - 04.17.2026 (Sat) 23:59 PDT
+[p align="justify"]ㆍ Once the final schedule of the last patch is finalized, a new schedule will start on 03.13.2026 (Fri).
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Quest Schedule
+[p align="center"]
+Quest Objective
+[p align="center"]
+Reward Items (Choose 1 per Quest)
+[td rowspan="17"][p align="center"]ㄴ Period: 03.13.2026 (Fri) 00:00 - 03.15.2026 (Sun) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Infiltration Operations on any difficulty 4 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete Sigma Sectors on any difficulty 4 times
+[p align="center"]Wave Of Light Blueprint
+[p align="center"]Wave Of Light Polymer Syncytium
+[p align="center"]Wave of Light Synthetic Fiber
+[p align="center"]Wave Of Light Nano Tube
+[td rowspan="4"][p align="center"]Complete Special Operation: Hard Difficulty 2 times
+[p align="center"]Peace Maker Blueprint
+[p align="center"]Peace Maker Polymer Syncytium
+[p align="center"]Peace Maker Synthetic Fiber
+[p align="center"]Peace Maker Nano Tube
+[td rowspan="4"][p align="center"]Complete Mobile Energy Monitoring 4 times
+[p align="center"]Malevolent Blueprint
+[p align="center"]Malevolent Polymer Syncytium
+[p align="center"]Malevolent Synthetic Fiber
+[p align="center"]Malevolent Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 03.16.2026 (Mon) 00:00 - 03.18.2026 (Wed) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Special Operations on any difficulty 2 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete 400% Infiltration Operations 4 times
+[p align="center"]Kingsguard's Lance Blueprint
+[p align="center"]Kingsguard's Lance Polymer Syncytium
+[p align="center"]Kingsguard's Lance Synthetic Fiber
+[p align="center"]Kingsguard's Lance Nano Tube
+[td rowspan="4"][p align="center"]Complete Sigma Sectors on any difficulty 4 times
+[p align="center"]Blue Beetle Blueprint
+[p align="center"]Blue Beetle Polymer Syncytium
+[p align="center"]Blue Beetle Synthetic Fiber
+[p align="center"]Blue Beetle Nano Tube
+[td rowspan="4"][p align="center"]Complete Intercept Battles on any difficulty 5 times
+[p align="center"]Voltia Blueprint
+[p align="center"]Voltia Polymer Syncytium
+[p align="center"]Voltia Synthetic Fiber
+[p align="center"]Voltia Nano Tube
+[td rowspan="16"][p align="center"]ㄴ Period: 03.19.2026 (Thu) 00:00 - 03.21.2026 (Mon) 23:59 PDT
+[td rowspan="4"][p align="center"]Complete Intercept Battles on any difficulty 5 times
+[p align="center"]Ultimate Sharen Enhanced Cells
+[p align="center"]Ultimate Sharen Stabilizer
+[p align="center"]Ultimate Sharen Spiral Catalyst
+[p align="center"]Ultimate Sharen Code
+[td rowspan="4"][p align="center"]Complete Axion Plains Field Missions 3 times
+[p align="center"]Frost Watcher Blueprint
+[p align="center"]Frost Watcher Polymer Syncytium
+[p align="center"]Frost Watcher Synthetic Fiber
+[p align="center"]Frost Watcher Nano Tube
+[td rowspan="4"][p align="center"]Complete Special Operations on any difficulty 2 times
+[p align="center"]Smithereens Blueprint
+[p align="center"]Smithereens Polymer Syncytium
+[p align="center"]Smithereens Synthetic Fiber
+[p align="center"]Smithereens Nano Tube
+[td rowspan="4"][p align="center"]Complete Mobile Energy Monitoring 4 times
+[p align="center"]Shadow Blueprint
+[p align="center"]Shadow Polymer Syncytium
+[p align="center"]Shadow Synthetic Fiber
+[p align="center"]Shadow Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 03.22.2026 (Sun) 00:00 - 03.24.2026 (Tue) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Void Vessels on any difficulty 2 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete Intercept Battle: Hard Difficulty 5 times
+[p align="center"]Wave Of Light Blueprint
+[p align="center"]Wave Of Light Polymer Syncytium
+[p align="center"]Wave of Light Synthetic Fiber
+[p align="center"]Wave Of Light Nano Tube
+[td rowspan="4"][p align="center"]Complete Void Erosion Purges on Normal Difficulty for any Stage 4 times
+[p align="center"]Divine Punishment Blueprint
+[p align="center"]Divine Punishment Polymer Syncytium
+[p align="center"]Divine Punishment Synthetic Fiber
+[p align="center"]Divine Punishment Nano Tube
+[td rowspan="4"][p align="center"]Complete Infiltration Operations on any difficulty 4 times
+[p align="center"]Malevolent Blueprint
+[p align="center"]Malevolent Polymer Syncytium
+[p align="center"]Malevolent Synthetic Fiber
+[p align="center"]Malevolent Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 03.25.2026 (Wed) 00:00 - 03.27.2026 (Fri) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Infiltration Operations on any difficulty 4 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete Special Operation: Hard Difficulty 2 times
+[p align="center"]Peace Maker Blueprint
+[p align="center"]Peace Maker Polymer Syncytium
+[p align="center"]Peace Maker Synthetic Fiber
+[p align="center"]Peace Maker Nano Tube
+[td rowspan="4"][p align="center"]Complete Axion Plains Field Missions 3 times
+[p align="center"]ERASER Blueprint
+[p align="center"]ERASER Polymer Syncytium
+[p align="center"]ERASER Synthetic Fiber
+[p align="center"]ERASER Nano Tube
+[td rowspan="4"][p align="center"]Complete Mobile Energy Monitoring 4 times
+[p align="center"]Voltia Blueprint
+[p align="center"]Voltia Polymer Syncytium
+[p align="center"]Voltia Synthetic Fiber
+[p align="center"]Voltia Nano Tube
+[td rowspan="16"][p align="center"]ㄴ Period: 03.28.2026 (Sat) 00:00 - 03.30.2026 (Mon) 23:59 PDT
+[td rowspan="4"][p align="center"]Complete Special Operations on any difficulty 2 times
+[p align="center"]Keelan Enhanced Cells
+[p align="center"]Keelan Stabilizer
+[p align="center"]Keelan Spiral Catalyst
+[p align="center"]Keelan Code
+[td rowspan="4"][p align="center"]Complete Intercept Battle: Hard Difficulty 5 times
+[p align="center"]Kingsguard's Lance Blueprint
+[p align="center"]Kingsguard's Lance Polymer Syncytium
+[p align="center"]Kingsguard's Lance Synthetic Fiber
+[p align="center"]Kingsguard's Lance Nano Tube
+[td rowspan="4"][p align="center"]Complete Void Vessels on any difficulty 2 times
+[p align="center"]Smithereens Blueprint
+[p align="center"]Smithereens Polymer Syncytium
+[p align="center"]Smithereens Synthetic Fiber
+[p align="center"]Smithereens Nano Tube
+[td rowspan="4"][p align="center"]Complete Axion Plains Operational Areas 3 times
+[p align="center"]Shadow Blueprint
+[p align="center"]Shadow Polymer Syncytium
+[p align="center"]Shadow Synthetic Fiber
+[p align="center"]Shadow Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 03.30.2026 (Tue) 00:00 - 04.02.2026 (Thu) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Intercept Battles on any difficulty 5 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete Special Operation: Hard Difficulty 2 times
+[p align="center"]Blue Beetle Blueprint
+[p align="center"]Blue Beetle Polymer Syncytium
+[p align="center"]Blue Beetle Synthetic Fiber
+[p align="center"]Blue Beetle Nano Tube
+[td rowspan="4"][p align="center"]Complete Axion Plains Operational Areas 3 times
+[p align="center"]ERASER Blueprint
+[p align="center"]ERASER Polymer Syncytium
+[p align="center"]ERASER Synthetic Fiber
+[p align="center"]ERASER Nano Tube
+[td rowspan="4"][p align="center"]Complete Mobile Energy Monitoring 4 times
+[p align="center"]Malevolent Blueprint
+[p align="center"]Malevolent Polymer Syncytium
+[p align="center"]Malevolent Synthetic Fiber
+[p align="center"]Malevolent Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 04.03.2026 (Fri) 00:00 - 04.05.2026 (Sun) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Void Vessels on any difficulty 2 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete 400% Infiltration Operations 4 times
+[p align="center"]Frost Watcher Blueprint
+[p align="center"]Frost Watcher Polymer Syncytium
+[p align="center"]Frost Watcher Synthetic Fiber
+[p align="center"]Frost Watcher Nano Tube
+[td rowspan="4"][p align="center"]Complete Intercept Battle: Hard Difficulty 5 times
+[p align="center"]Divine Punishment Blueprint
+[p align="center"]Divine Punishment Polymer Syncytium
+[p align="center"]Divine Punishment Synthetic Fiber
+[p align="center"]Divine Punishment Nano Tube
+[td rowspan="4"][p align="center"]Complete Void Vessel Missions on Hard Difficulty 2 times
+[p align="center"]Voltia Blueprint
+[p align="center"]Voltia Polymer Syncytium
+[p align="center"]Voltia Synthetic Fiber
+[p align="center"]Voltia Nano Tube
+[td rowspan="16"][p align="center"]ㄴ Period: 04.06.2026 (Mon) 00:00 - 04.08.2026 (Wed) 23:59 PDT
+[td rowspan="4"][p align="center"]Complete Infiltration Operations on any difficulty 4 times
+[p align="center"]Ultimate Sharen Enhanced Cells
+[p align="center"]Ultimate Sharen Stabilizer
+[p align="center"]Ultimate Sharen Spiral Catalyst
+[p align="center"]Ultimate Sharen Code
+[td rowspan="4"][p align="center"]Complete Void Vessel Missions on Hard Difficulty 2 times
+[p align="center"]Wave Of Light Blueprint
+[p align="center"]Wave Of Light Polymer Syncytium
+[p align="center"]Wave of Light Synthetic Fiber
+[p align="center"]Wave Of Light Nano Tube
+[td rowspan="4"][p align="center"]Complete Special Operation: Hard Difficulty 2 times
+[p align="center"]Peace Maker Blueprint
+[p align="center"]Peace Maker Polymer Syncytium
+[p align="center"]Peace Maker Synthetic Fiber
+[p align="center"]Peace Maker Nano Tube
+[td rowspan="4"][p align="center"]Complete Mobile Energy Monitoring 4 times
+[p align="center"]Shadow Blueprint
+[p align="center"]Shadow Polymer Syncytium
+[p align="center"]Shadow Synthetic Fiber
+[p align="center"]Shadow Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 04.09.2026 (Thu) 00:00 - 04.11.2026 (Sat) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Special Operations on any difficulty 2 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete Void Erosion Purges on Normal Difficulty for any Stage 4 times
+[p align="center"]Divine Punishment Blueprint
+[p align="center"]Divine Punishment Polymer Syncytium
+[p align="center"]Divine Punishment Synthetic Fiber
+[p align="center"]Divine Punishment Nano Tube
+[td rowspan="4"][p align="center"]Complete Intercept Battle: Hard Difficulty 5 times
+[p align="center"]ERASER Blueprint
+[p align="center"]ERASER Polymer Syncytium
+[p align="center"]ERASER Synthetic Fiber
+[p align="center"]ERASER Nano Tube
+[td rowspan="4"][p align="center"]Complete Sigma Sectors on any difficulty 4 times
+[p align="center"]Malevolent Blueprint
+[p align="center"]Malevolent Polymer Syncytium
+[p align="center"]Malevolent Synthetic Fiber
+[p align="center"]Malevolent Nano Tube
+[td rowspan="17"][p align="center"]ㄴ Period: 04.12.2026 (Sun) 00:00 - 04.14.2026 (Tue) 23:59 PDT
+[td rowspan="5"][p align="center"]Complete Intercept Battles on any difficulty 5 times
+[p align="center"]Hagios Sheepdog Code
+[p align="center"]Hagios Sheepdog Enhanced Cells
+[p align="center"]Hagios Sheepdog Stabilizer
+[p align="center"]Hagios Sheepdog Spiral Catalyst
+[p align="center"]2 Special Synthetic Calcium
+[td rowspan="4"][p align="center"]Complete 400% Infiltration Operations 4 times
+[p align="center"]Blue Beetle Blueprint
+[p align="center"]Blue Beetle Polymer Syncytium
+[p align="center"]Blue Beetle Synthetic Fiber
+[p align="center"]Blue Beetle Nano Tube
+[td rowspan="4"][p align="center"]Complete Supermassive Receptors 3 times
+[p align="center"]Smithereens Blueprint
+[p align="center"]Smithereens Polymer Syncytium
+[p align="center"]Smithereens Synthetic Fiber
+[p align="center"]Smithereens Nano Tube
+[td rowspan="4"][p align="center"]Complete Sigma Sectors on any difficulty 4 times
+[p align="center"]Voltia Blueprint
+[p align="center"]Voltia Polymer Syncytium
+[p align="center"]Voltia Synthetic Fiber
+[p align="center"]Voltia Nano Tube
+[td rowspan="16"][p align="center"]ㄴ Period: 04.15.2026 (Wed) 00:00 - 04.17.2026 (Fri) 23:59 PDT
+[td rowspan="4"][p align="center"]Complete Void Vessels on any difficulty 2 times
+[p align="center"]Keelan Enhanced Cells
+[p align="center"]Keelan Stabilizer
+[p align="center"]Keelan Spiral Catalyst
+[p align="center"]Keelan Code
+[td rowspan="4"][p align="center"]Complete Breach Tracking 3 times
+[p align="center"]Kingsguard's Lance Blueprint
+[p align="center"]Kingsguard's Lance Polymer Syncytium
+[p align="center"]Kingsguard's Lance Synthetic Fiber
+[p align="center"]Kingsguard's Lance Nano Tube
+[td rowspan="4"][p align="center"]Complete 400% Infiltration Operations 4 times
+[p align="center"]Frost Watcher Blueprint
+[p align="center"]Frost Watcher Polymer Syncytium
+[p align="center"]Frost Watcher Synthetic Fiber
+[p align="center"]Frost Watcher Nano Tube
+[td rowspan="4"][p align="center"]Complete Mobile Energy Monitoring 4 times
+[p align="center"]Shadow Blueprint
+[p align="center"]Shadow Polymer Syncytium
+[p align="center"]Shadow Synthetic Fiber
+[p align="center"]Shadow Nano Tube
+[p align="justify"]
+Descendant Rebalance/Improvements
+[p align="justify"]
+(1) Gley/Ultimate Gley
+[p align="justify"]Adjusted the performance of the following skills.
+[p align="justify"]
+Increased Sensory
+[p align="justify"]- Maximize Lethality
+[p align="justify"]ㄴ New Effect: Additional Skill Range Increase 30%
+[p align="justify"]
+Transcendent Module "Blood and Iron"
+[p align="justify"]- Increased Sensory
+[p align="justify"]ㄴ Maximize Lethality
+[p align="justify"]ㆍ New Effect: Additional Skill Range Increase 30%
+[p align="justify"]ㄴ Rampage
+[p align="justify"]ㆍ Hit Check: Improved hit checks for height when attacking enemies within range.
+[p align="justify"]
+Transcendent Module "Super Senses"
+[p align="justify"]- Super Senses
+[p align="justify"]ㄴ Maximize Lethality
+[p align="justify"]ㆍ New Effect: Additional Skill Range Increase 30%
+[p align="justify"]
+(2) Lepic/Ultimate Lepic
+[p align="justify"]Basic stats are adjusted.
+[p align="justify"]- Critical Hit Rate: 15% → 20%
+[p align="justify"]Adjusted the performance of the following skills.
+[p align="justify"]
+Default Skill
+[p align="justify"]- Grenade Throw
+[p align="justify"]ㄴ New Effect: Added an effect so that a thrown Grenade can be towed by a "Traction Grenade."
+[p align="justify"]ㆍ Granade explosion delay (1.2s → 1.8s)
+[p align="justify"]- Overkill
+[p align="justify"]ㄴ Fire Interval (1.3s → 1s)
+[p align="justify"]
+Transcendent Module "Nerve Infiltration"
+[p align="justify"]- Grenade Throw
+[p align="justify"]ㄴ New Effect: Added an effect so that a thrown Grenade can be towed by a "Traction Grenade."
+[p align="justify"]- Nerve Infiltration
+[p align="justify"]ㄴ New Effect: 6000 Additional Skill ATK vs. Colossus/Commander
+[p align="justify"]
+Transcendent Module "Increased Efficiency"
+[p align="justify"]- Increased Efficiency
+[p align="justify"]ㄴ Fire Interval (0.65s → 0.5s)
+(3) Sharen/Ultimate Sharen
+[table equalcells="1" colwidth=""]
+[p align="justify"]
+# Director's Comments
+[p align="justify"]
+[p align="justify"]The ‘Tactical Disruption’ Trigger Module, first revealed during the last Dev Live, has undergone mechanism optimization and additional balance adjustments during the final verification process prior to the live update.
+[p align="justify"]During this final review, it was observed that if the Cooldown of Tactical Disruption was too short, gameplay tended to devolve into a repetitive pattern focused on repeatedly canceling Stealth, rather than utilizing the skill as originally intended.
+[p align="justify"]To address this issue, the Developer’s Team has adjusted the Cooldown of the Tactical Disruption Trigger Module to 5 seconds.
+[p align="justify"]At the same time, to preserve overall Firepower despite the reduced activation frequency, the Skill Power values have been increased compared to the Dev Live demonstration version (As shown in the last Dev Live), and these adjustments have now been finalized.
+[p align="justify"] 
+[p align="justify"]
+\[Major Changes Compared to the Dev Live Demonstration Version]
+[p align="justify"]Passive: Assassinator
+[p align="justify"]-      On Defeating Standard — Skill Power 4,600% (Dev Live ver.) → 
+5,050%
+[p align="justify"]-      Continuous Damage of electromagnetic fields (vs. Elite) — Skill Power 1,300% (Dev Live ver.) → 
+1,420%
+[p align="justify"] 
+[p align="justify"]Flash Shortsword
+[p align="justify"]-      Damage: 1,761% (Dev Live ver.) → 
+2,259%
+[p align="justify"]-      Additional Damage to Assassination Target: 1,300% (Dev Live ver.) → 
+2,080%
+[p align="justify"] 
+[p align="justify"]Transcendent Modules
+[p align="justify"]-      Release Cutting Force – Damage: 1,645% (Dev Live ver.) → 
+1,799%
+[p align="justify"]-      Area Suppression – Damage: 373.6% (Dev Live ver.) → 
+509%
+[p align="justify"]-      Focused Edge – Additional Damage to Assassination Target: 1,300% (Dev Live ver.) → 
+2,080%
+[p align="justify"] 
+[p align="justify"]We kindly ask for your understanding regarding the changes to the gameplay experience compared to the demonstration version.
+[p align="justify"]
+Common Changes
+[p align="justify"]- Sharen's base Max HP has been increased by approximately 50%.
+[p align="justify"]- Ultimate Sharen's base Max HP has been increased by approximately 70%.
+[p align="justify"]- The Arche Type of the Passive Skill has been changed to Fusion.
+[p align="justify"]
+Default Skill
+[p align="justify"]
+Assassinator
+[p align="justify"]- When attacking or defeating enemies in the Assassination Target state while in the Ambush state, additional effects are triggered based on the enemy’s tier.
+[p align="justify"]- The additional effects are as follows:
+[p align="justify"]ㄴ On Defeating Standard, triggers Burst DMG
+[p align="justify"]ㆍ Damage: Skill Power 5,050%
+[p align="justify"]ㆍ Damage Range: 8m
+[p align="justify"]ㄴ On attacking an Elite enemy, generates an electromagnetic field
+[p align="justify"]ㆍ Continuous Damage: Skill Power 1,420%
+[p align="justify"]ㆍ Damage Interval: 0.5s
+[p align="justify"]ㆍ Duration: 6s
+[p align="justify"]ㄴ Additional damage when attacking Colossus, Commander, Tyrant: 50%
+[p align="justify"]
+Cutoff Beam
+[p align="justify"]- The skill has been changed to dash forward and deal damage to enemies.
+[p align="justify"]- The Skill Attack Type has been changed from Normal AoE to Clash.
+[p align="justify"]- Skill Cost: 20 → 15
+[p align="justify"]- Damage x 2
+[p align="justify"]ㄴ Skill Power x 2,681%
+[p align="justify"]
+Active Camouflage
+[p align="justify"]- Moves to the designated location and enters Active Camouflage upon use.
+[p align="justify"]
+Shock Nuts
+[p align="justify"]- Upon use, up to 3 enemies with the highest HP within the Effect Range are designated as Assassination Targets.
+[p align="justify"]- When an Assassination Target dies, the effect spreads to nearby enemies.
+[p align="justify"]- Skill Cost: 20 → 15
+[p align="justify"]
+Flash Shortsword
+[p align="justify"]- Damage: 289.7% → 2,259%
+[p align="justify"]- Assassination target additional damage: 2,080%
+[p align="justify"]
+Transcendent Module ‘Release Cutting Force’
+[p align="justify"]
+Release Cutting Force
+[p align="justify"]- Enemies hit by Release Cutting Force are inflicted with Negative Charge Leakage.
+[p align="justify"]- Firearm Attacks against enemies affected by Negative Charge Leakage deal additional damage based on distance and remove 1 stack.
+[p align="justify"]- Damage: 645.1% → 1,799%
+[p align="justify"]ㄴ Damage increases by 10% for every 1m the projectile travels.
+[p align="justify"]- Maximum Increase Distance: 40m
+[p align="justify"]- Negative Charge Leakage
+[p align="justify"]ㄴ Max Stacks: 10
+[p align="justify"]ㄴ Additional Firearm Attack Damage: Damage increases by 7% for every 1m of distance to the target.
+[p align="justify"]
+Infiltration Fire
+[p align="justify"]- Active Camouflage is replaced with Infiltration Fire.
+[p align="justify"]- Infiltration Fire is no longer a location-targeted skill and activates immediately upon use.
+[p align="justify"]- Using Infiltration Fire automatically reloads the equipped weapon.
+[p align="justify"]
+Transcendent Module ‘Overcharged Edge’
+[p align="justify"]
+Overcharged Edge
+[p align="justify"]- While in Active Camouflage, using Cutoff Beam or performing a melee weapon Normal Attack grants the Overcharged Edge state.
+[p align="justify"]- While in the Overcharged Edge state, attacking does not break stealth. However, Shield is continuously consumed, and melee weapon Normal Attacks deal additional damage.
+[p align="justify"]- Duration: 4s
+[p align="justify"]- Shield Cost: 3%
+[p align="justify"]- Shield Cost Interval: every 0.1s
+[p align="justify"]- Trigger Condition: Max Shield x 10%
+[p align="justify"]
+Shock Nuts
+[p align="justify"]- Upon use, up to 3 enemies with the highest HP within the Effect Range are designated as Assassination Targets.
+[p align="justify"]- Attacking or defeating an Assassination Target with Ambush triggers additional effects based on the enemy’s tier.
+[p align="justify"]- When an Assassination Target dies, the effect spreads to nearby enemies.
+[p align="justify"]- Sharen recovers Shield when an Assassination Target dies or when hitting an Assassination Target with Cutoff Beam.
+[p align="justify"]ㄴ Shield Recovery: 30%
+[p align="justify"]
+Transcendent Module ‘Void Domination’ is changed to ‘Focused Edge’.
+[p align="justify"]
+Focused Edge
+[p align="justify"]- Flash Shortsword is replaced with the Focused Edge skill.
+[p align="justify"]- 1 Shortsword is charged when defeating an Assassination Target or when hitting an Assassination Target with Cutoff Beam.
+[p align="justify"]- Up to 20 Shortswords can be charged.
+[p align="justify"]- Focused Edge increases the number of Shortswords fired to 20 by default.
+[p align="justify"]- Damage: 1,361%
+[p align="justify"]- Additional Damage to Assassination Targets: 2,080%
+[p align="justify"]- Enemies with Max Lock-On: 20
+[p align="justify"]- Max Shortswords Fired at Lock-On Targets: 40
+[p align="justify"]
+Transcendent Module ‘Battlesuit Melting Rounds’, ‘Ambushed’
+[p align="justify"]- Base rebalance adjustments are applied in addition to the existing skills and effects of these modules.
+[p align="justify"]
+Transcendent Module ‘Area Suppression’
+[p align="justify"]- Area Suppression Damage: 373.6% → 509%
+[p align="justify"]
+(4) Synchronization Value
+[p align="justify"]- Adjusted the Synchronization Values of the Descendant with improved performance.
+[p align="justify"]ㄴ Sharen: 1.169 → 0.745
+[p align="justify"]
+Events
+[p align="justify"]
+(1) Login Events
+[p align="justify"]- Added a new Login Event, "\[Attendance] Premium Cleaning Service Request." 
+\[Go to Event]
+[p align="justify"]ㄴ This 35-day event allows you to use Attendance Memento, which can be exchanged for past attendance rewards.
+[p align="justify"]ㄴ You can acquire various items, including Bunny and Freyna's "Cleaning Service Skin Set."
+[p align="justify"]ㄴ Period: After the 03.12.2026 (Thu) maintenance - 04.15.2026 (Wed) 23:59 PDT
+[p align="justify"]
+(2) Event Shop
+[p align="justify"]- Added a new Event Shop, "Module Master Shop."
+[p align="justify"]ㄴ You can access the new shop from NPC BB-On in Albion.
+[p align="justify"]ㄴ Spend "Master Tokens" to get rewards!
+[p align="justify"]ㄴ You can obtain "Master Tokens" when defeating enemies with a set chance.
+[p align="justify"]ㆍ The maximum daily token acquisition count is 1,000.
+[p align="justify"]ㄴ Period: After the 03.12.2026 (Thu) maintenance - 04.15.2026 (Wed) 23:59 PDT
+[p align="justify"]
+(3) Event Challenge
+[p align="justify"]- Added a new Event Challenge Assignment, "Silion's Module Enhancement Mission."
+[p align="justify"]ㄴ Complete the Challenge and get "Master Tokens!"
+[p align="justify"]ㄴ Period: After the 03.12.2026 (Thu) maintenance - 04.15.2026 (Wed) 23:59 PDT
+[p align="justify"]
+Shop
+[p align="justify"]
+(1) Discount Coupon
+[p align="justify"]- Added Discount Coupon feature that can be used for purchasing Caliber.
+[p align="justify"]ㄴ You may use only one Discount Coupon per product.
+[p align="justify"]- Coupons can be checked in the dedicated Shop Inventory (Coupon Box) located in Shop.
+[p align="justify"]ㄴ In Coupon Box, you can sort the order of Coupons by their Discount amount and expiry.
+[p align="justify"]- You can check the Coupon information in the tooltip of the coupons held.
+[p align="justify"]ㄴ You can check the time left until the Coupon expiry.
+[p align="justify"]ㆍ Unused Coupons are automatically deleted.
+[p align="justify"]ㄴ You can check the minimum amount required for a Coupon.
+[p align="justify"]ㆍ You can use a Coupon for purchases of Caliber above a certain amount; this condition varies by Coupon.
+[p align="justify"]ㄴ You can check the category where a Coupon can be used.
+[p align="justify"]ㆍ A Coupon can be used to a product in a designated category that meets the minimum price condition.
+[p align="justify"]ㄴ You can see all applicable products at a glance using the Applied Products button.
+[p align="justify"]- The best price with Coupon will appear in blue for each product, if you have applicable Coupons.
+[p align="justify"]ㄴ The best Coupon refers to the Coupon that has the highest discount amount and the least number of days remaining until its expiry.
+[p align="justify"]ㄴ "Coupon" tag will also be displayed with the discounted price.
+[p align="justify"]- Added a feature that applies and changes Coupon in the Purchase Pop-up.
+[p align="justify"]ㄴ The Coupon with the highest discount amount and least number of days until expiry will be automatically applied when making a purchase.
+[p align="justify"]ㆍ For Consumables, the auto-applied Coupon may change depending on the number of bundles.
+[p align="justify"]ㄴ You can cancel and change the automatically applied Coupon in \[Change] - \[Change Pop-up].
+[p align="justify"]ㆍ Change button will be deactivated if there are no applicable Coupons.
+[p align="justify"]ㆍ Clicking an applied Coupon again and clicking Apply button will de-select the Coupon.
+[p align="justify"]ㆍ Clicking another Coupon and clicking Apply button will change the Coupon.
+[p align="justify"]
+[p align="justify"]
+(2) New Products
+[p align="justify"]- Added new products.
+[table equalcells="1" colwidth=",,,"]
+[p align="center"]
+Main Category
+[p align="center"]
+Sub Category
+[p align="center"]
+Product Name
+[p align="center"]
+Remarks
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]The Reborn Assassins Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Dia's Assassins Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Valby's Assassins Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Sharen's Assassins Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Freyna's Assassins Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Viessa's Assassins Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]Freyna's Viper Suit Bundle
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]New Paint Bundle II
+[p align="center"] 
+[p align="center"]Special Bundle
+[p align="center"]Limited Bundle
+[p align="center"]New Vehicle Paint Bundle V
+[p align="center"] 
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Dia's The Reborn Assassins Set
+[p align="center"] 
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Valby's The Reborn Assassins Set
+[p align="center"] 
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Sharen's The Reborn Assassins Set
+[p align="center"] 
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Freyna's The Reborn Assassins Set
+[p align="center"] 
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Viessa's The Reborn Assassins Set
+[p align="center"] 
+[p align="center"]Premium Skins
+[p align="center"]Descendant Skin
+[p align="center"]Freyna's Viper Suit
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Weapon Skins
+[p align="center"]The Shadow Reborn
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Weapon Skins
+[p align="center"]Death Sentence
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Back Attachment
+[p align="center"]Wheel Shuriken
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Emotes
+[p align="center"]Rigorous Training
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Emotes
+[p align="center"]Assassin's Training
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Spawns
+[p align="center"]Stealthy Movement
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]Ecive
+[p align="center"]Assassins Shuriken
+[p align="center"] 
+[p align="center"]Cosmetic Items
+[p align="center"]UI Themes/Name Cards
+[p align="center"]The Reborn Assassins
+[p align="center"]Name Card
+[p align="center"]Cosmetic Items
+[p align="center"]UI Themes/Name Cards
+[p align="center"]The Reborn Assassins
+[p align="center"]UI Themes
+[p align="center"]Customize
+[p align="center"]Common Paint
+[p align="center"]Vivid Magenta Pink
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Common Paint
+[p align="center"]Glossy Amethyst Purple
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Common Paint
+[p align="center"]Shiny Amber Yellow
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Common Paint
+[p align="center"]Clear Ocean Blue
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Common Paint
+[p align="center"]Deep Midnight Blue
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Vivid Magenta Pink
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Glossy Amethyst Purple
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Shiny Amber Yellow
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Clear Ocean Blue
+[p align="center"] 
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Deep Midnight Blue
+[p align="center"] 
+[p align="justify"]
+Content Improvements
+[p align="justify"]
+(1) System
+[p align="justify"]- The stuttering that intermittently occurred with a high mouse falling rate has been partially alleviated. We are continuing to fix the issue.
+[p align="justify"]
+(2) Content
+[p align="justify"]- Added Help button on the right side of Target Reward List in Library Screen.
+[p align="justify"]ㄴ Select the button to check the Target Reward Guide.
+[p align="justify"]ㄴ A Speech Bubble recommending Target Reward will appear near the Help button when there is less than 1 Target Reward List.
+[p align="justify"]ㆍ "No Target Reward List available! Learn how to use Target Rewards and get started."
+[p align="justify"]ㄴ The Target Reward Guide available in the existing Help button at the top right corner of Library Screen is removed.
+[p align="justify"]
+(3) Equipment & Modules
+[p align="justify"]- You can sort Ancestors Module by Mastery Rank in the Ancestors Module Readjustment/Dismantle Screen.
+[p align="justify"]- The quality of Thunder Cage's unique effect is improved for better Electric effects and impact feel.
+[p align="justify"]- Matched Modules/External Component/Firearm unique effect tooltip's stat names with Info Screen's stat names.
+[p align="justify"]- Descendant Module Screen will now display the sum of stat info of the equipped Ancestors and Common Modules.
+[p align="justify"]- Improvements have been made to the Unique Abilities of two Ultimate Weapons.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Ultimate Weapon
+[p align="center"]
+Unique Ability Changes
+[p align="center"]Wave of Light
+- After reload, grants "Splendor" and "Sparkle" to self.
+ㄴ Creates Solar Halo at the point of hit while "Sparkle" effect is active.
+ㄴ Increases Firearm Critical Hit Rate while "Splendor" effect is active.
+- Creates "Aureole" around "Solar Halo" on firearm hit on "Solar Halo."
+ㄴ "Aureole" inflicts periodic Damage to targets within the range and "Weakened Regeneration" effect.
+ㄴ Only 1 "Solar Halo" can exist at a time and is removed when the max number of "Aureoles" is reached.
+[p align="center"]Kingsguard's Lance
+- When firing while aiming, deploys a Guardian Lance on the terrain. Up to 3 Guardian Lances can be deployed.
+ㄴ Guardian Lance is active once generated, and stays active for a period of time.
+ㄴ The duration is extended when damage is dealt to enemies.
+- Guardian Lance deals damage to enemies within range at regular intervals, and if damage is continuously dealt, its damage increases.
+ㄴ Guardian Lance damage does not trigger Critical Hits, but triggers Multi-Hits.
+ㄴ When damage from multiple Guardian Lances overlap, reduces damage.
+ㄴ Guardian Lance's damage increases on targets that are currently being attacked with a firearm.
+[p align="justify"]
+(4) Collectibles
+[p align="justify"]- Changed the components of Common Collectibles Box and Premium Collectibles Box.
+[p align="justify"]ㄴ Common Collectibles Box
+[table equalcells="1" colwidth=",,,"]
+[p align="center"]
+Deleted Collectibles
+[p align="center"]
+Tier
+[p align="center"]
+Added Collectibles
+[p align="center"]
+Tier
+[p align="center"]Keelan (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Jayber (S) - Skill 1
+[p align="center"]Common
+[p align="center"]Keelan (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Jayber (S) - Skill 1
+[p align="center"]Rare
+[p align="center"]Keelan (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Jayber (S) - Skill 1
+[p align="center"]Ultimate
+[p align="center"]Simple Gift
+[p align="center"]Common
+[p align="center"]Freyna (S) - Skill 1
+[p align="center"]Common
+[p align="center"]Generous Gift
+[p align="center"]Rare
+[p align="center"]Freyna (S) - Skill 1
+[p align="center"]Rare
+[p align="center"]Opened Gift
+[p align="center"]Ultimate
+[p align="center"]Freyna (S) - Skill 1
+[p align="center"]Ultimate
+[p align="center"]Ines (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Gley (S) - Skill 1
+[p align="center"]Common
+[p align="center"]Harris (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Dread Armor Force (M) - Classic 1
+[p align="center"]Common
+[p align="center"]Bare Snowman Family
+[p align="center"]Common
+[p align="center"]Bare Commemorative Eggs
+[p align="center"]Common
+[p align="justify"]ㄴ Premium Collectibles Box
+[table equalcells="1" colwidth=",,,"]
+[p align="center"]
+Deleted Collectibles
+[p align="center"]
+Tier
+[p align="center"]
+Added Collectibles
+[p align="center"]
+Tier
+[p align="center"]Keelan (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Jayber (S) - Skill 1
+[p align="center"]Common
+[p align="center"]Keelan (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Jayber (S) - Skill 1
+[p align="center"]Rare
+[p align="center"]Keelan (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Jayber (S) - Skill 1
+[p align="center"]Ultimate
+[p align="center"]Simple Gift
+[p align="center"]Common
+[p align="center"]Freyna (S) - Skill 1
+[p align="center"]Common
+[p align="center"]Generous Gift
+[p align="center"]Rare
+[p align="center"]Freyna (S) - Skill 1
+[p align="center"]Rare
+[p align="center"]Opened Gift
+[p align="center"]Ultimate
+[p align="center"]Freyna (S) - Skill 1
+[p align="center"]Ultimate
+[p align="center"]Ines (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Gley (S) - Skill 1
+[p align="center"]Common
+[p align="center"]Ines (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Gley (S) - Skill 1
+[p align="center"]Rare
+[p align="center"]Ines (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Gley (S) - Skill 1
+[p align="center"]Ultimate
+[p align="center"]Harris (S) - Classic 1
+[p align="center"]Common
+[p align="center"]Dread Armor Force (M) - Classic 1
+[p align="center"]Common
+[p align="center"]Harris (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Dread Armor Force (M) - Classic 1
+[p align="center"]Rare
+[p align="center"]Harris (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Dread Armor Force (M) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Bare Snowman Family
+[p align="center"]Common
+[p align="center"]Bare Commemorative Eggs
+[p align="center"]Common
+[p align="center"]Happy Snowman Family
+[p align="center"]Rare
+[p align="center"]Plain Commemorative Eggs
+[p align="center"]Rare
+[p align="center"]Blissful Snowman Family
+[p align="center"]Ultimate
+[p align="center"]Bountiful Commemorative Eggs
+[p align="center"]Ultimate
+[p align="justify"]- In Cash Shop, discontinued Collectibles' "View Related Products" will not be displayed.
+[p align="justify"]- In Cash Shop, discontinued Collectibles will now be marked as "Discontinued."
+[p align="justify"]
+(5) Party
+[p align="justify"]- Added a new social tag.
+[p align="justify"]ㄴ Infiltration Operation: Hard Axion Plains: Legion Laboratory
+[p align="justify"]- Removed a social tag.
+[p align="justify"]ㄴ Invasion
+[p align="justify"]- Improved the logic so that you can check a more diverse range of parties in the Recommended Party.
+[p align="justify"]ㄴ Previous - Parties with the matching tags with the player or parties without any tag are recommended.
+[p align="justify"]ㄴ Improvement - Parties with the matching tags or parties with tags that have high chance of playing together are recommended.
+[p align="justify"]- Made adjustments to not activate Quick Join when "Party Finder" is selected in a dungeon while playing solo. Recommended Party will be called instantly from the Party Screen.
+[p align="justify"]
+(6) UI & UX
+[p align="justify"]- The number of Keys owned are now displayed in Breach Tracking and Void Vessel Dungeon UI.
+[p align="justify"]- The number of Keys owned are now displayed in the tooltip when Dimensional Stone in Breach Tracking Dungeon UI is selected.
+[p align="justify"]- Added the "Show Only Equipped Items," which was previously displayed on select screens, at the bottom screen.
+[p align="justify"]ㄴ Enhance Reactors
+[p align="justify"]ㄴ Reactor Option Enhancement
+[p align="justify"]- Stat Info UI and Accessibility Enhancement
+[p align="justify"]ㄴ You can now access "Stat Info," which was only accessible via Inventory screen, directly through key Growth screens in the game.
+[p align="justify"]ㆍ Additional Access: Descendant Modules, Weapon Modules, Arche Tuning, Inversion Reinforcement screen and Ring Menu
+[p align="justify"]ㄴ Based on the currently playing Descendant Group and Equipped Skill Modules, key Primary Stats of the build are separately displayed at the top part of the screen.
+[p align="justify"]- Improved Stat Value unit displays
+[p align="justify"]ㄴ Multiplier (x) description is changed to percentage (%).
+[p align="justify"]- Added a Guide Tooltip to all Module Slots in Descendant Modules and Weapon Module Screen.
+[p align="justify"]- Craft & Convert Cores
+[p align="justify"]ㄴ Added the display of the number of the currently selected Core Items in your Inventory in Core: Crafting Screen.
+[p align="justify"]ㄴ Added a button to check the overall status of Core Items that has the same Stage of the currently selected Core Item in Core: Crafting Screen.
+[p align="justify"]ㄴ You can preview the expected number of Core Conversion based on the number of each Material Core held in the Core: Conversion Screen.
+[p align="justify"]- Unlocked Infiltration Operations and Special Operations will now display unlock requirements, instead of their Mission Info.
+[p align="justify"]ㄴ Applied to Zone Map, Infiltration Operations Terminal, and Special Operations Terminal.
+[p align="justify"]ㄴ Interaction is deactivated when approaching a locked Beacon.
+[p align="justify"]ㄴ Rewards details can always be checked in "Mission Details."
+[p align="justify"]- Changed the unlocking condition of Normal Difficulty Special Operation from "Complete an Infiltration Operation" to "Complete the Main Quest."
+[p align="justify"]- "View modules for current Descendant only" will be the default state when entering Ancestors Module Readjustment and Dismantle Ancestors Module Screen.
+[p align="justify"]- "Unable to Sell" description will be displayed if you try to sell a Blueprint to ETA-0 when you have the maximum number of "Premium ETA Voucher."
+[p align="justify"]- The following items of Skill Tooltip are improved.
+[p align="justify"]ㄴ Improvements were made to display expected Damage based on the current Descendant's stats.
+[p align="justify"]ㄴ Improvements were made to display Skill Power Modifier in Skill Tooltip to sum up the Skill Power Modifier by Attribute and Arche Type.
+[p align="justify"]ㄴ If Skill Power Modifier is below 0, it will be displayed as 0.
+[p align="justify"]ㄴ Fixed an issue where Skill Range values were displayed beyond the "Max Expandable Range."
+[p align="justify"]ㆍ After the patch, some displayed Range values may appear reduced compared to before; however, the actual skill range remains unchanged.
+[p align="justify"]- Adjusted the Reload Time displayed in Module UI - Weapon Info UI which previously included Reload Modifier.
+[p align="justify"]
+(7) Others
+[p align="justify"]- Added a new track to the Lounge Jukebox.
+[p align="justify"]ㄴ Neon's Condemnation - Harris Theme
+[p align="justify"]- Adjusted the view height and distance of Collectibles, Weapon Skins, and Attachments placed in Lounge.
+[p align="justify"]- - Changed the title of the displayed Guide Pop-up and added a description for instances where there are more than 2 Guides available when the Help button is clicked.
+[p align="justify"]ㄴ Before - Title: Guide
+[p align="justify"]ㄴ Changed: Title: Select Guide/Description: Please select the Guide you wish to see.
+[p align="justify"]- A notice will be displayed when you attempt to leave a Party while Matchmaking in a Party.
+[p align="justify"]ㄴ You cannot leave your Party during Matchmaking.
+[p align="justify"]- Award condition will be changed, according to the change made to the Level Transmission system.
+[p align="justify"]ㄴ Completed Awards will remain completed, while those in progress will retain their count and be completed with the new completion condition.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Award Name
+[td colspan="2"][p align="center"]
+Previous Conditions
+[td colspan="2"][p align="center"]
+Changed Conditions
+[p align="center"]A New Weapon No More
+[p align="center"]Perform Weapon Level Transmission
+[p align="center"]1
+[p align="center"]Exchange Infiltration Operation Rewards at ETA-0
+[p align="center"]50
+[p align="center"]Seasoned Weaponry
+[p align="center"]Perform Weapon Level Transmission
+[p align="center"]5
+[p align="center"]Exchange Supplies at ETA-0
+[p align="center"]50
+[p align="center"]Mastered the Use of Firearms
+[p align="center"]Perform Weapon Level Transmission
+[p align="center"]20
+[p align="center"]Exchange Intercept Battle Rewards at ETA-0
+[p align="center"]50
+[p align="justify"]- Changes were made to Awards with the removal of Invasion content.
+[p align="justify"]ㄴ Completed Awards will remain completed, while those in progress will retain their count and be completed with the new completion condition.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Award Name
+[td colspan="2"][p align="center"]
+Previous
+[td colspan="2"][p align="center"]
+Changed
+[p align="center"]Disable Phase Separation Veil
+[p align="center"]Completed Kingston Dungeon - Magister Lab (Invasion)
+[p align="center"]5
+[p align="center"]Completed Kingston Dungeon - Magister Lab
+[p align="center"]10
+[p align="center"]Break Through Gate Defenses
+[p align="center"]Completed Kingston Dungeon - Slumber Valley (Invasion)
+[p align="center"]5
+[p align="center"]Completed Kingston Dungeon - Slumber Valley
+[p align="center"]10
+[p align="center"]Vulgus Artificial Brain Collector
+[p align="center"]Completed The Sterile Land Dungeon - The Forgottense (Invasion)
+[p align="center"]5
+[p align="center"]Completed The Sterile Land Dungeon - The Forgottense
+[p align="center"]10
+[p align="center"]Overload Computing Unit
+[p align="center"]Completed The Sterile Land Dungeon - Unknown Laboratory (Invasion)
+[p align="center"]5
+[p align="center"]Completed The Sterile Land Dungeon - Unknown Laboratory
+[p align="center"]10
+[p align="center"]Data Processing Interrupter
+[p align="center"]Completed Vespers Dungeon - The Shelter (Invasion)
+[p align="center"]5
+[p align="center"]Completed Vespers Dungeon - The Shelter
+[p align="center"]10
+[p align="center"]Stop Inversion Energy Emission
+[p align="center"]Completed Echo Swamp Dungeon - Seed Vault (Invasion)
+[p align="center"]5
+[p align="center"]Completed Echo Swamp Dungeon - Seed Vault
+[p align="center"]10
+[p align="center"]Induce Inversion Overload Explosion
+[p align="center"]Completed Echo Swamp Dungeon - The Chapel (Invasion)
+[p align="center"]5
+[p align="center"]Completed Echo Swamp Dungeon - The Chapel
+[p align="center"]10
+[p align="center"]Remove Malignant Tumor
+[p align="center"]Completed Agna Desert Dungeon - The Asylum (Invasion)
+[p align="center"]10
+[p align="center"]Completed Agna Desert Dungeon - The Asylum
+[p align="center"]15
+[p align="center"]Severed Energy Connection
+[p align="center"]Completed Agna Desert Dungeon - Caligo Ossuary (Invasion)
+[p align="center"]10
+[p align="center"]Completed Agna Desert Dungeon - Caligo Ossuary
+[p align="center"]15
+[p align="center"]Turn Inversion Energy to an Advantage
+[p align="center"]Completed White-night Gulch Dungeon - Mystery's End (Invasion)
+[p align="center"]10
+[p align="center"]Completed White-night Gulch Dungeon - Mystery's End
+[p align="center"]15
+[p align="center"]Out-Of-Control Computing Unit
+[p align="center"]Completed Hagios Dungeon - The Haven (Invasion)
+[p align="center"]10
+[p align="center"]Completed Hagios Dungeon - The Haven
+[p align="center"]15
+[p align="center"]Arche Trait Researcher
+[p align="center"]Completed The Fortress Dungeon - Heart of the Fortress (Invasion)
+[p align="center"]10
+[p align="center"]Completed The Fortress Dungeon - Heart of the Fortress
+[p align="center"]15
+[p align="center"]Pierce Inversion Energy
+[p align="center"]Completed The Fortress Dungeon - Quarantine Zone (Invasion)
+[p align="center"]10
+[p align="center"]Completed The Fortress Dungeon - Quarantine Zone
+[p align="center"]15
+[p align="justify"]- Placed the Sprint Camera further out so that you can have a wider view while holding a Ranged Weapon and Sprinting.
+[p align="justify"]- Placed the Base Camera and Sprint Camera further out so that you can have a wider view while holding a Melee Weapon and Sprinting.
+[p align="justify"]- Added Accelerate Research success notice on the result screen for completing a target content during Accelerate Research Event.
+[p align="justify"]
+(8) Companion App
+- Upon Research Complete in the Companion App, the "Intermediate Products" for Research will now be sent to Consumable Inventory, not the Mailbox.
+ㄴ Because it is sent directly to your Inventory, you can now continue a higher stage of Research using Intermediate Products in the App.
+ (Example) "E-Buster Nano Tube" is an Intermediate Product and is sent to your Inventory upon Research Complete in Companion App.
+ㄴ Research Complete items other than Intermediate Products are sent to your Mailbox when received in the Companion App.
+(Example) "E-Buster" is sent to the Mailbox if received in the Companion App upon Research Complete.
+[p align="justify"]
+Bug Fixes
+[p align="justify"]
+(1) Descendants
+[p align="justify"]- Fixed an issue where the Shield Recovery figure of Valby/Ultimate Valby's Passive Skill "Water Intake" is incorrectly displayed in some languages.
+[p align="justify"]- Fixed an issue where Dia's "Avalanche" Skill's duration does not increase as intended.
+[p align="justify"]- Fixed an issue where switching character after using Dia's Transcendent Module Blooming Ecstasy's "Frost Bloom" Skill inflicts Damage to self.
+[p align="justify"]- Fixed an issue where abnormal Turning Speed is applied when using both controller sticks for some of Dia and Gley's Skills.
+[p align="justify"]- Fixed an issue where an abnormal value range for continuous damage of Lepic/Ultimate Lepic's "Overkill" is displayed.
+[p align="justify"]
+(2) Equipment & Modules
+[p align="justify"]- Fixed an issue where the applied value of "Overpower," a Power Melee Weapon Ultimate Tier Module, does not match the Module Tooltip's description.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Category
+[p align="center"]
+Previous
+[p align="center"]
+Fix
+[p align="center"]Effect Duration
+[p align="center"]5s
+[p align="center"]10s
+[p align="center"]Melee Weapon Critical Hit Damage
+[p align="center"]37.7%\[x]
+[p align="center"]110.5%\[x]
+[p align="justify"]- Fixed an issue where the animation effect was displaying incorrectly when switching the weapon while aiming.
+[p align="justify"]- Fixed an issue where the animation effect was displaying incorrectly when using Serena's Surge Skill while dismounting a Vehicle.
+[p align="justify"]- Fixed an issue where Tactical Rifle's Fire Rate exceeds its limit.
+[table equalcells="1" colwidth=""]
+[p align="justify"]
+# Developer's Comments
+[p align="justify"]This patch applies the same Fire Rate ceiling to Tactical Rifles as other weapon classes.
+[p align="justify"] 
+[p align="justify"]We have announced an additional balance adjustment to "Greg's Reversed Fate" as well as a fix for hyper-Fire Rate for Tactical Rifles.
+[p align="justify"]However, after much internal discussions, we decided not to apply the adjustment in this update.
+[p align="justify"] 
+[p align="justify"]At the moment, for "Greg's Reversed Fate," 
+the expected DPS of the build focusing on the Attribute Damage options is higher than that of the build focusing on Fire Rate.
+[p align="justify"]Since this structure will remain after the normalization of the Fire Rate limit, no separate incremental adjustment has been applied.
+[p align="justify"] 
+[p align="justify"]We
+ continuously monitor
+ the weapon balance 
+by aggregating community feedback and in-game data.
+[p align="justify"]We will make further adjustments, should we find a solid ground that calls for an improvement.
+[p align="justify"]
+(3) Content
+[p align="justify"]- Fixed an issue where the quest count fails to stack once "Erosion Purge Operation" Special Order Quest - Erosion Purge Stage 10 is cleared.
+- Changed the details of Battle Pass Week 4 Weekly Challenge "Breach Breakthrough I" to match its completion condition.
+ㄴ "Defeat enemies with Non-Attribute skills in Breach Tracking" → "Defeat enemies with Non-Attribute skills"
+[p align="justify"]
+(4) Monsters
+- Fixed an issue where the Mark of Overshield Generator on Infiltration Operation - Exposed Underwater Base's Commander monster "Sarcophage" appears in an awkward position.
+- Fixed to now display Nell's Ecive Mark on Tyrant Breach Discharger's Barrier.
+- Fixed an issue where HP adjustment does not follow the number of Squad members for some Common Monsters in Infiltration Operation "Forbidden Sanctuary" and "Exposed Underwater Base."
+[p align="justify"]
+(5) UI & UX
+[p align="justify"]- Fixed an issue where Cancel button failed to work for Module Combine and Dismantle functions in Playstation and Xbox.
+[p align="justify"]- Fixed an issue where (Max) is not displayed when the Weapon Fire Rate reaches maximum.
+[p align="justify"]- Fixed an issue where the Members-only Rewards description is not displayed for Members-only Reward Spray item.
+[p align="justify"]- Fixed the Korean typo of Trigger Module "Icebreaker."
+[p align="justify"]
+(6) Others
+[p align="justify"]- Fixed an issue where the Hide Weapon on Back option is not applied intermittently.
+[p align="justify"]- Fixed an issue where icon, effect, and animation effects of each Mission Beacon of Infiltration Operations and Special Operations would not be displayed as intended.
+[p align="justify"]- Fixed an issue where Exterminator Items are held but would appear inactive in Library.
+Thank you.

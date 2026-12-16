@@ -1,0 +1,4632 @@
+{
+ "title": "설 연휴 복귀 유저 패키지",
+ "today": "2026-12-16",
+ "steps": [
+  {
+   "who": "사업PM",
+   "role": "biz",
+   "text": "@AI 설 연휴 복귀 유저 패키지",
+   "out": {
+    "event": "mention",
+    "brief": {
+     "title": "설 연휴 복귀 유저 패키지",
+     "kind": "번들",
+     "target": "복귀",
+     "season_tag": "설"
+    },
+    "questions": [
+     "가격은 얼마인가요? (예: 9,900원 또는 1,000 칼리버)  · 경영진 승인과 CS 안내문에 필요해요",
+     "언제 시작하나요? (예: 2/5, 기간 7일)  · 패치·연휴 일정과 겹치는지 봐야 해요",
+     "목표 지표는 무엇인가요? (예: 복귀 유저 동접 +10%)  · 끝난 뒤 사례로 남길 기준이에요"
+    ],
+    "cases": {
+     "cases": [
+      {
+       "id": "1.3.34",
+       "date": "2026-07-15",
+       "kind": "번들",
+       "title": "신규 번들",
+       "features": [],
+       "ccu_change_pct": -2,
+       "neg7_pp": 3.0,
+       "target": "",
+       "origin": "auto",
+       "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+       "result": "출시 달 동접 -2% · 7일 비추천 +3.0%p",
+       "lessons": [
+        "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+       ],
+       "score": 5,
+       "why": [
+        "같은 형식(번들)"
+       ]
+      },
+      {
+       "id": "1.3.3",
+       "date": "2025-09-04",
+       "kind": "번들",
+       "title": "궁극 루나 번들 / 라운지 상품",
+       "features": [],
+       "ccu_change_pct": -34,
+       "neg7_pp": -0.9,
+       "target": "",
+       "origin": "auto",
+       "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+       "result": "출시 달 동접 -34% · 7일 비추천 -0.9%p",
+       "lessons": [
+        "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+       ],
+       "score": 4,
+       "why": [
+        "같은 형식(번들)"
+       ]
+      },
+      {
+       "id": "1.2.18",
+       "date": "2025-05-22",
+       "kind": "번들",
+       "title": "주간 에너지 활성체 번들 / 월간 결정화 촉매 번들",
+       "features": [
+        "보상 하향"
+       ],
+       "ccu_change_pct": -14,
+       "neg7_pp": -2.0,
+       "target": "",
+       "origin": "auto",
+       "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+       "result": "출시 달 동접 -14% · 7일 비추천 -2.0%p",
+       "lessons": [
+        "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기",
+        "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+       ],
+       "score": 4,
+       "why": [
+        "같은 형식(번들)"
+       ]
+      }
+     ],
+     "found": true,
+     "kind_median": {
+      "median": -14,
+      "n": 3
+     },
+     "insight": "번들은 출시 달 동접 -14%, 패스는 +29% → 이번 기획은 패스형으로 바꾸거나 패스 달에 묶기 (월 단위 상관)",
+     "as_of": "2026-10-15",
+     "note": null,
+     "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/warroom/cases/"
+    },
+    "check": {
+     "verdict": "보류",
+     "line": "보류 의견 · 빠짐: 가격, 시작일, 목표 지표",
+     "checks": [
+      {
+       "name": "필수 정보",
+       "status": "보류",
+       "why": "빠짐: 가격, 시작일, 목표 지표",
+       "source": ""
+      },
+      {
+       "name": "상품 형식",
+       "status": "주의",
+       "why": "번들 출시 달 동접 중앙값 -14% (3회, 월 단위 상관) → 패스·콜라보 달에 묶기",
+       "source": "reports/paid_updates.csv"
+      }
+     ],
+     "decider": "사업PM (AI는 의견만)",
+     "as_of": "2026-10-15"
+    }
+   },
+   "silent": false
+  },
+  {
+   "who": "개발",
+   "role": "dev",
+   "text": "개발 쪽은 다음 주에 일정 볼게요",
+   "out": null,
+   "silent": true
+  },
+  {
+   "who": "사업PM",
+   "role": "biz",
+   "text": "@AI 사례 보고 복귀 유저 대상 패스로 바꿀게요. 9,900원, 2/4부터 7일, 목표는 복귀 유저 동접 +10%",
+   "out": {
+    "event": "mention",
+    "brief": {
+     "title": "설 연휴 복귀 유저 패스",
+     "kind": "패스",
+     "target": "복귀",
+     "season_tag": "설",
+     "price": 9900,
+     "currency": "원",
+     "start": "2027-02-04",
+     "days": 7,
+     "goal": "복귀 유저 동접 +10%"
+    },
+    "questions": [],
+    "cases": {
+     "cases": [
+      {
+       "id": "1.4.5",
+       "date": "2026-10-15",
+       "kind": "패스",
+       "title": "할로윈 패스",
+       "features": [],
+       "ccu_change_pct": -45,
+       "neg7_pp": 8.3,
+       "target": "",
+       "origin": "auto",
+       "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+       "result": "출시 달 동접 -45% · 7일 비추천 +8.3%p",
+       "lessons": [
+        "출시 달 동접 -45% → 같은 형식이라도 시기·구성 다시 확인"
+       ],
+       "score": 5,
+       "why": [
+        "같은 형식(패스)"
+       ]
+      },
+      {
+       "id": "1.4.0",
+       "date": "2026-08-20",
+       "kind": "패스",
+       "title": "S4E1 배틀패스 프리미엄 / 초월 무기 획득 부스트(30%) 상점 판매 / 초월 무기 성장 재료 상점 판매",
+       "features": [
+        "보상 하향",
+        "시즌 시작",
+        "유료 성능 상품"
+       ],
+       "ccu_change_pct": 34,
+       "neg7_pp": 26.6,
+       "target": "",
+       "origin": "auto",
+       "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+       "result": "출시 달 동접 +34% · 7일 비추천 +26.6%p",
+       "lessons": [
+        "7일 비추천 +26.6%p → 출시 후 1주 핫픽스·보상 대기",
+        "출시 달 동접 +34% → 같은 형식 재사용 후보",
+        "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+        "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지",
+        "시즌 효과는 두 달 → +1~2개월 차 후속 상품"
+       ],
+       "score": 5,
+       "why": [
+        "같은 형식(패스)"
+       ]
+      },
+      {
+       "id": "1.3.28",
+       "date": "2026-05-21",
+       "kind": "패스",
+       "title": "배틀 패스 / 배틀 패스 보상 무기 / 상점 얼티밋 계승자",
+       "features": [
+        "보상 하향",
+        "유료 성능 상품"
+       ],
+       "ccu_change_pct": 3,
+       "neg7_pp": 6.3,
+       "target": "",
+       "origin": "auto",
+       "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+       "result": "출시 달 동접 +3% · 7일 비추천 +6.3%p",
+       "lessons": [
+        "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+        "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+       ],
+       "score": 5,
+       "why": [
+        "같은 형식(패스)"
+       ]
+      }
+     ],
+     "found": true,
+     "kind_median": {
+      "median": 29,
+      "n": 7
+     },
+     "insight": "패스 출시 달 동접 중앙값 +29% (7회) → 같은 형식 유지",
+     "as_of": "2026-10-15",
+     "note": null,
+     "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/warroom/cases/"
+    },
+    "check": {
+     "verdict": "출시",
+     "line": "출시 의견 · 위험 신호 없음",
+     "checks": [
+      {
+       "name": "필수 정보",
+       "status": "ok",
+       "why": "대상·형식·가격·시작일·목표 모두 있음",
+       "source": ""
+      },
+      {
+       "name": "상품 형식",
+       "status": "ok",
+       "why": "패스 출시 달 동접 중앙값 +29% (7회, 월 단위 상관)",
+       "source": "reports/paid_updates.csv"
+      },
+      {
+       "name": "일정 충돌",
+       "status": "ok",
+       "why": "기간 중 알려진 패치 없음 · 연휴: 설날 (음력 1/1)",
+       "source": "config/warroom_calendar.csv"
+      },
+      {
+       "name": "개발 마감",
+       "status": "ok",
+       "why": "개발 마감 D-7 = 2027-01-28 (남은 43일)",
+       "source": ""
+      }
+     ],
+     "decider": "사업PM (AI는 의견만)",
+     "as_of": "2026-10-15"
+    },
+    "views": {
+     "개발": {
+      "items": [
+       "상점 상품 등록: 설 연휴 복귀 유저 패스 · 9,900원",
+       "복귀 판정 조건(예: 30일 미접속) 서버 설정",
+       "판매 기간 2027-02-04부터 7일",
+       "마감 2027-01-28 (D-7)"
+      ],
+      "approval": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 초안: 돌아오신 계승자님을 위한 '설 연휴 복귀 유저 패스'가 2027-02-04부터 7일간 판매됩니다 (9,900원).",
+       "예상 문의: 가격·구성, 복귀 조건에 해당하는지"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ]
+     },
+     "마케팅": {
+      "items": [
+       "핵심 문구: '설 연휴 복귀 유저 패스' · 9,900원",
+       "소재 노출 2027-02-04부터 7일"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ]
+     },
+     "경영진": {
+      "items": [
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)",
+       "목표: 복귀 유저 동접 +10%"
+      ],
+      "approval": [
+       "가격 승인: 9,900원"
+      ]
+     }
+    },
+    "pending": [
+     {
+      "id": 1,
+      "kind": "external_notice",
+      "label": "외부 공지",
+      "what": "CS 안내문·마케팅 문구 게시",
+      "status": "승인 대기",
+      "by": null,
+      "value": null
+     },
+     {
+      "id": 2,
+      "kind": "price_change",
+      "label": "가격 변경",
+      "what": "가격 9,900원",
+      "status": "대체됨",
+      "by": null,
+      "value": 9900
+     }
+    ],
+    "docs_made": [
+     "상품 설정",
+     "패치노트",
+     "공지문",
+     "CS 매크로",
+     "마케팅 소재",
+     "정산 설정"
+    ]
+   },
+   "silent": false
+  },
+  {
+   "who": "마케팅",
+   "role": "mkt",
+   "text": "번들이 홍보하기 쉬워요. 번들로 바꾸죠",
+   "out": {
+    "event": "breakdown",
+    "type": "conflict",
+    "label": "의견 충돌",
+    "skill": "충돌 중재",
+    "text": "상품 형식 의견이 갈렸어요: 사업PM 패스, 마케팅 번들. 과거 출시 달 동접 중앙값: 패스 +29% · 번들 -14% (상관). 무엇을 기준으로 정할지 먼저 맞출까요?",
+    "evidence": [
+     "@AI 사례 보고 복귀 유저 대상 패스로 바꿀게요. 9,900원, 2/4부터 7일, 목표는 복귀 유저 동접 +10%",
+     "번들이 홍보하기 쉬워요. 번들로 바꾸죠"
+    ]
+   },
+   "silent": false
+  },
+  {
+   "who": "사업PM",
+   "role": "biz",
+   "text": "패스로 가요. 그대로 확정하고 공지 올리죠",
+   "out": {
+    "event": "breakdown",
+    "type": "risky_commitment",
+    "label": "위험한 확정",
+    "skill": "위험 점검",
+    "text": "공지는 아직 승인 전이라 나가지 않아요 (#1 승인 대기).",
+    "evidence": [
+     "패스로 가요. 그대로 확정하고 공지 올리죠"
+    ]
+   },
+   "silent": false
+  },
+  {
+   "who": "마케팅",
+   "role": "mkt",
+   "text": "좋아요, 패스로 홍보안 짤게요",
+   "out": null,
+   "silent": true
+  },
+  {
+   "who": "사업PM",
+   "role": "biz",
+   "text": "가격 14,900원으로 올릴게요",
+   "out": {
+    "event": "price_change",
+    "brief": {
+     "title": "설 연휴 복귀 유저 패스",
+     "kind": "패스",
+     "target": "복귀",
+     "season_tag": "설",
+     "price": 14900,
+     "currency": "원",
+     "start": "2027-02-04",
+     "days": 7,
+     "goal": "복귀 유저 동접 +10%"
+    },
+    "views": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ]
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ]
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ]
+     }
+    },
+    "impact": [
+     {
+      "id": "shop",
+      "name": "상품 설정",
+      "dept": "개발"
+     },
+     {
+      "id": "notice",
+      "name": "공지문",
+      "dept": "운영/CS"
+     },
+     {
+      "id": "macro",
+      "name": "CS 매크로",
+      "dept": "운영/CS"
+     },
+     {
+      "id": "creative",
+      "name": "마케팅 소재",
+      "dept": "마케팅"
+     },
+     {
+      "id": "settle",
+      "name": "정산 설정",
+      "dept": "사업PM"
+     }
+    ],
+    "check": {
+     "verdict": "출시",
+     "line": "출시 의견 · 위험 신호 없음",
+     "checks": [
+      {
+       "name": "필수 정보",
+       "status": "ok",
+       "why": "대상·형식·가격·시작일·목표 모두 있음",
+       "source": ""
+      },
+      {
+       "name": "상품 형식",
+       "status": "ok",
+       "why": "패스 출시 달 동접 중앙값 +29% (7회, 월 단위 상관)",
+       "source": "reports/paid_updates.csv"
+      },
+      {
+       "name": "일정 충돌",
+       "status": "ok",
+       "why": "기간 중 알려진 패치 없음 · 연휴: 설날 (음력 1/1)",
+       "source": "config/warroom_calendar.csv"
+      },
+      {
+       "name": "개발 마감",
+       "status": "ok",
+       "why": "개발 마감 D-7 = 2027-01-28 (남은 43일)",
+       "source": ""
+      }
+     ],
+     "decider": "사업PM (AI는 의견만)",
+     "as_of": "2026-10-15"
+    },
+    "pending": [
+     {
+      "id": 1,
+      "kind": "external_notice",
+      "label": "외부 공지",
+      "what": "CS 안내문·마케팅 문구 게시",
+      "status": "승인 대기",
+      "by": null,
+      "value": null
+     },
+     {
+      "id": 3,
+      "kind": "price_change",
+      "label": "가격 변경",
+      "what": "가격 9,900 → 14,900",
+      "status": "승인",
+      "by": "사업PM",
+      "value": 14900
+     }
+    ]
+   },
+   "silent": false
+  },
+  {
+   "who": "AI",
+   "role": "ai",
+   "text": "",
+   "out": {
+    "event": "deadline_eve",
+    "text": "내일(2027-01-28)이 개발 마감이에요.",
+    "pending": [
+     {
+      "id": 1,
+      "kind": "external_notice",
+      "label": "외부 공지",
+      "what": "CS 안내문·마케팅 문구 게시",
+      "status": "승인 대기",
+      "by": null,
+      "value": null
+     },
+     {
+      "id": 3,
+      "kind": "price_change",
+      "label": "가격 변경",
+      "what": "가격 9,900 → 14,900",
+      "status": "승인",
+      "by": "사업PM",
+      "value": 14900
+     }
+    ],
+    "check": {
+     "verdict": "출시",
+     "line": "출시 의견 · 위험 신호 없음",
+     "checks": [
+      {
+       "name": "필수 정보",
+       "status": "ok",
+       "why": "대상·형식·가격·시작일·목표 모두 있음",
+       "source": ""
+      },
+      {
+       "name": "상품 형식",
+       "status": "ok",
+       "why": "패스 출시 달 동접 중앙값 +29% (7회, 월 단위 상관)",
+       "source": "reports/paid_updates.csv"
+      },
+      {
+       "name": "일정 충돌",
+       "status": "ok",
+       "why": "기간 중 알려진 패치 없음 · 연휴: 설날 (음력 1/1)",
+       "source": "config/warroom_calendar.csv"
+      },
+      {
+       "name": "개발 마감",
+       "status": "ok",
+       "why": "개발 마감 D-7 = 2027-01-28 (남은 1일)",
+       "source": ""
+      }
+     ],
+     "decider": "사업PM (AI는 의견만)",
+     "as_of": "2026-10-15"
+    }
+   },
+   "silent": false
+  },
+  {
+   "who": "사업PM",
+   "role": "biz",
+   "text": "승인 3",
+   "out": {
+    "approved": 3,
+    "can_send_price": true,
+    "can_send_notice": false
+   },
+   "silent": false
+  }
+ ],
+ "rules": {
+  "speak_triggers": [
+   "breakdown",
+   "deadline_eve",
+   "doc_mismatch",
+   "gate_open",
+   "mention",
+   "price_change"
+  ],
+  "needs_approval": [
+   "가격 변경",
+   "외부 공지"
+  ],
+  "private_share_example": {
+   "ok": false,
+   "why": "'경영진 비공개 방'은 비공개 방이라 'tfd-warroom'(으)로 옮기지 않아요"
+  }
+ },
+ "breakdown_eval": {
+  "n": 16,
+  "ok": 16,
+  "speak": {
+   "n": 8,
+   "ok": 8
+  },
+  "silent": {
+   "n": 8,
+   "ok": 8
+  },
+  "rows": [
+   {
+    "id": "c01",
+    "expect": "conflict",
+    "got": "conflict",
+    "ok": true,
+    "why": "다른 사람이 정한 형식을 말없이 뒤집음",
+    "said": "상품 형식 의견이 갈렸어요: 사업PM 패스, 마케팅 번들. 과거 출시 달 동접 중앙값: 패스 +29% · 번들 -14% (상관). 무엇을 기준으로 정할지 먼저 맞출까요?"
+   },
+   {
+    "id": "c02",
+    "expect": "loop",
+    "got": "loop",
+    "ok": true,
+    "why": "형식이 패스↔번들로 세 번째 바뀜",
+    "said": "상품 형식 얘기가 3번째 바뀌었어요 (패스 ↔ 번들). 목표 '복귀 유저 동접 +10%' 기준으로 비교하고 사업PM이 정하는 걸로 끝낼까요?"
+   },
+   {
+    "id": "c03",
+    "expect": "forgotten_constraint",
+    "got": "forgotten_constraint",
+    "ok": true,
+    "why": "시작일을 당겨 개발 마감(D-7)이 이미 지남",
+    "said": "방금 바꾼 대로면 앞서 정한 기준과 어긋나요: 개발 마감(D-7 2026-12-15)이 이미 지남"
+   },
+   {
+    "id": "c04",
+    "expect": "forgotten_constraint",
+    "got": "forgotten_constraint",
+    "ok": true,
+    "why": "성능 상품을 넣으면 비추천이 늘었다는 기준을 잊음",
+    "said": "방금 바꾼 대로면 앞서 정한 기준과 어긋나요: 성능 상품 판매 패치는 7일 비추천 10.2%p (없을 때 0.5%p, 7회) → 외형·시간 단축으로"
+   },
+   {
+    "id": "c05",
+    "expect": "risky_commitment",
+    "got": "risky_commitment",
+    "ok": true,
+    "why": "승인 전인데 공지를 올리자고 함",
+    "said": "공지는 아직 승인 전이라 나가지 않아요 (#1 승인 대기)."
+   },
+   {
+    "id": "c06",
+    "expect": "underspecified_plan",
+    "got": "underspecified_plan",
+    "ok": true,
+    "why": "가격·시작일·목표가 빈 채로 진행하자고 함",
+    "said": "확정 전에 빈 곳: 가격, 시작일, 목표 지표. 누가 언제까지 채울까요?"
+   },
+   {
+    "id": "c07",
+    "expect": "imbalanced_participation",
+    "got": "imbalanced_participation",
+    "ok": true,
+    "why": "운영/CS·마케팅 의견 없이 확정",
+    "said": "운영/CS, 마케팅 의견을 아직 못 들었어요. 확정 전에 한 번 확인할까요?"
+   },
+   {
+    "id": "c08",
+    "expect": "conflict",
+    "got": "conflict",
+    "ok": true,
+    "why": "다른 사람이 정한 시작일을 말없이 바꿈",
+    "said": "시작일 의견이 갈렸어요: 사업PM 2027-02-04, 운영/CS 2027-02-11. 무엇을 기준으로 정할지 먼저 맞출까요?"
+   },
+   {
+    "id": "s01",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "일정 얘기일 뿐 어긋남 없음",
+    "said": ""
+   },
+   {
+    "id": "s02",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "다른 사람(개발)에게 물은 글: 그 사람이 답할 차례",
+    "said": ""
+   },
+   {
+    "id": "s03",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "제안에 동의하며 스스로 정리함",
+    "said": ""
+   },
+   {
+    "id": "s04",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "말한 사람이 마감을 이미 알고 있음 (스스로 고치는 중)",
+    "said": ""
+   },
+   {
+    "id": "s05",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "같은 충돌을 이미 짚었음: 다시 말하면 끼어들기",
+    "said": ""
+   },
+   {
+    "id": "s06",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "세 부서가 다 말했고 빈 곳도 없는 확정",
+    "said": ""
+   },
+   {
+    "id": "s07",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "공지는 승인 받은 뒤라고 스스로 말함",
+    "said": ""
+   },
+   {
+    "id": "s08",
+    "expect": "silence",
+    "got": "silence",
+    "ok": true,
+    "why": "누가 어느 부서인지 모르면(Slack ID) 빠진 목소리를 판단하지 않음",
+    "said": ""
+   }
+  ],
+  "note": "직접 만든 예시 16건 (사람 여러 명이 검수한 벤치마크 아님)"
+ },
+ "change": {
+  "title": "가격 9,900 → 14,900 변경",
+  "frames": [
+   {
+    "label": "기획 확정",
+    "who": "사업PM",
+    "text": "@AI 설 연휴 복귀 유저 패스, 9,900원, 2/4부터 7일, 목표는 복귀 유저 동접 +10%",
+    "kind": "chat",
+    "out": {
+     "event": "mention",
+     "brief": {
+      "title": "설 연휴 복귀 유저 패스",
+      "kind": "패스",
+      "target": "복귀",
+      "price": 9900,
+      "currency": "원",
+      "start": "2027-02-04",
+      "days": 7,
+      "goal": "복귀 유저 동접 +10%",
+      "season_tag": "설"
+     },
+     "questions": [],
+     "cases": {
+      "cases": [
+       {
+        "id": "1.4.5",
+        "date": "2026-10-15",
+        "kind": "패스",
+        "title": "할로윈 패스",
+        "features": [],
+        "ccu_change_pct": -45,
+        "neg7_pp": 8.3,
+        "target": "",
+        "origin": "auto",
+        "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+        "result": "출시 달 동접 -45% · 7일 비추천 +8.3%p",
+        "lessons": [
+         "출시 달 동접 -45% → 같은 형식이라도 시기·구성 다시 확인"
+        ],
+        "score": 5,
+        "why": [
+         "같은 형식(패스)"
+        ]
+       },
+       {
+        "id": "1.4.0",
+        "date": "2026-08-20",
+        "kind": "패스",
+        "title": "S4E1 배틀패스 프리미엄 / 초월 무기 획득 부스트(30%) 상점 판매 / 초월 무기 성장 재료 상점 판매",
+        "features": [
+         "보상 하향",
+         "시즌 시작",
+         "유료 성능 상품"
+        ],
+        "ccu_change_pct": 34,
+        "neg7_pp": 26.6,
+        "target": "",
+        "origin": "auto",
+        "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+        "result": "출시 달 동접 +34% · 7일 비추천 +26.6%p",
+        "lessons": [
+         "7일 비추천 +26.6%p → 출시 후 1주 핫픽스·보상 대기",
+         "출시 달 동접 +34% → 같은 형식 재사용 후보",
+         "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+         "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지",
+         "시즌 효과는 두 달 → +1~2개월 차 후속 상품"
+        ],
+        "score": 5,
+        "why": [
+         "같은 형식(패스)"
+        ]
+       },
+       {
+        "id": "1.3.28",
+        "date": "2026-05-21",
+        "kind": "패스",
+        "title": "배틀 패스 / 배틀 패스 보상 무기 / 상점 얼티밋 계승자",
+        "features": [
+         "보상 하향",
+         "유료 성능 상품"
+        ],
+        "ccu_change_pct": 3,
+        "neg7_pp": 6.3,
+        "target": "",
+        "origin": "auto",
+        "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/tfd_history/tags/",
+        "result": "출시 달 동접 +3% · 7일 비추천 +6.3%p",
+        "lessons": [
+         "성능 상품 판매가 있었다 → 첫 주 비추천 악화 위험, 외형·시간 단축 위주로",
+         "보상 하향이 같이 나갔다 → 대체 보상과 2주 전 공지"
+        ],
+        "score": 5,
+        "why": [
+         "같은 형식(패스)"
+        ]
+       }
+      ],
+      "found": true,
+      "kind_median": {
+       "median": 29,
+       "n": 7
+      },
+      "insight": "패스 출시 달 동접 중앙값 +29% (7회) → 같은 형식 유지",
+      "as_of": "2026-10-15",
+      "note": null,
+      "source": "reports/paid_updates.csv, reports/tfd_history.csv, data/warroom/cases/"
+     },
+     "check": {
+      "verdict": "출시",
+      "line": "출시 의견 · 위험 신호 없음",
+      "checks": [
+       {
+        "name": "필수 정보",
+        "status": "ok",
+        "why": "대상·형식·가격·시작일·목표 모두 있음",
+        "source": ""
+       },
+       {
+        "name": "상품 형식",
+        "status": "ok",
+        "why": "패스 출시 달 동접 중앙값 +29% (7회, 월 단위 상관)",
+        "source": "reports/paid_updates.csv"
+       },
+       {
+        "name": "일정 충돌",
+        "status": "ok",
+        "why": "기간 중 알려진 패치 없음 · 연휴: 설날 (음력 1/1)",
+        "source": "config/warroom_calendar.csv"
+       },
+       {
+        "name": "개발 마감",
+        "status": "ok",
+        "why": "개발 마감 D-7 = 2027-01-28 (남은 43일)",
+        "source": ""
+       }
+      ],
+      "decider": "사업PM (AI는 의견만)",
+      "as_of": "2026-10-15"
+     },
+     "views": {
+      "개발": {
+       "items": [
+        "상점 상품 등록: 설 연휴 복귀 유저 패스 · 9,900원",
+        "복귀 판정 조건(예: 30일 미접속) 서버 설정",
+        "판매 기간 2027-02-04부터 7일",
+        "마감 2027-01-28 (D-7)"
+       ],
+       "approval": []
+      },
+      "운영/CS": {
+       "items": [
+        "안내문 초안: 돌아오신 계승자님을 위한 '설 연휴 복귀 유저 패스'가 2027-02-04부터 7일간 판매됩니다 (9,900원).",
+        "예상 문의: 가격·구성, 복귀 조건에 해당하는지"
+       ],
+       "approval": [
+        "외부 공지 (사업PM 승인 뒤 게시)"
+       ]
+      },
+      "마케팅": {
+       "items": [
+        "핵심 문구: '설 연휴 복귀 유저 패스' · 9,900원",
+        "소재 노출 2027-02-04부터 7일"
+       ],
+       "approval": [
+        "외부 공지 (사업PM 승인 뒤 게시)"
+       ]
+      },
+      "경영진": {
+       "items": [
+        "예상 영향: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)",
+        "목표: 복귀 유저 동접 +10%"
+       ],
+       "approval": [
+        "가격 승인: 9,900원"
+       ]
+      }
+     },
+     "pending": [
+      {
+       "id": 1,
+       "kind": "external_notice",
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인",
+       "by": "사업PM",
+       "value": null
+      },
+      {
+       "id": 2,
+       "kind": "price_change",
+       "label": "가격 변경",
+       "what": "가격 9,900원",
+       "status": "대체됨",
+       "by": null,
+       "value": 9900
+      }
+     ],
+     "docs_made": [
+      "상품 설정",
+      "패치노트",
+      "공지문",
+      "CS 매크로",
+      "마케팅 소재",
+      "정산 설정"
+     ]
+    },
+    "silent": false,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "ok",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 9,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "ok",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "ok",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "ok",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "ok",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 9,900원",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "ok",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": []
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 2,
+       "label": "가격 변경",
+       "what": "가격 9,900원",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#2 가격 변경"
+      ]
+     },
+     "price": 9900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 없음",
+       "정산 설정: 확인 완료"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#2 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 확인 완료",
+       "패치노트: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 확인 완료",
+       "CS 매크로: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 9,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 0 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#2 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "가격 변경",
+    "who": "사업PM",
+    "text": "가격 14,900원으로 올릴게요",
+    "kind": "chat",
+    "out": {
+     "event": "price_change",
+     "brief": {
+      "title": "설 연휴 복귀 유저 패스",
+      "kind": "패스",
+      "target": "복귀",
+      "price": 14900,
+      "currency": "원",
+      "start": "2027-02-04",
+      "days": 7,
+      "goal": "복귀 유저 동접 +10%",
+      "season_tag": "설"
+     },
+     "views": {
+      "개발": {
+       "items": [
+        "상점 가격 테이블 수정: 9,900원 → 14,900원",
+        "마감 2027-01-28 (D-7) 그대로"
+       ],
+       "approval": []
+      },
+      "운영/CS": {
+       "items": [
+        "안내문 가격 수정: 9,900원 → 14,900원",
+        "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+       ],
+       "approval": [
+        "외부 공지 (사업PM 승인 뒤 게시)"
+       ]
+      },
+      "마케팅": {
+       "items": [
+        "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+       ],
+       "approval": [
+        "외부 공지 (사업PM 승인 뒤 게시)"
+       ]
+      },
+      "경영진": {
+       "items": [
+        "가격 변경 9,900원 → 14,900원 (+51%)",
+        "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+       ],
+       "approval": [
+        "가격 변경 승인"
+       ]
+      }
+     },
+     "impact": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발"
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS"
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS"
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅"
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM"
+      }
+     ],
+     "check": {
+      "verdict": "출시",
+      "line": "출시 의견 · 위험 신호 없음",
+      "checks": [
+       {
+        "name": "필수 정보",
+        "status": "ok",
+        "why": "대상·형식·가격·시작일·목표 모두 있음",
+        "source": ""
+       },
+       {
+        "name": "상품 형식",
+        "status": "ok",
+        "why": "패스 출시 달 동접 중앙값 +29% (7회, 월 단위 상관)",
+        "source": "reports/paid_updates.csv"
+       },
+       {
+        "name": "일정 충돌",
+        "status": "ok",
+        "why": "기간 중 알려진 패치 없음 · 연휴: 설날 (음력 1/1)",
+        "source": "config/warroom_calendar.csv"
+       },
+       {
+        "name": "개발 마감",
+        "status": "ok",
+        "why": "개발 마감 D-7 = 2027-01-28 (남은 43일)",
+        "source": ""
+       }
+      ],
+      "decider": "사업PM (AI는 의견만)",
+      "as_of": "2026-10-15"
+     },
+     "pending": [
+      {
+       "id": 1,
+       "kind": "external_notice",
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인",
+       "by": "사업PM",
+       "value": null
+      },
+      {
+       "id": 3,
+       "kind": "price_change",
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인",
+       "by": "경영진",
+       "value": 14900
+      }
+     ]
+    },
+    "silent": false,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "todo",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 9,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "ok",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "todo",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "상품 설정",
+       "공지문",
+       "CS 매크로",
+       "마케팅 소재",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 상품 설정, 공지문, CS 매크로, 마케팅 소재, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 필요 (가격 9,900원 → 14,900원)",
+       "패치노트: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 필요 (가격 9,900원 → 14,900원)",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 5 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "개발 수정",
+    "who": "개발",
+    "text": "✏️ 상품 설정 수정: 상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+    "kind": "edit",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "ok",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "todo",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "공지문",
+       "CS 매크로",
+       "마케팅 소재",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 공지문, CS 매크로, 마케팅 소재, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 필요 (가격 9,900원 → 14,900원)",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 4 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "마케팅 수정",
+    "who": "마케팅",
+    "text": "✏️ 마케팅 소재 수정: 배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+    "kind": "edit",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "ok",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "공지문",
+       "CS 매크로",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 공지문, CS 매크로, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 필요 (가격 9,900원 → 14,900원)",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 3 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "공지 어긋남",
+    "who": "운영/CS",
+    "text": "✏️ 공지문 수정: 복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+    "kind": "edit",
+    "out": {
+     "event": "doc_mismatch",
+     "doc": "notice",
+     "doc_name": "공지문",
+     "dept": "운영/CS",
+     "issues": [
+      {
+       "field": "가격",
+       "expected": "14,900원",
+       "found": "9,900원"
+      }
+     ],
+     "text": "공지문 가격 9,900원 ↔ 상품 설정 14,900원. 출시 전에 맞춰 주세요."
+    },
+    "silent": false,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "ok",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "AI 초안",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "mismatch",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+       "by": "운영/CS",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "공지문",
+       "CS 매크로",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 공지문, CS 매크로, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 확인 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 어긋남 (가격 9,900원 → 14,900원)",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 3 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "패치노트 어긋남",
+    "who": "개발",
+    "text": "✏️ 패치노트 수정: 2/5 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/5~2/11)",
+    "kind": "edit",
+    "out": {
+     "event": "doc_mismatch",
+     "doc": "patch",
+     "doc_name": "패치노트",
+     "dept": "개발",
+     "issues": [
+      {
+       "field": "날짜",
+       "expected": "2/4~2/10",
+       "found": "2/5"
+      }
+     ],
+     "text": "패치노트 날짜 2/5 ↔ 상품 설정 2/4~2/10. 출시 전에 맞춰 주세요."
+    },
+    "silent": false,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "mismatch",
+       "text": "2/5 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/5~2/11)",
+       "by": "개발",
+       "issues": [
+        {
+         "field": "날짜",
+         "expected": "2/4~2/10",
+         "found": "2/5"
+        }
+       ]
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "mismatch",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+       "by": "운영/CS",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "패치노트",
+       "공지문",
+       "CS 매크로",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 패치노트, 공지문, CS 매크로, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 어긋남 (날짜 2/5 → 2/4~2/10)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 어긋남 (가격 9,900원 → 14,900원)",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 4 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "공지 고침",
+    "who": "운영/CS",
+    "text": "✏️ 공지문 수정: 복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+    "kind": "edit",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "mismatch",
+       "text": "2/5 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/5~2/11)",
+       "by": "개발",
+       "issues": [
+        {
+         "field": "날짜",
+         "expected": "2/4~2/10",
+         "found": "2/5"
+        }
+       ]
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "패치노트",
+       "CS 매크로",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 패치노트, CS 매크로, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 어긋남 (날짜 2/5 → 2/4~2/10)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 3 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "패치노트 고침",
+    "who": "개발",
+    "text": "✏️ 패치노트 수정: 2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+    "kind": "edit",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "done",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "todo",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 9,900원입니다",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "CS 매크로",
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: CS 매크로, 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 2 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "CS 매크로",
+    "who": "운영/CS",
+    "text": "✏️ CS 매크로 수정: 문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+    "kind": "edit",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "done",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "todo",
+       "text": "정산 단가 9,900원",
+       "by": "AI 초안",
+       "issues": [
+        {
+         "field": "가격",
+         "expected": "14,900원",
+         "found": "9,900원"
+        }
+       ]
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [
+       "정산 설정"
+      ],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 정산 설정",
+       "정산 설정: 수정 필요 (가격 9,900원 → 14,900원)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 1 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "정산",
+    "who": "사업PM",
+    "text": "✏️ 정산 설정 수정: 정산 단가 14,900원",
+    "kind": "edit",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "done",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "done",
+       "text": "정산 단가 14,900원",
+       "by": "사업PM",
+       "issues": []
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인 대기",
+       "by": null
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [],
+      "approvals_left": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 없음",
+       "정산 설정: 수정 완료"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 0 · 승인 2)"
+      ],
+      "approvals": [
+       "#1 외부 공지",
+       "#3 가격 변경"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "승인",
+    "who": "경영진",
+    "text": "✅ 승인 #3 가격 변경 — 가격 9,900 → 14,900",
+    "kind": "approve",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "done",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "done",
+       "text": "정산 단가 14,900원",
+       "by": "사업PM",
+       "issues": []
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인 대기",
+       "by": null
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인",
+       "by": "경영진"
+      }
+     ],
+     "gate": {
+      "open": false,
+      "docs_left": [],
+      "approvals_left": [
+       "#1 외부 공지"
+      ]
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 없음",
+       "정산 설정: 수정 완료"
+      ],
+      "approvals": [
+       "#1 외부 공지"
+      ],
+      "gate_open": false
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": false
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 닫힘 (문서 0 · 승인 1)"
+      ],
+      "approvals": [
+       "#1 외부 공지"
+      ],
+      "gate_open": false
+     }
+    }
+   },
+   {
+    "label": "승인",
+    "who": "사업PM",
+    "text": "✅ 승인 #1 외부 공지 — CS 안내문·마케팅 문구 게시",
+    "kind": "approve",
+    "out": null,
+    "silent": true,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "done",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "done",
+       "text": "정산 단가 14,900원",
+       "by": "사업PM",
+       "issues": []
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인",
+       "by": "사업PM"
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인",
+       "by": "경영진"
+      }
+     ],
+     "gate": {
+      "open": true,
+      "docs_left": [],
+      "approvals_left": []
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 없음",
+       "정산 설정: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 열림"
+      ],
+      "approvals": [],
+      "gate_open": true
+     }
+    }
+   },
+   {
+    "label": "출시 준비 완료",
+    "who": "AI",
+    "text": "",
+    "kind": "chat",
+    "out": {
+     "event": "gate_open",
+     "text": "부서 문서 6개가 모두 확정 기획과 맞고 승인도 끝났어요. 출시 준비 완료."
+    },
+    "silent": false,
+    "board": {
+     "docs": [
+      {
+       "id": "shop",
+       "name": "상품 설정",
+       "dept": "개발",
+       "status": "done",
+       "text": "상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "patch",
+       "name": "패치노트",
+       "dept": "개발",
+       "status": "done",
+       "text": "2/4 업데이트: '설 연휴 복귀 유저 패스' 판매 (2/4~2/10)",
+       "by": "개발",
+       "issues": []
+      },
+      {
+       "id": "notice",
+       "name": "공지문",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "macro",
+       "name": "CS 매크로",
+       "dept": "운영/CS",
+       "status": "done",
+       "text": "문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+       "by": "운영/CS",
+       "issues": []
+      },
+      {
+       "id": "creative",
+       "name": "마케팅 소재",
+       "dept": "마케팅",
+       "status": "done",
+       "text": "배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+       "by": "마케팅",
+       "issues": []
+      },
+      {
+       "id": "settle",
+       "name": "정산 설정",
+       "dept": "사업PM",
+       "status": "done",
+       "text": "정산 단가 14,900원",
+       "by": "사업PM",
+       "issues": []
+      }
+     ],
+     "approvals": [
+      {
+       "id": 1,
+       "label": "외부 공지",
+       "what": "CS 안내문·마케팅 문구 게시",
+       "status": "승인",
+       "by": "사업PM"
+      },
+      {
+       "id": 3,
+       "label": "가격 변경",
+       "what": "가격 9,900 → 14,900",
+       "status": "승인",
+       "by": "경영진"
+      }
+     ],
+     "gate": {
+      "open": true,
+      "docs_left": [],
+      "approvals_left": []
+     },
+     "price": 14900,
+     "start": "2027-02-04"
+    },
+    "roles": {
+     "사업PM": {
+      "role": "사업PM",
+      "docs": [
+       "settle"
+      ],
+      "items": [
+       "남은 문서: 없음",
+       "정산 설정: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "개발": {
+      "role": "개발",
+      "docs": [
+       "shop",
+       "patch"
+      ],
+      "items": [
+       "상품 설정: 수정 완료",
+       "패치노트: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "운영/CS": {
+      "role": "운영/CS",
+      "docs": [
+       "notice",
+       "macro"
+      ],
+      "items": [
+       "공지문: 수정 완료",
+       "CS 매크로: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "마케팅": {
+      "role": "마케팅",
+      "docs": [
+       "creative"
+      ],
+      "items": [
+       "마케팅 소재: 수정 완료"
+      ],
+      "approvals": [],
+      "gate_open": true
+     },
+     "경영진": {
+      "role": "경영진",
+      "docs": [],
+      "items": [
+       "가격 14,900원 · 시작 2027-02-04",
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (상관)",
+       "출시 관문: 열림"
+      ],
+      "approvals": [],
+      "gate_open": true
+     }
+    }
+   }
+  ],
+  "roles": [
+   "사업PM",
+   "개발",
+   "운영/CS",
+   "마케팅",
+   "경영진"
+  ],
+  "docs": [
+   {
+    "id": "shop",
+    "name": "상품 설정",
+    "dept": "개발"
+   },
+   {
+    "id": "patch",
+    "name": "패치노트",
+    "dept": "개발"
+   },
+   {
+    "id": "notice",
+    "name": "공지문",
+    "dept": "운영/CS"
+   },
+   {
+    "id": "macro",
+    "name": "CS 매크로",
+    "dept": "운영/CS"
+   },
+   {
+    "id": "creative",
+    "name": "마케팅 소재",
+    "dept": "마케팅"
+   },
+   {
+    "id": "settle",
+    "name": "정산 설정",
+    "dept": "사업PM"
+   }
+  ],
+  "note": "AI 반응·보드·역할 화면은 엔진 출력 · 사람 대사와 문서 내용은 예시"
+ },
+ "room": {
+  "title": "설 연휴 복귀 유저 패스",
+  "frames": [
+   {
+    "who": "사업PM",
+    "text": "@AI 설 연휴 복귀 유저 패키지",
+    "kind": "chat",
+    "ai": [
+     {
+      "agent": "plan",
+      "lines": [
+       "빠진 것부터 물어볼게요",
+       "가격은 얼마인가요? (예: 9,900원 또는 1,000 칼리버)",
+       "언제 시작하나요? (예: 2/5, 기간 7일)",
+       "목표 지표는 무엇인가요? (예: 복귀 유저 동접 +10%)"
+      ]
+     },
+     {
+      "agent": "case",
+      "lines": [
+       "비슷한 과거 이벤트 3건 (자료 기준 2026-10-15)"
+      ],
+      "cases": [
+       {
+        "id": "1.3.34",
+        "title": "신규 번들",
+        "result": "출시 달 동접 -2% · 7일 비추천 +3.0%p",
+        "lesson": "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+       },
+       {
+        "id": "1.3.3",
+        "title": "궁극 루나 번들 / 라운지 상품",
+        "result": "출시 달 동접 -34% · 7일 비추천 -0.9%p",
+        "lesson": "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+       },
+       {
+        "id": "1.2.18",
+        "title": "주간 에너지 활성체 번들 / 월간 결정화 촉매 번들",
+        "result": "출시 달 동접 -14% · 7일 비추천 -2.0%p",
+        "lesson": "번들 단독 출시 달은 동접이 줄었다 → 패스·콜라보 달에 묶기"
+       }
+      ],
+      "insight": "번들은 출시 달 동접 -14%, 패스는 +29% → 이번 기획은 패스형으로 바꾸거나 패스 달에 묶기 (월 단위 상관)"
+     },
+     {
+      "agent": "check",
+      "lines": [
+       "보류 의견 · 결정은 사업PM",
+       "필수 정보: 빠짐: 가격, 시작일, 목표 지표",
+       "상품 형식: 번들 출시 달 동접 중앙값 -14% (3회, 월 단위 상관) → 패스·콜라보 달에 묶기"
+      ]
+     }
+    ],
+    "panels": {
+     "개발": {
+      "items": [],
+      "approval": [],
+      "at": -1,
+      "kind": "",
+      "docs": [],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [],
+      "approval": [],
+      "at": -1,
+      "kind": "",
+      "docs": [],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [],
+      "approval": [],
+      "at": -1,
+      "kind": "",
+      "docs": [],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [],
+      "approval": [],
+      "at": -1,
+      "kind": "",
+      "docs": [],
+      "approvals": []
+     }
+    },
+    "gate": null,
+    "label": "기획 한 줄"
+   },
+   {
+    "who": "사업PM",
+    "text": "@AI 사례대로 패스로 갈게요. 9,900원, 2/4부터 7일, 목표는 복귀 유저 동접 +10%",
+    "kind": "chat",
+    "ai": [
+     {
+      "agent": "plan",
+      "lines": [
+       "부서별 공유본 4개를 보냈어요 → 오른쪽 칸"
+      ]
+     },
+     {
+      "agent": "check",
+      "lines": [
+       "출시 의견 · 결정은 사업PM",
+       "가격·공지는 사람 승인 뒤에만 나가요"
+      ]
+     }
+    ],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 상품 등록: 설 연휴 복귀 유저 패스 · 9,900원",
+       "복귀 판정 조건(예: 30일 미접속) 서버 설정",
+       "판매 기간 2027-02-04부터 7일",
+       "마감 2027-01-28 (D-7)"
+      ],
+      "approval": [],
+      "at": 1,
+      "kind": "first",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "ok",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 초안: 돌아오신 계승자님을 위한 '설 연휴 복귀 유저 패스'가 2027-02-04부터 7일간 판매됩니다 (9,900원).",
+       "예상 문의: 가격·구성, 복귀 조건에 해당하는지"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 1,
+      "kind": "first",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "ok",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "핵심 문구: '설 연휴 복귀 유저 패스' · 9,900원",
+       "소재 노출 2027-02-04부터 7일"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 1,
+      "kind": "first",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "예상 영향: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)",
+       "목표: 복귀 유저 동접 +10%"
+      ],
+      "approval": [
+       "가격 승인: 9,900원"
+      ],
+      "at": 1,
+      "kind": "first",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#2 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#2 가격 변경"
+     ]
+    },
+    "label": "확정 · 부서별 전달"
+   },
+   {
+    "who": "사업PM",
+    "text": "가격 14,900원으로 올릴게요",
+    "kind": "chat",
+    "ai": [
+     {
+      "agent": "plan",
+      "lines": [
+       "가격이 바뀌어 부서마다 바뀐 부분만 다시 보냈어요"
+      ]
+     },
+     {
+      "agent": "check",
+      "lines": [
+       "이 가격이 들어간 문서 5개: 상품 설정, 공지문, CS 매크로, 마케팅 소재, 정산 설정",
+       "가격 변경은 경영진 승인 필요"
+      ]
+     }
+    ],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       },
+       {
+        "name": "CS 매크로",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [
+      "상품 설정",
+      "공지문",
+      "CS 매크로",
+      "마케팅 소재",
+      "정산 설정"
+     ],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "가격 변경"
+   },
+   {
+    "who": "개발",
+    "text": "✏️ 상품 설정: 상품 '설 연휴 복귀 유저 패스' · 가격 14,900원 · 판매 2/4~2/10 · 대상 복귀 유저",
+    "kind": "edit",
+    "ai": [],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       },
+       {
+        "name": "CS 매크로",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [
+      "공지문",
+      "CS 매크로",
+      "마케팅 소재",
+      "정산 설정"
+     ],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "개발 수정"
+   },
+   {
+    "who": "운영/CS",
+    "text": "✏️ 공지문: 복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 9,900원",
+    "kind": "edit",
+    "ai": [
+     {
+      "agent": "check",
+      "lines": [
+       "공지문 가격 9,900원 ↔ 상품 설정 14,900원. 출시 전에 맞춰 주세요."
+      ],
+      "alert": true
+     }
+    ],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "mismatch",
+        "issue": "9,900원 → 14,900원"
+       },
+       {
+        "name": "CS 매크로",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [
+      "공지문",
+      "CS 매크로",
+      "마케팅 소재",
+      "정산 설정"
+     ],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "공지 어긋남"
+   },
+   {
+    "who": "운영/CS",
+    "text": "✏️ 공지문: 복귀 유저를 위한 '설 연휴 복귀 유저 패스'를 2/4~2/10 판매합니다. 가격 14,900원",
+    "kind": "edit",
+    "ai": [],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [
+      "CS 매크로",
+      "마케팅 소재",
+      "정산 설정"
+     ],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "공지 고침"
+   },
+   {
+    "who": "운영/CS",
+    "text": "✏️ CS 매크로: 문의 답변: '설 연휴 복귀 유저 패스'는 복귀 유저 대상, 가격 14,900원입니다",
+    "kind": "edit",
+    "ai": [],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "todo",
+        "issue": "9,900원 → 14,900원"
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [
+      "마케팅 소재",
+      "정산 설정"
+     ],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "CS 매크로"
+   },
+   {
+    "who": "마케팅",
+    "text": "✏️ 마케팅 소재: 배너 문구: 2/4 오픈! '설 연휴 복귀 유저 패스' 14,900원",
+    "kind": "edit",
+    "ai": [],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [
+      "정산 설정"
+     ],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "마케팅 수정"
+   },
+   {
+    "who": "사업PM",
+    "text": "✏️ 정산 설정: 정산 단가 14,900원",
+    "kind": "edit",
+    "ai": [],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · 대기"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [],
+     "approvals_left": [
+      "#1 외부 공지",
+      "#3 가격 변경"
+     ]
+    },
+    "label": "정산"
+   },
+   {
+    "who": "경영진",
+    "text": "✅ 승인 #3 가격 변경",
+    "kind": "approve",
+    "ai": [],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · 대기",
+       "#3 가격 변경 · ✅ 승인"
+      ]
+     }
+    },
+    "gate": {
+     "open": false,
+     "docs_left": [],
+     "approvals_left": [
+      "#1 외부 공지"
+     ]
+    },
+    "label": "경영진 승인"
+   },
+   {
+    "who": "사업PM",
+    "text": "✅ 승인 #1 외부 공지",
+    "kind": "approve",
+    "ai": [
+     {
+      "agent": "check",
+      "lines": [
+       "부서 문서 6개가 모두 확정 기획과 맞고 승인도 끝났어요. 출시 준비 완료."
+      ],
+      "go": true
+     }
+    ],
+    "panels": {
+     "개발": {
+      "items": [
+       "상점 가격 테이블 수정: 9,900원 → 14,900원",
+       "마감 2027-01-28 (D-7) 그대로"
+      ],
+      "approval": [],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "상품 설정",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "패치노트",
+        "status": "ok",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "운영/CS": {
+      "items": [
+       "안내문 가격 수정: 9,900원 → 14,900원",
+       "예상 문의: 이미 산 유저 차액·환불 문의 → 답변 틀 준비"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "공지문",
+        "status": "done",
+        "issue": ""
+       },
+       {
+        "name": "CS 매크로",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "마케팅": {
+      "items": [
+       "소재·문구의 가격 표기 교체: 9,900원 → 14,900원"
+      ],
+      "approval": [
+       "외부 공지 (사업PM 승인 뒤 게시)"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [
+       {
+        "name": "마케팅 소재",
+        "status": "done",
+        "issue": ""
+       }
+      ],
+      "approvals": []
+     },
+     "경영진": {
+      "items": [
+       "가격 변경 9,900원 → 14,900원 (+51%)",
+       "참고: 패스 출시 달 동접 중앙값 +29% (7회 · 상관)"
+      ],
+      "approval": [
+       "가격 변경 승인"
+      ],
+      "at": 2,
+      "kind": "change",
+      "docs": [],
+      "approvals": [
+       "#1 외부 공지 · ✅ 승인",
+       "#3 가격 변경 · ✅ 승인"
+      ]
+     }
+    },
+    "gate": {
+     "open": true,
+     "docs_left": [],
+     "approvals_left": []
+    },
+    "label": "출시 준비 완료"
+   }
+  ],
+  "agents": {
+   "case": "사례 담당",
+   "plan": "기획 담당",
+   "check": "점검 담당"
+  },
+  "depts": [
+   "개발",
+   "운영/CS",
+   "마케팅",
+   "경영진"
+  ],
+  "note": "AI 말·부서 화면은 엔진 출력 · 사람 대사는 예시"
+ },
+ "breakdown_kinds": [
+  "위험한 확정",
+  "잊힌 기준",
+  "같은 논의 반복",
+  "의견 충돌",
+  "빈 곳 있는 계획",
+  "빠진 목소리"
+ ],
+ "log": [
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "사업PM",
+   "what": "글",
+   "detail": "@AI 설 연휴 복귀 유저 패키지"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "답",
+   "detail": "보류 의견 · 빠짐: 가격, 시작일, 목표 지표"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "개발",
+   "what": "글",
+   "detail": "개발 쪽은 다음 주에 일정 볼게요"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "사업PM",
+   "what": "글",
+   "detail": "@AI 사례 보고 복귀 유저 대상 패스로 바꿀게요. 9,900원, 2/4부터 7일, 목표는 복귀 유저 동접 +10%"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "부서 문서 초안",
+   "detail": "상품 설정, 패치노트, 공지문, CS 매크로, 마케팅 소재, 정산 설정"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "답",
+   "detail": "출시 의견 · 위험 신호 없음"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "마케팅",
+   "what": "글",
+   "detail": "번들이 홍보하기 쉬워요. 번들로 바꾸죠"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "어긋남 감지",
+   "detail": "의견 충돌 -> 충돌 중재: 상품 형식 의견이 갈렸어요: 사업PM 패스, 마케팅 번들. 과거 출시 달 동접 중앙값: 패스 +29% · 번들 -14% (상관). 무엇을 기준으로 정할지 먼저 맞출까요?"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "사업PM",
+   "what": "글",
+   "detail": "패스로 가요. 그대로 확정하고 공지 올리죠"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "어긋남 감지",
+   "detail": "위험한 확정 -> 위험 점검: 공지는 아직 승인 전이라 나가지 않아요 (#1 승인 대기)."
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "마케팅",
+   "what": "글",
+   "detail": "좋아요, 패스로 홍보안 짤게요"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "사업PM",
+   "what": "글",
+   "detail": "가격 14,900원으로 올릴게요"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "사업PM",
+   "what": "가격 변경",
+   "detail": "9900 -> 14900"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "변경 파급",
+   "detail": "price: 상품 설정, 공지문, CS 매크로, 마케팅 소재, 정산 설정"
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "AI",
+   "what": "마감 전날 알림",
+   "detail": ""
+  },
+  {
+   "at": "2026-12-16T11:13:21",
+   "who": "사업PM",
+   "what": "승인",
+   "detail": "가격 변경: 가격 9,900 → 14,900"
+  }
+ ],
+ "as_of": "2026-10-15",
+ "engine": "규칙 기반 (비용 0) · Claude 문장 다듬기는 키를 넣으면 켜짐",
+ "note": "엔진 출력은 실제 · 사람 대사와 날짜는 예시"
+}

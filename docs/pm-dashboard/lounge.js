@@ -1,0 +1,114 @@
+// 라운지(홈): 이 도구가 무엇을 하는지 첫눈에.
+// 데이터 출처 → 5단계 카드 → 핵심 지표(실제 Steam 데이터만) → 이벤트 검토 입력 → 기획안 예시(요약 · 참고 근거 · 오픈 전 검수).
+(()=>{
+const $=id=>document.getElementById(id);if(!$('view-lounge'))return;
+const D=JSON.parse($('biz-data').textContent),W=D.warroom||{},O=W.ops||{},KM=W.kind_median||{},V=O.voc||{},PL=window.Planner;
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sg=v=>(v>0?'+':'')+v,fmt=n=>n.toLocaleString('en-US'),nm=k=>k==='기타'?'할인·쿠폰':k;
+const ym=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return y+'-'+String(mo).padStart(2,'0')};
+const M={};(D.ccu||[]).forEach(r=>M[r[0]]=r);const ccu=D.ccu||[],last=ccu[ccu.length-1],L=last[0];
+const mom=M[ym(L,-1)]?Math.round((last[1]/M[ym(L,-1)][1]-1)*100):null;
+const yoy=M[ym(L,-12)]?Math.round((last[1]/M[ym(L,-12)][1]-1)*100):null;
+const s4b=M[ym('2026-08',-1)][1],bump=Math.round((Math.max(M['2026-08'][1],M['2026-09'][1])/s4b-1)*100),keep=Math.round(M['2026-10'][1]/s4b*100);
+const km=Object.entries(KM).sort((a,b)=>b[1].median-a[1].median),up=km.filter(x=>x[1].median>0),dn=km.filter(x=>x[1].median<0);
+const n1=(V.neg||[])[0],pay=(O.pay||[]).slice(-1)[0],ideas=((O.ideas||{}).ideas||[]);
+const rivals=Object.keys(D.last30||{}).filter(k=>k!=='TFD');
+const rank=D.last30&&D.last30.TFD!=null?Object.values(D.last30).filter(v=>v>D.last30.TFD).length+1:null;
+// 데이터 출처
+void '데이터: Steam 동접 '+ccu.length+'개월 · Steam 리뷰 · 넥슨 오픈 API · 패치노트 '+(D.paid||[]).length+'개 · 경쟁작 '+rivals.length+'개';
+// 시즌·업데이트 (출처: Steam 공식 패치노트 1.4.0, 'Patch 1.4.12 Schedule' 공지 12/15)
+const SEASON={no:4,ver:(O.risk&&O.risk.version)||'1.4.11',
+ now:'초월 무기 · 메가 던전 카렐의 모선 · 로그라이트 시련 · 신규 계승자 레이븐 · 초월 무기 부스트 유료 판매',
+ next:'1.4.12 · 12/17 (한국 시간) · 새 이벤트 패스·상품 · 콘텐츠 개선 · 버그 수정'};
+{const e=$('lbseason');if(e)e.textContent='시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중'}
+// 핵심 지표 (실제 데이터)
+{const K=$('lkpi'); K.append(E('h3','lh3big',(+L.slice(0,4))+'년 '+(+L.slice(5))+'월 동접'));
+ const g=E('div','lkg');[['월 평균 동접',fmt(last[1])+'명',''],['전월 대비 동접',mom!=null?sg(mom)+'%':'-',''],['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'-',''],['이번 달 비추천 비율',pay?Math.round(pay.neg/pay.reviews*100)+'%':'-','']]
+  .forEach(([a,b,c])=>{const x=E('div','lk1');x.append(E('p','lkl',a),E('p','lkv2',b));g.append(x)});K.append(g);
+ [[(+L.slice(0,4)-1)+'년 '+(+L.slice(5))+'월 동접 대비',sg(yoy)+'%'],
+  ['시즌 4 업데이트',SEASON.now],
+  ['현재 상황','…'],
+  ['다음 업데이트',SEASON.next]]
+  .forEach(([t,x])=>{const p=E('p','lins');const v=E('span',null,x);p.append(E('b',null,t),v);if(t==='현재 상황')v.id='lnow';K.append(p)});
+// 현재 상황: VOC 요약(voc.json voc_take)을 키워드로 — 반복 파밍·성장 체감 부족이 기존 유저 이탈 중심
+$('lnow').textContent='반복 파밍·성장 체감 부족 불만으로 기존 유저 이탈 중';
+ 
+ const a=E('a','lbtn','사업 KPI에서 자세히');a.href='#biz';K.append(a)}
+// 기획안 예시: 데이터 추천 이벤트로 (이벤트 = 무료 이벤트, BM = 판매 상품)
+const EX={'이벤트':ideas.find(x=>x.id==='less_grind')||ideas[0],'BM · 상품':ideas.find(x=>x.id==='return_pass')||ideas[1]};
+let cur='이벤트';
+function ex(){const X=$('lex');X.replaceChildren();const h=E('div','lexh');h.append(E('h3','lh3','기획안 예시'));const tg=E('div','ltog');
+ Object.keys(EX).forEach(k=>{const b=E('button',k===cur?'on':'',k);b.type='button';b.onclick=()=>{cur=k;ex()};tg.append(b)});h.append(tg);X.append(h);
+ const it=EX[cur];if(!it)return;const t=E('div','lext');t.append(E('b',null,it.title));X.append(t);
+ const g=E('div','lex3');
+ const c1=E('div','lexc');c1.append(E('h4',null,'기획 요약'),E('p',null,it.desc+'. '+it.insight+'.'),E('p','ldec','결정 필요: '+({less_grind:'보상 규모 · 시작일 (경쟁작 업데이트와 겹침)',return_pass:'가격 · 복귀 기준(며칠 미접속)',skin_collab:'IP 선정 · 가격'}[it.id]||it.decision)));
+ const c2=E('div','lexc');c2.append(E('h4',null,'참고 근거'));it.why.forEach(w=>c2.append(E('p',null,'· '+w)));
+ const c3=E('div','lexc');c3.append(E('h4',null,'오픈 전 검수'));
+ if(PL){const b=PL.parse(it.line,new Date('2026-12-16'));if(/무료/.test(it.line)){b.kind='무료';b.price=0}const q=PL.qaChecklist(b,D).items.filter(i=>!(b.price===0&&/가격 확정/.test(i.check))).slice(0,3);q.forEach(i=>c3.append(E('p',null,'· '+i.area+': '+i.check.slice(0,48))))}
+ g.append(c1,c2,c3);X.append(g)}
+if($('lex'))ex();
+if(!location.hash)history.replaceState(null,'','#lounge');
+const v=$('view-lounge');
+function route(){const on=location.hash==='#lounge';v.hidden=!on;$('tab-lounge').setAttribute('aria-current',on?'page':'false');
+ if(on){document.querySelectorAll('main > section').forEach(s=>{if(s!==v)s.hidden=true});document.querySelectorAll('nav.side a[id^="tab-"]').forEach(a=>{if(a.id!=='tab-lounge')a.setAttribute('aria-current','false')})}}
+addEventListener('hashchange',()=>setTimeout(route,5));setTimeout(route,5);
+
+// 1.4.11 업데이트 분석 (voc.json: Steam 리뷰 원문을 읽고 정리 · compare: 업데이트 전후 리뷰 집계)
+fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare)return;
+ const C=j.compare,pc=(a,b)=>Math.round(a/b*100),pre=C.pre.neg/C.pre.reviews*100,post=C.post.neg/C.post.reviews*100,dp=Math.round(post-pre);
+ const T=j.themes||{},neg=T.neg||[],pos=T.pos||[],nn=C.post.neg,pn=C.post.reviews-C.post.neg;
+ {const h=$('luh');if(h){h.textContent=j.version+' 업데이트 분석';const ud=(D.paid||[]).find(r=>r[0]===j.version),en=ud?new Date(ud[1]+'T00:00:00Z'):null;if(en)en.setUTCDate(en.getUTCDate()+8);if(!en||new Date()<en)h.append(E('span','pill wait luwait','측정 중'))}}
+ {const L=$('luail'),P=C.pre,Q=C.post,vb=(a,t)=>a&&t?Math.round(a[2]/t*100):null;if(L){
+  const it=[['비추천 증가','비추천 비율이 업데이트 전 '+Math.round(pre)+'%에서 '+Math.round(post)+'%로 올랐어요. 이번 업데이트는 반응이 좋지 않아요.'],
+   ['기존 유저 이탈',vb(Q.neg_by_hours,Q.neg)!=null?'비추천 중 100시간 이상 기존 유저가 '+vb(P.neg_by_hours,P.neg)+'%에서 '+vb(Q.neg_by_hours,Q.neg)+'%로 늘었어요. 오래 한 유저가 돌아서고 있어요.':null],
+   ['불만 원인',neg[0]?'새 모드보다 '+neg[0][0]+' 불만이 가장 많아요. 오래된 문제라 파밍 부담부터 줄여야 해요.':null],
+   ['지킬 강점',pos[0]?pos[0][0]+' 칭찬이 가장 많아요. 스킨 같은 꾸미기 상품은 계속 통할 가능성이 커요.':null]];
+  try{const DD=JSON.parse($('dash-data').textContent),PK=DD.picks||{},bn=Object.keys(PK).find(b=>b.includes('요격전 4'));if(bn){const ds=Object.keys(PK[bn]).sort(),t=Object.entries(PK[bn][ds[ds.length-1]].pick).sort((a,b)=>b[1]-a[1])[0];
+   if(t)it.push(['캐릭터 쏠림','보이드 요격전 상위 팀의 '+Math.round(t[1])+'%가 '+t[0]+'를 써요. 이 캐릭터를 조정하면 반발이 클 수 있어요.'])}}catch(e){}
+  it.filter(x=>x[1]).forEach(([k,t])=>{const li=E('li');li.append(E('b',null,k),document.createTextNode(t));L.append(li)})}}
+
+ const two=E('div','lu2');
+ const ch=E('div','lubox');ch.append(E('p','lut','업데이트 내용'));
+ {const ul=E('ul','vlist');(j.patch||[]).forEach(t=>{const li=E('li');li.innerHTML=t;ul.append(li)});ch.append(ul);if(j.patch_take){const t=E('p','vtake');t.append(E('span',null,'방향성'));const x=E('span','vtx');x.innerHTML=j.patch_take;t.append(x);ch.append(t)}}
+ const rv=E('div','lubox');rv.append(E('p','lut','유저 반응 · 리뷰 '+C.post.reviews+'건 ('+C.post.range+')'));
+ const bars=(arr,tot,k)=>arr.slice(0,4).forEach(([n,c])=>{const r=E('div','lubar');const w=E('div','lubw');const f=E('i',k);f.style.width=Math.round(c/tot*100)+'%';w.append(f);r.append(E('span','lubn',n),w,E('b',null,c+'건'));rv.append(r)});
+ rv.append(E('p','lusub kbad','불만 (비추천 '+nn+'건)'));bars(neg,nn,'kbad');
+ rv.append(E('p','lusub kgood','칭찬 (추천 '+pn+'건)'));bars(pos,pn,'kgood');
+ {const LN={koreana:'한국어',english:'영어',schinese:'중국어',tchinese:'중국어',russian:'러시아어',german:'독일어',spanish:'스페인어',latam:'스페인어',french:'프랑스어',turkish:'튀르키예어',brazilian:'포르투갈어',japanese:'일본어',polish:'폴란드어'},LG=j.lang||{};const dt=E('div','ludet');const sm=E('p','ludsum','유저 반응 상세');sm.append(E('span','lutag','AI 번역'));dt.append(sm);const g=E('div','ludg');
+  [['비추천 이유',neg,'kbad'],['추천 이유',pos,'kgood']].forEach(([t,rows,k])=>{const col=E('div');col.append(E('p','ludh '+k,t));
+   rows.forEach(([name,n,ids])=>{const qi=(ids||[]).find(id=>{const x=(j.tr||{})[id];return x&&!/^\(/.test(x)});if(!qi)return;const q=j.tr[qi],lg=LN[LG[qi]]||'';const it=E('div','ludi');const hb=E('b',null,name);if(lg)hb.append(E('span','lulg',lg));it.append(hb,E('p',null,'“'+q+'”'));col.append(it)});g.append(col)});
+  dt.append(g);rv.append(dt)}
+ two.append(ch);{const r4=$('rp4');if(r4)two.append(r4)}{const hp=$('hpick');if(hp)two.append(hp)}{const lx=lbxPanel();if(lx)two.append(lx)}two.append(rv);U.append(two);
+ {const P=C.pre,Q=C.post,dn=E('div','ludn2'),vh=C.veteran_hours,nh=C.new_hours||10;
+  const l=E('div','ludc');l.append(E('p','ludt','비추천 비율'));const d=E('div','donut');d.style.setProperty('--p',Math.round(post));d.append(E('b',null,Math.round(post)+'%'));l.append(d,E('p','ludm','업데이트 전 '+Math.round(pre)+'%'));
+  const r=E('div','ludc ludr');r.append(E('p','ludt','비추천 유저 플레이 시간'));
+  const lg=E('div','ludlg');[['s1',nh+'시간 미만 신규'],['s2',nh+'~'+vh+'시간'],['s3',vh+'시간 이상 기존']].forEach(([k,t])=>{const x=E('span');x.append(E('i',k),document.createTextNode(t));lg.append(x)});r.append(lg);
+  [['업데이트 후',Q.neg_by_hours,Q.neg],['업데이트 전',P.neg_by_hours,P.neg]].forEach(([t,arr,tot])=>{if(!arr)return;const row=E('div','ludrow');row.append(E('b',null,t));const bar=E('div','ludbar');
+   arr.forEach((c,i)=>{const s=E('i','s'+(i+1),Math.round(c/tot*100)+'%');s.style.flex=c;bar.append(s)});row.append(bar);r.append(row)});
+  dn.append(l,r);U.append(dn)}
+
+}).catch(()=>{});
+})();
+
+// 홈 · 배너 옆: Slack 주간 리포트 발송 기록
+{const B=document.getElementById('lrep');if(B){let Z={};try{Z=JSON.parse(document.getElementById('biz-data').textContent)}catch(e){}
+ const O=Z.ops||{},H=(O.history||[]).slice(0,4),LS=O.last||{},W=['일','월','화','수','목','금','토'],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const md=d=>{const x=new Date(d+'T00:00:00Z');return `${x.getUTCMonth()+1}/${x.getUTCDate()} (${W[x.getUTCDay()]})`};
+ B.append(E('h3','lsh','Slack 주간 리포트'));
+ const last=H[0]?H[0].date:LS.date;let nx=null;if(last){const x=new Date(last+'T00:00:00Z');do{x.setUTCDate(x.getUTCDate()+1)}while(x.getUTCDay()!==1);nx=x.toISOString().slice(0,10)}
+ if(nx){const d=E('div','lrr lrnx');d.append(E('i','ck','○'),E('b','',md(nx)),E('span','','09:47 예정'));B.append(d)}
+ H.forEach(h=>{const ok=h.date===LS.date?/200/.test(LS.slack||''):true;const d=E('div','lrr'+(ok?' lrok':' lrno'));d.append(E('i','ck',ok?'✓':'✕'),E('b','',md(h.date)),E('span','',h.date===LS.date&&LS.sent_at?LS.sent_at.slice(11)+(ok?' 보냄':' 실패'):'보냄'));B.append(d)});
+ if(!H.length)B.append(E('p','muted','아직 없음'));
+ B.append(E('span','lsmore','리포트 내용 보기 →'))}}
+
+// 업데이트 VOC: 솔로 랭킹 + 넥슨 추천 빌드 (biz-data.lbx, make_pm_dashboard.py lb_extra)
+function lbxPanel(){let X;try{X=JSON.parse(document.getElementById('biz-data').textContent).lbx}catch(e){return null}if(!X||(!X.solo&&!X.reco))return null;
+ const sec=document.createElement('section');sec.className='lubox lbx';sec.id='hlbx';
+ const t=v=>{const r=Math.round(v),m=Math.floor(r/60),s=String(r%60).padStart(2,'0');return m+':'+s};
+ let h='<div class="lbxg">';
+ if(X.solo){const M=Object.keys(X.solo.modes);h+=`<div class="lbxs"><h2>솔로 랭킹 <span class="hpsub">캐릭터별</span></h2><p class="lbxk">혼자 깬 기록이 가장 빠른 캐릭터</p><div class="lbxm">${M.map((m,i)=>`<button type="button" data-m="${m}"${i?'':' class="on"'}>${m}</button>`).join('')}</div><div class="lbxt" id="lbxt"></div></div>`}
+ if(X.reco){const R=X.reco;h+=`<div class="lbxr"><h2>넥슨 추천 빌드 <span class="hpsub">${R.days}일치</span></h2><p class="lbxk"><b>${R.descendant}</b> · ${R.battle} 보스전 · 최근 7일 성공 기록 기준</p><ul class="lbxc">${R.modules.map(m=>`<li>${m}</li>`).join('')}</ul><p class="lbxn">무기 ${R.weapons.length}종 모두 같은 계승자 모듈을 추천해요. 상위권 빌드가 하나로 굳어 있어요.</p></div>`}
+ sec.innerHTML=h+'</div>';
+ const draw=m=>{const L=X.solo.modes[m].slice(0,8),T=sec.querySelector('#lbxt');T.innerHTML=`<div class="lbxh"><span>캐릭터</span><span>최고 기록</span><span>기록한 유저</span><span>평균 마스터리</span></div>`+L.map((r,i)=>`<div class="lbxrw"><b>${i+1}. ${r.name}</b><span>${t(r.best)}</span><span>${r.n>=100?'100명+':r.n+'명'}</span><span>${r.mr}</span></div>`).join('')};
+ if(X.solo){sec.querySelectorAll('.lbxm button').forEach(b=>b.onclick=()=>{sec.querySelectorAll('.lbxm button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.m)});draw(Object.keys(X.solo.modes)[0])}
+ return sec}

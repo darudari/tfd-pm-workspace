@@ -1,0 +1,834 @@
+[
+ {
+  "node_item_description": "체력이 최대치인 적에게 스킬 공격 적중 시 대상에게 공격 무력화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "공격 무력화에 걸린 적\n지속시간\t15초\n공격력\t-34.8%[x]\n화염 속성 공격력\t-34.8%[x]\n냉기 속성 공격력\t-34.8%[x]\n독 속성 공격력\t-34.8%[x]\n전기 속성 공격력\t-34.8%[x]",
+    "node_item_effect_name": "공격 무력화"
+   }
+  ],
+  "node_item_id": "231003001",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/691e9aafd9a809d552b8daf68dbfeafa",
+  "node_item_name": "공격 무력화",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "체력이 최대치인 적에게 스킬 공격 적중 시 대상에게 방어 무력화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "방어 무력화에 걸린 적\n지속시간\t15초\n방어력\t-50%[x]\n화염 속성 저항력\t-30%[x]\n냉기 속성 저항력\t-30%[x]\n독 속성 저항력\t-30%[x]\n전기 속성 저항력\t-30%[x]",
+    "node_item_effect_name": "방어 무력화"
+   }
+  ],
+  "node_item_id": "231003002",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/fbe440ae8eeeb8b6304e612e3be4d390",
+  "node_item_name": "방어 무력화",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "스킬 적중 시 자신에게 장갑 효율 강화 효과를 부여 합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "장갑 효율 강화\n지속시간\t15초\n최대 중첩 수\t4\n방어력\t29.7%[x]\n중첩 당 방어력\t29.7%[x]",
+    "node_item_effect_name": "장갑 효율 강화"
+   }
+  ],
+  "node_item_id": "231003003",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/ea2c81421ad7a223d9db07c6c843e67b",
+  "node_item_name": "장갑 효율 강화",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "스킬 적중 시 자신에게 아르케 효율 강화 효과를 부여 합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "아르케 효율 강화\n지속시간\t15초\n최대 중첩 수\t4\n기본 스킬 위력 증가율\t2.4%[+]\n중첩 당 기본 스킬 위력 증가율\t2.4%[+]",
+    "node_item_effect_name": "아르케 효율 강화"
+   }
+  ],
+  "node_item_id": "231003005",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/eb9453c277ab96f58a1f7ae96f2e6c1c",
+  "node_item_name": "아르케 효율 강화",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "재장전 시 자신에게 아르케 재장전 효과를 부여 합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n재사용 대기시간\t30초\n\n아르케 재장전\n지속시간\t15초\n스킬 치명타 확률\t85.6%[x]",
+    "node_item_effect_name": "아르케 재장전"
+   }
+  ],
+  "node_item_id": "231003007",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4079f2d3b5405f3f06be4b9a333fe280",
+  "node_item_name": "아르케 재장전",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "특이 스킬 사용 시 자신에게 특이 튜닝 효과을 부여합니다.\n융합 스킬 사용 시 자신에게 융합 튜닝 효과을 부여합니다.\n해당 효과들은 중복 발동이 가능합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "특이 튜닝\n지속시간\t10초\n스킬 효과범위\t34.2%[+]\n\n융합 튜닝\n지속시간\t10초\n스킬 지속시간 증가\t13.5%[+]",
+    "node_item_effect_name": "특이 융합 튜닝"
+   }
+  ],
+  "node_item_id": "231003010",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/fd4902491f1c082ffc5a8a71071599ba",
+  "node_item_name": "특이 융합 튜닝",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "특이 스킬 사용 시 자신에게 특이 튜닝 효과를 부여합니다.\n공학 스킬 사용 시 자신에게 공학 튜닝 효과를 부여합니다.\n해당 효과들은 중복 발동이 가능합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "특이 튜닝\n지속시간\t10초\n스킬 효과범위\t34.2%[+]\n\n공학 튜닝\n지속시간\t10초\n스킬 위력\t4.7%[+]",
+    "node_item_effect_name": "특이 공학 튜닝"
+   }
+  ],
+  "node_item_id": "231003011",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/082c419d1435e9232f66da8b3225c130",
+  "node_item_name": "특이 공학 튜닝",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "특이 스킬 사용 시 자신에게 특이 튜닝 효과를 부여합니다.\n차원 스킬 사용 시 자신에게 차원 튜닝 효과를 부여합니다.\n해당 효과들은 중복 발동이 가능합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "특이 튜닝\n지속시간\t10초\n스킬 효과범위\t34.2%[+]\n\n차원 튜닝\n지속시간\t10초\n스킬 자원 소모량\t-5.6%[+]",
+    "node_item_effect_name": "특이 차원 튜닝"
+   }
+  ],
+  "node_item_id": "231003012",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/ca4aad17595845e2bdff9bc36fc43b1c",
+  "node_item_name": "특이 차원 튜닝",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "융합 스킬 사용 시 자신에게 융합 튜닝 효과를 부여합니다.\n공학 스킬 사용 시 자신에게 공학 튜닝 효과를 부여합니다.\n해당 효과들은 중복 발동이 가능합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "융합 튜닝\n지속시간\t10초\n스킬 지속시간 증가\t13.5%[+]\n\n공학 튜닝\n지속시간\t10초\n기본 스킬 위력 증가율\t4.7%[+]",
+    "node_item_effect_name": "융합 공학 튜닝"
+   }
+  ],
+  "node_item_id": "231003013",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a4b2e2a203936919b1b4b576990db3e3",
+  "node_item_name": "융합 공학 튜닝",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "융합 스킬 사용 시 자신에게 융합 튜닝 효과를 부여합니다.\n차원 스킬 사용 시 자신에게 차원 튜닝 효과를 부여합니다.\n해당 효과들은 중복 발동이 가능합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "융합 튜닝\n지속시간\t10초\n스킬 지속시간 증가\t13.5%[+]\n\n차원 튜닝\n지속시간\t10초\n스킬 자원 소모량\t-5.6%[+]",
+    "node_item_effect_name": "융합 차원 튜닝"
+   }
+  ],
+  "node_item_id": "231003014",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/48c8588fd41a686394317841c2fac3f1",
+  "node_item_name": "융합 차원 튜닝",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "공학 스킬 사용 시 자신에게 공학 튜닝 효과를 부여합니다.\n차원 스킬 사용 시 자신에게 차원 튜닝 효과를 부여합니다.\n해당 효과들은 중복 발동이 가능합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "공학 튜닝\n지속시간\t10초\n기본 스킬 위력 증가율\t4.7%[+]\n\n차원 튜닝\n지속시간\t10초\n스킬 자원 소모량\t-5.6%[+]",
+    "node_item_effect_name": "공학 차원 튜닝"
+   }
+  ],
+  "node_item_id": "231003015",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/b42b937aa72ca5c53f834a26368cc65c",
+  "node_item_name": "공학 차원 튜닝",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "최대 실드량을 기준으로 남은 실드량이 일정 비율 이상일 때 스킬 위력이 증가합니다. 해당 효과는 최대 실드 값이 1일 경우 적용되지 않습니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n발동 조건\t최대 실드 X 50% 이상\n기본 스킬 위력 증가율\t9.5%[+]",
+    "node_item_effect_name": "아르케 강화 실드"
+   }
+  ],
+  "node_item_id": "231003019",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/8af9c3e30a7eede092c496c6a869fc8e",
+  "node_item_name": "아르케 강화 실드",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "최대 실드량을 기준으로 남은 실드량이 일정 비율 이상일 때 스킬 치명타 배율이 증가합니다. 해당 효과는 최대 실드 값이 1일 경우 적용되지 않습니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n발동 조건\t최대 실드 X 50% 이상\n스킬 치명타 배율\t42.8%[x]",
+    "node_item_effect_name": "아르케 과열 실드"
+   }
+  ],
+  "node_item_id": "231003020",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/f6c9dffade975afd374059d5d8bbdba8",
+  "node_item_name": "아르케 과열 실드",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "4번 스킬로 적 공격 시 자신에게 마지막 준비 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n재사용 대기시간\t30초\n\n마지막 준비\n지속시간\t15초\n스킬 위력\t9.5%[+]\n스킬 효과범위\t68.4%[+]",
+    "node_item_effect_name": "마지막 준비"
+   }
+  ],
+  "node_item_id": "231003023",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/6ddc0c1319a4851533041ba1e170b74a",
+  "node_item_name": "마지막 준비",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "화상 효과를 보유한 적 공격 시 스킬 위력이 추가 적용 됩니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "화상 효과를 보유한 적 공격 시\n기본 스킬 위력 증가율\t9.5%[+]",
+    "node_item_effect_name": "화상 취약화"
+   }
+  ],
+  "node_item_id": "231003025",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/2de09723b9d6e587b36fa4f19deaeb27",
+  "node_item_name": "화상 취약화",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "동상 효과를 보유한 적 공격 시 스킬 위력이 추가 적용 됩니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "동상 효과를 보유한 적 공격 시\n기본 스킬 위력 증가율\t9.5%[+]",
+    "node_item_effect_name": "동상 취약화"
+   }
+  ],
+  "node_item_id": "231003026",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/f5f5f336e01b83003735b35d4e6f8b94",
+  "node_item_name": "동상 취약화",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "감전 효과를 보유한 적 공격 시 스킬 위력이 추가 적용 됩니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "감전 효과를 보유한 적 공격 시\n기본 스킬 위력 증가율\t9.5%[+]",
+    "node_item_effect_name": "감전 취약화"
+   }
+  ],
+  "node_item_id": "231003027",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/0c154c6bcd96528e17ea5965a0fcd542",
+  "node_item_name": "감전 취약화",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "중독 효과를 보유한 적 공격 시 스킬 위력이 추가 적용 됩니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "중독 효과를 보유한 적 공격 시\n기본 스킬 위력 증가율\t9.5%[+]",
+    "node_item_effect_name": "중독 취약화"
+   }
+  ],
+  "node_item_id": "231003028",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/2c5504e1ecb37e43964255b69a4d80c5",
+  "node_item_name": "중독 취약화",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "적 처치 시 일정 확률로 자신에게 무 속성 응집 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "무 속성 응집\n발동 확률\t50%\n지속시간\t10초\n최대 중첩 수\t3\n무 속성 스킬 위력 증가율\t6.4%[+]\n중첩 당 무 속성 스킬 위력 증가율\t6.4%[+]",
+    "node_item_effect_name": "무 속성 응집"
+   }
+  ],
+  "node_item_id": "231003029",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/143d1bba29c148db11388d4ac223aaa8",
+  "node_item_name": "무 속성 응집",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "적 처치 시 일정 확률로 자신에게 화염 속성 응집 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "화염 속성 응집\n발동 확률\t50%\n지속시간\t10초\n최대 중첩 수\t3\n화염 속성 스킬 위력 증가율\t6.4%[+]\n중첩 당 화염 속성 스킬 위력 증가율\t6.4%[+]",
+    "node_item_effect_name": "화염 속성 응집"
+   }
+  ],
+  "node_item_id": "231003030",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/b8745b1f1457e53d593a257aaf7afe81",
+  "node_item_name": "화염 속성 응집",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "적 처치 시 일정 확률로 자신에게 냉기 속성 응집 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "냉기 속성 응집\n발동 확률\t50%\n지속시간\t10초\n최대 중첩 수\t3\n냉기 속성 스킬 위력 증가율\t6.4%[+]\n중첩 당 냉기 속성 스킬 위력 증가율\t6.4%[+]",
+    "node_item_effect_name": "냉기 속성 응집"
+   }
+  ],
+  "node_item_id": "231003031",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4b972082dfb9fe2da272024293b99337",
+  "node_item_name": "냉기 속성 응집",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "적 처치 시 일정 확률로 자신에게 전기 속성 응집 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "전기 속성 응집\n발동 확률\t50%\n지속시간\t10초\n최대 중첩 수\t3\n전기 속성 스킬 위력 증가율\t6.4%[+]\n중첩 당 전기 속성 스킬 위력 증가율\t6.4%[+]",
+    "node_item_effect_name": "전기 속성 응집"
+   }
+  ],
+  "node_item_id": "231003032",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/35cd13677dea809bd1856dcef8d13459",
+  "node_item_name": "전기 속성 응집",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "적 처치 시 일정 확률로 자신에게 독 속성 응집 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "독 속성 응집\n발동 확률\t50%\n지속시간\t10초\n최대 중첩 수\t3\n독 속성 스킬 위력 증가율\t6.4%[+]\n중첩 당 독 속성 스킬 위력 증가율\t6.4%[+]",
+    "node_item_effect_name": "독 속성 응집"
+   }
+  ],
+  "node_item_id": "231003033",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a0144bdb3736c806fcb5b32d70b88e29",
+  "node_item_name": "독 속성 응집",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "적에게 화염 속성 피해를 받으면 자신에게 화염 원소 적응 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "화염 원소 적응\n지속시간\t15초\n최대 중첩 수\t5\n화염 속성 저항력\t685[+]\n중첩 당 화염 속성 저항력\t685[+]",
+    "node_item_effect_name": "화염 원소 적응"
+   }
+  ],
+  "node_item_id": "231003034",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/984e882f423573c929a77607ec651bfc",
+  "node_item_name": "화염 원소 적응",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "적에게 냉기 속성 피해를 받으면 자신에게 냉기 원소 적응 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "냉기 원소 적응\n지속시간\t15초\n최대 중첩 수\t5\n냉기 속성 저항력\t685[+]\n중첩 당 냉기 속성 저항력\t685[+]",
+    "node_item_effect_name": "냉기 원소 적응"
+   }
+  ],
+  "node_item_id": "231003035",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a76a0ddfc9009685de7fc4a5c592ee7f",
+  "node_item_name": "냉기 원소 적응",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "적에게 전기 속성 피해를 받으면 자신에게 전기 원소 적응 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "전기 원소 적응\n지속시간\t15초\n최대 중첩 수\t5\n전기 속성 저항력\t685[+]\n중첩 당 전기 속성 저항력\t685[+]",
+    "node_item_effect_name": "전기 원소 적응"
+   }
+  ],
+  "node_item_id": "231003036",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d5e4fb7dabc3cead1c6ee1f0c3677304",
+  "node_item_name": "전기 원소 적응",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "적에게 독 속성 피해를 받으면 자신에게 독 원소 적응 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "독 원소 적응\n지속시간\t15초\n최대 중첩 수\t5\n독 속성 저항력\t685[+]\n중첩 당 독 속성 저항력\t685[+]",
+    "node_item_effect_name": "독 원소 적응"
+   }
+  ],
+  "node_item_id": "231003037",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/e6e99fda3dd2b5c76f855bd55dab90a8",
+  "node_item_name": "독 원소 적응",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "스킬 공격 명중 시, 명중 대상에게  아르케 연쇄 촉진을 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "아르케 연쇄 촉진에 걸린 적\n지속시간\t10초\n무 속성 스킬 저항력 감소량\t무 속성 스킬 위력 증가율 X 12.5%\n최대 감소량\t20.0%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "아르케 연쇄 촉진"
+   }
+  ],
+  "node_item_id": "231003038",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/10c2ae9bdc92d8b09ead809c6b935f62",
+  "node_item_name": "아르케 연쇄 촉진",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "스킬 공격 명중 시, 명중 대상에게  화염 연쇄 촉진을 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "화염 연쇄 촉진에 걸린 적\n지속시간\t10초\n화염 속성 스킬 저항력 감소량\t화염 속성 스킬 위력 증가율 X 12.5%\n최대 감소량\t20.0%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "화염 연쇄 촉진"
+   }
+  ],
+  "node_item_id": "231003039",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d13075e264025f40c36d58f52ab1e9a7",
+  "node_item_name": "화염 연쇄 촉진",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "스킬 공격 명중 시, 명중 대상에게  냉기 연쇄 촉진을 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "냉기 연쇄 촉진에 걸린 적\n지속시간\t10초\n냉기 속성 스킬 저항력 감소량\t냉기 속성 스킬 위력 증가율 X 12.5%\n최대 감소량\t20.0%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "냉기 연쇄 촉진"
+   }
+  ],
+  "node_item_id": "231003040",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/07d33ef90178e592d4480327f3ea0f86",
+  "node_item_name": "냉기 연쇄 촉진",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "스킬 공격 명중 시, 명중 대상에게  독 연쇄 촉진을 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "독 연쇄 촉진에 걸린 적\n지속시간\t10초\n독 속성 스킬 저항력 감소량\t독 속성 스킬 위력 증가율 X 12.5%\n최대 감소량\t20.0%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "독 연쇄 촉진"
+   }
+  ],
+  "node_item_id": "231003041",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/cb7e1af9ecface5b63f3fe9edf698ccd",
+  "node_item_name": "독 연쇄 촉진",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "스킬 공격 명중 시, 명중 대상에게  전기 연쇄 촉진을 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "전기 연쇄 촉진에 걸린 적\n지속시간\t10초\n전기 속성 스킬 저항력 감소량\t전기 속성 스킬 위력 증가율 X 12.5%\n최대 감소량\t20.0%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "전기 연쇄 촉진"
+   }
+  ],
+  "node_item_id": "231003042",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/80b498572206014c797354be53ec8946",
+  "node_item_name": "전기 연쇄 촉진",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "대상에게 해로운 효과를 부여할 때마다, 자신에게 아르케 집중화를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "아르케 집중화\n지속시간\t10초\n최대 중첩 수\t3\n스킬 치명타 배율\t12.5%[x]\n중첩 당 스킬 치명타 배율 증가량\t12.5%[x]",
+    "node_item_effect_name": "아르케 집중화"
+   }
+  ],
+  "node_item_id": "231003043",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/84d48d03bfd85dc9804684ce54adaad3",
+  "node_item_name": "아르케 집중화",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "대상에게 해로운 효과를 부여할 때마다, 자신에게 아르케 극대화를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "아르케 극대화\n지속시간\t10초\n최대 중첩 수\t3\n스킬 치명타 확률\t11.5%[x]\n중첩 당 스킬 치명타 확률 증가량\t11.5%[x]",
+    "node_item_effect_name": "아르케 극대화"
+   }
+  ],
+  "node_item_id": "231003044",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/595e319e852d5f42c5058b94b9d51ea9",
+  "node_item_name": "아르케 극대화",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "아군에게 이로운 효과 또는 회복을 시켰을 때, 자신에게 회복 증폭 파동를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본정보\n재사용 대기시간\t20초\n\n회복 증폭 파동\n지속시간\t10초\n주는 체력 회복량 계수\t0.097[+]\n주는 실드 회복량 계수\t0.097[+]",
+    "node_item_effect_name": "회복 증폭 파동"
+   }
+  ],
+  "node_item_id": "231003045",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4cd1c947d80a4f1382555c0eef7e1218",
+  "node_item_name": "회복 증폭 파동",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "스킬로 대상에게 해로운 효과 부여 시, 대상에게 무속성 감화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "무속성 감화에 걸린 적\n지속시간\t10초\n주는 피해량 계수 감소량\t무 속성 스킬 위력 증가율 X 5.9%\n최대 감소량\t12.8%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "무속성 감화"
+   }
+  ],
+  "node_item_id": "231003046",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/bb16ec3b4be4253f648afb32112d5a16",
+  "node_item_name": "무속성 감화",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "스킬로 대상에게 해로운 효과 부여 시, 대상에게 화염 감화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "화염 감화에 걸린 적\n지속시간\t10초\n주는 피해량 계수 감소량\t화염 속성 스킬 위력 증가율 X 5.9%\n최대 감소량\t12.8%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "화염 감화"
+   }
+  ],
+  "node_item_id": "231003047",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/039a776871cabd5d2c0c3b464cf9deae",
+  "node_item_name": "화염 감화",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "스킬로 대상에게 해로운 효과 부여 시, 대상에게 빙결 감화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "빙결 감화에 걸린 적\n지속시간\t10초\n주는 피해량 계수 감소량\t냉기 속성 스킬 위력 증가율 X 5.9%\n최대 감소량\t12.8%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "빙결 감화"
+   }
+  ],
+  "node_item_id": "231003048",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/883f34c2d0d66e13991fc4baae7145d2",
+  "node_item_name": "빙결 감화",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "스킬로 대상에게 해로운 효과 부여 시, 대상에게 독성 감화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "독성 감화에 걸린 적\n지속시간\t10초\n주는 피해량 계수 감소량\t독 속성 스킬 위력 증가율 X 5.9%\n최대 감소량\t12.8%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "독성 감화"
+   }
+  ],
+  "node_item_id": "231003049",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/50010f197695ed98413cc012d8850e51",
+  "node_item_name": "독성 감화",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "스킬로 대상에게 해로운 효과 부여 시, 대상에게 전격 감화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "전격 감화에 걸린 적\n지속시간\t10초\n주는 피해량 계수 감소량\t전기 속성 스킬 위력 증가율 X 5.9%\n최대 감소량\t12.8%\n동일 대상에게 재발동 대기시간\t30초",
+    "node_item_effect_name": "전격 감화"
+   }
+  ],
+  "node_item_id": "231003050",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/17d14309e30351c66b9bd4095f88bd20",
+  "node_item_name": "전격 감화",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "소모된 체력에 비례하여 특이 스킬 위력 증가율이 증가합니다.\n최대 체력이 1일 경우 적용되지 않습니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n특이 스킬 위력 증가율\t소모된 체력 비율 x 32.5%\n최대 증가량\t17.1%",
+    "node_item_effect_name": "피해 특이 전환"
+   }
+  ],
+  "node_item_id": "231003051",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/f8244b0e889b0b361408ee0320388cf0",
+  "node_item_name": "피해 특이 전환",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "소모된 체력에 비례하여 차원 스킬 위력 증가율이 증가합니다.\n최대 체력이 1일 경우 적용되지 않습니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n차원 스킬 위력 증가율\t소모된 체력 비율 x 32.5%\n최대 증가량\t17.1%",
+    "node_item_effect_name": "피해 차원 전환"
+   }
+  ],
+  "node_item_id": "231003052",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/a24d8152b9eaa1ace1920045f8940ebc",
+  "node_item_name": "피해 차원 전환",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "소모된 체력에 비례하여 공학 스킬 위력 증가율이 증가합니다.\n최대 체력이 1일 경우 적용되지 않습니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n공학 스킬 위력 증가율\t소모된 체력 비율 x 32.5%\n최대 증가량\t17.1%",
+    "node_item_effect_name": "피해 공학 전환"
+   }
+  ],
+  "node_item_id": "231003053",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/c76554a304edcacc2bd24c1fd231b1af",
+  "node_item_name": "피해 공학 전환",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "소모된 체력에 비례하여 융합 스킬 위력 증가율이 증가합니다.\n최대 체력이 1일 경우 적용되지 않습니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n융합 스킬 위력 증가율\t소모된 체력 비율 x 32.5%\n최대 증가량\t17.1%",
+    "node_item_effect_name": "피해 융합 전환"
+   }
+  ],
+  "node_item_id": "231003054",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/18ee0af5b75873cde1333416aae49e43",
+  "node_item_name": "피해 융합 전환",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "리듬 유형 스킬로 아군에게 이로운 효과 부여 시, 자신에게 응원가 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "응원가\n지속시간\t5초\n최대 중첩 수\t5\n최대 정신력\t10[+]",
+    "node_item_effect_name": "응원가"
+   }
+  ],
+  "node_item_id": "231003062",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/72534b3fa18abf36cc2ffb8ed23ba933",
+  "node_item_name": "응원가",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "치유 유형 스킬로 아군 회복 시, 자신을 제외한 아군에게 강화제 혼합 치유 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "강화제 혼합 치유\n지속시간\t8초\n스킬 치명타 확률\t5%[x]\n스킬 치명타 배율\t10%[x]",
+    "node_item_effect_name": "강화제 혼합 치유"
+   }
+  ],
+  "node_item_id": "231003063",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/8bab291fb2eeec38ca78a74458db0a5a",
+  "node_item_name": "강화제 혼합 치유",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "보급 유형 스킬로 아군에게 이로운 효과 부여 시, 자신에게 신속 보급 지원 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "신속 보급 지원\n지속시간\t5초\n재사용 대기시간\t10초\n발사 속도\t10%[x]",
+    "node_item_effect_name": "신속 보급 지원"
+   }
+  ],
+  "node_item_id": "231003064",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/4d98a2ccb51457b7c04065d5dcee2be2",
+  "node_item_name": "신속 보급 지원",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "조준 사격 유형 스킬로 치명타 발생 시, 자신에게 냉기 집중 조준 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "냉기 집중 조준\n지속시간\t10초\n냉기 속성 스킬 위력 증가율\t10%[+]\n약점 배율\t9%[x]",
+    "node_item_effect_name": "냉기 집중 조준"
+   }
+  ],
+  "node_item_id": "231003065",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/3f88336b401c1b4132acf8c34e2cf714",
+  "node_item_name": "냉기 집중 조준",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "방출 유형 스킬 사용 중, 매 초마다 자신에게 아르케 분출 유도 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "아르케 분출 유도\n지속시간\t5초\n재사용 대기시간\t10초\n최대 중첩 수\t3\n중첩 당 스킬 위력 계수 증가량\t10%[+]",
+    "node_item_effect_name": "아르케 분출 유도"
+   }
+  ],
+  "node_item_id": "231003066",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/90dc1f6fa719ac77d98d8cece4b74e27",
+  "node_item_name": "아르케 분출 유도",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "장벽 유형 스킬 사용 시, 자신에게 강화 장벽 전술 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "강화 장벽 전술\n지속시간\t10초\n최대 중첩 수\t3\n중첩 당 스킬 치명타 확률 증가량\t-20%[x]\n중첩 당 기본 스킬 위력 증가율\t7%[+]",
+    "node_item_effect_name": "강화 장벽 전술"
+   }
+  ],
+  "node_item_id": "231003067",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/15c8ba941a199806939e324fb264ac18",
+  "node_item_name": "강화 장벽 전술",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "방출 유형 스킬 사용 중, 매 초마다 자신에게 전격 방출 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "전격 방출\n지속시간\t10초\n재사용 대기시간\t20초\n최대 중첩 수\t5\n중첩 당 전기 속성 스킬 위력 증가율\t4%[+]",
+    "node_item_effect_name": "전격 방출"
+   }
+  ],
+  "node_item_id": "231003068",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/9d2c9a46d00f496f19be7443d6ad954b",
+  "node_item_name": "전격 방출",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "설치 유형 스킬 사용 시, 정신력을 회복합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n스킬 사용 시 정신력 회복량\t10[+]",
+    "node_item_effect_name": "정신력 수복"
+   }
+  ],
+  "node_item_id": "231003069",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/c9cdb28151b205dff79535ed68cf6a86",
+  "node_item_name": "정신력 수복",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "관통형 발사체 유형 스킬 사용 시, 피격된 대상 당 자신에게 관통상 유발 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "관통상 유발\n지속시간\t3초\n최대 중첩 수\t8\n중첩 당 스킬 치명타 배율 증가량\t3%[x]",
+    "node_item_effect_name": "관통상 유발"
+   }
+  ],
+  "node_item_id": "231003070",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/97ca63930ae102df7e60c63e299463ef",
+  "node_item_name": "관통상 유발",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "관통형 발사체 유형 스킬 사용 시, 피격된 대상 당 자신에게 관통상 극대화 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "관통상 극대화\n지속시간\t3초\n최대 중첩 수\t4\n중첩 당 스킬 치명타 배율 증가량\t2%[x]",
+    "node_item_effect_name": "관통상 극대화"
+   }
+  ],
+  "node_item_id": "231003071",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/7c8ad20a3e48d534918203a65599f374",
+  "node_item_name": "관통상 극대화",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "격돌 유형 스킬로 중독 효과를 보유한 대상을 공격 시, 자신에게 맹독 가시 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "맹독 가시\n지속시간\t3초\n스킬 효과 범위\t12%[+]",
+    "node_item_effect_name": "맹독 가시"
+   }
+  ],
+  "node_item_id": "231003072",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/65435fde1782e89871b6cfe45c043410",
+  "node_item_name": "맹독 가시",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "지면 지속 유형 스킬로 공격 시, 피격된 대상에게 부패 지대 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "부패 지대\n지속시간\t3초\n최대 중첩 수\t5\n중첩 당 독 속성 저항력 증가량\t-7%[x]\n중첩 당 이동 속도 증가량\t-3%[x]",
+    "node_item_effect_name": "부패 지대"
+   }
+  ],
+  "node_item_id": "231003073",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/c4d0c0b9efbad60acdc58a178d1042c6",
+  "node_item_name": "부패 지대",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_description": "파괴 유형 스킬 사용 시, 자신에게 폭발하는 화약고 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "폭발하는 화약고\n지속시간\t3초\n최대 중첩 수\t10\n중첩 당 화염 속성 스킬 위력 증가율\t2.5%[+]",
+    "node_item_effect_name": "폭발하는 화약고"
+   }
+  ],
+  "node_item_id": "231003074",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/90bb06e0ffefcc68776d80b967ef6376",
+  "node_item_name": "폭발하는 화약고",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "지면 지속 유형 스킬 사용 시, 자신에게 융합 지대 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "융합 지대\n지속시간\t5초\n최대 중첩 수\t5\n중첩 당 융합 스킬 계수\t5%[+]",
+    "node_item_effect_name": "융합 지대"
+   }
+  ],
+  "node_item_id": "231003075",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/cdbb462e50ab53730dc35a74905d2043",
+  "node_item_name": "융합 지대",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_description": "전역 지속 유형 스킬이 유지 될 동안 자신에게 광범위 배터리 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "광범위 배터리\n스킬 자원 소모량\t-5%[+]",
+    "node_item_effect_name": "광범위 배터리"
+   }
+  ],
+  "node_item_id": "231003076",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/546869498bcd40ae459616e9d5c91049",
+  "node_item_name": "광범위 배터리",
+  "node_item_socket_type": "SocketType_E"
+ },
+ {
+  "node_item_description": "체력 흡수 유형 스킬 사용 시, 자신에게 생존 본능 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "생존 본능\n지속시간\t5초\n재사용 대기시간\t10초\n이동 속도\t15%",
+    "node_item_effect_name": "생존 본능"
+   }
+  ],
+  "node_item_id": "231003077",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d68891c0c9c639a2306d368f5b679256",
+  "node_item_name": "생존 본능",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "감속 유형 스킬로 동상 효과를 보유한 대상을 공격 시, 스킬 치명타 배율이 증가합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "기본 정보\n스킬 치명타 배율\t40%[x]",
+    "node_item_effect_name": "냉정한 손놀림"
+   }
+  ],
+  "node_item_id": "231003078",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/d352e5a0bf68dc246d716a07c62c7d46",
+  "node_item_name": "냉정한 손놀림",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_description": "격돌 유형 스킬 사용 시, 자신에게 추진력 발동 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "추진력 발동\n지속시간\t5초\n재사용 대기시간\t10초\n이동 속도\t5%",
+    "node_item_effect_name": "추진력 발동"
+   }
+  ],
+  "node_item_id": "231003079",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/be5e98a98016864cc08c475b1e4d85ce",
+  "node_item_name": "추진력 발동",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "견인 유형 스킬 사용 시, 피격된 대상에게 화끈한 소집 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "화끈한 소집\n1초 뒤 화염 속성 추가 피해\t스킬 위력 x 550%[+]\n재사용 대기시간\t10초",
+    "node_item_effect_name": "화끈한 소집"
+   }
+  ],
+  "node_item_id": "231003080",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/98e97c78f74de60fa1b28dd3f91bf385",
+  "node_item_name": "화끈한 소집",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_description": "오버 실드 유형 스킬로 공격 시, 자신에게 부식 장벽 효과를 부여합니다.",
+  "node_item_effect": [
+   {
+    "node_item_effect_description": "부식 장벽\n지속시간\t10초\n독 속성 스킬 위력 증가율\t22%[+]",
+    "node_item_effect_name": "부식성 오버 실드"
+   }
+  ],
+  "node_item_id": "231003081",
+  "node_item_image_url": "https://open.api.nexon.com/static/tfd/img/0131c4a65ce9d0a2a9f3952654e886f3",
+  "node_item_name": "부식성 오버 실드",
+  "node_item_socket_type": "SocketType_D"
+ }
+]

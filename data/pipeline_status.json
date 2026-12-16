@@ -1,0 +1,247 @@
+{
+ "checked_at_kst": "2026-12-17 04:37",
+ "columns": [
+  "수집원",
+  "실행·검사",
+  "결과 파일",
+  "화면"
+ ],
+ "nodes": [
+  {
+   "id": "steam_reviews",
+   "label": "Steam 리뷰",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-16",
+   "age_days": 1,
+   "count": 1447,
+   "unit": "건",
+   "from": [],
+   "note": "",
+   "fix": "collect.py collect_reviews. Steam API 주소가 바뀌었는지 확인",
+   "upstream_issue": []
+  },
+  {
+   "id": "steam_news",
+   "label": "Steam 공지",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": 55,
+   "unit": "건",
+   "from": [],
+   "note": "마지막 새 공지 2026-12-15",
+   "fix": "공지는 매일 나오지 않아서 수집 실행 날짜로 판단",
+   "upstream_issue": []
+  },
+  {
+   "id": "steam_ccu",
+   "label": "Steam 동접",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": 6,
+   "unit": "일",
+   "from": [],
+   "note": "",
+   "fix": "빈 값이면 GetNumberOfCurrentPlayers 실패",
+   "upstream_issue": []
+  },
+  {
+   "id": "steam_ach",
+   "label": "Steam 업적",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": 24,
+   "unit": "개 업적",
+   "from": [],
+   "note": "",
+   "fix": "rival.py achievements",
+   "upstream_issue": []
+  },
+  {
+   "id": "nexon_meta",
+   "label": "넥슨 메타",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-17T04:28:43+09:00",
+   "age_days": 0,
+   "count": 56,
+   "unit": "파일",
+   "from": [],
+   "note": "오늘 바뀐 파일 0개",
+   "fix": "",
+   "upstream_issue": []
+  },
+  {
+   "id": "nexon_lb",
+   "label": "넥슨 리더보드",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": 80,
+   "unit": "개 표/일",
+   "from": [],
+   "note": "쌓인 날 6일",
+   "fix": "NEXON_API_KEY 시크릿 확인 (만료·한도)",
+   "upstream_issue": []
+  },
+  {
+   "id": "rivals",
+   "label": "루트슈터 5종",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-15",
+   "age_days": 2,
+   "count": 5,
+   "unit": "/5개 게임",
+   "from": [],
+   "note": "가장 늦은 게임 기준",
+   "fix": "python scripts/rival.py",
+   "upstream_issue": []
+  },
+  {
+   "id": "bungie",
+   "label": "Bungie API",
+   "col": 0,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": 3,
+   "unit": "일",
+   "from": [],
+   "note": "",
+   "fix": "BUNGIE_API_KEY 환경 변수·시크릿 등록 후 python scripts/bungie.py",
+   "upstream_issue": []
+  },
+  {
+   "id": "actions",
+   "label": "GitHub Actions 매일 수집",
+   "col": 1,
+   "status": "ok",
+   "last": "2026-12-17T04:28:43+09:00",
+   "age_days": 0,
+   "count": 26,
+   "unit": "번 실행",
+   "from": [
+    "steam_reviews",
+    "steam_news",
+    "steam_ccu",
+    "steam_ach",
+    "nexon_meta",
+    "nexon_lb",
+    "rivals",
+    "bungie"
+   ],
+   "note": "매일 09:17 KST",
+   "fix": "저장소 Actions 탭에서 실패 로그 확인",
+   "upstream_issue": []
+  },
+  {
+   "id": "validate",
+   "label": "검증 (빠진 값·오류)",
+   "col": 1,
+   "status": "ok",
+   "last": "2026-12-17T04:28:43+09:00",
+   "age_days": 0,
+   "count": 0,
+   "unit": "건 문제",
+   "from": [
+    "actions"
+   ],
+   "note": "validate.py",
+   "fix": "data/last_run.json 의 errors 확인",
+   "upstream_issue": []
+  },
+  {
+   "id": "summary",
+   "label": "업데이트 분석 요약",
+   "col": 2,
+   "status": "ok",
+   "last": "2026-12-16",
+   "age_days": 1,
+   "count": null,
+   "unit": "",
+   "from": [
+    "validate"
+   ],
+   "note": "",
+   "fix": "python scripts/build_summary.py (업데이트 분석 후)",
+   "upstream_issue": []
+  },
+  {
+   "id": "stats",
+   "label": "구간 통계",
+   "col": 2,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": null,
+   "unit": "",
+   "from": [
+    "validate"
+   ],
+   "note": "대시보드 만들 때 계산",
+   "fix": "",
+   "upstream_issue": []
+  },
+  {
+   "id": "rival_rep",
+   "label": "루트슈터 비교",
+   "col": 2,
+   "status": "ok",
+   "last": "2026-12-16",
+   "age_days": 1,
+   "count": null,
+   "unit": "",
+   "from": [
+    "rivals",
+    "steam_ach",
+    "bungie"
+   ],
+   "note": "",
+   "fix": "python scripts/rival.py",
+   "upstream_issue": []
+  },
+  {
+   "id": "dashboard",
+   "label": "대시보드",
+   "col": 3,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": null,
+   "unit": "",
+   "from": [
+    "summary",
+    "stats",
+    "rival_rep"
+   ],
+   "note": "make_dashboard.py",
+   "fix": "",
+   "upstream_issue": []
+  },
+  {
+   "id": "chatbot",
+   "label": "AI 챗봇",
+   "col": 3,
+   "status": "ok",
+   "last": "2026-12-17",
+   "age_days": 0,
+   "count": 1447,
+   "unit": "건 리뷰 검색",
+   "from": [
+    "dashboard",
+    "steam_reviews"
+   ],
+   "note": "",
+   "fix": "",
+   "upstream_issue": []
+  }
+ ]
+}

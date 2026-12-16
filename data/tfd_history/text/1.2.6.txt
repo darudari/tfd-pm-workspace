@@ -1,0 +1,108 @@
+The First Descendant Update 1.2.6
+# 2025.02.06 (Thu) 03:00 PST – Content Improvements > (4) UI & UX
+Greetings, Descendants! 
+Here are the details on The First Descendant Update 1.2.6.
+■ Patch Schedule
+- 2025.02.05(Wed) 23:00 PST
+■ Platforms
+- Steam, Xbox Series X│S, Xbox One, PS4, PS5
+■ Update 1.2.6
+Content Leaderboards
+- Added the Leaderboards menu.
+- The leaderboards can be checked in the Journal menu.
+- The leaderboards display top 100 players.
+- The leaderboards are separated according to the number of players who entered the content. (Solo, 2-player, 3-player, 4-player)
+- For the Solo leaderboard, rankings are aggregated for each Descendant played.
+ㄴ There are separate leaderboards for Ultimate Descendants and Normal Descendants.
+- You can keep track of the records for each of your Descendant in one place.
+- A notification is displayed when a new record is set.
+ㄴ Enter Rankings: Top 10 overall on the leaderboard
+ㄴ Solo: Top 100 overall on the Solo leaderboard
+ㄴ My Record: Set a new personal record
+Void Erosion Purge Leaderboard 
+- Added a leaderboard to Void Erosion Purge.
+- The leaderboard can be checked on the Void Erosion Purge entry screen and the Void Erosion Purge results screen.
+- The Void Erosion Purge leaderboard ranks players based on their cleared stages and time. 
+ㄴ The cleared stages take precedence over clear time.
+ㄴ Clear time includes death penalty time.
+- The Void Erosion Purge leaderboard is reset at the end of the season.
+ㄴ The reset cycle for the Void Erosion Purge leaderboard may change in the future.
+Craft Core
+- Added Craft Core.
+- Cores can be crafted through Deslin.
+- Three Cores of the same tier as the Augmentation type and one Core Amplifier are used to craft one Core of the next tier.
+ㄴ Core Amplifiers can be obtained from Void Erosion Purge.
+ㄴ The higher the Core tier, the more Gold is required to craft it.
+- If 'Auto-craft lower stages' is checked when crafting a Core, all identical Augmentation Cores of a lower tier than the Core to be crafted will be automatically registered as materials and consumed for crafting. 
+ㄴ To use only Cores that are one tier lower as materials, uncheck the 'Auto-craft lower stages' checkbox. 
+- You can select the quantity to craft by moving the slider, and reducing the quantity deducts lower tier Cores first as materials.
+ㄴ The maximum quantity that can be crafted at one time is 300.
+Void Erosion Purge Zone Addition
+- New difficulties for Void Erosion Purge stages 21 to 30 have been added. 
+ㄴ The higher the difficulty, the greater the rewards you can obtain. 
+ㄴ Public matching is available at stages 21, 25, 28, 29, and 30.
+- Added Core Amplifiers to the reward for completing Void Erosion Purge.
+- In the Void Erosion Purge zone, ATK is significantly amplified when using attributes that resonate with the void attribute. 
+ㄴ Up to stage 20, the ATK amplification effect was strong.
+ㄴ From stage 21 onwards, the ATK amplification effect gradually weakens. 
+ㄴ As you get closer to the final stage, the powerful influence of Void Erosion further reduces the skill's ATK.
+- Purify all eroded zones to protect Albion from the dangers of the Void.
+Laboratory Improvements 
+- You can now change the Vulgus level in the Laboratory to up to 260.
+- You can now summon the Colossi from already completed Intercept Battles in the Laboratory.
+ㄴ You can set up and summon them in the Laboratory Settings > Colossus tab.
+- Added a feature to view the damage you have inflicted in the Laboratory.
+■ Hotfix 1.2.6
+Content Improvements 
+(1) Void Erosion Purge
+- Changed the placement of the Void Erosion Purge Hard CC Immunity Guide UI display.
+- Added UI for the legions that appear in each Void Erosion Purge stage and their Weak Point Types information.
+(2) Support Request Bulletin 
+- Expired support requests are now deleted immediately.
+- The Refresh button is now always displayed even if there are no support requests.
+(3) Weapons & Modules
+- Fixed the brightness of the beam being too bright in certain areas when using Voltia.
+- Increased the maximum number of modules that you can own to 2,000.
+(4) UI&UX
+- Using Ecive now displays markers that differentiate Elite and Common monsters. 
+- Changed the HP bar color of Elite monsters. 
+- Added a marker to missions that can be played as Public Operations on the Void Erosion Purge mission selection screen.
+- Changed the UX so that the options to apply are now selected and applied on the Core Equip Results screen.
+- Improved visibility by adding spaces between the Core option and the tier value.
+- The Core option tier values that were previously displayed in Arabic numerals in some languages are now displayed in Roman numerals.
+- Added a hold time to the Purchase button that applies when Caliber is used immediately without moving to the Shop while playing the game.
+ㄴ Accelerating Research
+ㄴ Purchasing Battle Pass
+ㄴ Purchasing presets/equipment/loadouts/storage slots
+ㄴ Purchasing Customize paints
+- (Added) Keyboard and mouse support has been enabled for console devices.
+Bug Fixes
+(1) Content
+- Fixed an issue that caused the monster, Chain Explosive No. 2 Commander, which appears in the Vulgus Strategic Outpost, to stutter when appearing.
+- Fixed the Void Erosion Purge time icon and line image being out of sync.
+- Fixed the Hard CC Immunity UI that was displayed in Void Erosion Purge stages where Hard CC Immunity Elites do not appear so that it is no longer displayed in those stages.
+- In Void Erosion Purge, pressing the Next Stage button now properly matchmakes based on the Public/Private Operation status.
+- Fixed an issue where monsters were not summoned when detected by a drone in the Void Vessel. 
+- Fixed an issue where some drones respawned with awkward animations in the Void Vessel. 
+- Fixed an issue where after clearing an outpost, the objects inside it were not visible. 
+(2) Descendants
+- Fixed an issue where the Singular Skill Power Modifier did not apply correctly to the damage of Enzo’s skill, Concentrated Fire, when he was equipped with the Concentrated Fire module
+- Fixed an issue where Valby's jumping motion did not display correctly when she was equipped with the Tidal Wave module.
+(3) Weapons & Modules
+- Fixed an issue where equipping the Explosion Range module did not affect the effect size.
+ㄴ Death Roar, Guardian R4, Lightspeed Barrel, Tamed Beast, Sigvore's Proof, Vestigial Organ
+- Fixed an issue where some Module effects of Beam Rifles and Launchers were not displayed in weapon information. 
+ㄴ Beam Rifle – Charging Speed Increase 
+ㄴ Launcher - Explosion Radius Increase
+(4) UI&UX
+- Fixed an issue where the Acquired locations of Hunter External Components listed the Story Dungeon. 
+- Fixed an issue where the inaccessible Void Abyss Intercept Battle was not displayed as inactive in the Acquired list.
+- Fixed the Acquisition Information of items obtainable in Special Operations to indicate the difficulty level.
+- Fixed Void Erosion Purge so that party members cannot press the Next Stage button after clearing a stage.
+- Fixed the page jump button to be disabled during Void Erosion Purge matching.
+- Fixed an issue where the information on the Void Erosion Purge results screen was not properly displayed when network conditions were poor.
+(5) Miscellaneous
+- Fixed an issue where the setting for the Hide System Messages option would reset on client restart.
+- Fixed the range and duration of Ecive that were unintentionally nerfed.
+- Fixed an issue where the Next Stage button in Void Erosion Purge did not work when there was another button assigned to Next Stage.
+Thank you.

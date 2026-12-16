@@ -1,0 +1,32 @@
+[
+ {
+  "node_item_socket_image_url": null,
+  "node_item_socket_name": "Free",
+  "node_item_socket_type": "All"
+ },
+ {
+  "node_item_socket_image_url": "https://open.api.nexon.com/static/tfd/img/cda2bedc16ecb6bb113fe9f623b7d45f",
+  "node_item_socket_name": "Cerulean",
+  "node_item_socket_type": "SocketType_A"
+ },
+ {
+  "node_item_socket_image_url": "https://open.api.nexon.com/static/tfd/img/82feec895c41f73eb87c4855af97f642",
+  "node_item_socket_name": "Almandine",
+  "node_item_socket_type": "SocketType_B"
+ },
+ {
+  "node_item_socket_image_url": "https://open.api.nexon.com/static/tfd/img/01c6c6af3b09ab5642c215d931a65438",
+  "node_item_socket_name": "Malachite",
+  "node_item_socket_type": "SocketType_C"
+ },
+ {
+  "node_item_socket_image_url": "https://open.api.nexon.com/static/tfd/img/5073e9446ef325b84061174509becd2b",
+  "node_item_socket_name": "Xantic",
+  "node_item_socket_type": "SocketType_D"
+ },
+ {
+  "node_item_socket_image_url": "https://open.api.nexon.com/static/tfd/img/a47571f9a9ff36c5d93a61eb2c5761ce",
+  "node_item_socket_name": "Rutile",
+  "node_item_socket_type": "SocketType_E"
+ }
+]

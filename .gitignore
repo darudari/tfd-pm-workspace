@@ -1,0 +1,11 @@
+.env
+*.env
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+game-reaction-analyzer/.env
+
+# 작전방 진행 상태 (PC에만)
+data/warroom/state/
+data/qa_log/

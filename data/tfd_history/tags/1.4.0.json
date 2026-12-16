@@ -1,0 +1,474 @@
+{
+ "version": "1.4.0",
+ "season_start": true,
+ "summary": "시즌4 에피소드1 시작 업데이트로, 최상위 장비 '초월 무기' 시스템과 메가 던전 '카렐의 모선', 로그라이트 '시련', 신규 계승자 레이븐, 초월 무기 획득 부스트가 붙은 유료 배틀패스·상점 상품을 한꺼번에 추가했다.",
+ "top3": [
+  "초월 무기 시스템 신설(품질·기본 품질·재조정)",
+  "메가 던전 카렐의 모선·시련 콘텐츠 추가",
+  "배틀패스·상점에 초월 무기 획득 부스트 유료 판매"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "메인 스토리",
+   "detail": "카렐과의 최종 결전 메인 퀘스트 추가",
+   "quote": "The Main Quest featuring the final showdown between the Descendant Corps and Karel, with the fate of Ingris on the line, has been added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "메가 던전 카렐의 모선",
+   "detail": "노말/하드 + 기간 한정 정복 난이도, 지휘관 3종·신규 챔피언 효과",
+   "quote": "Added a Mega Dungeon \"Karel's Mothership\" where the final battle against Karel takes place.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "시련(Trials)",
+   "detail": "로그라이트 반복 전투 콘텐츠, 변수 코드 조합·라운드제·로테이션 빌드",
+   "quote": "Added new content \"Trials,\" where you can repeat Battle Simulations.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "보이드 요격전: 익스트림",
+   "detail": "정식 서비스 시작(임계점 돌파 '용암 성채')",
+   "quote": "Official service of Void Intercept Battle: Extreme is launched.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "공훈 교환소",
+   "detail": "시련 보상 '공훈 토큰'으로 부스트·조상 모듈 등 구매(주간 제한)",
+   "quote": "Acquired \"Merit Tokens\" can be used in \"Merit Exchange.\"",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 트리거 모듈 2종",
+   "detail": "Perfect Positioning, Aesthetics of Violation 추가",
+   "quote": "2 new Trigger Modules have been added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "부스트 패스: 얼티밋 버니 빌드 가이드",
+   "detail": "숙련 랭크 20 이하 대상 13챕터 성장 이벤트",
+   "quote": "Added a starter exclusive event \"Boost Path: Ultimate Bunny Build Guide.\"",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 계승자 레이븐",
+   "detail": "샷건 특화 계승자 추가, 전용 초월 모듈 2종",
+   "quote": "The new Descendant \"Raven\" is added.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "초월 무기 11종",
+   "detail": "ARMIS 등 신규 초월 무기 11종 추가",
+   "quote": "Added 11 new Transcendent Weapons.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "초월 무기 시스템",
+   "detail": "최고 등급 무기 신설: 품질(1~400)·품질 구간, 기본 품질이 획득할수록 상승, 콘텐츠별 획득 품질 범위 제한",
+   "quote": "Transcendent Weapons are the highest Tier Weapons and have Quality and Quality Range.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "초월 무기 재조정·이식",
+   "detail": "보조/초월 능력 재조정(웨이브 모듈레이터 소모), 궁극 무기 모듈 세팅 이식(광자 각인기 소모)",
+   "quote": "Added a feature that allows readjusting a Transcendent Weapon during Weapon Readjustment.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "궁극 무기 코어 효과",
+   "detail": "궁극 무기 코어 장착 효과(질주 속도, 그래플링 훅 충전 시간 감소)가 초월 무기에 그대로 이어지지 않음",
+   "quote": "Effects that triggered when an Ultimate Weapon Core was equipped—such as Sprint Speed increase and reduced Grappling Hook charge time—are not carried over as-is to Transcendent Weapons.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화(Inversion Reinforcement)",
+   "detail": "일부 효과 유지, 일부 변경. '회복' 카테고리를 '지원'으로 변경",
+   "quote": "Some useful Inversion Reinforcement Effects have been retained, while others have been changed.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "상태 이상 중첩 규칙",
+   "detail": "일부 계승자 상태 이상이 공유 중첩→개별 중첩으로 변경(에이잭스, 글레이, 비에사, 헤일리, 레픽, 프레이나)",
+   "quote": "Some status effects applied by the same Descendant are now treated as individual stacks rather than shared stacks.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "조상 모듈 동기화 수치",
+   "detail": "일부 계승자 동기화 수치 조정(다이아 0.732→1.219, 에이잭스 0.841→1.24 등 상승, 카일 1.904→1.654 하락)",
+   "quote": "The Ancestors Module synchronization values of some Descendants are adjusted.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "게임패드 조작",
+   "detail": "스킬 사용 중 카메라 조작 시 수직 시점은 중립 입력 1회 후에만 변경 가능",
+   "quote": "Vertical view can be changed only after one neutral input following skill use.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "배틀패스 메인 화면",
+   "detail": "배틀패스 화면을 주요 보상 단계별로 분리, 상점 버튼 위치 변경 등 UI 개편",
+   "quote": "The Battle Pass button has been separated into stages based on the major rewards.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "온슬로트 조기 이탈 페널티",
+   "detail": "조기 이탈 누적 시 단계적으로 매칭 제한 시간 증가",
+   "quote": "If early departures accumulate beyond a certain threshold, a matchmaking restriction is applied for a set period according to the criteria.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "무기 숙련도 획득",
+   "detail": "숙련도 획득 시 장착한 모든 무기가 동일한 숙련도를 얻도록 고정",
+   "quote": "When Weapon Proficiency is gained, it is fixed so that all equipped weapons gain the same Proficiency.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "보이드 침식 퍼지: 챌린지 군단",
+   "detail": "군단 변경: 불멸의 군단→진리의 교단",
+   "quote": "ㄴ (After) Order of Truth",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "S4E1 배틀패스 프리미엄",
+   "detail": "신규 배틀패스 '대격돌', 프리미엄 보상에 초월 무기 획득 부스트(5→10→15→20%) 및 초월 특성 원소 획득 +25% 포함",
+   "quote": "Transcendent Weapon Acquisition Boost (5%)",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "프리미엄 업그레이드 노출",
+   "detail": "프리미엄 미구매 시 배틀패스 진입 때마다 프리미엄 상세/바로가기 페이지 표시('일주일간 보지 않기' 제공)",
+   "quote": "If you have not purchased the Premium Upgrade, entering the Battle Pass will now display the Premium Upgrade details page or shortcut page, depending on the current Battle Pass level.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "배틀패스 상품명",
+   "detail": "'Premium Upgrade & Pass Level +25' → 'Premium Upgrade Bundle'로 명칭 변경, 구매 연출 강화",
+   "quote": "Premium Upgrade & Pass Level +25",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "초월 무기 획득 부스트(30%) 상점 판매",
+   "detail": "1시간/3시간/10시간 유료 부스트 신규 판매",
+   "quote": "Transcendent Weapon Acquisition Boost (30%)",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "초월 무기 성장 재료 상점 판매",
+   "detail": "보조 웨이브 모듈레이터, 초월 웨이브 모듈레이터, 초월 광자 각인기 상점 판매",
+   "quote": "[p align=\"center\"]Transcendent Photon Imprinter",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "월간 초월 무기 강화 번들",
+   "detail": "Monthly Transcendent Weapon Enhancement Bundle I/II 신규",
+   "quote": "Monthly Transcendent Weapon Enhancement Bundle I",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "레이븐 성장 번들·스킨 번들",
+   "detail": "Premium Raven Growth Bundle, Raven Growth Bundle, 스킨 번들 등 다수 신규",
+   "quote": "Premium Raven Growth Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "성장 특가(일간/주간) 번들",
+   "detail": "에너지 활성화제·결정화 촉매 등 일간/주간 성장 특가 상품 신설, 기존 정규 주간 번들 판매 종료",
+   "quote": "Weekly Energy Activator Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "스타터 번들 판매 연장",
+   "detail": "얼티밋 프레이나 스타터 번들 등 판매 기간 11.18까지 연장",
+   "quote": "The sale of the following products has been extended to 11.18.2026 (Wed) 22:59 PST.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "초월 무기 획득 부스트 합산 규칙",
+   "detail": "구매·이벤트 등으로 얻은 초월 무기 부스트는 배틀패스 부스트와 별개로 합산 적용",
+   "quote": "Transcendent Weapon acquisition boosts obtained through purchases, events, and so on—rather than the one obtained from the Battle Pass—are combined into a single value and applied as the final rate.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "부스트 계산",
+   "detail": "모든 부스트 효과를 정수로 계산하고 소수점 이하 버림",
+   "quote": "All boost effects are calculated and applied as integer values, with any decimals in the result rounded down.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "시그마 섹터 '고립된 사막(고위험)'",
+   "detail": "지휘관 처치 시 제노 플루이드, 완료 시 '필멸의 족쇄' 무정형 물질 패턴 보상 제거",
+   "quote": "Removed the following rewards from Sigma Sector \"Isolated Desert (High-risk Difficulty).\"",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "ETA-0 교환소 품목",
+   "detail": "형태 안정제 폼 1-8, 코드 브레이커, 코어 증폭기, 보이드 심연 금속 파편 등 교환 품목 삭제",
+   "quote": "Shape Stabilizer Form 1-8, Advanced Shape Stabilizer Form 1-8, Code Breaker, Precision Code Breaker, Core Amplifier, Void Abyss Metal Fragment",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "로테이션 빌드 사용 시 성장",
+   "detail": "시련에서 로테이션 빌드 사용 시 무기 숙련도·경험치 획득 불가",
+   "quote": "You cannot gain Weapon Proficiency and EXP while using a Rotational Build.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "온슬로트 초월 무기 품질 범위(수정 공지)",
+   "detail": "온슬로트 단계별 최소 획득 품질 상향(1단계 261→276, 2단계 271→301, 3단계 281→351, 4단계 291→376)",
+   "quote": "The \"Obtainable Quality Range\" for 'Onslaught' in the table under \"New Equipment: Transcendent Weapons\" section has been revised.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "기존 콘텐츠 초월 무기 드롭",
+   "detail": "침투 작전·시그마 섹터·보이드 함선 등 기존 콘텐츠에서도 초월 무기 획득 가능, 일부 침투 작전 첫 클리어 시 확정 지급",
+   "quote": "Transcendent Weapons have been added to be dropped in some of the existing content.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "무정형 물질 획득 확률",
+   "detail": "일부 무정형 물질 획득 확률 증가",
+   "quote": "Increased the acquisition chance of some Amorphous Materials.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전: 하드 펠로우 강화 재료",
+   "detail": "지휘관 처치 시 펠로우 강화 재료 추가 획득",
+   "quote": "You can obtain additional Fellow Enhancement Materials when defeating the Commander in Infiltration Operation: Hard.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "온슬로트 중도 포기 보상",
+   "detail": "임무 중단 시에도 마지막 완료 웨이브 보상 획득",
+   "quote": "You can now earn additional wave rewards even if you abort the mission during Onslaught.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "해금 조건 완화",
+   "detail": "연구 의뢰 MR2→1, 시그마 고위험 MR15→12, 아르케 트리거 해금 MR15→13, 메인 퀘스트 완료 조건 MR15→13",
+   "quote": "Changed Unlock Requirements: Reach Mastery Rank 12 & complete a mission in Isolated Desert (Normal)",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하기오스 쉽독 연구 시간",
+   "detail": "연구 시간 16시간→2시간",
+   "quote": "Changed Research Time: 2 hours",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "요격전 보상 교환 구매 제한",
+   "detail": "골드·쿠이퍼 등 구매 제한 100→300(차원 안정화 키 30→90), 콜로서스 교체 시 초기화 대신 3배",
+   "quote": "Unlike before where the purchase limit reset upon changing the Colossus, the purchase limit for the following items is tripled.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 난이도 전장 임무 경험치",
+   "detail": "월드 하드 전장 임무 완료 경험치 증가",
+   "quote": "Increased the amount of EXP earned as a reward for completing Battlefield Missions in the World on Hard difficulty.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "아카이브 파편 교환",
+   "detail": "아나이스에서 아카이브 파편으로 바이오 데이터 칩·골드·쿠이퍼·초전도 냉각 장치 교환(주간 제한) 신설",
+   "quote": "Added an Exchange Archive Shards feature to Anais in Albion.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "구조(DBNO 부활) 버프",
+   "detail": "구조 시작 시 오버실드·군중제어 면역, 구조 성공 시 이동속도 +50%·받는 피해 -10%, 분대 오버실드",
+   "quote": "Rescuing a DBNO ally now grants buffs.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "펠로우 성장",
+   "detail": "펠로우 레벨 상한 40으로 확장, 전 레벨 구간 스탯 조정",
+   "quote": "Increased the level cap for Fellows to 40.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "카일",
+   "detail": "스킬 피해·최대 실드 비례 피해 증가(최대 피해 증가 81.9%→560.0%, 자력 분출 2,864.5%→8,186.1% 등)",
+   "quote": "ㆍ Damage: Skill Power x 2,864.5% → 8,186.1%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "키란",
+   "detail": "스킬 피해 대폭 증가(보이드 부식 687.1%→3,950.8% 등) 및 최대 실드 비례 피해 증가 추가",
+   "quote": "ㆍ Damage: Skill Power x 687.1% → 3,950.8%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "조상 모듈 동기화 수치 상승 계승자",
+   "detail": "다이아 0.732→1.219, 에이잭스 0.841→1.24, 글레이 1.093→1.26, 루나 1.357→1.406 등",
+   "quote": "[p align=\"center\"]Dia",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "카일 동기화 수치",
+   "detail": "조상 모듈 동기화 수치 1.904→1.654",
+   "quote": "[p align=\"center\"]1.904",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "카일 초월 모듈 '반자성 방벽'",
+   "detail": "넉백 피해 2,074.6%→1,482.2%(최대 실드 비례 피해 증가는 상승)",
+   "quote": "ㆍ Damage on Knockback: Skill Power x 2,074.6% → 1,482.2%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "키란 초월 모듈 '맹렬한 공격'",
+   "detail": "추가 관통 피해 847.7%→336.0%, 폭발 피해 1,753.2%→974.9%(추가 피해는 292.2%→2,016.2%)",
+   "quote": "ㆍ Additional Pierce Damage x 2: Skill Power x 847.7% → 336.0%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "초월 무기 연사 속도",
+   "detail": "초월 무기는 연사 속도 증가 효과가 최대 30%까지만 적용",
+   "quote": "For Transcendent Weapons, the Fire Rate increase effect is applied up to a maximum of 30%.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "챔피언 효과 '구속'",
+   "detail": "이동속도 감소 최소치 2%→35%(최대 49% 유지)",
+   "quote": "Changed: Decreases by a minimum of 35% and a maximum of 49%, depending on the monster's level range",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "챔피언 효과 '실드 증폭'",
+   "detail": "레벨 구간별 2.83~4.96배 → 전 구간 4.2배",
+   "quote": "Changed: Increases by 4.2 times across all monster level range.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "나자이스트라 흡수 공격",
+   "detail": "피격 시 이동속도 감소 중첩, 최대 중첩 시 빙결",
+   "quote": "Instead, being hit by an Absorb Attack now applies a stack of Movement Speed reduction effect, becoming frozen upon reaching maximum stacks.",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "워든",
+   "detail": "점착 폭탄이 지형 충돌 즉시 폭발",
+   "quote": "The monster's Sticky Bombs now explode immediately upon colliding with terrain.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "나자이스트라 HP 회복",
+   "detail": "흡수 공격 HP 회복 틱당 11%→6%",
+   "quote": "Changed: 6% of Max HP per tick",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "아고니아",
+   "detail": "얼음 감옥 지속 7초→1초",
+   "quote": "Decreased the duration of Ice Prison from 7s to 1s.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "킹스턴 노말 미션",
+   "detail": "킹스턴 - 베스퍼스에 별도 챔피언 효과 없음",
+   "quote": "No separate Champion effects appear in Kingston - Vespers.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "정크 필터",
+   "detail": "초월 무기 카테고리 추가, 품질 기준 제외 설정",
+   "quote": "Added Transcendent Weapon category to the Junk Filter.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "아르케 흔적",
+   "detail": "알비온에서 모든 시네마틱 재감상 가능",
+   "quote": "Improved so that you can rewatch all cinematics at Albion's 'Arche Trace'.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "보상 상자 툴팁",
+   "detail": "'콘텐츠 상세'로 상자 내 보상 즉시 확인",
+   "quote": "Added a \"Content Details\" feature to the tooltip that appears when you select a Container Reward icon.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "인벤토리",
+   "detail": "'사용 가능 아이템' 탭 추가",
+   "quote": "Added a \"Usable Items\" tab to the Consumable Inventory.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "무기 스킨 목록",
+   "detail": "정렬·필터·검색 기능 추가",
+   "quote": "Added Sort, Filter, and Search functions to Customization - Weapon Skins list.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "실험실",
+   "detail": "불구스 레벨 최대치 즉시 설정 'Max' 버튼",
+   "quote": "Added a \"Max\" button to the Laboratory that allows you to immediately set the Vulgus level to the maximum.",
+   "major": false
+  }
+ ]
+}

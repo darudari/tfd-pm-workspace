@@ -1,0 +1,579 @@
+{
+ "version": "1.3.28",
+ "season_start": false,
+ "summary": "돌격 모드 정식 출시와 현상금 작전·얼티밋 에시모 등 신규 콘텐츠를 추가하고, 아르케 활성도 도입과 함께 콘텐츠 보상·연구 체계(아카이브 샤드, 신규 비정형 재료)를 대대적으로 개편한 에피소드 4 업데이트.",
+ "top3": [
+  "콘텐츠 완료 보상·연구 체계 전면 개편(아카이브 샤드·신규 비정형 재료)",
+  "아르케 활성도 도입 및 고난도 콘텐츠 입장 조건화",
+  "돌격 모드 정식 출시·현상금 작전·얼티밋 에시모 추가"
+ ],
+ "tags": [
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드(Onslaught) 스테이지 보상",
+   "detail": "정식 서비스 전환으로 스테이지별 일반 보상 증가 (예: 1스테이지 골드 300K→700K, 냉각 유닛 20→50, 3스테이지 110→130)",
+   "quote": "300K → 700K",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드 주간 보너스",
+   "detail": "주 4회 보너스 시 옵션 등급 보장 선조 모듈 상자 III + 냉각 유닛 130개 지급",
+   "quote": "Today's Bonuses can be obtained up to 4 times per week.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "돌격 모드 드롭",
+   "detail": "벌구스 바이오 데이터 칩 드롭 추가 (8.8~16.3%)",
+   "quote": "8.8% (Added)",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전(하드) 몬스터 처치",
+   "detail": "몬스터 처치 시 획득 모듈 수량 증가",
+   "quote": "Increased the quantity of modules obtained from defeating monsters.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전(하드) 형상 안정제",
+   "detail": "점수 보상→완료 보상으로 변경, 드롭률은 기존 점수 보상 중 최고치로 설정",
+   "quote": "with the drop rate set to the highest rate previously available among Score Rewards",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전(하드) 네임드 몬스터",
+   "detail": "네임드 처치 보상(외장 부품 세트) 신규 추가",
+   "quote": "Added rewards for defeating Named monsters.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "400% 침투 작전 반응로",
+   "detail": "사용 중인 계승자 속성·아르케 타입에 맞는 반응로 획득 가능",
+   "quote": "You can now acquire Reactor that matches the Attribute and Arche Type of the Descendant in use at 400% Infiltration Operation",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "프롤로그 보상",
+   "detail": "프롤로그 완료 시 레픽·에이잭스·비에사 3명 모두 획득 (기존 완료자 우편 지급)",
+   "quote": "You can now acquire all three of Lepic, Ajax, and Viessa when completing the Prologue.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "퀘스트 'The Ones to Come' 보상",
+   "detail": "얼티밋 버니 구매권 선택 상자 추가",
+   "quote": "Added Ultimate Bunny Purchase Ticket Selection Box in The Ones to Come Quest Completion Rewards.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "비정형 재료 강제 형상화",
+   "detail": "형상화 카운트 100% 도달 시 원하는 보상 선택 가능 (천장 추가)",
+   "quote": "When reaching 100% Shaping Count, you can select and acquire one Amorphous Material as reward for the next Shaping.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "품질 인증 ETA 바우처 보유 한도",
+   "detail": "1,500→3,000",
+   "quote": "Before: Up to 1,500 → After: Up to 3,000",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "균열 추적 - 빛나는 비정형 차원석",
+   "detail": "필요 차원 안정화 열쇠 30→20개",
+   "quote": "Required number of Dimensional Stabilization Key: 30 → 20",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "균열 추적 골드/쿠이퍼",
+   "detail": "골드·쿠이퍼 조각 획득량 2배",
+   "quote": "Increased Gold / Kuiper Shard Gain by double.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "얼티밋 유진 연구 재료",
+   "detail": "연구에 필요한 비정형 합금강 수량 감소",
+   "quote": "With the reduced number of Amorphous Alloy Steel required for Ultimate Yujin Research",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "본부 특별 지령 퀘스트",
+   "detail": "결정화 촉매·에너지 활성체 연구용 보조 재료·코어 획득 퀘스트 추가",
+   "quote": "Added Special Order Quest where you can acquire secondary Materials and Cores for Crystallization Catalyst and Energy Activator Research.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "본부 상시 지령 퀘스트",
+   "detail": "하드 난이도에서 하기오스 쉽독 재료 선택 퀘스트 추가(4회)",
+   "quote": "Added more Standing Order Quests.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "계승자 임무 게시판",
+   "detail": "돌격 모드(주 4회), 보이드 요격전(주 5회, ETA 바우처 150) 주간 보상 추가",
+   "quote": "Added New Weekly Content list in the Descendant Mission Board.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "일일 챌린지: 보이드 함선",
+   "detail": "재료 보관함 상호작용 요구치 하향",
+   "quote": "Lowered the requirement to complete Materials Storage Box Interaction in Daily Challenge: Void Vessel.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "기존 비정형 재료",
+   "detail": "기존 비정형 재료는 더 이상 획득 불가",
+   "quote": "Previously available Amorphous Materials can no longer be obtained.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "기존 형상 안정제",
+   "detail": "신규 비정형 재료에는 기존 형상 안정제 사용 불가",
+   "quote": "Existing Shape Stabilizers cannot be used on new Amorphous Materials.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "침투 작전 설계도 직접 드롭",
+   "detail": "헤일리 설계도 등 완료 보상에서 제외 (비정형 패턴으로 이동)",
+   "quote": "Blueprints for Hailey can no longer be earned as content completion rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "시그마 섹터 설계도 직접 드롭",
+   "detail": "디아·세레나·트루리 데들리 아슨·에인션트 나이트·헤일리 설계도 완료 보상 제외",
+   "quote": "Blueprints for Dia, Serena, Truly Deadly Arson, Ancient Knight, and Hailey can no longer be earned as content completion rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "액시온 평원 필드 미션 설계도",
+   "detail": "넬·얼티밋 루나·스노위 슬레드 독·오르카·보텍스 설계도 완료 보상 제외",
+   "quote": "Blueprints for Nell, Ultimate Luna, Snowy Sled Dog, Orca, and Vortex can no longer be earned as content completion rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "액시온 침투 작전 설계도",
+   "detail": "해리스·하이브 마스터, 얼티밋 유진, 디아·E-버스터, 죄와 벌 설계도 완료 보상 제외",
+   "quote": "Blueprints for Harris and Hive Master can no longer be earned as content completion rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "침투 작전 선택 보상",
+   "detail": "완료 시 보상 선택 옵션 제거 (점수 보상으로 대체)",
+   "quote": "Removed the option to select reward when completing Infiltration Operations.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "침략 중 침투 작전",
+   "detail": "250% 처치 점수 배율 선택 옵션 제거",
+   "quote": "Removed the option to select 250% Kill Score Multiplier from Infiltration Operations during Invasion.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "균열 추적 보상 구성",
+   "detail": "광자 양자 결정/초미세 입자 합금 획득 불가, 비정형 합금강 획득량 감소",
+   "quote": "Reduced the number of Amorphous Alloy Steel that can be acquired.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "연구 재료 일부",
+   "detail": "'제외된 연구 재료'는 더 이상 획득 불가 (기존 획득처는 유지 재료로 대체)",
+   "quote": "Cannot acquire any more \"Excluded Research Materials.\"",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "데슬린 한정 무기 교환 상점",
+   "detail": "시그보어의 증명·EXCAVA·볼티아 등 판매 목록에서 제거, 획득처 변경",
+   "quote": "Changed the acquisition source of the items previously sold at Deslin's Limited Weapon Trade Shop, and they are removed from the Shop List.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "배틀 패스",
+   "detail": "에피소드 4 신규 배틀 패스 'Dimensional Clash' 추가",
+   "quote": "A new Battle Pass, \"Dimensional Clash,\" has been added for Episode 4.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "배틀 패스 보상 무기",
+   "detail": "신규 얼티밋 무기 프렌지드 로코모티브를 배틀 패스 보상으로 획득",
+   "quote": "Frenzied Locomotive can be earned as a Battle Pass reward.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 얼티밋 계승자",
+   "detail": "얼티밋 에시모 판매 및 프리미엄 얼티밋 에시모 번들 추가",
+   "quote": "Premium Ultimate Esiemo Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 스타터 번들",
+   "detail": "얼티밋 프레이나 스타터 번들, 인기 스킨 번들(비에사·버니·디아·넬) 등 추가",
+   "quote": "\\[New] Ultimate Freyna Starter Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 한정 번들",
+   "detail": "알비온의 여신들 번들, 여신 테마 번들 5종, 복귀 번들, 얼티밋 발비·이네스 번들 등 추가",
+   "quote": "Goddesses of Albion Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 테마 스킨",
+   "detail": "해리스·세레나·루나·프레이나·버니 여신 세트 스킨 추가",
+   "quote": "Bunny's Goddess of Thunder Set",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 프리미엄 스킨",
+   "detail": "얼티밋 에시모 스킨, 넬 어비스 추적 슈트, 메이크업 5종 추가",
+   "quote": "Ultimate Esiemo's Dangerous Mad Bomber",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 꾸미기 아이템",
+   "detail": "등 장식, 감정표현, 스폰 연출, UI 테마/명함, 페인트 6종, 염색 10종 추가",
+   "quote": "Compression Explosion Booster",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "발비/얼티밋 발비",
+   "detail": "전 스킬 MP 비례 피해 증가(최대 200%), 신규 피해 판정 추가 등 사용성·성능 개선",
+   "quote": "Improved the usability and performance of the following skills:",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "발비 일부 수치",
+   "detail": "버블 불릿 폭발 845.1%→609.2%, 퐁당퐁당 장판 223%→172.8%, 워터 플레이 지속 피해 613.4%→332%",
+   "quote": "Continuous Damage: 613.4% → 332%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "발비 모듈 Supply Moisture",
+   "detail": "물 위에서의 스킬 치명타율·지속시간 증가 효과 제거",
+   "quote": "Removed the increases to Skill Critical Hit Rate and Skill Duration while on water.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "발비 동기화 수치",
+   "detail": "1.803→1.589 (의미는 노트에 설명 없음)",
+   "quote": "Valby: 1.803 → 1.589",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "에시모",
+   "detail": "실드 비례 피해 증가, 타임 밤 피해 2129.7%→2536%, 유도 지뢰 5185.3%→6406%, 패시브 쿨 60→30초 등",
+   "quote": "Damage: 5185.3% → 6406%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "에시모 일부 효과",
+   "detail": "광기 효과의 방어력 10% 감소 제거, 아르케 폭발 지속 10→5초, 패시브 쿨 감소 기능 제거",
+   "quote": "Removed the 10% DEF reduction.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "에시모 동기화 수치",
+   "detail": "1.904→1.643 (의미는 노트에 설명 없음)",
+   "quote": "Esiemo: 1.904 → 1.643",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "이네스",
+   "detail": "스킬 피해 대폭 증가 (라이트닝 컨덕터 763.2%→6105.6%, 디스차지 3684%→16504.3%)",
+   "quote": "Damage: 763.2% → 6105.6%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "이네스 패시브/플라즈마 볼",
+   "detail": "다크 커런트 치명타 배율 제거·적 방어력 적용, 플라즈마 볼 지속 60→30초",
+   "quote": "Removed the Critical Hit Rate damage multiplier for Dark Current.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "얼티밋 무기 고유 능력",
+   "detail": "인듀어링 레거시, 볼티아 고유 능력 개선",
+   "quote": "Improvements have been made to the Unique Abilities of two Ultimate Weapons.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "돌격 모드 아르케 파라미터",
+   "detail": "선택 쿨다운 15초→30초",
+   "quote": "15s → 30s",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "돌격 모드 타이런트 몬스터",
+   "detail": "보이드 거너 자폭·레조넌스 윙즈 차지 사격 광역 폭발이 방어 시설에 피해",
+   "quote": "can now damage deployed defensive assets",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "타이런트 레조넌스 윙즈 배리어",
+   "detail": "배리어 중 본체 무적 → 본체 공격 가능(대신 속성 저항·방어력 증가)",
+   "quote": "The main entity's all Attributes and DEF increase significantly while the Barrier is activated.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "안티 보이드/안티 아르케 실드",
+   "detail": "실드 중 본체 무적 → 실드 유형별 부분 무적으로 변경, 본체 공격 가능",
+   "quote": "The main entity gets partial Invincibility depending on the type of Shield",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "일부 커맨더 몬스터",
+   "detail": "시그보어·레드라스 계열 공격력 감소",
+   "quote": "The following Commander Monsters' ATK are reduced.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "침투 작전 하드(400%)",
+   "detail": "몬스터 최대 HP·방어력·속성 저항 감소",
+   "quote": "Lowered Max HP, DEF, and Attribute Resistance of monsters appearing in Infiltration Operation: Hard (400%).",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "보이드 함선 가정 교량 구역",
+   "detail": "하드 실드 몬스터 수·실드 HP 감소, 드레드 아머 실드 HP 감소",
+   "quote": "Reduced the number of Monsters that have Shield in Void Vessel-072: Assumed Bridge Zone Hard Difficulty, and their Shield HP.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "돌격 모드 MP",
+   "detail": "계승자 MP 지속 회복",
+   "quote": "The Descendant's MP will continuously recover by a certain amount.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "돌격 모드",
+   "detail": "베타 종료, 정식 서비스 시작 (MR18, 아르케 활성도 요구)",
+   "quote": "Onslaught Mode is now officially available.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "현상금 작전(Bounty Operations)",
+   "detail": "요일별 고위험 적대체 추적·사냥 신규 콘텐츠",
+   "quote": "Added Bounty Operations, a new content that involves tracking down and hunting High-risk Hostiles.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "액시움 채굴",
+   "detail": "액시온 평원 신규 필드 미션",
+   "quote": "Added a new field mission, Axium Mining, to the Axion Plains.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '디파일러'",
+   "detail": "보이드 요격전 어비스/챌린지 신규 거신",
+   "quote": "The Defiler is a Toxic-attributed Colossus.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 메인 퀘스트",
+   "detail": "알파 구출 이후 이야기 메인 퀘스트 추가",
+   "quote": "The main quest has been added, featuring the aftermath of the Descendant Corps' desperate struggle to rescue Alpha and their preparations for the upcoming final battle.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "탈것 모드 프레임",
+   "detail": "탈것 강화 시스템 추가, 탈것 레벨 상한 20",
+   "quote": "Added Vehicle Mod Frames, which grant additional effects to Vehicles.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "돌격 모드 챌린지",
+   "detail": "주 3회 공통 챌린지 추가",
+   "quote": "Added new challenges for Onslaught Mode.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "얼티밋 에시모",
+   "detail": "신규 얼티밋 계승자 및 전용 초월 모듈 2종",
+   "quote": "Added a new Ultimate Descendant, Ultimate Esiemo.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "얼티밋 무기 2종",
+   "detail": "월윈드(전술 소총), 프렌지드 로코모티브(기관총)",
+   "quote": "Added 2 new Ultimate Weapons.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 모듈",
+   "detail": "트리거 모듈 3종, 이네스 초월 모듈 2종 추가",
+   "quote": "3 new Trigger Modules have been added.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "아르케 활성도",
+   "detail": "장비 성장도를 수치화하는 시스템 도입, 일부 고난도 콘텐츠 공개 작전 입장 조건으로 사용",
+   "quote": "Implemented the Arche Activity system, which indicates the growth level of each equipment.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "콘텐츠 완료 보상·연구 체계",
+   "detail": "신규 아이템 '아카이브 샤드' 추가, 일부 계승자·무기 연구 재료 대체",
+   "quote": "A new item 'Archive Shard' has been added.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "비정형 재료",
+   "detail": "신규 비정형 재료 추가, 모든 구성품 동일 확률",
+   "quote": "New Amorphous Materials have an equal drop rate for all components.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "연구 방식",
+   "detail": "다수 계승자·무기 연구 재료를 아카이브 샤드 또는 비정형 재료 설계도로 변경",
+   "quote": "The research method for multiple items will be changed.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "침투 작전 점수 보상",
+   "detail": "처치 점수 기반 점수 보상 시스템 도입",
+   "quote": "Added Score Reward system, where you get to acquire rewards by the Kill Score when completing Infiltration Operations.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "돌격 모드 진행도",
+   "detail": "베타 기간 해금 스테이지 초기화",
+   "quote": "All unlocked stages from the beta service period have been reset.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "돌격 모드 아르케 파라미터",
+   "detail": "'능력'→'아르케 파라미터' 명칭 변경, 25종 추가, 등급 도입",
+   "quote": "Added Arche Parameter tiers.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화",
+   "detail": "일부 효과 유지, 일부 변경",
+   "quote": "Some useful Inversion Reinforcement effects have been retained, while others have been changed.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "보이드 액시움 스폰",
+   "detail": "액시움 채굴과 번갈아 스폰되도록 주기 변경",
+   "quote": "Axium Mining and Void Axium will spawn alternately.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "메인 퀘스트 시작 조건",
+   "detail": "'Brief Pause in Steps' 퀘스트 완료 후 진행 가능하도록 변경",
+   "quote": "The starting conditions for the main quest have been changed.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "빌드 저장",
+   "detail": "다른 플레이어 빌드(모듈·역전 강화·아르케 튜닝) 저장 및 확인, 최대 10개",
+   "quote": "Added a feature that allows you to save other player's build info from View Descendant",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "인벤토리 형상화",
+   "detail": "인벤토리에서 비정형 재료 형상화 가능",
+   "quote": "Shaping Amorphous Materials are now available in Inventory.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "매칭 후 프리셋 변경",
+   "detail": "매칭으로 입장 후에도 출격 전 프리셋 변경 가능",
+   "quote": "You can now swap Presets, including Descendants, before Mission/Operation even after entering Public Mission/Operations through Matchmaking.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "아르케 튜닝 돌연변이 셀",
+   "detail": "추천 효과만 보기 버튼 추가",
+   "quote": "Added \"Show Recommended Mutant Cell Effects Only\" button",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "만료 알림",
+   "detail": "만료 24시간 미만 아이템 알림 추가",
+   "quote": "Added notification for items with less tan 24 hours until their expiry.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "어두운 지역 조명",
+   "detail": "일부 콘텐츠 어두운 구역 밝기 증가",
+   "quote": "The lighting of some contents' dark areas has been increased.",
+   "major": false
+  }
+ ]
+}

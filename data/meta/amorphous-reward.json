@@ -1,0 +1,9471 @@
+[
+ {
+  "amorphous_reward_id": "364000001",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021019",
+      "meta_type": "consumable_material_id",
+      "rate": 100.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000002",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021045",
+      "meta_type": "consumable_material_id",
+      "rate": 100.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000003",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032033",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261022001",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000004",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021044",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021069",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021073",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032028",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000005",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032004",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032021",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021166",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000006",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021006",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032024",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000007",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021003",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000008",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021091",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261022002",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000009",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033007",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032004",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032015",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000010",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032031",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021008",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000011",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021090",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000012",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021132",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261033002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021002",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021076",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000013",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021168",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000014",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021032",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021000",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032017",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000015",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021033",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021009",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000016",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021070",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021007",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021137",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033003",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000017",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032021",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000018",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021088",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032022",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000019",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032005",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000020",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021074",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261033001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021011",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000021",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021078",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261033011",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021010",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000022",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000023",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021168",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032005",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261022003",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000024",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021070",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261022004",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000025",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021073",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021090",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000026",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021069",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021007",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000027",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032005",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021172",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000028",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021090",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021078",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032029",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261022000",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000029",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021003",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021068",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000030",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021166",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021074",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021034",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000031",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000032",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021011",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000033",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033007",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261033001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021005",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000034",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021091",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261033008",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000035",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032031",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021088",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021083",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021146",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000036",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021006",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021073",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032022",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000037",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032036",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021172",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261022007",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000038",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021068",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021091",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000039",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021168",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033007",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000040",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021069",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021099",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000041",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032015",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000042",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032033",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000043",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032004",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000044",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021076",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000045",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021083",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032021",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021002",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021097",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000046",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021013",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000047",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032036",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021014",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021144",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000048",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021008",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021137",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000049",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033011",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021033",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021068",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021018",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000050",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021088",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021132",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000051",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021083",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021004",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000052",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021166",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021034",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000053",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021074",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000054",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021070",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000055",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021032",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021172",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000056",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000057",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032029",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000058",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021001",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021096",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000059",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021146",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000060",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032033",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021156",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000061",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261022004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032015",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000062",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021003",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033003",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021138",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000063",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022003",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000064",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032028",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022008",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000065",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021091",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000066",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021000",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032036",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021158",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000067",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021018",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021145",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000068",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021032",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033010",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023002",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000069",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032017",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021005",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000070",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021006",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021156",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000071",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021044",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022002",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000072",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021076",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021098",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000073",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032029",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021014",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021146",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000074",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021073",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021009",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021140",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000075",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000076",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033011",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022000",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032024",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000077",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021099",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000078",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021139",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000079",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022000",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000080",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032017",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021068",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023002",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000081",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021002",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021145",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000082",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021000",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033003",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021158",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000083",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000084",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032022",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000085",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033007",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021033",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021011",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000086",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021138",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000087",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021069",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021144",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022002",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000088",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021083",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021096",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000089",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000090",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032024",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023002",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000091",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021137",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032029",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021014",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022003",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000092",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021144",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000093",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021097",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000094",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021076",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021018",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021139",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000095",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021070",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021044",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021172",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000096",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021002",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033010",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000097",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021011",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021145",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000098",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021010",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021140",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000099",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021006",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021166",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000100",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032036",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021009",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000101",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000102",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032028",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021018",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021158",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000103",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000104",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033011",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032015",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021140",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000105",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021132",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021078",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000106",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261022004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021139",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000107",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000108",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032033",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021009",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000109",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032021",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021097",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000110",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033002",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021000",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032024",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021098",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000111",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032031",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000112",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021168",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000113",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021145",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000114",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032022",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033001",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021090",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022008",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000115",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000116",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021074",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021144",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021096",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000117",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021033",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000118",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021137",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021014",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022008",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000119",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021008",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000120",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032005",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032031",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021088",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021098",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000121",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021003",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021078",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000122",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021032",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021158",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000123",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022004",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000124",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021001",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032028",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033003",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021138",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000125",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021132",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000126",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021044",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000127",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021146",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021099",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000128",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032017",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021156",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000129",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000130",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021168",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021180",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000131",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021143",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000132",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021141",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000133",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021142",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000134",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021073",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021182",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000135",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021003",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021068",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021157",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000136",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021011",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021181",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000137",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021141",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021099",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000138",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021180",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000139",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021143",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021004",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000140",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021182",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000141",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021181",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000142",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021142",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021156",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000143",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032029",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021143",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021146",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000144",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021182",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000145",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021141",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000146",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021186",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000147",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021157",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000148",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021157",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033010",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000149",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032036",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021142",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000150",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021168",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021186",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000151",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021181",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000152",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021180",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000153",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021186",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021099",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000154",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021032",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021000",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021195",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000155",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021195",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000156",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021008",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021200",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000157",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021196",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000158",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021194",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000159",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032017",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021005",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021200",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000160",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021002",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021196",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000161",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033007",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021033",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021194",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000162",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021006",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021166",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021195",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000163",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032028",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021018",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021200",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000164",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021003",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021078",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021194",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000165",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021196",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000166",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032004",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032021",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021217",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000167",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021216",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000168",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032048",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021180",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000169",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021088",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032022",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021221",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000170",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032005",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032046",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000171",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021167",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261033016",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000172",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021074",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021215",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000173",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032047",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021172",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000174",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032046",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021146",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000176",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032047",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022002",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000177",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021077",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022000",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021215",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000178",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032048",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032030",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021141",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000179",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021083",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021079",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021216",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021096",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000180",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021097",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000181",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021070",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021044",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021217",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000182",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021006",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021195",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000183",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032046",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000184",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021013",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021221",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000185",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032031",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021215",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000186",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021216",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021186",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000187",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021008",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021221",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000188",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032047",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022007",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000189",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032048",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021217",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000190",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021090",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000191",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021264",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021009",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000192",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021141",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000193",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021069",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021007",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261033002",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000194",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021263",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000195",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021068",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021091",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021265",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000196",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021089",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261021262",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021076",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000197",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 38.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 15.0
+     },
+     {
+      "meta_id": "261021182",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     },
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 3.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000198",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021071",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021001",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021263",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021096",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000199",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021099",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021265",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000200",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032022",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021264",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000201",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021070",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021262",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021217",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000202",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032046",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021160",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032023",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000203",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261022001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021265",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000204",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032033",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021262",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021009",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021165",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000205",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021181",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021159",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021263",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000206",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021180",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021264",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000207",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021132",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261021161",
+      "meta_type": "consumable_material_id",
+      "rate": 32.0
+     },
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 10.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 6.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000208",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033007",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032021",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032020",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032019",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000209",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033022",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032066",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032065",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032064",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000210",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033002",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032006",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032005",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032004",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000211",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033018",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032054",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032053",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032052",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000212",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032048",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032047",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032046",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000213",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032003",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032002",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000214",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033009",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032027",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032026",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032025",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000215",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021087",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021086",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021085",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021084",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000216",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021204",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021207",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021206",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021205",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000217",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021256",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021255",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021254",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021253",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000218",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021286",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021282",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021281",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021280",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000219",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021242",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021238",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021237",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021236",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000220",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033031",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032093",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032092",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032091",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000221",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021249",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021245",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021244",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021243",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000222",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021307",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021303",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021302",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021301",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000223",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021156",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021140",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021139",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021138",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000224",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261023002",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022009",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022008",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022007",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000226",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021083",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021082",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021081",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021080",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000227",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033014",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032042",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032041",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032040",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000228",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033003",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032009",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032008",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032007",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000229",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032036",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032035",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032034",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000230",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033020",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032060",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032059",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032058",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000231",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021075",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021074",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021073",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021072",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000232",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033017",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032051",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032050",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032049",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000233",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021272",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021268",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021267",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021266",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000234",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021214",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021210",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021209",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021208",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000235",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021221",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021217",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021216",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021215",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000236",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261022003",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022002",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022000",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000237",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021186",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021182",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021181",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021180",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000238",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261050004",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261050003",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261050002",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261050001",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000239",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261050011",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261050010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261050009",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261050008",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000240",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033026",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032078",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032077",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032076",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000241",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033027",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032081",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032080",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032079",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000242",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033025",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032075",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032074",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032073",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000243",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033024",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032072",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032071",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032070",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000244",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033011",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032033",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032032",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032031",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000245",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033019",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032057",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032056",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032055",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000246",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033005",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032015",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032014",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032013",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000247",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021279",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021275",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021274",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021273",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000248",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021265",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021264",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021263",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021262",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000249",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261023012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022006",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022005",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261022004",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000250",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021293",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021289",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021288",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021287",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000251",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033028",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032084",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032083",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032082",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000252",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033006",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032018",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032017",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032016",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000253",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021018",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021014",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021013",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000254",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021300",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021299",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021298",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021297",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000255",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021137",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021133",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021132",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021131",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000256",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033021",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032063",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032062",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032061",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000257",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021095",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021094",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021093",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021092",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000258",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033004",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032011",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032010",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000259",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033032",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032096",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032095",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032094",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000260",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021314",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021313",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021312",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021311",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364000261",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033033",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032099",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032098",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032097",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364300026",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261033034",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032102",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "262031012",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032101",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261032100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364500022",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021321",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021320",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021319",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021318",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364500047",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021328",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021327",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021326",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021325",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364500048",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "261021335",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021334",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021100",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021333",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     },
+     {
+      "meta_id": "261021332",
+      "meta_type": "consumable_material_id",
+      "rate": 20.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364500053",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [
+     {
+      "meta_id": "263060087",
+      "meta_type": "consumable_material_id",
+      "rate": 25.0
+     },
+     {
+      "meta_id": "263060084",
+      "meta_type": "consumable_material_id",
+      "rate": 25.0
+     },
+     {
+      "meta_id": "263060085",
+      "meta_type": "consumable_material_id",
+      "rate": 25.0
+     },
+     {
+      "meta_id": "263060086",
+      "meta_type": "consumable_material_id",
+      "rate": 25.0
+     }
+    ],
+    "reward_type": "Default"
+   }
+  ]
+ },
+ {
+  "amorphous_reward_id": "364500059",
+  "open_reward": [
+   {
+    "required_stabilizer": null,
+    "reward_item": [],
+    "reward_type": "Default"
+   }
+  ]
+ }
+]

@@ -1,0 +1,327 @@
+{
+ "version": "1.4.5",
+ "season_start": false,
+ "summary": "온슬로트 5단계와 시련 2번째 던전, 신규 초월 무기를 추가하고 프레이나·글레이·엔조를 개편했으며, 매일 바뀌는 초월 무기 획득 부스트를 도입하는 한편 근접 무기 공격 속도 상한(30%)과 칼리버 유료 할로윈 패스를 새로 넣었다.",
+ "top3": [
+  "온슬로트 5단계·시련 프로토콜 002 추가",
+  "프레이나·글레이·엔조 대규모 개편",
+  "로테이션 초월 무기 획득 부스트 +15% 및 할로윈 패스(칼리버) 출시"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "온슬로트 5단계",
+   "detail": "6웨이브 + 콜로서스, 품질 301~400 초월 무기, 공개 작전 아르케 활성도 93,300 필요",
+   "quote": "\"Onslaught\" Stage 5 has been added.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "시련: 프로토콜 002",
+   "detail": "시련 두 번째 던전(불멸의 군단), 매일 던전 교체",
+   "quote": "A second dungeon for \"Trials\" has been added.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 트리거 모듈",
+   "detail": "Prepping in the Dark 추가",
+   "quote": "Added 1 new Trigger Module.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "이벤트 챌린지",
+   "detail": "프레이나·글레이·엔조 개편 기념 '계승자 개편 미션'",
+   "quote": "Added a new Event Challenge, \"Descendant Overhaul Mission.\"",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "초월 무기 '몬스터 헌터'",
+   "detail": "돌격소총 초월 무기 추가, 기존 초월 무기 획득처에 추가",
+   "quote": "A new Transcendent Weapon \"Monster Hunter\" has been added.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "할로윈 패스",
+   "detail": "칼리버로 구매하는 이벤트 패스(최대 30레벨), 프리미엄 업그레이드/레벨 포함 상품",
+   "quote": "Halloween Pass can be purchased with \\[Premium Upgrade] and \\[Premium Upgrade + Level Included] by spending Caliber.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "얼티밋 프레이나 번들",
+   "detail": "Ultimate Freyna Descendant Bundle I/II 신규",
+   "quote": "\"Ultimate Freyna Descendant Bundle I\"",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "프레이나/얼티밋 프레이나",
+   "detail": "방어 기제→독성 트리거로 교체, 최대 MP 비례 피해 증가 추가, 초월 모듈별 스킬 구조 변경",
+   "quote": "Defense Mechanism is changed to Toxic Trigger.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "글레이 초월 모듈 '폭발하는 생명'",
+   "detail": "화기 기반 효과 제거→스킬 위력 기반으로 전환, 고유 무기 피해가 스킬 위력 기반",
+   "quote": "Unique Weapon damage will now be based on Skill Power.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "코어 보상 구조",
+   "detail": "침투 400%·시그마·액시온 평원: 완료 보상 코어를 드롭 보상으로 이동, 드롭 코어 등급 상향·개수 감소",
+   "quote": "The tier of Cores dropped when defeating monsters has been upgraded, and the number of drops decreased.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "온슬로트·시련 구역 보상 지급 방식",
+   "detail": "임무 종료 시 완료 구역 보상을 합산 일괄 지급, 구역별 수량 일부 조정",
+   "quote": "Changed the zone reward distribution method for Onslaught and Trials.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "필드 미션 권장 아르케 활성도",
+   "detail": "몬스터 레벨 대신 권장 아르케 활성도 표시, 보이드 침식 퍼지·요격전 입장 화면 몬스터 레벨 제거",
+   "quote": "A recommended Arche Activity value has been added to Field Missions.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "탄약 시스템",
+   "detail": "최대 휴대량·입장 시 탄약 증가(예: 고위력탄 75→100, 입장 15→100), 기본 획득량 변경",
+   "quote": "Increased the max carry amount for rounds and the carry amount upon entering content as follows.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "엔조 '사격 전문가'",
+   "detail": "폭발 드론의 화기 공격력 증가 효과를 패시브로 편입, 발동 필요 탄 소모량 절반",
+   "quote": "Therefore, we have incorporated the Firearm ATK increase effect into the passive skill Firing Specialist, allowing players to receive the buff naturally as they sustain gunfire during combat.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "옵션 로드아웃",
+   "detail": "키보드·컨트롤러 옵션 로드아웃 5개 제공",
+   "quote": "Loadout has been added to the Keyboard & Mouse and Controller categories in Options.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "로테이션 부스트",
+   "detail": "매일 지정 콘텐츠 2종에 초월 무기 획득 확률 +15%(별도 곱연산)",
+   "quote": "A +15% Transcendent Weapon Acquisition Chance Boost is applied to select Zones and content every day.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "트리거 모듈 루트 L 획득 확률",
+   "detail": "진화의 요람 8.6%→11.5%, 카렐 노말 36.4%→48.5%, 하드 48.5%→64.7%",
+   "quote": "Increased the acquisition chance of \"Trigger Module Loot L\" acquired upon completing \"Cradle of Evolution\" and \"Karel's Mothership\" missions.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "함선 탑승 지점 초월 무기 확률",
+   "detail": "완료 시 노말 14.5%→15.2%, 하드 14.5%→16.9%, 처치 시 소폭 증가",
+   "quote": "The acquisition chance for Transcendent Weapons upon Mission Completion will increase from 14.5% to 16.9%.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 침식 퍼지: 노말 보상",
+   "detail": "지휘관 처치 시 외부 부품 코어·쿠이퍼·트리거 모듈(저확률) 추가, 완료 시 외부 부품 코어 추가",
+   "quote": "Rewards for \"Void Erosion Purge: Normal\" has been improved.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 침식 퍼지: 챌린지 완료 보상",
+   "detail": "완료 시 외부 부품 코어 추가 획득",
+   "quote": "Improved the Completion Reward for Void Erosion Purge: Challenge",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "HQ 특별 지령 무기 코어 보상",
+   "detail": "무기 코어 보상을 통합해 7종 중 1종 선택",
+   "quote": "Weapon Core rewards have been combined, allowing you to choose and obtain one of 7 Core types.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스 스킬 처치 퀘스트",
+   "detail": "패시브 스킬 처치도 집계",
+   "quote": "Quests that require defeating enemies with skills have been improved to count kills made with passive skills as well, and the descriptions of the following achievements have been updated.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "탄약 드롭",
+   "detail": "요격전 제외 대부분 콘텐츠에서 탄약 드롭 확률 감소",
+   "quote": "Decreased the drop chance for Rounds in most content, excluding Intercept Battle.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "코어 드롭 개수",
+   "detail": "보이드 침식 퍼지: 노말 일반·엘리트 처치 시 무기 코어 등급 상향 대신 드롭 수 감소",
+   "quote": "The tier of dropped Weapon Cores has been upgraded, and the number of drops decreased.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "프레이나 스킬 피해",
+   "detail": "지속 피해 대폭 증가(예: 룸 0 트라우마 225.8%→361.3%), 상태 이상 지속 4초→8초",
+   "quote": "Continuous Damage of Room 0 Trauma: Skill Power x 225.8% → 361.3%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "글레이/얼티밋 글레이",
+   "detail": "치명타 확률 10%→15%, 생명 구체 회복 4%→12%, '피와 철' 근접 추가 피해 2,161.0%→4,402.5% 등",
+   "quote": ": Max HP × 4.0% → 12.0%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "엔조",
+   "detail": "사격 전문가 탄 소모 조건 절반, 화기(폭발) 공격력 75%→105%, '집중 사격' 드론 피해 3,241.0%→8,102.5% 등",
+   "quote": "Firearm (Explosive) ATK Increase: 75% → 105%",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "근접 무기 기본 공격 속도",
+   "detail": "섀도우 1.769→2.785/s, 데우스 엑스 마누스 1.47→2.314/s 등",
+   "quote": "[p align=\"center\"]2.785/s",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "근접 모듈 공격 속도 페널티",
+   "detail": "Slow Art·속성 엣지·Targeted Vulnerability 공격 속도 -30%→-10%",
+   "quote": "[p align=\"center\"]Attack Speed Modifier -10%\\[+]",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "트리거 모듈 '전술 가속'",
+   "detail": "재사용 대기 18초→12초, 재적용 제한 제거",
+   "quote": "The Cooldown of the \"Tactical Acceleration\" Trigger Module has been reduced from 18s to 12s",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "초월 무기 보조 능력",
+   "detail": "초월 무기 보조 능력이 계승자 고유 무기에 반영",
+   "quote": "Improved the Sub Ability of Transcendent Weapons to be reflected on Descendant Unique Weapons.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "근접 무기 공격 속도 배율 상한",
+   "detail": "공격 속도 배율 최대 적용치 30%로 설정",
+   "quote": "The max applicable value for the Attack Speed Modifier has been set to 30%.",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "근접 모듈 'Faster Attack Speed'",
+   "detail": "공격 속도 배율 +100%→+30%",
+   "quote": "[p align=\"center\"]Attack Speed Modifier +100%\\[+]",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "프레이나 동기화 수치",
+   "detail": "조상 모듈 동기화 수치 1.752→1.602",
+   "quote": "Synchronization Value is adjusted from 1.752 → 1.602.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "프레이나 초월 모듈 '독 주입'",
+   "detail": "최대 피해 증가 200%→165%(수정 공지)",
+   "quote": "(#2) PDT 10.15.2026(Thu) 07:40",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "프레이나 초월 모듈 '독성 혼합'",
+   "detail": "괴사 최대 중첩 100→50, 최대 중첩 효과 제거(중첩당 스킬 위력으로 변경)",
+   "quote": "Necrosis Max Stack Count: 100 → 50",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "글레이 '폭발하는 생명' 화기 효과",
+   "detail": "화기 공격력 300%·치명타 확률 80%·연사 20% 등 화기 효과 제거",
+   "quote": ": Firearm ATK Increase: 300%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "엔조 최대 실드 비례 배율",
+   "detail": "추가 피해 배율 최대 실드×0.69%→0.40%(최대 배율은 171.0%→280.0%)",
+   "quote": "Damage Multiplier: Max Shield × 0.69% → 0.40%",
+   "major": false
+  },
+  {
+   "type": "난이도 상승",
+   "target": "온슬로트 5단계 보스 약점 저항",
+   "detail": "폭군·지휘관·콜로서스에 약점 피해 저항 추가",
+   "quote": "The Tyrant, Commander, and Colossus that appear in \"Onslaught\" Stage 5 have added Weak Point Damage Resistance.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "폭군 공명 날개",
+   "detail": "자신과 주변 불구스에 주는 방어력·속성 저항 증가량 감소",
+   "quote": "The DEF and Attribute Resistance Increase Values granted by Tyrant Resonance Wings to itself and surrounding Vulgus have been decreased.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "챔피언 효과",
+   "detail": "군단 회복·다단계 실드 드론 효과가 폭군·지휘관에 적용되지 않음",
+   "quote": "The following Champion effects have been fixed so they no longer affect Tyrants and Commanders.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "시련 변수 코드 선택",
+   "detail": "현재 반응로·무기·스킬과 관련된 효과 아이콘 표시, 정보 화면 바로가기",
+   "quote": "Icons added to the Variable Code selection in Trials to indicate effects related to the currently equipped Reactor, Weapon in use, and Skills possessed.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "아이템 획득 연출",
+   "detail": "중요도에 따라 획득 연출 위치 조정",
+   "quote": "Improved the item acquisition animation.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "라이브러리 UI",
+   "detail": "연구 카테고리를 핵심 콘텐츠로 변경, 초월 무기 등도 열람",
+   "quote": "The Research category name in the Library UI has been changed to Core Content",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "웹 마켓플레이스",
+   "detail": "초월 무기 보조 능력 세부 옵션·수치 표시",
+   "quote": "The detailed options and values of Transcendent Weapon Sub Abilities will now be displayed. However, descriptive text will not be displayed.",
+   "major": false
+  }
+ ]
+}

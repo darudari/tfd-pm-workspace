@@ -1,0 +1,467 @@
+{
+ "version": "1.3.0",
+ "season_start": true,
+ "summary": "시즌 3 시작 업데이트로, 신규 전장 액시온 평원·신규 계승자 넬·아르케 트리거 시스템과 탈것이 추가되고 시즌 3 배틀패스와 니어 오토마타 콜라보 상품이 출시됐다.",
+ "top3": [
+  "신규 전장 액시온 평원과 8인 요격전 월 크래셔",
+  "아르케 트리거 모듈 시스템 신설",
+  "신규 계승자 넬·시즌 3 배틀패스·니어 콜라보 상품"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 전장 '액시온 평원'",
+   "detail": "하드 난이도 전용 신규 전장, 미션 7개·작전 지역·신규 메인 퀘스트 추가",
+   "quote": "New Battlefield \"Axion Plains\"",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "8인 요격전 '월 크래셔'",
+   "detail": "매 정시 등장하는 첫 8인 협동 보스전, 완료 보상은 시간당 1회",
+   "quote": "Cooperate with your allies in various ways such as using barriers and healing during this first 8-player battle.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 거신 '스톰 행어'",
+   "detail": "보이드 요격전 어비스·챌린지에 신규 거신 추가, 리더보드 대상 변경",
+   "quote": "The new Colossus ‘Storm Hanger’ appears in Void Intercept Battle: Abyss, Challenge.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "탈것 레이스 '이동 에너지 모니터링'",
+   "detail": "탈것으로 코스를 달리는 시간 기록 콘텐츠 추가",
+   "quote": "You can use your Vehicle to play Mobile Energy Monitoring, which involves racing down a set course.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "액시움 낙하 지점",
+   "detail": "하늘에서 떨어진 보이드 액시움 지점의 시간제 미션 추가",
+   "quote": "On the Axion Plains, chunks of Void Axium often fall from the sky.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 이벤트",
+   "detail": "넬·액시온 평원·니어 오토마타 콜라보 챌린지 이벤트 3종 추가",
+   "quote": "Three new Challenge Events have been added",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "부스트 업 이벤트",
+   "detail": "신규·복귀 유저용 부스트(메인 퀘스트 완료+버니 등 지급)와 부스트 패스 추가",
+   "quote": "The \"Boost UP Event\" has been added for new and returning users.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 계승자 넬",
+   "detail": "약점 피해 특화 신규 계승자 추가",
+   "quote": "New Descendant: Nell",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 궁극 무기 ERASER",
+   "detail": "정찰 소총 궁극 무기 추가(액시온 평원 연구)",
+   "quote": "- ERASER (Scout Rifle)",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 궁극 무기 익스터미네이터",
+   "detail": "배틀패스로 얻는 런처 궁극 무기 추가",
+   "quote": "- Exterminator (Launcher)",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "탈것(호버 바이크) 3종",
+   "detail": "GLIDE-4, Orca, Vortex 호버 바이크와 강화·개조 시스템 추가",
+   "quote": "Added 3 types of Hover Bikes (GLIDE-4, Orca, and Vortex).",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "아르케 트리거 시스템",
+   "detail": "신규 트리거 모듈 슬롯 추가; 계승자별 해금에 촉매 10회·활성화제 1회·아르케 튜닝 40·정제 액시움 결정 1·쿠이퍼 300,000 필요",
+   "quote": "Added the new Arche Trigger system.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "스킬 타입",
+   "detail": "모든 계승자 스킬에 타입 부여, 트리거 모듈 등 효과 발동 조건으로 사용",
+   "quote": "Skill types have been added based on the effects and conditions of all Descendant and Modification Module skills.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화",
+   "detail": "일부 효과 유지, 나머지 효과는 카테고리별로 교체·조정",
+   "quote": "Some of the more useful Inversion effects have been retained, while the effects of some others have been changed.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화 로드아웃",
+   "detail": "계정 단위 → 계승자 단위로 변경",
+   "quote": "Changed Inversion Reinforcement loadouts from account-based to Descendant-based.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "역전 강화 로드아웃 슬롯",
+   "detail": "계승자별 추가 로드아웃 슬롯 구매 가능(최대 2개)",
+   "quote": "Additional Inversion Reinforcement loadout slots can be purchased for each Descendant.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "배틀패스 구조",
+   "detail": "일일/주간 챌린지 누적 보너스 추가, 일일 챌린지 랜덤 제공·재추첨",
+   "quote": "The Battle Pass system has been revamped.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "시즌 3 배틀패스",
+   "detail": "신규 배틀패스 '시즌 3: 브레이크스루' 시작, 전용 스킨·무기 포함",
+   "quote": "The new Battle Pass Season 3: Breakthrough will begin.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "니어 오토마타 콜라보 상품",
+   "detail": "니어 오토마타 번들 및 2B·A2 한정 스킨 판매",
+   "quote": "NieR:Automata Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "넬 성장 번들",
+   "detail": "프리미엄 넬 성장 번들·넬 성장 번들 등 한정 번들 추가",
+   "quote": "Premium Nell Growth Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "탈것 번들·도색",
+   "detail": "Vortex/Orca 번들, 탈것 스킨, 탈것 페인트 다수 판매",
+   "quote": "New Vehicle Paint Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "성장 아이템 '차원 분석기'",
+   "detail": "신규 성장 아이템 상품 추가",
+   "quote": "Dimension Analyzer",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스 보상",
+   "detail": "배틀패스 보상에 성장 지원 상자·부스트 지원 상자 추가",
+   "quote": "Added Battle Pass Growth Support Boxes and Boost Support Boxes to Battle Pass rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀패스 경험치",
+   "detail": "일일 챌린지 완료 수에 따라 추가 BP 경험치 지급",
+   "quote": "A Cumulative Daily Challenge Bonus has been added",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "ETA-0 상점 구매 한도",
+   "detail": "품질 인증 ETA 바우처 상품 구매 한도 30 → 100",
+   "quote": "The purchase limit for items that can be purchased with Quality Certified ETA Vouchers at the ETA-0 Shop will increase from 30 to 100.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "프롤로그 보상",
+   "detail": "프롤로그 완료 시 14일 골드 획득 +100% 지급",
+   "quote": "Completing the Prologue now grants the player \"(14 days) Gold Gain +100%”.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "볼티아 설계도 획득처",
+   "detail": "ETA-0 및 한정 무기 교환 상점에 볼티아 설계도 추가",
+   "quote": "Added 4 types of “Voltia” blueprints to the Deslin > Limited Weapon Trade Shop.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 함선 보상",
+   "detail": "완료 보상에 한정 무기 교환 지원 코인 추가(노말 3, 하드 7)",
+   "quote": "Added Support Coin for Limited Weapon Trade Shop in Void Vessel Mission Completion Rewards.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전 400% 경험치",
+   "detail": "하드 침투 작전 400% 완료 경험치 증가(예: 슬럼버 밸리 220,000 → 365,000)",
+   "quote": "Increased Mission Completion EXP for some \"Infiltration Operations - 400%\" on Hard Difficulty",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전 100%/250% 경험치",
+   "detail": "하드 침투 작전 100%/250% 완료 경험치 증가(예: 요새의 심장 350,000 → 510,000)",
+   "quote": "Increased Mission Completion EXP for \"Infiltration Operation - 100%\" and \"Infiltration Operation - 250%\" missions on Hard difficulty",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전 모듈 드롭",
+   "detail": "하드 100%/250% 몬스터 처치 모듈 루트 획득률 2배",
+   "quote": "Doubled the Module Loot acquisition rate from monster kills",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "침투 작전 쿠이퍼 드롭",
+   "detail": "하드 100%/250% 몬스터 처치 쿠이퍼 조각 4배",
+   "quote": "Quadrupled the number of Kuiper Shards dropped from monster kills",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "노말 특수 작전 드롭",
+   "detail": "노말 특수 작전 몬스터 처치 루트에 쿠이퍼 조각 추가",
+   "quote": "Added Kuiper Shards to the Loot for Monster Kills in Normal Difficulty Special Operations.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "계승자·무기 획득처",
+   "detail": "시그마 섹터·보이드 함선·하드 필드 등에 일부 계승자/무기 재료 획득처 추가",
+   "quote": "Added the acquisition source of some Descendants and Firearms.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "반응로·외장부품 보상 등급",
+   "detail": "지정 콘텐츠의 반응로·외장부품(세트 제외) 보상을 모두 궁극 등급으로 변경",
+   "quote": "Changed all Reactors and External Components Rewards (other than sets) acquired from the content below to Ultimate Tier.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "반응로·외장부품 획득 수",
+   "detail": "하드 침투 작전 2.5배, 하드 보이드 함선 1.8배",
+   "quote": "Hard Infiltration Operation (100%, 250%): Increased by 2.5 times",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "버니 연구 시간",
+   "detail": "버니·궁극 버니 및 재료 연구 시간 10초로 단축",
+   "quote": "Research time for some Descendants is reduced.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "목표 보상 진행도",
+   "detail": "여러 목표 보상 등록 시 진행도가 1/n로 분배(예: 50/30 → 25/15)",
+   "quote": "Target Reward Progress accumulates by 1/n by the number of effective Target Rewards when playing a content.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "목표 보상 등록 방식",
+   "detail": "획득처 단위 → 아이템 단위 등록, 해당 아이템을 주는 모든 콘텐츠에서 진행도 누적",
+   "quote": "Registration of Target Reward unit has been changed from by acquisition source to item.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "속성 저항 분리",
+   "detail": "속성 저항을 '속성 무기 저항'과 '속성 스킬 저항'으로 분리",
+   "quote": "Separated Attribute Resistance, a DEF stat for Weapon Attribute ATK and Skill Attribute ATK, into \"Attribute Weapon Resistance\" and \"Attribute Skill Resistance.\"",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "세레나·발비·프레이나 저항 감소 효과",
+   "detail": "속성 저항 감소 → 속성 '스킬' 저항 감소로만 적용",
+   "quote": "Decreases Fire Resistance → Decreases Fire Skill Resistance",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "마스터리 랭크",
+   "detail": "최대 마스터리 랭크 40으로 상향",
+   "quote": "The highest Mastery Rank will be increased to 40.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "모듈 수용량",
+   "detail": "마스터리 랭크별 모듈 수용량 증가(10랭크 이상 50)",
+   "quote": "All ranks above 10 changed to 50",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "무기 코어 해금 조건",
+   "detail": "무기 코어 해금 조건을 마스터리 랭크 15 달성으로 변경",
+   "quote": "Changed the Weapon Core Unlocking condition to reaching Mastery Rank 15.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "제이버 포탑",
+   "detail": "스킬 사용 즉시 포탑 설치, 최대 3개·스택형으로 변경",
+   "quote": "Jayber's turret installation method has been changed.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "제이버",
+   "detail": "공격 포탑 피해 100% → 264%, 포탑 지대 지속 피해 104.9% → 209.8% 등",
+   "quote": "Damage: 100% → 264%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "제이버 스킬 모듈 2종",
+   "detail": "어태킹/메디컬 컴펄전 모듈 비활성화·획득 불가(분해 시 100% 환급)",
+   "quote": "the Attacking Compulsion and Medical Compulsion skill modules have been disabled.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "비에사",
+   "detail": "블리자드 쿨타임 60초 → 50초, 피해량 전반 상향",
+   "quote": "Damage: 3247% → 3886.4%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "에시모",
+   "detail": "타임 밤 폭발 피해 945.7% → 1368.6%, 최대 확장 범위 200% → 250%",
+   "quote": "Explosion Damage: 945.7% → 1368.6%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "샤렌 구역 제압 모듈",
+   "detail": "피해 252% → 373.6%, 범위 0.9m → 1.1m",
+   "quote": "Damage: 252% → 373.6%",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "발비 모듈",
+   "detail": "하이드로 프레셔 밤 피해 1531% → 2962% 등",
+   "quote": "Damage: 1531% → 2962%",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "발비 워터 플레이 모듈",
+   "detail": "피해 간격 1초 → 0.5초와 함께 쿨타임 8초 → 12초",
+   "quote": "Cooldown: 8s → 12s",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "킬런",
+   "detail": "모바일 스트라이크 관통 피해 320% → 759.4% 등",
+   "quote": "Pierce Damage: 320% → 759.4%",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "챔피언 몬스터",
+   "detail": "특수 작전 챔피언이 스킬 방해·MP 흡수 사용 안 함, 지휘관 필드 미션에 미등장",
+   "quote": "Champion monsters in Special Operations no longer use Skill Interruption or MP Leech.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "침공 지휘관전",
+   "detail": "모든 침공 지휘관전 단일 페이즈로 축소, 실패 시 전멸기 제거",
+   "quote": "Commander Battle phases in all Invasions have been reduced to a single phase.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "침공 부활 제한",
+   "detail": "지휘관전 구역 부활 제한 해제",
+   "quote": "Resurrection limit in Commander Battle areas in all Invasions has been cleared.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "하드 침투 작전 100%/250%",
+   "detail": "모든 적의 HP·공격력·방어력 하향",
+   "quote": "Lowered HP, ATK, and DEF of all Enemies spawned in Infiltration Operations (Hard) 100% and 250%.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "침공 '진리의 교단' 기믹",
+   "detail": "저장 용기 4 → 1, 드론 과부하 쿨타임 5초 → 3초 등 단순화",
+   "quote": "Reduced the forced drone overload cooldown from 5 seconds to 3 seconds.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "시그마 섹터·보이드 침식 정화",
+   "detail": "스톰 브레이커 파괴 쉬워짐, 침식된 반응로 군중제어 면역 제거",
+   "quote": "Vulgus Storm Breaker in Sigma Sector - Normal Mission is now easier to destroy.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "퀘스트 경로 표시",
+   "detail": "알비온에서 퀘스트 NPC까지 경로 표시 기능",
+   "quote": "Added a feature that displays the path to quest objective NPCs in Albion.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "계승자 교체",
+   "detail": "거점·임시 안전지대 밖에서도 계승자 교체 가능",
+   "quote": "Improved to allow Descendant replacement outside the Outpost and Temporary Safe Zone.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "결정화 촉매",
+   "detail": "촉매 사용으로 레벨 초기화돼도 Lv.40 스탯 유지",
+   "quote": "Stats remain at Lv. 40 even when a Descendant's level is reset with Crystallization Catalyst.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "계승자 슬롯 확장 한도",
+   "detail": "최대 계승자 슬롯 확장 40 → 50",
+   "quote": "Increased the amount of maximum Descendant Slots expansion from 40 to 50.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "이벤트 NPC",
+   "detail": "이벤트 메뉴를 신규 NPC 'BB-On'으로 이전",
+   "quote": "Added new NPC ‘BB-On’ in Albion.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "라이브러리·필터",
+   "detail": "라이브러리 모듈 세분화, 반응로 이식 메뉴 무기 타입 필터 추가",
+   "quote": "The Modules section in the Library has been divided into more specific categories.",
+   "major": false
+  }
+ ]
+}

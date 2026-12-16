@@ -1,0 +1,145 @@
+{
+ "version": "1.1.6",
+ "season_start": false,
+ "summary": "궁극 반응로에 최적화 조건을 이식하는 '반응로 이식'을 도입하고, 자원 방어 특수 작전을 21→10웨이브로 줄이는 등 개편한 업데이트",
+ "top3": [
+  "반응로 이식 시스템 도입",
+  "알비온 자원 방어 웨이브 21→10 개편",
+  "모듈 소켓 타입 자동 적용"
+ ],
+ "tags": [
+  {
+   "type": "시스템 개편",
+   "target": "반응로 이식",
+   "detail": "궁극 반응로를 다른 궁극 반응로를 소모해 최대 3개 최적화 조건 이식",
+   "quote": "- Ultimate Tier Reactor consumes other Ultimate Tier Reactors and enables implant for Optimization Conditions.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "알비온 자원 방어",
+   "detail": "위치 변경, 웨이브 21→10, 몬스터 수 대폭 증가",
+   "quote": "- All waves have been shortened from 21 to 10.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "자원 방어 중간 평가·몬스터 드롭 보상",
+   "detail": "보상 수량·확률 변경(방향 미기재)",
+   "quote": "- The number and probability for Interim Review Stage reward and Monster Drop reward have been changed.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "자원 방어 중간 평가",
+   "detail": "무기 숙련도 경험치 보상 추가",
+   "quote": "- For Albion Resource Defense’s Interim Review Stage, Weapon Proficiency EXP reward has been added.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "모듈 소켓 타입",
+   "detail": "같은 타입 모듈 장착 시 소켓 타입 자동 변경, 설정 버튼 제거",
+   "quote": "- When equipping Modules of the same type as the slot's socket type, the Socket Type of the slot will automatically change.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "계승자의 일일 과제 이벤트",
+   "detail": "일일 과제 6개·주간 과제 1개 이벤트",
+   "quote": "- It consists of 6 daily tasks and 1 weekly task through which you can acquire various rewards.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "'트위스티드 워십' 번들",
+   "detail": "'트위스티드 워십 SE' 바디 스킨을 번들 구성에 추가, 기존 구매자에게 지급",
+   "quote": "- 'Twisted Worship SE’ body skin has been added to 'Twisted Worship’ bundle components.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "계승자 슬롯",
+   "detail": "연구 수령 시 슬롯 부족하면 1칸 즉시 구매 가능",
+   "quote": "if the Descendant slot is full, you can now quickly purchase a single slot.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "데이터 수집 미션",
+   "detail": "제한 시간 5분으로 증가, 일부 지역 디스크 수 증가",
+   "quote": "- Time limit has been increased to 5 minutes for all Data Collection missions for all fields.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "일반 침투 작전 최종전",
+   "detail": "부활 불가 구역 삭제",
+   "quote": "- No Resurrection Zone has been deleted from the final battle section on normal difficulty so that players will be resurrected in place when killed.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "일반 난이도 콘텐츠 레벨",
+   "detail": "전반적으로 레벨 하향(최소 1~최대 15부터), 보상 레벨 유지",
+   "quote": "- The level of normal difficulty content has been lowered overall.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "필드 메인 퀘스트 보상",
+   "detail": "킹스턴~하기오스 메인 퀘스트 완료 시 강화된 일반 모듈 지급(소급 없음)",
+   "quote": "- Enhanced normal tier modules will be awarded upon completion of the main quest for each field from Kingston to Hagios.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "궁극 무기 3종",
+   "detail": "무기 성능·고유 능력 일부 개선",
+   "quote": "- Some improvements have been made to the weapon specifications and unique abilities of the three ultimate weapons.",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "모듈 보유 한도 초과 시 초월 모듈",
+   "detail": "보유 한도가 가득 차면 드롭된 초월 모듈 획득 시 소실 처리",
+   "quote": "if you attempt to acquire the dropped transcendent module, it will be treated as lost.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "일부 모듈 파밍처",
+   "detail": "파밍처 추가",
+   "quote": "- Farming destinations for some modules have been added.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "맵에서 침투 작전 매칭",
+   "detail": "알비온에서 맵 아이콘 클릭으로 매칭",
+   "quote": "- You can now proceed with matchmaking by clicking the Infiltration Operation icon on the map when in Albion.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "연구 목표 설정",
+   "detail": "연구 상태와 무관하게 언제든 설정·해제",
+   "quote": "- Research Target setting/release has been improved so that it can be set/released at any time regardless of research status.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "소모품 툴팁",
+   "detail": "연구 재료 정보 직접 표시",
+   "quote": "- Tooltips in the inventory for consumables, including enhancement materials and core materials, will be updated to display research material information directly.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "특수 작전 중간 평가 대기",
+   "detail": "모두 다른 선택 시 대기 시간 단축",
+   "quote": "the waiting time has been modified to be shortened if all participants make different choices. ",
+   "major": false
+  }
+ ]
+}

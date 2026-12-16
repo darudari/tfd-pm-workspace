@@ -1,0 +1,14 @@
+{
+  "display_information": {"name": "TFD 사업PM", "description": "퍼스트 디센던트 사업 지표 Q&A · 주간 리포트"},
+  "features": {
+    "bot_user": {"display_name": "tfd-pm", "always_online": true},
+    "app_home": {"messages_tab_enabled": true, "messages_tab_read_only_enabled": false}
+  },
+  "oauth_config": {"scopes": {"bot": ["app_mentions:read", "channels:history", "groups:history", "chat:write", "im:history", "reactions:write", "incoming-webhook"]}},
+  "settings": {
+    "event_subscriptions": {"bot_events": ["app_mention", "message.channels", "message.groups", "message.im"]},
+    "socket_mode_enabled": true,
+    "org_deploy_enabled": false,
+    "token_rotation_enabled": false
+  }
+}

@@ -1,0 +1,250 @@
+{
+ "version": "1.3.9",
+ "season_start": false,
+ "summary": "시즌 3 에피소드 2 업데이트로 신규 침투 작전 초거대 수용체·계승자 해리스·랜덤 옵션 선조 모듈과 새 배틀패스·베요네타 콜라보 상품이 추가되고 아이언하트 입자 획득량이 줄었다.",
+ "top3": [
+  "신규 던전 초거대 수용체와 계승자 해리스",
+  "랜덤 옵션·재조정 비용이 있는 선조 모듈 시스템",
+  "새 배틀패스·베요네타 콜라보 상품과 아이언하트 입자 획득량 감소"
+ ],
+ "tags": [
+  {
+   "type": "신규 콘텐츠",
+   "target": "침투 작전 '초거대 수용체'",
+   "detail": "하드 침투 작전 신규 던전과 액시온 평원 메인 스토리 추가, 주간 보너스 최대 10회",
+   "quote": "\"Supermassive Receptor\" is added to Infiltration Operation: Hard.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "신규 이벤트·콜라보",
+   "detail": "베요네타 콜라보 이벤트, 초거대 수용체 이벤트 챌린지, 출석 이벤트",
+   "quote": "\"The First Descendant X Bayonetta\" has been added.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "액시온 평원 서브 퀘스트",
+   "detail": "액시온 평원 스토리 서브 퀘스트 추가",
+   "quote": "Added a new sub quest that uncovers more of the story behind the Axion Plains.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "신규 계승자 해리스",
+   "detail": "독소 관리형 신규 계승자 추가",
+   "quote": "New Descendant: Harris",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 '하이퍼노바'",
+   "detail": "밸런스형 근접 궁극 무기 추가",
+   "quote": "Hypernova (Balanced Melee Weapon/Impact Rounds)",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 '하이브 마스터'",
+   "detail": "전술 소총 궁극 무기 추가",
+   "quote": "Hive Master (Tactical Rifle/Special Rounds)",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "선조 모듈",
+   "detail": "랜덤 옵션(최대 4개, 4등급)·장착 MR 조건을 가진 신규 모듈 21종, 계승자별 동기화 수치에 따라 옵션 범위 결정",
+   "quote": "Ancestors Modules are affected by the Descendant's Synchronization Value.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "선조 모듈 재조정",
+   "detail": "재조정 비용이 회차마다 증가(1회 냉각 장치 5·쿠이퍼 10,000 → 10회 이상 445·890,000), 유지해도 환급 없음",
+   "quote": "Readjustment consumes resources, which are not refunded even if you choose to retain the existing options.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화",
+   "detail": "S3E2 기준 효과 교체, 사냥/속성 카테고리를 스킬/무기로 개명",
+   "quote": "Hunt and Attribute categories have been renamed to Skill and Weapon categories.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "차원 균열 기여도",
+   "detail": "참여 기본 기여도+피해 순위 추가 기여도로 계산 변경, 기존 기여도 전체 초기화(보상으로 촉매 1개)",
+   "quote": "Due to changes in the contribution calculation method for Dimensional Breach Alert, all contribution records will be reset.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "신규 배틀패스",
+   "detail": "새 배틀패스 시작, 전용 스킨·무기 포함",
+   "quote": "The new Battle Pass will begin.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "베요네타 콜라보 상품",
+   "detail": "베요네타 번들·이모트 번들·의상 세트 판매",
+   "quote": "Bayonetta Bundle",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "해리스 성장 번들",
+   "detail": "프리미엄 해리스 성장 번들·해리스 성장 번들·의상 번들",
+   "quote": "Premium Harris Growth Bundle",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "초월 번들·스타터 팩",
+   "detail": "Lightbringer 초월 번들, 궁극 프레이나 스타터 팩 추가",
+   "quote": "Ultimate Freyna Starter Pack",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "아이언하트 입자",
+   "detail": "액시온 평원·보이드 함선 중형 시설 구역의 획득량 감소",
+   "quote": "Reduced the Ironheart Particles obtained from the Axion Plains.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "ETA-0 요격전 교환 보상",
+   "detail": "썬더 베어러·블레이징 원 스킨, 콜로토이 등 12/4 이후 구매 불가",
+   "quote": "rewards will no longer be available for purchase after the maintenance on December 4, 2025 (Thu):",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "초거대 수용체 재조정 재료",
+   "detail": "지휘관 처치 시 재조정 재료 10 → 5로 공지 수정(낮은 확률로 100)",
+   "quote": "Supermassive Receptor (upon defeating a Commander):",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "선조 모듈 획득처",
+   "detail": "초거대 수용체 주간 보너스, 차원 에너지 안정화 일일 보상, 시그마 섹터, ETA 상점(주 5개) 등에서 획득",
+   "quote": "Quality Certified ETA Voucher Shop: Purchase up to 5 per week",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "월 크래셔",
+   "detail": "최대 HP 2,845,675,778 → 2,156,146,647, 치명타 저항 50 → 20, 방어력 2,447,065 → 1,255,623",
+   "quote": "The Wall Crasher has been rebalanced",
+   "major": true
+  },
+  {
+   "type": "난이도 상승",
+   "target": "월 크래셔 멀티히트 저항",
+   "detail": "멀티히트 저항·멀티히트 피해 저항 신규 부여(0 → 10)",
+   "quote": "Multi-Hit Resistance: The higher the Multi-Hit Resistance, the lower the chance of triggering a Multi-Hit.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "보이드 침식 정화 챌린지",
+   "detail": "제한 시간 15분 → 20분, 지휘관 면역 기믹 제거, 몬스터 밀집 스폰",
+   "quote": "The immunity mechanics of certain Commanders have been removed.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "중형 시설 구역 3·4인",
+   "detail": "3·4인 난이도 몬스터 HP 감소",
+   "quote": "Lowered the difficulty of Void Vessel -Medium-Sized Facility Zone on 3-player and 4-player difficulties by reducing the HP of monsters.",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "AX 전력 변환소",
+   "detail": "방어 웨이브 4 → 3",
+   "quote": "Reduced the number of Defense Waves. (4 → 3)",
+   "major": false
+  },
+  {
+   "type": "난이도 하락",
+   "target": "엘리트 스톰 워리어",
+   "detail": "폭탄 발사 수 10 → 5",
+   "quote": "Reduced the number of bombs fired by Elite Storm Warriors. (10 → 5)",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "헤일리",
+   "detail": "스톰 스네어 직접 피해 8,902.2% → 17,704.4%, 코어 수 기반 버프 추가, 신규 모듈 2종",
+   "quote": "Freezing Beam Direct Damage Skill Power 8,902.2% → 17,704.4%",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "헤일리 제니스",
+   "detail": "총기 공격력 증가 200% → 170%",
+   "quote": "Firearm Attack Power Increase: 200.0% \\[x] → 170.0% \\[x]",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "루나·궁극 루나",
+   "detail": "최대 MP 비례 효과에 적용 상한 1000 MP 추가",
+   "quote": "Maximum applicable amount to the Skill Power Increase effect when using Basic skills - 1000 MP",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "이네스",
+   "detail": "최대 MP 비례 효과에 상한 600/800 추가",
+   "quote": "Maximum applicable MP to the Skill Critical Hit Rate Increase effect - 600",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "글레이",
+   "detail": "학살·악마 개조 시 장착 무기 코어 수에 따른 버프 추가",
+   "quote": "When using Massacre or Demonic Modification, grants additional buffs based on the number of Weapon Cores currently equipped.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "루나 노트 판정",
+   "detail": "노트 타이밍을 맞추기 쉽게 개선",
+   "quote": "Improved note timing to make it easier to match the notes of Luna and Ultimate Luna's singing.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "침투 작전·필드 미션 동선",
+   "detail": "스폰 거리·대기 단계 단축으로 플레이 시간 감소",
+   "quote": "Adjusted excessively long spawn distances and unnecessary waiting phases to shorten total playtime and improve farming efficiency.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "보이드 침식 정화 재시작",
+   "detail": "게임 메뉴에서 재시작 기능 추가",
+   "quote": "Added a feature that allows you to restart through the game menu during Void Erosion Purge: Normal and Void Erosion Purge: Hard.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "트리거 모듈 관리",
+   "detail": "전체 해제, 서브 옵션 전체 선택 기능",
+   "quote": "Added an Unequip All feature.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "파티 추천",
+   "detail": "매칭 중·던전 내·파티 소속 플레이어 추천 제외",
+   "quote": "Party member recommendations have been improved to prevent recommending party members who meet the following conditions:",
+   "major": false
+  }
+ ]
+}

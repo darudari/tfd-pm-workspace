@@ -1,0 +1,327 @@
+{
+ "version": "1.1.0",
+ "season_start": true,
+ "summary": "'인베이전' 시즌을 시작하며 신규 계승자 헤일리, 침공 던전과 시즌제 '역전 강화' 성장 시스템, 새 배틀패스를 추가하고 보이드 파편·경험치 보상을 크게 늘린 업데이트",
+ "top3": [
+  "인베이전 시즌 시작: 신규 계승자 헤일리·침공 던전",
+  "시즌 리셋형 성장 시스템 '역전 강화' 도입",
+  "보이드 파편·특수 작전·침투 작전 보상 대폭 상향"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "헤일리",
+   "detail": "신규 계승자 헤일리 추가",
+   "quote": "- Added \"Hailey Scott.\"",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "에피소드 '인베이전'",
+   "detail": "기존 메인 퀘스트 이후 이어지는 신규 에피소드",
+   "quote": "- After completing all existing main quests, the Invasion episode continues with the \"Mysterious Phenomena\" quest.",
+   "major": false
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "침공 던전",
+   "detail": "하드 침투 작전 2곳에 매일 발생하는 솔로 전용 던전",
+   "quote": "- Invasion Dungeons can only be played solo.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역전 강화",
+   "detail": "철심 입자로 레벨업해 효과를 배우는 신규 성장 시스템, 시즌 종료 시 초기화",
+   "quote": "- Inversion Reinforcement will be reset at the end of the Invasion Season.",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "침공 던전 입장 제한",
+   "detail": "철심 입자를 모두 획득하면 더 이상 입장 불가",
+   "quote": "you will no longer be able to enter the Invasion Dungeon once you've acquired all of the \"Ironheart Particles,\"",
+   "major": false
+  },
+  {
+   "type": "보상 하향",
+   "target": "헤일리 연구 재료(침공 던전)",
+   "detail": "침공 던전 하루 2회 클리어 제한",
+   "quote": "Invasion Dungeons can be cleared twice per day.",
+   "major": false
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "궁극 무기 엑스카바",
+   "detail": "배틀패스 보상으로 신규 궁극 무기 추가",
+   "quote": "- Get the new Ultimate Weapon, EXCAVA, as the Battle Pass reward.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "인베이전 시즌 배틀패스",
+   "detail": "새 시즌 배틀패스 시작(헤드 스킨·등 장식 등)",
+   "quote": "- The new Invasion Season Battle Pass arrives. ",
+   "major": true
+  },
+  {
+   "type": "보상 하향",
+   "target": "프리시즌 배틀패스 재화",
+   "detail": "남은 공급 코인·보너스 코인 소멸",
+   "quote": "- Unused Bonus Coins will expire and cannot be recovered.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "배틀 공급 상점",
+   "detail": "레벨업으로 얻는 무료 스킨 상점",
+   "quote": "- The Battle Supply Shop is all free. Level up your Battle Pass and obtain various skins.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 기본 계승자 목록",
+   "detail": "헤일리를 상점에서 판매",
+   "quote": "- Added Hailey to the list of standard Descendants in the shop.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "헤일리 프리미엄 스킨 패키지",
+   "detail": "프리미엄 스킨 패키지 추가",
+   "quote": "- Added \"Hailey's Sniper Squad Full-Dress Uniform\" premium skin package.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "헤일리 헤드·헤어·바디·메이크업 스킨",
+   "detail": "프리미엄 헤드 스킨, 헤어&메이크업, 바디 스킨 2종, 메이크업 추가",
+   "quote": "- Added Hailey's \"Southern Front\" and \"Color from the Unknown\" body skins.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "레픽·유진 프리미엄 스킨 패키지",
+   "detail": "프리미엄 스킨 패키지 2종 추가",
+   "quote": "- Added \"Yujin's Nightmare on Med Street\" premium skin package.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "에이잭스 진화형 스킨",
+   "detail": "Mk. Dominator 02 세트 진화형 스킨 추가",
+   "quote": "- Added Ajax's \"Mk. Dominator 02 Set\" evolving skin.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "이벤트 스킨",
+   "detail": "남·여·공용 이벤트 스킨 다수 추가",
+   "quote": "- Added \"Albion Fire Brigade Set\" unisex event skin.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "도색(페인트)",
+   "detail": "페인트 10종 추가",
+   "quote": "- Added 10 types of paint.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "강화 재료 상점 구매",
+   "detail": "강화 재료 대량 일괄 구매 가능",
+   "quote": "- Improved the ability to purchase a one-time, large quantity of enhancement materials at the shop.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "하드 침투 작전 미션",
+   "detail": "점령·방어·호위 등을 섬멸·파괴형 전투 미션으로 교체",
+   "quote": "- Replaced missions in Hard Infiltration Operations with more combat-oriented ones.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 침투 작전 경험치",
+   "detail": "완료 경험치 증가, 몬스터 처치 경험치 1.5배",
+   "quote": "- Increased the EXP reward for completing Hard Infiltration Operations. Also increased EXP for defeating monsters by 1.5 times.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 침투 작전 희귀 기초 재료",
+   "detail": "완료 보상으로 희귀 기초 재료 획득 가능",
+   "quote": "- You can now acquire rare basic materials as a reward for completing Hard Infiltration Operations.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "일반 침투 작전 경험치",
+   "detail": "몬스터 처치 경험치 1.5배",
+   "quote": "- Increased EXP for defeating monsters in Normal Infiltration Operations by 1.5 times.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "하드 대규모 전초기지 골드",
+   "detail": "완료 골드 약 3배",
+   "quote": "- Increased the Gold reward for completing Hard Difficulty Largescale Outposts by approximately 3 times.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "보이드 파편 조각",
+   "detail": "보이드 파편에서 얻는 조각 2배 이상",
+   "quote": "- More than doubled the amount of shards obtained from Void Fragments.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "보이드 융합로",
+   "detail": "시작 조건(조각) 제거, 재구성 장치 사용에 조각 요구로 변경·한 종류만 필요",
+   "quote": "- Removed the starting requirements (Void Shards) of Void Fusion Reactors and added requirements (Void Shards) to the Reconstructed Devices that appear in Fusion Reactors.",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "융합로 재구성 장치 요구 조건",
+   "detail": "한 종류의 조각만 요구",
+   "quote": "- Made an improvement so that only one type of shard is required when using the Reconstructed Device in a Void Fusion Reactor.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "특수 작전 조각",
+   "detail": "획득 조각 2배 이상",
+   "quote": "- More than doubled the amount of shards that can be picked up in Special Operations.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "특수 작전 경험치",
+   "detail": "웨이브 완료 시 추가 경험치(지뢰 봉쇄 약 1.5배, 기타 2배)",
+   "quote": "- Acquire additional Descendant EXP when completing waves in Special Operations.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "모듈 소켓 타입",
+   "detail": "하나의 소켓에 여러 소켓 타입 부여, 로드아웃별 다른 타입 설정 가능",
+   "quote": "- Fixed issue to allow multiple socket types to be assigned to a single module socket.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "강화 재료 연구",
+   "detail": "연구 수량 지정 도입(최대 500개), 동시 연구는 재료별 2개로 제한, 연구 시간 단축",
+   "quote": "only two can be researched at the same time.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "강화 재료 연구 시간",
+   "detail": "이온 가속기·위상 교환기·조정 제어축 연구 시간 단축",
+   "quote": "- Reduced research time for [Standard/Precision] Ion Accelerator, Phase Exchanger, and Adjustment Control Axis.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "전투 중 장비 분해",
+   "detail": "전투 중에도 장비 분해 가능",
+   "quote": "- Fixed issue to allow the dismantling of equipment during combat.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "모듈 조합",
+   "detail": "중복 보유 모듈만 표시",
+   "quote": "- Made improvements to display only modules you have in duplicate when combining modules.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "형상 안정제 보유량",
+   "detail": "보유 가능 수량 대폭 증가",
+   "quote": "- Significantly increased the quantity of Shape Stabilizer you own.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "암호화 금고 힌트",
+   "detail": "청각 장애 유저용 시각 힌트 추가",
+   "quote": "- Added visual hints (Ecive effects, chat messages) for locating Encrypted Vaults.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "재구성 장치 상호작용",
+   "detail": "상호작용 시간 단축",
+   "quote": "- Reduced the time to interact with Reconstructed Devices.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "인벤토리 아이콘",
+   "detail": "무작위 옵션 표시·반응로/외장부품 아이콘 정리",
+   "quote": "- The Reactor icon has changed so that it now varies, depending on the Arche type.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "네임드 몬스터 면역 기믹",
+   "detail": "에테를릭·셀디르·드미고르·플라우디아 구체 파괴→약점 사격으로 변경",
+   "quote": "Replaced the sphere destruction mechanic of Eterllick, Celdir, Dmigor, and Plaudia with shooting weak points.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "블레어",
+   "detail": "화염 지대·화상 피해 증가, 피트마스터 치명타 확률 등 다수 강화",
+   "quote": "ㄴ Increased Blair's \"Flame Zone\" Skill DMG.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "에이잭스",
+   "detail": "배리어 HP·방어 비율 및 보이드 워크 쉴드 비율 증가 등",
+   "quote": "increased the barriers' HP and DEF ratios.",
+   "major": true
+  },
+  {
+   "type": "성능 하향",
+   "target": "에이잭스 '신체 강화'",
+   "detail": "HP·방어·쉴드 증가 효과 추가 대신 쿨다운·스킬 비용 증가",
+   "quote": "but increased the Cooldown and Skill Cost.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "제이버 포탑",
+   "detail": "일부 스탯 미반영 수정 및 '포탑 동기화' 적용",
+   "quote": "ㄴ Improved Jayber's \"Turret Sync\" effect to apply to summoned turrets.",
+   "major": false
+  },
+  {
+   "type": "성능 하향",
+   "target": "제이버 '포탑 공학' 모듈",
+   "detail": "포탑 지대 생성 대신 쿨다운 증가",
+   "quote": "increased cooldown of \"Turret Engineering.\"",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "궁극 외장부품 '용맹' 4세트",
+   "detail": "조건 없이 스킬 지속 시간 증가",
+   "quote": "- Changed the 4-piece set effect of the Ultimate External Component \"Bravery\" to increase \"Skill Duration\" without any conditions.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "피해 감소 모듈 4종",
+   "detail": "받는 피해 보정치 증가",
+   "quote": "- Increased the \"Incoming Damage Modifier\" values for the \"Pain Reliever\", \"Sensory Dep (HP)\", \"Sensory Dep (MP)\", and \"Psychological Victory\" modules.",
+   "major": false
+  }
+ ]
+}

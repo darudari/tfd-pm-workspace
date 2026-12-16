@@ -1,0 +1,61 @@
+{
+ "updated": "2026-12-16 19:08",
+ "routing_eval": {
+  "n": 48,
+  "correct": 48,
+  "accuracy": 100,
+  "misses": []
+ },
+ "routing_holdout": {
+  "n": 15,
+  "correct": 12,
+  "accuracy": 80,
+  "misses": [
+   {
+    "q": "돈 관련 불만 리뷰 비율은?",
+    "expect": "kpi",
+    "got": "patch",
+    "hits": [
+     "리뷰",
+     "불만"
+    ]
+   },
+   {
+    "q": "크리스마스 전에 패치 넣는 게 나아?",
+    "expect": "market",
+    "got": "patch",
+    "hits": [
+     "패치"
+    ]
+   },
+   {
+    "q": "신규 유저 번들 9900원에 팔면 어떨까",
+    "expect": "warroom",
+    "got": "kpi",
+    "hits": [
+     "번들"
+    ]
+   }
+  ]
+ },
+ "effect_backtest": {
+  "n": 21,
+  "in_range": 11,
+  "same_sign": 12,
+  "in_range_pct": 52,
+  "same_sign_pct": 57,
+  "naive_sign_pct": 52
+ },
+ "log": {
+  "n": 0,
+  "flagged": 0,
+  "by_flag": {},
+  "by_agent": {},
+  "reviewed": 0
+ },
+ "review_queue": [],
+ "suggestions": [
+  "지금은 고칠 곳 없음"
+ ],
+ "source": "data/qa_log/*.jsonl (PC), config/eval_questions.json, config/eval_holdout.json"
+}

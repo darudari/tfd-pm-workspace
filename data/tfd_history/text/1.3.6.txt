@@ -1,0 +1,1663 @@
+(Updated) The First Descendant Update 1.3.6
+# PDT 2025.10.01 (Wed) 05:00 – During the server maintenance, an unexpected issue was identified, and as a result, the Sword Pass will now begin after the 1.3.6b hotfix on 10.02 (Thu).
+# PDT 2025.10.01 (Wed) 05:00 – The name of the stat in Miscellaneous > (8) has been revised.
+# PDT 2025.10.01(Wed) 02:00 – Updated the content of Descendant Rebalance/Improvements > (5) Luna: The content regarding Additional Damage has been removed.
+# PDT 2025.10.01(Wed) 00:50 – Updated the table delimiter value in Miscellaneous > (2) Mutant Cells.
+Greetings, Descendants!
+Here are the details on The First Descendant Update 1.3.6.
+■ Platforms
+- Steam, XBOX SERIES X│S, PS5
+■ Update 1.3.6
+Melee Weapons
+(1) Shadow 
+(Balanced Melee Weapon/Impact Rounds)
+- Unique Ability: Shadow Slash
+ㄴ Press Special Attack button to charge the weapon with energy.
+ㄴ Once the weapon is charged, use 'Shadow Dash' to dash forward and deal damage.
+ㄴ After dashing, wield the weapon consecutively to use 'Shadow Slash' and deal damage.
+ㄴ The damage and dashing distance increase by the amount of energy charged in the weapon.
+(2) Deus Ex Manus 
+(Power Melee Weapon/High-Power Round)
+- Unique Ability: Liberation
+ㄴ On successful Normal Attack, consume MP to deal Additional Damage.
+ㄴ On successful Normal Attack, grants 'Liberation' and 'Resistance' to self.
+ㆍ While holding 'Liberation,' Special Attack is activated.
+ㆍ Reduces Incoming DMG while holding 'Resistance.'
+ㄴ Pressing Special Attack button while holding 'Liberation' removes the effect and the character strikes the weapon down to deal damage.
+ㄴ Damage increases as the number of 'Liberation' stacks increase.
+Event Pass: Sword Pass
+- Event Pass: Sword Pass will begin.
+- 
+(Updated) 
+Due to an unexpected issue, the start date of the Sword Pass has been changed.
+ㄴ After 10.01.2025 (Wed) maintenance - 29.10.2025 (Thu) 23:59 (PDT) 
+(Revised)
+ After 10.02.2025 (Thu) Hotfix 1.3.6b - 29.10.2025 (Thu) 23:59 (PDT)
+ ㄴ 
+(Updated) 
+Please note that the following challenges will not be applied retroactively prior to the start of the Sword Pass. If you wish to complete any of these challenges, please do so after the Hotfix 1.3.6b has been applied.
+[table equalcells="1" colwidth=""]
+[p align="center"]
+Challenges not applied retroactively
+- Level Transmission
+- Weapon Readjustment Count
+- Mission Completion Count
+- Monster Defeat Challenges
+- Equipment Acquisition Challenges
+- Cumulative Damage Challenges
+- Sword Pass is displayed as a button at the rightmost side of Battle Pass screen.
+- Sword Pass can be purchased with \[Premium Upgrade] and \[Premium Upgrade + Level Included] by spending Caliber.
+ㄴ Instead of purchasing Sword Pass, you may also complete missions and get Sword Pass EXP.
+ㄴ You may acquire some free rewards in some levels without purchasing Sword Pass.
+- The maximum level of Sword is 30 and it can be purchased with Caliber.
+- Sword Pass Missions can be checked in the exclusive tab in Battle Pass Mission screen.
+ㄴ Sword Pass consists of One-time Missions and Progressive Missions.
+ㄴ There are Missions in Sword Pass that require Melee Weapon to clear.
+ㄴ All Missions of Sword Pass provide the same amount of EXP as reward
+ㄴ All Missions of Sword Pass will be announced at the same time. They will not be renewed or added on a daily or weekly basis.
+ㄴ You may reach the Max Level without completing all missions in Sword Pass.
+- Four Sword Pass Missions will be displayed in \[Game Menu] - \[Challenge Objective] by default. 
+ㄴ Sword Pass Missions will be displayed in pink "E."
+ㄴ You may register Sword Pass Missions as high priority.
+ㄴ High priority registration is increased from 6 to 8.
+- You may acquire Transcendent Skins of Melee Weapons 'Shadow' and 'Deus Ex Manus' from Sword Pass Rewards.
+New Content: Void Vessel - Medium-Sized Facility Zone
+- You can enter this map through Albion - Void Vessel Operations Terminal.
+- It can now also be accessed by pressing 'Void Vessel-072' button in \[Map] - \[World Map].
+- The existing Void Vessel content map will be changed to 'Void Vessel: Assumed Bridge Zone.'
+- Medium-Sized Facility Zone (Normal Difficulty): Unlocked when reaching Mastery Rank 13 and clearing the existing Void Vessel map (Hard Difficulty).
+- Medium-Sized Facility Zone (Hard Difficulty): Unlocked when reaching Mastery Rank 15 and clearing Medium-Sized Facility Zone (Normal Difficulty).
+- New Trap: 'Surveillance Camera'
+ㄴ When you are detected by Surveillance Camera, a formidable monster will be spawned.
+- Mission completion rewards
+ㄴ Trigger Module Loot A - Normal Acquisition Chance: 10%, Hard Acquisition Chance: 20%
+ㆍ Upon acquiring Trigger Module Loot A, you can obtain one of 'Wave Eruption,' 'Rhythmic Step,' and 'Supply Fortress.'
+ㄴ Mutant Cell Box B - Normal Acquisition Chance: 2.5%, Hard Acquisition Chance: 5%
+ㆍ By opening a Mutant Cell Box B, you select one of the 9 new Mutant Cells to obtain.
+ㄴ Veil Analyzer (Melee Weapon Module - Impact Rounds, High-Power Round) - Acquisition Chance: 5% each
+ㄴ Decryption Key II - 6 keys guaranteed
+ㆍ These keys are required to open some Storage Boxes and Containers that can be found in Medium-Sized Facility Zone.
+ㄴ Collectible Coins
+ㆍ Normal: 25
+ㆍ Hard: 40
+ㄴ Support Coins
+ㆍ Normal: 8
+ㆍ Hard: 12
+ㄴ Materials required to craft Crystallization Catalyst
+ㆍ 4 Murky Energy Residue
+ㆍ 11 Macromolecule Biogels
+ㆍ 4 Mixed Energy Residue
+ㆍ 9 Advanced Neural Circuit
+- Container Reward
+ㄴ Opening a Container consumes one Decryption Key II.
+ㄴ You may choose from more Data Vaults depending on the remaining time.
+ㆍ Normal: Shadow Blueprint, Hagios Sheepdog Blueprint, Vespers Hunting Dog Blueprint
+ㆍ Hard: Shadow Blueprint, Deus Ex Manus Blueprint
+- Broken Materials Storage Box II (Not requiring Decryption Key II)
+ㄴ One of Basic Materials for crafting Melee Weapon - Guaranteed
+ㄴ Neuromorphic Chip - Acquired by chance
+- Special Materials Storage Box II (Require 1 Decryption Key II)
+ㄴ Rare Basic Material for crafting Shadow
+ㄴ Ultrafine Particle Alloy - Guaranteed
+- Genetic Information Storage Box II (Require 1 Decryption Key II)
+ㄴ Rare Basic Material for crafting Fellow Supplement
+ㆍ Lectin Acceptor, Adaptive Protein, Ionized Metal - Guaranteed
+ㄴ Rare Basic Material required to craft Crystallization Catalyst - Acquired by chance
+- Experimental Materials Storage Box II (Require 1 Decryption Key II)
+ㄴ Normal Difficulty
+ㆍ Fellow Supplement Blueprint
+ㆍ Fortified Supplement, Special Synthetic Calcium, Ultimate Protein Compound - Acquired by chance
+ㆍ Rare Basic Material for crafting Crystallization Catalyst - Acquired by chance
+ㆍ Gold - Acquired by chance
+ㆍ 7 Fellow Rare Basic Materials for crafting Fellow
+ㆍ Noctium, Artificial Nano Cells, Excelium, Luminous Alloys, Cloned Plasmids, Specialized Serum Culture, Centromere Mixture - Guaranteed
+ㄴ Hard Difficulty
+ㆍ Rare Basic Materials for crafting Deus Ex Manus
+ㆍ Photon Quantum Crystal - Guaranteed
+- You can acquire new "Manus" External Components Set by defeating a Commander.
+ㄴ Normal Difficulty: One each of Auxiliary Power, Sensor, Memory, and Processor
+ㄴ Hard Difficulty: Two each of Auxiliary Power, Sensor, Memory, and Processor
+Void Intercept Battle: Abyss, Challenge
+- Changed the Void Intercept Battle: Abyss, Challenge leaderboard to Lava Citadel.
+- To intercept the Lava Citadel, you must reach Mastery Rank 18 and complete the quest "The Most Powerful Colossus."
+- Lava Citadel is a Fire-attributed Colossus.
+- It absorbs the energy of the Void Abyss through the battlefield's "Void Pillar" and use that energy to attack.
+ㄴ During the Void Reflux mode, the Storm Hanger uses wide AoE skills and ring skills.
+- Challenge Lava Citadel's Battle area is unstable, so as you progress in the battle, its size gradually shrinks.
+- Avoid Challenge Lava Citadel's "Surging Heat" effect to lead the battle in your favor.
+ㄴ Take advantage of the Lava Citadel's vulnerability by actively utilizing Chill attacks.
+- The Void Intercept Battle: Abyss, Challenge leaderboard will be active during the following period.
+ㄴ Period: After the 10.01.2025 maintenance - 12.04.2025 00:19:59 (PST)
+- The Void Intercept Battle: Challenge leaderboard's ranking reward conditions, targets, and rewards are the same as for the previous leaderboard, and the period of use for medals will be announced at the time they are awarded.
+- Purchase counts of Intercept Battle reward exchange "Consumables" in ETA-0 Shop will be reset.
+- Added Intercept Battle reward exchange items in ETA-0 Shop.
+ㄴ Collectible Coins
+ㄴ "Blazing One" Descendant Skin (By Descendant)
+ㄴ Colotoys "Lava Citadel"
+ㄴ You may continue to get "Thunder Bearer" Skin and Colotoys "Storm Hanger" back attachment as reward exchange even after the update.
+Change in the Opening Sites of Amorphous Materials
+- All types of Amorphous Materials can now be opened through "Shaping Device" NPC located in Albion.
+ㄴ Shaping Device is located near NPC Anais in Albion.
+- "Reconstructed Devices" generated when clearing Intercept Battles and Void Fusion Reactors are removed and will no longer be generated.
+ㄴ With the removal of Reconstructed Devices, conditions and routes of some Sub Quests that require using Reconstructed Devices have been changed.
+- You can proceed to "Shape" and "Shape Continuously" through Shaping Device NPC.
+ㄴ Shaping: Manually Shape selected Amorphous Materials one by one.
+ㆍ Shaping stops when all selected Amorphous Materials are shaped or when all selected Shape Stabilizers are consumed.
+ㄴ Shape Continuously: The Shaping repeats automatically until all Amorphous Materials in your possession are consumed.
+ㆍ Shaping stops when all selected Amorphous Materials are shaped or when all selected Shape Stabilizers are consumed.
+ㆍ Shape Continuously can be manually stopped while in progress.
+Modules
+- 3 new Trigger Modules have been added.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Name
+[p align="center"]
+Effect
+[p align="center"]Supply Fortress
+When using a Barrier type skill, recovers Rounds of current firearm based on Shield HP consumed and deals Additional Damage on successful attack
+[p align="center"]Wave Eruption
+When using an Emission type skill, grants Wave Eruption to self and deals Additional Damage proportional to the number of stacks to the target hit by the skill.
+[p align="center"]Rhythmic Step
+When using a Rhythm type skill, grants Rhythmic Step, an effect that increases Max Shield and Movement Speed, to self on successful match of the rhythm timing.
+- Added Module Classes "Balanced Melee Weapon" which uses Impact Rounds and "Power Melee Weapon" which uses High-Power Rounds.
+- Melee Weapon Modules can be obtained through the following:
+ㄴ Medium-Sized Facility Zone
+ㄴ Axion Plains Missions
+ㄴ Axion Plains: Operational Area
+ㄴ Wall Crasher
+ㄴ Combining modules
+[table equalcells="1" colwidth=",,,,,"]
+[p align="center"]
+Category
+[p align="center"]
+Tier
+[p align="center"]
+Category
+[p align="center"]
+Module Group
+[p align="center"]
+Name
+[p align="center"]
+Description
+[td rowspan="83"][p align="center"]Melee Weapons
+[td rowspan="14"][p align="center"]Common
+[td rowspan="41"][p align="center"]Balanced Melee Weapon
+-
+Hardened Reinforcement
+Melee Weapon ATK +35.6%\[x]
+-
+Better Concentration
+Melee Weapon Critical Hit Damage +39%\[x]
+-
+Better Insight
+Melee Weapon Critical Hit Rate +38%\[x]
+Attack Speed
+Faster Attack Speed
+Attack Speed Modifier +100%\[+]
+Blade Improvement
+Chill Enhancement
+Increases Melee Weapon Chill ATK equal to 25%\[x] of Melee Weapon ATK
+Blade Improvement
+Electric Enhancement
+Increases Melee Weapon Electric ATK equal to 25%\[x] of Melee Weapon ATK
+Blade Improvement
+Toxic Enhancement
+Increases Melee Weapon Toxic ATK equal to 25%\[x] of Melee Weapon ATK
+Blade Improvement
+Fire Enhancement
+Adds Melee Weapon Fire ATK equal to 25%\[x] of Melee Weapon ATK
+-
+Penetration Enhancement
+Melee Weapon Piercing Rate Modifier +33%\[+]
+-
+Penetration Augmentation
+Melee Weapon Min. Piercing Rate Modifier +44%\[+]
+-
+Increased Range
+Melee Weapon Attack Range Modifier +83%\[+]
+Rounds Conversion
+Special Round Projectile Modification
+When acquiring dropped Special Rounds, change to 1 Impact Round for every 10 Rounds
+Rounds Conversion
+General Round Projectile Modification
+When acquiring dropped General Rounds, change to 1 Impact Round for every 16.7 Rounds
+-
+Expand Impact Magazine
+Max Impact Rounds +50%\[+]
+[td rowspan="26"][p align="center"]Rare
+ATK
+Consecutive Focused Strikes
+Melee Weapon ATK +26%\[x], Consecutive Attack Damage +4.8%\[x]
+ATK
+Exquisite Sword
+Melee Weapon ATK +26%\[x], Additional ATK Chance +2.2%\[x]
+ATK
+Insightful Strike
+Melee Weapon ATK +26%\[x], Melee Weapon Critical Hit Damage +3.1%\[x]
+ATK
+Keen Edge
+Melee Weapon ATK +26%\[x], Melee Weapon Critical Hit Rate +4.1%\[x]
+ATK
+One-Point Breakthrough
+Melee Weapon ATK +57.2%\[x], Melee Weapon Attack Range Modifier -15%\[+]
+ATK
+Slow Art
+Melee Weapon ATK +54.2%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Toxic Edge
+Melee Weapon Toxic ATK +69.9%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Electric Edge
+Melee Weapon Electric ATK +69.9%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Refrigerated Edge
+Melee Weapon Chill ATK +69.9%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Superheated Edge
+Melee Weapon Fire ATK +69.9%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Poison Priority
+Melee Weapon Toxic ATK+75.5%\[x], Melee Weapon Attack Range Modifier -15%\[+]
+Attribute ATK
+Electricity Priority
+Melee Weapon Electric ATK+75.5%\[x], Melee Weapon Attack Range Modifier -15%\[+]
+Attribute ATK
+Chill Priority
+Melee Weapon Chill ATK+75.5%\[x], Melee Weapon Attack Range Modifier -15%\[+]
+Attribute ATK
+Fire Priority
+Melee Weapon Fire ATK+75.5%\[x], Melee Weapon Attack Range Modifier -15%\[+]
+Additional Attack Chance
+Brawl
+Additional Attack Chance +38.6%\[+], Melee Weapon Attack Range Modifier +5%\[+]
+Additional Attack Chance
+Exquisite Strike
+Additional Attack Chance +41.8%\[+], Attack Speed Modifier +5%\[+]
+Additional Attack Damage
+Double Edge Extension
+Additional Attack Damage +32.7%\[x], Melee Weapon Attack Range Modifier +5%\[+]
+Critical Hit Rate
+Insight Expansion
+Melee Weapon Critical Hit Rate +20%\[x], Melee Weapon Attack Range Modifier +5%\[+]
+Critical Hit Rate
+Sword Dance
+Melee Weapon Critical Hit Rate +25.7%\[x], Attack Speed Modifier +5%\[+]
+Critical Hit Damage
+Lethal Swing
+Melee Weapon Critical Hit Damage +23.3%\[x], Melee Weapon Attack Range Modifier +5%\[+]
+Melee Weapon Piercing Rate
+Sweep
+Melee Weapon Piercing Rate Modifier +20%\[+], Melee Weapon Attack Range Modifier +15%\[+]
+Melee Weapon Piercing Rate
+Targeted Vulnerability
+Melee Weapon Piercing Rate Modifier +45%\[+], Attack Speed Modifier -30%\[+]
+Melee Weapon Min. Piercing Rate
+Battlefield Breakthrough
+Melee Weapon Minimum Piercing Reduction Modifier +27%\[+], Melee Weapon Attack Range Modifier +15%\[+]
+Melee Weapon Min. Piercing Rate
+Ruthless
+Melee Weapon Minimum Piercing Reduction Modifier +25%\[+], Melee Weapon Piercing Rate Modifier +8%\[+]
+-
+Compulsive Impact Rounds
+Max Impact Rounds +60%\[+], Movement Speed -20%\[x]
+-
+Grip Augmentation
+Melee Weapon Attack Range Modifier +87%\[+], Melee Weapon ATK -30%\[x]
+[p align="center"]Ultimate
+Battle Proficiency
+Veil Analyzer
+On successful attack, All Attribute ATK +19%\[x] for 5s
+Attacking Anti-Void Shields with a melee weapon deals 1,500%\[x] of Weapon DMG as additional damage
+Attacking Anti-Arche Shields with a melee weapon deals 1,500%\[x] of Weapon DMG as additional damage
+[td rowspan="15"][p align="center"]Normal
+[td rowspan="42"][p align="center"]Power Melee Weapon
+-
+Hardened Reinforcement
+Melee Weapon ATK +35.6%\[x]
+-
+Better Concentration
+Melee Weapon Critical Hit Damage +49%\[x]
+-
+Better Insight
+Melee Weapon Critical Hit Rate +38%\[x]
+Attack Speed
+Faster Attack Speed
+Attack Speed Modifier +100%\[+]
+Blade Improvement
+Chill Enhancement
+Adds Melee Weapon Chill ATK equal to 25%\[x] of Melee Weapon ATK
+Blade Improvement
+Electric Enhancement
+Adds Melee Weapon Electric ATK equal to 25%\[x] of Melee Weapon ATK
+Blade Improvement
+Toxic Enhancement
+Adds Melee Weapon Toxic ATK equal to 25%\[x] of Melee Weapon ATK
+Blade Improvement
+Fire Enhancement
+Adds Melee Weapon Fire ATK equal to 25%\[x] of Melee Weapon ATK
+-
+Penetration Enhancement
+Melee Weapon Piercing Rate Modifier +33%\[+]
+-
+Penetration Augmentation
+Melee Weapon Min. Piercing Rate Modifier +44%\[+]
+-
+Increased Range
+Melee Weapon Attack Range Modifier +83%\[+]
+Rounds Conversion
+Impact Round Charge Improvement
+When acquiring dropped Impact Rounds, changes to 1 High-Power Round for every 200 Rounds
+Rounds Conversion
+Special Round Charge Improvement
+When acquiring dropped Special Rounds, changes to 1 High-Power Round for every 120 Rounds
+Rounds Conversion
+General Round Charge Improvement
+When acquiring dropped General Rounds, changes to 1 High-Power Round for every 25 Rounds
+-
+Expand High-Power Magazine
+Max High-Power Rounds +50%\[+]
+[td rowspan="26"][p align="center"]Rare
+ATK
+Consecutive Focused Strikes
+Melee Weapon ATK +26%\[x], Additional ATK Damage +5%\[x]
+ATK
+Exquisite Sword
+Melee Weapon ATK +26%\[x], Additional Attack Chance +2.6%\[+]
+ATK
+Insightful Strike
+Melee Weapon ATK +26%\[x], Melee Weapon Critical Hit Damage +3.8%\[x]
+ATK
+Keen Edge
+Melee Weapon ATK +26%\[x], Melee Weapon Critical Hit Rate +4.2%\[x]
+ATK
+One-Point Breakthrough
+Melee Weapon ATK +57.2%\[x], Melee Weapon Attack Range Modifier -15%\[+]
+ATK
+Slow Art
+Melee Weapon ATK +42.4%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Toxic Edge
+Melee Weapon Toxic ATK +55.8%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Electric Edge
+Melee Weapon Electric ATK +55.8%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Refrigerated Edge
+Melee Weapon Chill ATK +55.8%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Superheated Edge
+Melee Weapon Fire ATK +55.8%\[x], Attack Speed Modifier -30%\[+]
+Attribute ATK
+Poison Priority
+Melee Weapon Toxic ATK +88.9%\[x], Melee Weapon Attack Range -15%\[+]
+Attribute ATK
+Electricity Priority
+Melee Weapon Electric ATK +88.9%\[x], Melee Weapon Attack Range -15%\[+]
+Attribute ATK
+Chill Priority
+Melee Weapon Chill ATK +88.9%\[x], Melee Weapon Attack Range -15%\[+]
+Attribute ATK
+Fire Priority
+Melee Weapon Fire ATK +88.9%\[x], Melee Weapon Attack Range -15%\[+]
+Additional Attack Chance
+Brawl
+Additional Attack Chance +43.5%\[+], Melee Weapon Attack Range Modifier +5%\[+]
+Additional Attack Chance
+Exquisite Strike
+Additional Attack Chance +48.5%\[+], Attack Speed Modifier +5%\[+]
+Additional Attack Damage
+Double Edge Extension
+Additional Attack Damage +38%\[+], Melee Weapon Attack Range Modifier
+Critical Hit Rate
+Insight Expansion
+Melee Weapon Critical Hit Rate +20.8%\[x], Melee Weapon Attack Range +5%\[+]
+Critical Hit Rate
+Sword Dance
+Melee Weapon Critical Hit Rate +28.3%\[x], Attack Speed Modifier +5%\[+]
+Critical Hit Damage
+Lethal Swing
+Melee Weapon Critical Hit Damage +30.7%\[x], Melee Weapon Attack Range +5%\[+]
+Melee Weapon Piercing Rate
+Sweep
+Melee Weapon Piercing Rate Modifier +20%\[+], Melee Weapon Attack Range Modifier +15%\[+]
+Melee Weapon Piercing Rate
+Targeted Vulnerability
+Melee Weapon Piercing Rate Modifier +45%\[+], Attack Speed Modifier -30%\[+]
+Melee Weapon Min. Piercing Rate
+Battlefield Breakthrough
+Melee Weapon Minimum Piercing Reduction Modifier +27%\[+], Melee Weapon Attack Range Modifier +15%\[+]
+Melee Weapon Min. Piercing Rate
+Ruthless
+Melee Weapon Minimum Piercing Reduction Modifier +25%\[+], Melee Weapon Piercing Rate Modifier +8%\[+]
+-
+Compulsive High-Power Rounds
+Max High-Power Round +60%\[+], Movement Speed -20%\[x]
+-
+Grip Augmentation
+Melee Weapon Attack Range Modifier +87.2%\[+], Melee Weapon ATK -30%\[x]
+[p align="center"]Ultimate
+Battle Proficiency
+Veil Analyzer
+On successful attack, All Attribute ATK +19%\[x] for 5s
+Attacking Anti-Void Shields with a melee weapon deals 1,500%\[x] of Weapon DMG as additional damage
+Attacking Anti-Arche Shields with a melee weapon deals 1,500%\[x] of Weapon DMG as additional damage
+Descendant Rebalance/Improvements
+- The skill performance displayed is based on level 4 skills.
+(1) Kyle
+- Adjusted the performance of the following skills.
+Repulsion Dash
+- Increase Accumulated Stacks (3 → 5)
+- Increase Max Dash Distance on button hold (10m → 20m)
+- Dash Speed Up
+- On collision to the target, Stop & Damage → Target Piercing & Damage
+- DMG Range UP
+- Damage (1017.8% → 2644.5%)
+- Additional Pierce DMG 1117.8%
+Magnetic Bulwark
+- Type change (Toggle → Standard)
+- Type change (Toggle → Neutralization)
+- Shield Cost Reduction (7% → 4%)
+- Added Barrier Effect
+ㄴ Inflict Stun & Damage to enemies that run into the barrier 1635.8%
+ㄴ Move Barrier
+ㄴ Barrier Monster Hit Counts 100
+Magnetism Spurt
+- Cooldown Reduction (30s → 15s)
+- Magnetic Force Cost Reduction (8% → 3%)
+- Damage Reduction (25% → 30%)
+- Damage (3138 → 4049.4%)
+- Additional Damage (274.8 → 412.2%)
+- Movement Speed Increase: 50%
+Superconductivity Thrusters
+- When used in midair, instantly go down
+- Flight Speed Up
+- Additional effects when with Party Member
+ㄴ x Bonus Skill ATK on Colossus (1000) by the number of Party Member(s)
+ㄴ Max Stacks (3)
+- The existing Skill of Collision Instinct module has been removed and its name and skill were changed to Superconductive Bombing MARK2.
+Elimination of Collision Instinct
+Superconductivity Thrusters → Superconductive Bombing MARK2
+- Soars up in the air and fires Superconductive Bombing at the spot.
+- Cooldown 140s
+- Duration 10s
+- Damage Reduction (25%→30%)
+- Skill ends when Magnetic Force is fully consumed.
+- Minimum Magnetic Force Condition and Magnetic Force Cost per Bomb -540
+- Bomb DMG 4833.5%
+- Adjusted some skill performances of the Self-Directed Eruption.
+Self-Directed Eruption
+- Cooldown (30s → 15s)
+- Adjusted some skill performances of the Diamagnetic Bulwark.
+Diamagnetic Bulwark
+- Type change (Toggle → Standard)
+- Type change (Toggle → Neutralization)
+- Shield Cost Reduction (7% → 4%)
+- Added Barrier Effect
+ㄴ Block Enemy's Ranged Attack
+ㄴ Move Barrier
+ㄴ Barrier Monster Hit Counts 100
+ㄴ Damage 319.4% → 2074.6%
+- Adjusted some skill performances of the Superconductive Bombing.
+Superconductive Bombing
+- Minimum Magnetic Force Condition and Magnetic Force Cost per Bomb -540
+- Damage (1895.7% → 5487.1%)
+- Explosion Damage (1203.4% → 3410.2%)
+(2) Ajax
+- Adjusted the performance of the following skills.
+Event Horizon
+- Changed the Singularity Effect attributed to each Stage.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Stage
+[td colspan="2"][p align="center"]
+Before
+[td colspan="2"][p align="center"]
+After
+[td rowspan="2"][p align="center"]Stage 1
+Cooldown Decrease
+5%
+Firearm Fire Rate
+20%
+Explosive ATK
+20%
+Explosive ATK
+50%
+[td rowspan="2"][p align="center"]Stage 2
+Cooldown Decrease
+10%
+Firearm Fire Rate,
+Cooldown Decrease
+10%
+Explosive ATK
+40%
+Explosive ATK
+50%
+[td rowspan="2"][p align="center"]Stage 3
+Cooldown Decrease
+20%
+Cooldown Decrease
+20%
+Explosive ATK
+60%
+Explosive ATK
+50%
+Orbit Barrier
+- MP Cost (30 → 15)
+- Enhanced Max Reflection DMG Rate: (117% → 150%)
+Void Walk
+- Leap Enhancement
+ㄴ Duration (16s → 20s)
+ㄴShield Increase (103% → 120%)
+ㄴ Added Stat Effect: Movement Speed 30%
+Expulsion
+- Added Skill Type: Clash
+- Damage (2480.8% → 3314.1%)
+- Enhanced Damage (4021% → 5403.3%)
+Hyper Cube
+- MP Cost (50 → 35)
+- Barrier Enhancement
+ㄴ Firearm ATK Increase (10% → 25%)
+ㄴ Explosive ATK Increase (20% → 25%)
+- Added Stat Effect
+ㄴ Firearm Critical Hit Rate: 15%
+ㄴ Firearm Critical Hit Damage: 15%
+- Adjusted some skill performances of the Void Charge module.
+Void Charge
+- Proportional to DEF (17.3% → 20%)
+- Damage (2239.6% → 2881.5%)
+Expulsion
+- Proportional to DEF (3% → 5%)
+- Damage (2480.8% → 3314.1%)
+- Enhanced Damage (4021% → 5403.3%)
+- Adjusted some skill performances of the Matrix Recomputation module.
+Matrix Recomputation
+- Added Skill Type: Clash
+- Defense Simplification
+ㄴ Added Stat Effect: Skill Cost Reduction 25%
+- Shield Diversification
+ㄴAdded Stat Effect: Skill Critical Hit Rate +20%
+- Damage (2480.8% → 3314.1%)
+- Adjusted some skill performances of the Life Barrier module.
+Life Barrier
+- Reflection Damage Rate (200% → 300%)
+- Enhanced Max Reflection DMG Rate: (300% → 500%)
+Hyper Cube
+- Changed the Skill Name. (Life Barrier → Hyper Cube)
+- MP Cost (50 → 35)
+- Barrier Enhancement
+ㄴ Firearm ATK Increase (10% → 25%)
+ㄴ Explosive ATK Increase (20% → 25%)
+ㄴ Added Stat Effect
+ㆍ Firearm Critical Hit Rate: 15%
+ㆍ Firearm Critical Hit Damage: 15%
+- Adjusted some skill performances of the Void Explosion module.
+Expulsion
+- Damage (2480.8% → 3314.1%)
+- Enhanced Damage (4021% → 5403.3%)
+- Adjusted some skill performances of the Body Enhancement module.
+Orbit Barrier
+- MP Cost (36 → 18)
+- Enhanced Max Reflection DMG Rate: (117% → 150%)
+Void Walk
+- Leap Enhancement
+ㄴ Duration (16s → 20s)
+ㄴShield Increase (103% → 120%)
+ㄴ Added Stat Effect: Movement Speed 30%
+Expulsion
+- Damage (2480.8% → 3314.1%)
+- Enhanced Damage (4021% → 5403.3%)
+Hyper Cube
+- MP Cost (60 → 42)
+- Barrier Enhancement
+ㄴ Firearm ATK Increase (10% → 25%)
+ㄴ Explosive ATK Increase (20% → 25%)
+- Added Stat Effect
+ㄴ Firearm Critical Hit Rate: 15%
+ㄴ Firearm Critical Hit Damage: 15%
+- Adjusted some skill performances of the Void Barrier module.
+Void Barrier
+- MP Cost (24 → 15)
+- Enhanced Max Reflection DMG Rate: (117% → 150%)
+(3) Esiemo
+- Adjusted the performance of the following skills.
+Adventitious Habit
+- Explosion Damage (2072.5% → 2269.8%)
+Time Bomb
+- Projectile Movement Speed: +25%
+- Explosion Damage (1368.6% → 2129.7%)
+Blast
+- It can now be used while Sprinting.
+- Skill Power Increases: (Up to 4 times → Up to 5 times)
+Guided Landmine
+- It can now be used while Sprinting.
+- Adjusted to allow for faster transitions to other actions after use.
+- Stack Cooldown (18s → 24s)
+- Max Stacks (3 → 2)
+- Explosion Damage (2848.8% → 5185.3%)
+Arche Explosion
+- Made adjustments to ease the change of direction mid-movement.
+- Cooldown (80s → 70s)
+- Knockback Damage (85.8% → 777.0%)
+- Adjusted some skill performances of the Cluster Bomb module.
+Time Bomb
+- Projectile Movement Speed: +25%
+- Max Stacks (5 → 3)
+- Stack Cooldown (13.5s → 9s)
+- Explosion Damage (1368.6% → 2129.7%)
+Blast
+- Skill Power Increases: (Up to 4 times → Up to 5 times)
+- The range of Explosive spread further, and the timing of the explosion has been hastened.
+- Damage (420.8% → 1351.1%)
+- Burn Damage (85% → 120.4%)
+- Adjusted some skill performances of the Explosive Propaganda module.
+Explosive Propaganda
+- It can now be used while Sprinting.
+- Adjusted to allow for faster transitions to other actions after use.
+- Explosion Damage (3179.1% → 3914.0%)
+- Adjusted some skill performances of the Creative Explosion module.
+Blast
+- Adjusted so that the skill can now be used while in Sprint.
+- Skill Power Increases: (Up to 4 times → Up to 5 times)
+Arche Explosion
+- Made adjustments to ease the change of direction mid-movement.
+- Knockback Damage (85.8% → 777.0%)
+- Explosion Damage (5543.5% → 6360.0%)
+(4) Bunny
+- Adjusted the performance of the following skills.
+Thrill Bomb
+- It can now be used while Sprinting.
+- Electricity Cost (100 → 120)
+- Skill Power Per 10% of Electricity Retained (15% → 17%)
+- Damage (887.9% → 1636.4%)
+- Max Hits (8 → 12)
+Speed of Light
+- Adjusted to not collide with enemies while on Speed of Light.
+Lightning Emission
+- Skill Power Per 10% of Electricity Retained (15% → 17%)
+- Damage (185.8% → 198.7%)
+Maximum Power
+- Electricity Cost (Max 240 → 140 per second)
+- Amplify Lv.3 Damage (40% → 60%)
+- Adjusted some skill performances of the Electric Condense module.
+Electric Condense
+- It can now be used while Sprinting.
+- Damage (4715.0% → 7484.0%)
+- Adjusted some skill performances of the Superconductor module.
+Superconductor
+- It can now be used while Sprinting.
+- Electricity Cost (100 → 120)
+- Skill Power Per 10% of Electricity Retained (15% → 17%)
+- Damage (887.9% → 1636.4%)
+- Max Hits (8 → 12)
+Lightning Emission
+- Skill Power Per 10% of Electricity Retained (15% → 17%)
+- Damage (185.8% → 198.7%)
+- Adjusted some skill performances of the Bionic Fuel module.
+Bionic Fuel
+- Adjusted to not collide with enemies while on Speed of Light.
+- Electricity Obtained (0.3% → 0.5%)
+- HP Cost (8% → 6%)
+- Cease HP Consumption (Below 15% of Max HP → Below 35% of Max HP)
+- Adjusted some skill performances of the Electric Charge module.
+Electric Charge
+- Damage (4847.5% → 5322.3%)
+- Adjusted some skill performances of the High-Voltage module.
+Thrill Bomb
+- Electricity Cost (100 → 150)
+- Skill Power Per 10% of Electricity Retained (15% → 17%)
+- Damage (1271.0% → 2383.5%)
+Lightning Emission
+- Skill Power Per 10% of Electricity Retained (15% → 17%)
+- Damage (425.8% → 523.5%)
+- Adjusted some skill performances of the Electric Transition module.
+Electric Transition
+- Adjusted to not collide with enemies while on Speed of Light.
+(5) Luna
+- 
+(Updated)
+ Adjusted 
+Firearm Additional Damage and
+ Max Damage of "Explosive Inspiration" effect from Ultimate Luna's "Battlefield Artist" Module.
+ㄴ Damage Multiplier (Max Shield x 0.4% → Max Shield x 0.6%)
+ㄴ Max Damage Multiplier (150% → 210%)
+- Added "Charm," a new Skill Type, to "Remix" Skill which can be used upon equipping Ultimate Luna's "Battlefield Artist" Module.
+- Added "Rhythm," a new Skill Type, to Luna's Skills listed below:
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Modules
+[p align="center"]
+Skill Name
+[td rowspan="3"][p align="center"]Default
+Passionate Stage
+Relaxing Act
+Delightful Stage 
+[td rowspan="3"][p align="center"]Noise Surge
+Exciting Surge
+Relaxing Surge
+Cheerful Surge
+[td rowspan="2"][p align="center"]Aggressive Melody
+Passionate Stage
+Delightful Stage
+[td rowspan="3"][p align="center"]Singer's Mercy
+Passionate Stage
+Relaxing Act
+Delightful Stage 
+[td rowspan="3"][p align="center"]Battlefield Concert
+Passionate Stage
+Intense Stage
+Fan Service
+[td rowspan="3"][p align="center"]Battlefield Artist
+Aggressive Inspiration
+Lethal Inspiration
+Sharp Inspiration
+Miscellaneous
+(1) New External Components
+- Added new External Components.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Name
+[p align="center"]
+Set
+[p align="center"]
+Effect
+[td rowspan="2"][p align="center"]Manus
+[p align="center"]2-piece Set
+Melee Weapon ATK 
+6%\[x]
+[p align="center"]4-piece Set
+1 stack of 
+of Knight's Willpower per second, 
+2 stacks 
+on attacking target using normal attacks with a melee weapon (Up to 
+10 stacks
+)
+Knight's Willpower effect is converted to Knight's Strike with 10 stacks
+Knight's Strike increases Melee Attack Range Modifier of the next Melee Weapon Normal Attack by 
+10%\[+]
+, and deals Additional Damage equal to 
+22.7%
+ of Melee Weapon ATK
+(2) Mutant Cells
+- 9 new Mutant Cells have been added.
+[table equalcells="1" colwidth="229,,"]
+[td colwidth="229"][p align="center"]
+Name
+[p align="center"]
+Socket Type
+[p align="center"]
+Effect
+[td colwidth="229"][p align="center"]Non-Attribute Impairment
+[p align="center"]Malachite
+When inflicting a debuff on a target with a skill, inflicts Non-Attribute Impairment on the target.
+Duration: 10s
+Outgoing DMG Reduction: Non-Attribute Skill Power Boost Ratio x 5.9%
+Max Reduction: 12.8%
+Cooldown Against Same Target: 30s
+[td colwidth="229"][p align="center"]Fire Impairment
+[p align="center"]Almandine
+When inflicting a debuff on a target with a skill, inflicts Fire Impairment on the target.
+Duration: 10s
+Outgoing DMG Reduction: Fire Skill Power Boost Ratio x 5.9%
+Max Reduction: 12.8%
+Cooldown Against Same Target: 30s
+[td colwidth="229"][p align="center"]Chill Impairment
+[p align="center"]Cerulean
+When inflicting a debuff on a target with a skill, inflicts Chill Impairment on the target.
+Duration: 10s
+Outgoing DMG Reduction: Chill Skill Power Boost Ratio x 5.9%
+Max Reduction: 12.8%
+Cooldown Against Same Target: 30s
+[td colwidth="229"][p align="center"]Toxic Impairment
+[p align="center"]Xantic
+When inflicting a debuff on a target with a skill, inflicts Toxic Impairment on the target.
+Duration: 10s
+Outgoing DMG Reduction: Toxic Skill Power Boost Ratio x 5.9%
+Max Reduction: 12.8%
+Cooldown Against Same Target: 30s
+[td colwidth="229"][p align="center"]Electric Impairment
+[p align="center"]Rutile
+When inflicting a debuff on a target with a skill, inflicts Electric Impairment on the target.
+Duration: 10s
+Outgoing DMG Reduction: Electric Skill Power Boost Ratio x 5.9%
+Max Reduction: 12.8%
+Cooldown Against Same Target: 30s
+[td colwidth="229"][p align="center"]Singular Damage Conversion
+[p align="center"]Cerulean
+Singular Skill Power Boost Ratio increases proportionally to the amount of HP consumed.
+This effect is not applied when Max HP is 1.
+Singular Skill Power Boost Ratio: Consumed HP Ratio x 32.5%
+Max Increase: 17.1%
+[td colwidth="229"][p align="center"]Dimension Damage Conversion
+[p align="center"]Xantic
+Dimension Skill Power Boost Ratio increases proportionally to the amount of HP consumed.
+This effect is not applied when Max HP is 1.
+Dimension Skill Power Boost Ratio: Consumed HP Ratio x 32.5%
+Max Increase: 17.1%
+[td colwidth="229"][p align="center"]Tech Damage Conversion
+[p align="center"]Malachite
+Tech Skill Power Boost Ratio increases proportionally to the amount of HP consumed.
+This effect is not applied when Max HP is 1.
+Tech Skill Power Boost Ratio: Consumed HP Ratio x 32.5%
+Max Increase: 17.1%
+[td colwidth="229"][p align="center"]Fusion Damage Conversion
+[p align="center"]Rutile
+Fusion Skill Power Boost Ratio increases proportionally to the amount of HP consumed.
+This effect is not applied when Max HP is 1.
+Fusion Skill Power Boost Ratio: Consumed HP Ratio x 32.5%
+Max Increase: 17.1%
+(3) Photo Mode
+- Added Look at the Camera option in the Subject tab of Photo Mode.
+ㄴ This feature is currently unavailable in Lounge Photo Mode and will be applied in a future update.
+- Setting the option to ON will make your Descendant's gaze to follow the camera.
+ㄴ This feature resets when the Descendant's pose is changed. (To be updated in the future)
+ㄴ If the camera is placed where the Descendant cannot see, they will not look at the camera.
+(4) Melee Weapons
+- Added a new Research Request to Anais.
+ㄴ New Ultimate Weapon: Shadow
+ㄴ New Ultimate Weapon: Deus Ex Manus
+- Added 2 new Melee Weapons in Weapons filter.
+ㄴ Balanced Melee Weapon
+ㄴ Power Melee Weapon
+- Added Melee Weapons category to Weapons List.
+- Deleted Weapons filter in Weapons List
+- Added Melee Weapon Module category in Library Module.
+(5) Leaderboard Ranking Reward
+- Ranking reward is given for placing on Void Intercept Battle: Challenge "Storm Hanger" leaderboards.
+- Ranking reward will be distributed via mail based on your rank at the end of the leaderboard period.
+- Mail will be sent sequentially, so players may receive their reward at varying times.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Leaderboard
+[p align="center"]
+Ranking Reward
+Void Intercept Battle: Challenge "Storm Hanger"
+- Conditions: All platforms, Solo and 2-4 Player Squads
+- Recipients: Top 100
+- Reward: Intercept Battle Prime Challenger Medal (limited-time)
+- Expires on: 03.12.2025 (Thu) 07:19:59 (PST)
+- You can receive the reward for the highest of your Descendant or Squad Rankings.
+(6) Field Colossus Battle
+- Added Field Colossus "Executioner" to Axion Plains.
+ㄴ It spawns with the same schedule to the existing Field Colossus.
+(7) Arche Tuning
+- Added Melee Weapon stats to some Arche Tuning Nodes.
+[table equalcells="1" colwidth=",,,,"]
+[p align="center"]
+Previous Node Name
+[p align="center"]
+Changed Node Name
+[p align="center"]
+Tier
+[p align="center"]
+Previous Effect
+[p align="center"]
+Changed Effect
+[td rowspan="3"][p align="center"]Enhanced Firearm ATK
+[td rowspan="3"][p align="center"]Enhanced Weapon ATK
+Normal
+Firearm ATK 0.2%\[x]
+Explosive ATK 0.2%\[x]
+Firearm ATK 0.2%\[x]
+Explosive ATK 0.2%\[x]
+Melee Weapon ATK 0.2%\[x]
+Rare
+Firearm ATK 2.6%\[x]
+Explosive ATK 2.6%\[x]
+Firearm ATK 2.6%\[x]
+Explosive ATK 2.6%\[x]
+Melee Weapon ATK 2.6%\[x]
+Ultimate
+Firearm ATK 5.8%\[x]
+Explosive ATK 5.8%\[x]
+Firearm ATK 5.8%\[x]
+Explosive ATK 5.8%\[x]
+Melee Weapon ATK 5.8%\[x]
+[td rowspan="2"][p align="center"]Enhanced Double Strike Chance
+[td rowspan="2"][p align="center"]Enhanced Double Strike Chance
+Normal
+Multi-Hit Chance 2%\[x]
+Multi-Hit Chance 2%\[x]
+Additional Attack Chance 2%\[+]
+Rare
+Multi-Hit Chance 5%\[x]
+Multi-Hit Chance 5%\[x]
+Additional Attack chance 5%\[+]
+[td rowspan="2"][p align="center"]Enhanced Multi-Hit Damage
+[td rowspan="2"][p align="center"]Enhanced Double Strike Multiplier
+Normal
+Multi-Hit Damage 2%\[x]
+Multi-Hit Damage 2%\[x]
+Consecutive Attack Damage 2%\[x]
+Rare
+Enhanced Multi-Hit Damage 5%\[x]
+Enhanced Multi-Hit Damage 5%\[x]
+Consecutive Attack Damage 5%\[x]
+[p align="center"]Enhanced Multi-Hit
+[p align="center"]Enhanced Double Strike
+Ultimate
+Multi-Hit Chance 12%\[x]
+Multi-Hit Damage 7%\[x]
+Multi-Hit Chance 12%\[x]
+Multi-Hit Damage 7%\[x]
+Additional Hit Chance 12%\[x]
+Consecutive Attack Damage 7%\[x]
+[td rowspan="2"][p align="center"]Enhanced Firearm Critical Hit Rate
+[td rowspan="2"][p align="center"]Enhanced Weapon Critical Hit Rate
+Normal
+Firearm Critical Hit Rate 2.5%\[x]
+Firearm Critical Hit Rate 2.5%\[x]
+Melee Weapon Critical Hit Rate 2.5%\[x]
+Rare
+Firearm Critical Hit Rate 6%\[x]
+Firearm Critical Hit Rate 6%\[x]
+Melee Weapon Critical Hit Rate 6%\[x]
+[td rowspan="2"][p align="center"]Enhanced Firearm Critical Hit Damage
+[td rowspan="2"][p align="center"]Enhanced Weapon Critical Hit Damage
+Normal
+Firearm Critical Hit Damage 1.9%\[x]
+Firearm Critical Hit Damage 1.9%\[x]
+Melee Weapon Critical Hit Damage 1.9%\[x]
+Rare
+Firearm Critical Hit Damage 9%\[x]
+Firearm Critical Hit Damage 9%\[x]
+Melee Weapon Critical Hit Damage 9%\[x]
+[td rowspan="2"][p align="center"]Enhanced Weak Point DMG
+[td rowspan="2"][p align="center"]Enhanced Weapon Specialized Performance
+Normal
+Weak Point DMG 2%\[x]
+Weak Point DMG 2%\[x]
+Melee Weapon Piercing Rate 0.02x\[+]
+Rare
+Weak Point DMG 4%\[x]
+Weak Point DMG 4%\[x]
+Melee Weapon Piercing Rate 0.04x\[+]
+(8) Stat
+- 2 new Stats have been added.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Name
+[p align="center"]
+Description
+[p align="center"]
+Acquisition
+[p align="center"]Bonus Weapon ATK (vs. Legion of Breach)
+Value of extra ATK added when attacking Legion of Breach type enemies. Applies to Weapons.
+Such option is applied at random when obtaining a weapon and can also be acquired through Weapon Readjustment.
+Through Weapon Cores, such option can be obtained through Special Augmentation Cores.
+[p align="center"]Bonus Skill ATK (vs. Legion of Breach)
+Value of extra ATK added when attacking Legion of Breach type enemies. Applies to Skills.
+Such option is applied when obtaining a Reactor at a certain probability
+- With the addition of Melee Weapons, names of some Stats have been changed.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Before
+[p align="center"]
+After
+[p align="center"]Bonus Firearm ATK (vs. Legion of Immortality)
+Bonus 
+Weapon
+ ATK (vs. Legion of Immortality)
+[p align="center"]Bonus Firearm ATK (vs. Legion of Truth)
+Bonus 
+Weapon
+ ATK (vs. Legion of Truth)
+ Bonus Weapon ATK (vs. Colossus)
+Bonus 
+Weapon
+ ATK (vs. Colossus)
+[p align="center"]Bonus Firearm ATK (vs. Colossus)
+Bonus 
+Weapon
+ ATK (vs. Colossus)
+Event
+- Added a new Event Challenge "New Sector Exploration." 
+\[
+Go to Event Info
+]
+ㄴ Complete newly added Void Vessel "Medium-Sized Facility Zone" and Void Abyss Intercept Battle "Lava Citadel" and acquire various Growth Items.
+ㄴ Complete Event Challenges and acquire new Melee Weapons "Shadow" and "Deus Ex Manus" Blueprint Chests!
+ㄴ Period: After the 10.02.2025 - 11.05.2025 23:59 (PST)
+- A new attendance event "Albion Harvest Festival" has been added.
+ㄴ This 28-day event allows you to use Attendance Memento, which can be exchanged for past attendance rewards.
+ㄴ The event offers various Consumables to help your growth and various Customization Items, as well as Event Shop Tokens.
+ㄴ Period: After the 10.01.2025 maintenance - 11.05.2025 23:59 (PST)
+Shop
+- Modified some texture designs for the Emote “It’s Good” and the Ecive “Big Game.”
+- Added new products.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Category
+[p align="center"]
+Sub Category
+[p align="center"]
+Items
+[p align="center"]Special Bundles
+[p align="center"]Limited Bundles
+[p align="center"]Viva Sparklings Bundle
+[p align="center"]Special Bundles
+[p align="center"]Limited Bundles
+[p align="center"]Touchdown Bundle
+[p align="center"]Special Bundles
+[p align="center"]Limited Bundles
+[p align="center"]New Vehicle Paint Bundle II
+[p align="center"]Special Bundles
+[p align="center"]Rotational Bundle
+[p align="center"]\[Rotational] Valby's Glowing Frog Bundle
+[p align="center"]Special Bundles
+[p align="center"]Rotational Bundle
+[p align="center"]\[Rotational] Blair's Incineration Master Bundle
+[p align="center"]Special Bundles
+[p align="center"]Rotational Bundle
+[p align="center"]\[Rotational] Freyna's Vulgus Slayer Bundle
+[p align="center"]Special Bundles
+[p align="center"]Rotational Bundle
+[p align="center"]\[Rotational] Yujin's Nightmare on Med Street Bundle
+[p align="center"]Special Bundles
+[p align="center"]Rotational Bundle
+[p align="center"]\[Rotational] Kyle's Desert Wanderer Bundle
+[p align="center"]Special Bundles
+[p align="center"]Regular Bundles
+[p align="center"]Weekly Reactor Enhancement Bundle
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Viva Sparklings Set
+[p align="center"]Themed Skins
+[p align="center"]Regular Skins
+[p align="center"]Touchdown Set
+[p align="center"]Cosmetic Items
+[p align="center"]Weapon Skins
+[p align="center"]Grandmaster's Sword
+[p align="center"]Cosmetic Items
+[p align="center"]Weapon Skins
+[p align="center"]Way of the Warrior
+[p align="center"]Cosmetic Items
+[p align="center"]Emotes
+[p align="center"]Cheering for Victory
+[p align="center"]Cosmetic Items
+[p align="center"]Spawns
+[p align="center"]Touchdown!
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Matte Nebula Purple
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Matte Elastic Navy
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Shiny Light Yellow
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Clear Red-Orange
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Matte Orange
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Matte Light Green
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Bright Sky
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Matte Titanium Silver
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Matte Gray
+[p align="center"]Customize
+[p align="center"]Vehicle Paint
+[p align="center"]Metal Marble White
+■ Patch 1.3.6
+Content Improvements
+(1) Content
+- Modified some of Axion Missions.
+ㄴ Common
+ㆍ Changed the number of monsters inside the assault ship (4-6 → 8-10)
+ㄴ Sealed Residential District
+ㆍ Changed the time limit. (10 min → 4 min)
+ㄴ Removed Field Data Transmitter.
+ㆍ Missions cannot be ceased by delivering Colossus Organic Sample.
+ㄴ Increased the EXP Gain and Loot Gain Chance for defeating Common Monsters in the Sealed Residential District by 2.6 times.
+ㄴ Added the following rewards for one Colossus Organic Sample from the Sealed Residential District.
+ㆍ 18 Specially Treated Alloys, 9 Insulating Nuts, 3 Alloy Bearings, 3 High Conductivity Wires
+ㄴ AX Refinery, Liquefied AX Vault, Emergency Deployment Zone
+ㆍ Increased the Monster Spawn speed.
+ㄴ AX Power Converter Station
+ㆍ Reduced the number of Defense Objects (3 → 2)
+ㆍ Reduced the number of Defense Waves (5 → 4)
+ㆍ Reduced the number of activated Defense Objects (Max 3 → Max 2)
+- Modified the timing of playing Void Intercept Battle's boss music.
+- Added Collectible Coin to the Completion Reward of Void Erosion Purge (Normal Difficulty).
+ㄴ Completing Stage 1 Mission grants 6 Coins, and you will get more coins as you progress.
+Completing Stage 10 Mission grants 24 Coins.
+- Added Collectible Coin to the reward for defeating Special Operation (Hard Difficulty) Commander.
+ㄴ Defeating Kuiper Mine Blockade Commander: Min 4 - Max 7
+ㄴ Defeating Albion Resource Defense Commander: Min 2 - Max 5
+(2) Modules
+- The maximum capacity of Module Inventory is increased. (2,000 → 2,500)
+(3) Collectibles
+- Changed some components of Common Collectibles Box and Premium Collectibles Box.
+ㄴ Newly added Collectibles
+[table equalcells="1" colwidth=","]
+[td colspan="2"][p align="center"]
+Common Collectibles Box
+[td colspan="2"][p align="center"]
+Premium Collectibles Box
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Jayber (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Kyle (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Hailey (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Bunny (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Luna (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Bunny (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Hailey (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Hailey (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Hailey (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Handgun Cake Piece
+[p align="center"]Normal
+[p align="center"]Vespers Hunting Dog (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Half a Handgun Cake
+[p align="center"]Rare
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Whole Handgun Cake
+[p align="center"]Ultimate
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Shabby Evil Repelling Lamp
+[p align="center"]Normal
+[p align="center"]Karel: Legion of Darkness General (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Plain Evil Repelling Lamp
+[p align="center"]Rare
+[p align="center"]Handgun Cake Piece
+[p align="center"]Normal
+[p align="center"]True Evil Repelling Lamp
+[p align="center"]Ultimate
+[p align="center"]Half a Handgun Cake
+[p align="center"]Rare
+[p align="center"]Empty Helmet Fish Bowl
+[p align="center"]Normal
+[p align="center"]Whole Handgun Cake
+[p align="center"]Ultimate
+[td colspan="2" rowspan="6"][p align="center"] 
+[p align="center"]Shabby Evil Repelling Lamp
+[p align="center"]Normal
+[p align="center"]Plain Evil Repelling Lamp
+[p align="center"]Rare
+[p align="center"]True Evil Repelling Lamp
+[p align="center"]Ultimate
+[p align="center"]Empty Helmet Fish Bowl
+[p align="center"]Normal
+[p align="center"]Plain Helmet Fish Bowl
+[p align="center"]Rare
+[p align="center"]Lavish Helmet Fish Bowl
+[p align="center"]Ultimate
+ㄴ Removed Collectibles
+ㆍ Discontinued collectibles will be re-released, with details including acquisition methods to be provided in a future notice at the time of re-release.
+[table equalcells="1" colwidth=","]
+[td colspan="2"][p align="center"]
+Common Collectibles Box
+[td colspan="3"][p align="center"]
+Premium Collectibles Box
+[p align="center"]Opened Keepsake
+[p align="center"]Rare
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Almost Finished Bunny Puzzle
+[p align="center"]Rare
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Lepic (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Recently Started Bunny Puzzle
+[p align="center"]Normal
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Sealed Keepsake
+[p align="center"]Normal
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Viessa (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Hagios Sheepdog (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Seudo: Legion of Immortality Commander (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Hagios Sheepdog (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Seudo: Legion of Immortality Commander (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Hagios Sheepdog (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Seudo: Legion of Immortality Commander (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Seudo: Legion of Immortality Commander (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Seudo: Legion of Immortality Commander (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Rare
+[p align="center"]Seudo: Legion of Immortality Commander (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Ajax (S) - Classic 1
+[p align="center"]Ultimate
+[p align="center"]Sealed Keepsake
+[p align="center"]Normal
+[p align="center"]Completed Bunny Puzzle
+[p align="center"]Ultimate
+[p align="center"]Opened Keepsake
+[p align="center"]Rare
+[p align="center"]Carnations and Keepsakes
+[p align="center"]Ultimate
+[p align="center"]Carnations and Keepsakes
+[p align="center"]Ultimate
+[p align="center"]Hagios Sheepdog (S) - Classic 1
+[p align="center"]Normal
+[p align="center"]Recently Started Bunny Puzzle
+[p align="center"]Normal
+[p align="center"]Bare Eyewear Display Stand
+[p align="center"]Normal
+[p align="center"]Almost Finished Bunny Puzzle
+[p align="center"]Rare
+[td colspan="2" rowspan="4"]
+[p align="center"]Completed Bunny Puzzle
+[p align="center"]Ultimate
+[p align="center"]Bare Eyewear Display Stand
+[p align="center"]Normal
+[p align="center"]Plain Eyewear Display Stand
+[p align="center"]Rare
+[p align="center"]Lavish Eyewear Display Stand
+[p align="center"]Ultimate
+- Added Exchange Collectibles product.
+[table equalcells="1" colwidth=",,"]
+[p align="center"]
+Category
+[p align="center"]
+Tier
+[p align="center"]
+Set
+[p align="center"]Ornaments
+[p align="center"]Normal
+[p align="center"]Bare Porcelain Set
+[p align="center"]Ornaments
+[p align="center"]Rare
+[p align="center"]Plain Porcelain Set
+[p align="center"]Ornaments
+[p align="center"]Ultimate
+[p align="center"]Lavish Porcelain Set
+[p align="center"]Ornaments
+[p align="center"]Normal
+[p align="center"]Bare Lantern Set
+[p align="center"]Ornaments
+[p align="center"]Rare
+[p align="center"]Plain Lantern Set
+[p align="center"]Ornaments
+[p align="center"]Ultimate
+[p align="center"]Lavish Lantern Set
+(4) UI & UX
+- Made improvements to allow purchase rewards in bulk (applicable items) at ETA-0 Shop.
+- You can now use multiple Selectable Boxes in your inventory.
+- Pressing "Acquire All Attached Items" gives you all attached items in Mailbox.
+- The number of currently held Collectibles is shown in the Collectibles List in the View Box Components pop-up in Purchase Collectibles UI.
+- Added Monster and Colossus volume options to the Sound Effect Options.
+ㄴ Monster: Sounds can now be adjusted individually
+ㄴ Colossus: Sounds can now be adjusted individually
+- Placing the cursor on the Collectibles icon in Collectibles Box Purchase Complete pop-up will display tool tip.
+- Ultimate Tier will be displayed in a different color in the purchase completed pop-up animation that is played after purchasing Collectibles.
+- Enlarged the size of "Deactivate" button of Inversion Reinforcement Skill.
+- Removed "Recruit" tab and "Join/Recruit" channel in Chat.
+- Added "Attached Items" in the Inventory sorting filter.
+ㄴ Equipment Items set as Attached Items will be displayed at the top when sorting items by Attached Item filter.
+ㄴ Attached Items are displayed by icons.
+- Added "Align All Filters" in the Detailed Filter in Inventory.
+ㄴ Only Equipment whose entire options match the set option filter will be filtered and displayed.
+- Updated Inventory search keywords.
+ㄴ Added search keywords related to Melee Weapons
+ㄴ Added search keywords related to New Equipment
+ㄴ As Reactor Implant function has been removed, search keywords related to Optimization Condition have been deleted.
+- As Reactor Implant function has been removed, Optimization option filters have been removed from detailed filters.
+- Added "Balanced Melee Weapons" and "Power Melee Weapons" in Weapons Filter in accordance with the addition of Melee Weapons.
+- Added Melee Weapons-related option filter to the Detailed Filter.
+- Currently equipped Module Socket Type and Capacity can be checked at Assign Module Socket Type screen.
+- "Confirm Mission Result" time will not be displayed in the result screen of content playable in Field.
+- Matchmaking in Instance Dungeons (e.g., Infiltration Operations or Intercept Battles) to other Dungeons via Library will be blocked.
+- Clicking Acquisition Info connected to Sigma Sector will direct you to the Mission UI of the difficulty mode.
+- Added exclusive icons for Season Target and Event Pass Target in Challenge Target in the ESC Menu.
+- Changed Screen > Camera Settings > \[Set Display of the Crosshair in the Cities] option to \[Display Fire-disabled Crosshairs].
+ㄴ You can set the display of the crosshair when you are unable to fire in cities and fields through this option.
+ㄴ The existing setting will be reset and you may need to set the options again.
+(5) Shop
+- Customization Products equipped by my Descendant will not be shown in View Bundle Product.
+- Preview of Emotes, Ecives, and Spawn items of Descendants and Fellows is shown in View Bundle Items.
+ㄴ Selecting Preview will play Emote, Ecive, and Spawn animations of the character equipped with the Bundle Item.
+ㄴ In Preview, the camera cannot be moved up, down, left, or right.
+- Repositioned the placement of Select Descendant Filter to the far right.
+(6) Party
+- The system logic has been improved so that you do not encounter Parties with full party session when using Recommended Party, Quick Join, and Recommended Party Member functions.
+ㄴ When the session is full while recruiting Party, the recruiting will end.
+ㄴ In areas with full session, only the Players in the same session will appear as Recommended Party Member.
+- Changed the notification displayed when the players attempt to move to other zones while Quick Join is activated.
+ㄴ (Previous) Failed to access the server → (Changed) You cannot move during Matchmaking for Quick Join.
+- Changed the Settings/Featured logic of social tags as shown below:
+ㄴ The number of social tags that can be set has been changed from 3 → 1.
+ㆍ Descendants with unmatching social tags will not be recommended to each other.
+ㄴ Social tags will be changed the following 76 types, including some tags in the existing Battle category. All the other tags will be deleted.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+[p align="center"]
+Social Tags
+[p align="center"]1
+[p align="center"]Void Intercept Battle: Normal Grave Walker
+[p align="center"]2
+[p align="center"]Void Intercept Battle: Normal Stunning Beauty
+[p align="center"]3
+[p align="center"]Void Intercept Battle: Normal Executioner
+[p align="center"]4
+[p align="center"]Void Intercept Battle: Normal Dead Bride
+[p align="center"]5
+[p align="center"]Void Intercept Battle: Normal Devourer
+[p align="center"]6
+[p align="center"]Void Intercept Battle: Normal Pyromaniac
+[p align="center"]7
+[p align="center"]Void Intercept Battle: Normal Swamp Walker
+[p align="center"]8
+[p align="center"]Void Intercept Battle: Normal The Hanged Man
+[p align="center"]9
+[p align="center"]Void Intercept Battle: Hard Executioner
+[p align="center"]10
+[p align="center"]Void Intercept Battle: Hard Dead Bride
+[p align="center"]11
+[p align="center"]Void Intercept Battle: Hard Devourer
+[p align="center"]12
+[p align="center"]Void Intercept Battle: Hard Pyromaniac
+[p align="center"]13
+[p align="center"]Void Intercept Battle: Hard Swamp Walker
+[p align="center"]14
+[p align="center"]Void Intercept Battle: Hard Obstructer
+[p align="center"]15
+[p align="center"]Void Intercept Battle: Hard Frost Walker
+[p align="center"]16
+[p align="center"]Void Intercept Battle: Hard Molten Fortress
+[p align="center"]17
+[p align="center"]Void Intercept Battle: Hard Gluttony
+[p align="center"]18
+[p align="center"]Void Intercept Battle: Hard Death Stalker
+[p align="center"]19
+[p align="center"]Void Intercept Battle: Void Abyss
+[p align="center"]20
+[p align="center"]Void Intercept Battle: Challenge
+[p align="center"]21
+[p align="center"]Special Operation: Normal Kingston Albion Resource Defense
+[p align="center"]22
+[p align="center"]Special Operation: Normal Sterile Land Kuiper Mine Blockade
+[p align="center"]23
+[p align="center"]Special Operation: Normal Vespers Neutralize Void Experiment
+[p align="center"]24
+[p align="center"]Special Operation: Normal Echo Swamp Albion Resource Defense
+[p align="center"]25
+[p align="center"]Special Operation: Normal Agna Desert Neutralize Void Experiment
+[p align="center"]26
+[p align="center"]Special Operation: Normal White-night Gulch Kuiper Mine Blockade
+[p align="center"]27
+[p align="center"]Special Operation: Normal Hagios Neutralize Void Experiment
+[p align="center"]28
+[p align="center"]Special Operation: Normal Fortress Albion Resource Defense
+[p align="center"]29
+[p align="center"]Special Operation: Hard
+[p align="center"]30
+[p align="center"]Infiltration Operation: Normal The Kingston: The Magister Lab
+[p align="center"]31
+[p align="center"]Infiltration Operation: Normal The Kingston: Slumber Valley
+[p align="center"]32
+[p align="center"]Infiltration Operation: Normal Sterile Land: Unknown Laboratory
+[p align="center"]33
+[p align="center"]Infiltration Operation: Normal Sterile Land: The Forgottense
+[p align="center"]34
+[p align="center"]Infiltration Operation: Normal The Vespers: The Shelter
+[p align="center"]35
+[p align="center"]Infiltration Operation: Normal The Vespers: Sepulcher
+[p align="center"]36
+[p align="center"]Infiltration Operation: Normal Echo Swamp: The Chapel
+[p align="center"]37
+[p align="center"]Infiltration Operation: Normal Echo Swamp: Seed Vault
+[p align="center"]38
+[p align="center"]Infiltration Operation: Normal - Agna Desert: Caligo Ossuary
+[p align="center"]39
+[p align="center"]Infiltration Operation: Normal Agna Desert: The Asylum
+[p align="center"]40
+[p align="center"]Infiltration Operation: Normal White-night Gulch: Bio-Lab
+[p align="center"]41
+[p align="center"]Infiltration Operation: Normal White-night Gulch: Mystery's End
+[p align="center"]42
+[p align="center"]Infiltration Operation: Normal The Hagios: The Haven
+[p align="center"]43
+[p align="center"]Infiltration Operation: Normal The Hagios: Old Mystery
+[p align="center"]44
+[p align="center"]Infiltration Operation: Normal The Fortress: Heart of the Fortress
+[p align="center"]45
+[p align="center"]Infiltration Operation: Normal The Fortress: Quarantine Zone
+[p align="center"]46
+[p align="center"]Infiltration Operation: Hard The Kingston: The Magister Lab
+[p align="center"]47
+[p align="center"]Infiltration Operation: Hard The Kingston: The Slumber Valley
+[p align="center"]48
+[p align="center"]Infiltration Operation: Hard The Sterile Land: Unknown Laboratory
+[p align="center"]49
+[p align="center"]Infiltration Operation: Hard The Sterile Land: The Forgottense
+[p align="center"]50
+[p align="center"]Infiltration Operation: Hard The Vespers: the The Shelter
+[p align="center"]51
+[p align="center"]Infiltration Operation: Hard The Vespers: the Sepulcher
+[p align="center"]52
+[p align="center"]Infiltration Operation: Hard Echo Swamp: The Chapel
+[p align="center"]53
+[p align="center"]Infiltration Operation: Hard Echo Swamp: Seed Vault
+[p align="center"]54
+[p align="center"]Infiltration Operation: Hard The Agna Desert: Caligo Ossuary
+[p align="center"]55
+[p align="center"]Infiltration Operation: Hard The Agna Desert: The Asylum
+[p align="center"]56
+[p align="center"]Infiltration Operation: Hard White-night Gulch: Bio-Lab
+[p align="center"]57
+[p align="center"]Infiltration Operation: Hard White-night Gulch: Mystery's End
+[p align="center"]58
+[p align="center"]Infiltration Operation: Hard Hagios: The Haven
+[p align="center"]59
+[p align="center"]Infiltration Operation: Hard Hagios: Old Mystery
+[p align="center"]60
+[p align="center"]Infiltration Operation: Hard The Fortress: Heart of the Fortress
+[p align="center"]61
+[p align="center"]Infiltration Operation: Hard The Fortress: Quarantine Zone
+[p align="center"]62
+[p align="center"]Infiltration Operation: Hard 400%
+[p align="center"]63
+[p align="center"]Invasion
+[p align="center"]64
+[p align="center"]Void Erosion Purge: Normal Stages 1-9
+[p align="center"]65
+[p align="center"]Void Erosion Purge: Normal Stage 10
+[p align="center"]66
+[p align="center"]Void Erosion Purge: Challenge
+[p align="center"]67
+[p align="center"]Sigma Sector: Standard Broken Boundary
+[p align="center"]68
+[p align="center"]Sigma Sector: Standard Isolated Desert
+[p align="center"]69
+[p align="center"]Sigma Sector: High-risk Broken Boundary
+[p align="center"]70
+[p align="center"]Sigma Sector: High-risk Isolated Desert
+[p align="center"]71
+[p align="center"]Axion Plains: Operational Area
+[p align="center"]72
+[p align="center"]Axion Plains: Wall Crasher
+[p align="center"]73
+[p align="center"]Void Vessel-072: Normal Assumed Bridge Zone
+[p align="center"]74
+[p align="center"]Void Vessel-072: Normal Medium-Sized Facility Zone
+[p align="center"]75
+[p align="center"]Void Vessel-072: Hard Assumed Bridge Zone
+[p align="center"]76
+[p align="center"]Void Vessel-072: Hard Medium-Sized Facility Zone
+- Improved Settings screen as follows:
+ㄴ Added Help guide.
+ㄴ Modified/Added some expressions.
+ㆍ (Modified expression) Recruitment Settings → Priority Settings
+ㆍ (Added expression) Recruitment Conditions - Not used for Recommended Parties.
+ㄴ While you have set the maximum number of social tags, selecting another social tag will display the selected social tag in "My Social Tags" section.
+ㄴ Removed the social tag category.
+- Modified the social tag description in Help guide of "Recruit Party" menu.
+(7) Reactor
+- Reactor Optimization Conditions have been removed.
+ㄴ The maximum Reactor power is now applied regardless of whether specific weapon types are equipped or used.
+- Due to the removal of Reactor Optimization Conditions, Reactor transplantation is no longer available.
+ㄴ As a token of appreciation for the effort put into Reactor transplantation, all Descendants will be granted 3 Crystallization Catalysts.
+ㄴ The mail will expire on Nov 12, 2025 (Wed) 22:59 PST. Please claim the reward before it expires.
+[table equalcells="1" colwidth=","]
+[p align="center"]
+Mail Distribution
+[p align="center"]
+Rewards
+[p align="center"]2025.10.01(Wed) Maintenance ~ 2025.11.06(Thu) Maintenance
+[p align="center"]3 Crystallization Catalysts
+(8) Miscellaneous
+- As Reactor Implant function has been removed, related Awards have been changed.
+ㄴ Previous: Reactor Implant 2 times
+ㄴ Changed: Memory Sync at an Arche Trace 20 times
+- Removed 2 Sub Quests related to Reactor Implant; Reactor Implant Training and Reactor Implant: Practicum.
+- A function to check the range of random options in item tool tip has been added to Game Options.
+- Added the phrase "My information." in the player's social pop-up.
+- Added "View Descendant is not available for Squads" to be displayed for the social pop-up of a Descendant who got ranked in the leaderboard after playing in a 2-4 persons Squad.
+- Changed the Medal Award names and conditions.
+[table equalcells="1" colwidth=",,,,"]
+[p align="center"]
+Category
+[p align="center"]
+Award Name
+[p align="center"]
+Award Requirement
+[p align="center"]
+Count
+[p align="center"]
+Remarks
+[p align="center"]Original
+[p align="center"]Ultimate Reactor Badge
+[p align="center"]Own Ultimate Reactors with 3 Optimization Conditions
+[p align="center"]20
+[td rowspan="2"]
+- If the existing Ultimate Reactor Badge Award has been completed, the achievement status will be retained.
+- If the counts of your existing Ultimate Reactor Badge is 10 or higher, it will be reduced to 9.
+The count will go up in accordance with the Award condition of Ultimate Reactor Enhancement Badge I.
+- If the counts of your existing Ultimate Reactor Badge is below 10,
+The count will go up in accordance with the Award condition of Ultimate Reactor Enhancement Badge I.
+[p align="center"]Changed
+[p align="center"]
+Ultimate Reactor Enhancement Badge I
+[p align="center"]
+Own Ultimate Reactors with Enhancement Lv. 5
+[p align="center"]10
+[p align="center"]Original
+[p align="center"]Ultimate Reactor Enhancement Badge
+[p align="center"]Own Ultimate Reactors with Enhancement Lv. 5
+[p align="center"]20
+[td rowspan="2"]
+Only the title of the Award has been changed.
+[p align="center"]Changed
+[p align="center"]
+Ultimate Reactor Enhancement Badge II
+[p align="center"]Own Ultimate Reactors with Enhancement Lv. 5
+[p align="center"]20
+- "With the Current Squad" function, which was available on the Result screen of the matchmaking-based content, will be deleted.
+- Items dropped from defeated Field Colossus will be spawned regardless of the distance if you are in the same Squad or Party.
+- The maximum Vulgus summon count in the Laboratory is expanded to 50.
+- You can summon "Legion of Breach" in the Laboratory.
+ㄴ Use/Summon available for the players who entered Axion Plains only.
+ㄴ Summon level is fixed at Lv. 190.
+- Corrected the 4-set effect description of the External Component ‘Shell Crusher,’ changing “firearm” to “weapon.”
+Bug Fixes
+(1) Content
+- Fixed an issue where the deimmunizing monster of Karon, the Named monster of Sterile Land - Unknown Laboratory 400% Dungeon is spawned behind the wall.
+- Fixed an issue where the Seizure Object is not respawned in the Seizure Mission occasionally.
+- Fixed an issue where the Ecive Marker of Vaults spawned in Void Vessel Operations appear abnormally.
+- Fixed an issue where the music is interrupted mid-battle in the 8-Player Wall Crasher Intercept Battle.
+- Fixed an issue where the destruction visual is not shown properly when the right leg part of Dead Bride, a Field Colossus, is destroyed.
+- Fixed an issue where you could not progress in Quests due to failure to interact with NPCs if you log in again after experiencing CTD while playing certain Quests.
+- Fixed an issue where monster actions were not immediately interrupted when affected by crowd control.
+(2) Descendants
+- Fixed an issue where moving to a new map re-activates Passive Skill and counts it as "using skill."
+- Fixed an issue where Nell's Ecive Scan detects the visuals of some Monsters in Stealth mode.
+- Fixed the display error for the acquisition of Ultimate Bunny Electricity.
+(3) Modules
+- Removed the Weaken Regeneration part in the description of "Nerve Infiltration," the Modification Module of Lepic and Ultimate Lepic.
+(4) UI & UX
+- Removed 2 Advanced Sound Options that did not play.
+(5) Miscellaneous
+- Fixed an issue where duplicate displays of Quest UI animation played when you set Tracking On for multiple Quests.
+- Fixed an issue where an incorrect notification message was displayed when some features are temporarily unavailable.
+Thank you.

@@ -1,0 +1,253 @@
+The First Descendant Update 1.1.0
+Greetings, Descendants! 
+Here are the details on The First Descendant Update 1.1.0 on Thursday, August 29th.
+■ Platforms
+- Steam, Xbox Series X│S, Xbox One, PS4, PS5
+■ Update 1.1.0
+New Descendant: Hailey
+- Added "Hailey Scott."
+Hailey Skills
+- [Passive Skill] Safe Strategic Retreat: The "Weak Point Damage" decreases when attacking nearby enemies, and increases when attacking distant enemies.
+- [Active Skill 1] Cryo Round: Fires multiple Cryo Rounds at enemies to deal damage and inflict "Cryo."
+ㄴ Enemies inflicted with "Cryo" receive additional damage from Hailey's firearm attacks.
+- [Active Skill 2] Storm Snare: "Knocks back" enemies with a "Chill Vortex" and fires a giant Freezing Beam. Hit enemies are inflicted with "Cryo."
+- [Active Skill 3] Cold Fury: Grants "Cold Fury" to herself every second.
+ㄴ While in the "Cold Fury" state, her Movement Speed gradually decreases, but her Firearm Penetration and Critical Hit Rate for Firearms and Skills all increase significantly.
+ㄴ Once "Cold Fury" reaches maximum stacks, she becomes immune to "Knockdown" and her Firearm and Skill Critical Hit Damage increases.
+- [Active Skill 4] Zenith: Equips her "Unique Weapon." When attacking with the "Unique Weapon," greatly increases Penetration and Firearm ATK and deals additional Chill skill damage. Recovers MP upon attacking Weak Points. When the "Unique Weapon" skill ends, decreases the Cooldown of the skill depending on the number of bullets.
+Added Hailey Research
+- Researching "Enhanced Cells" requires 36 "Enhanced Cell DNA."
+- Researching "Stabilizer" requires 36 "Stabilizer Components."
+- Researching "Spiral Catalyst" requires 36 "Spiral Catalyst Links."
+- Researching Hailey requires "Enhanced Cells," "Stabilizer," "Spiral Catalyst," and 36 "Data Chips."
+Farming Hailey's Research Materials
+- Hailey's "Enhanced Cell DNA," "Stabilizer Components," "Spiral Catalyst Links," and "Data Chips" can be acquired by completing "Invasion Dungeons."
+ㄴ Clear any Invasion Dungeon to acquire one of Hailey's Research Materials with a 100% chance.
+ㄴ Clear Invasion Dungeons faster to acquire up to 3 Hailey Research Materials at once.
+ㄴ Invasion events occur daily in two dungeons. Invasion Dungeons can be cleared twice per day.
+- Hailey's Research Materials can also be acquired by defeating monsters in Hard Infiltration Operations. To farm Hailey's research materials faster, participate in the following Hard Infiltration Operations.
+ㄴ Hailey Enhanced Cell DNA: [Kingston] [Hard] - Magister Lab, Slumber Valley
+ㄴ Hailey Stabilizer Component: [Vespers] [Hard] - The Shelter, [Echo Swamp] [Hard] - The Chapel
+ㄴ Hailey Spiral Catalyst Link: [Agna Desert] [Hard] - The Asylum, [Agna Desert] [Hard] - Caligo Ossuary
+ㄴ Hailey Data Chip: [Hagios] [Hard] - The Haven, [White-night Gulch] [Hard] - Mystery's End
+New Episode: Invasion
+- After completing all existing main quests, the Invasion episode continues with the "Mysterious Phenomena" quest.
+- Progress through the main quest "Altered Design" to unlock the new progression system "Inversion Reinforcement."
+- Progress through the main quest "How to Hide the Truth" to unlock the new content "Invasion Dungeon."
+Invasion Dungeon
+- You can enter Invasion Dungeons from the Infiltration Operations Terminal.
+- The Invasion event occurs daily in two of the "Hard Infiltration Operation" dungeons.
+ - You can choose to play either "Infiltration Operation" or "Invasion" in a dungeon where the Invasion event has occurred.
+- Invasion Dungeons can only be played solo.
+- While the number of entries isn't limited, you will no longer be able to enter the Invasion Dungeon once you've acquired all of the "Ironheart Particles," which are obtained by clearing the dungeon.
+- Invasion Dungeons have unique mechanics for each Vulgus Legion, requiring different strategies.
+ㄴ Legion of Immortality: The "Phase Separation Veil" blocks the entrance. As it nullifies all attacks, you need to overload it and shut it down. Defeat the enemies and feed their "Artificial Brains" into the Quantum Computing Unit. Unlock the entrance while the "Phase Separation Veil" is down.
+ㄴ Order of Truth: You must survive the explosion from Inversion Energy and ancient Arche. Remove malignant tumors from the "Arche Pillar" and identify its symbol. You must find the "Ancestor Drone" that matches the symbol. After surviving the explosion, destroy the "Wall of Malignant Tumors" with the "Inversion Energy Emitter."
+ㄴ Legion of Darkness: You must disable the encryption system sealed with Inversion Energy. Climb the "Central Control Unit" and identify the trait of the "Arche Tile" with Guide's help. Occupy "Arche Tiles" of the same color to decode the encryption. The Legion of Darkness Vulgus will try to take back the "Arche Tiles."
+- The faster you clear Invasion Dungeons, the more Hailey Research Materials you can acquire.
+- Clear Invasion Dungeons to acquire Gold and "Ironheart Particles (Inversion Reinforcement EXP)."
+Inversion Reinforcement
+- You can check the Inversion Reinforcement from your Inventory.
+- Acquire "Ironheart Particles (Inversion Reinforcement EXP)" to level up your "Inversion Reinforcer."
+- As the level of the "Inversion Reinforcer" increases, you will gain "Energy" which can be used to learn the Inversion Reinforcement Effects.
+ㄴ There are 5 types of Inversion Reinforcement Effects: "Hunt," "Attribute," "Recovery," "Survival," and "Season."
+ㄴ When you learn all 4 effects in the same line, the line's Collection Effect will be enabled at all times.
+ㄴ You can enable and use 3 of the Inversion Reinforcement Effects you've learned.
+ㄴ You cannot enable 2 effects in the same line simultaneously.
+ㄴ The Inversion Reinforcement Effects are applied to all Descendants.
+- Inversion Reinforcement will be reset at the end of the Invasion Season.
+Hard Difficulty Field – Collect Ironheart Particles
+- Added the "Collect Ironheart Particles" task for the Hard Difficulty fields.
+- Complete the task to acquire "Ironheart Particles (Inversion Reinforcement EXP)."
+- The progress status of the "Collect Ironheart Particles" task will be reset at the end of the Invasion Season.
+New Module: Luna's Modification Modules
+- Singer's Mercy: When using a skill, places a speaker and grants buffs to allies near the speaker.
+- Aggressive Melody: Changes the effects of "Passionate Stage" and "Delightful Stage" to the increase of Firearm Damage and Weak Point Damage.
+Battle Pass
+End of Pre-Season Battle Pass
+- The Pre-Season Battle Pass, Battle Supply Shop, and Bonus Shop will be closed.
+- You will automatically receive Battle Pass rewards you unlocked by leveling up but have not claimed.
+- If you have any remaining Supply Coins, you will automatically receive the remaining items in the Battle Supply Shop in sequence.
+- Remaining Supply Coins after the purchase of all Battle Supply items will expire and cannot be recovered.
+- Unused Bonus Coins will expire and cannot be recovered.
+Start of Invasion Season Battle Pass
+- The new Invasion Season Battle Pass arrives. 
+- Get the new Ultimate Weapon, EXCAVA, as the Battle Pass reward.
+- Acquire the helmetless head skins of Bunny (Exhilarating Breakaway), Valby (For Freedom), and Sharen (Tactical Decision).
+- Also check out the cute cat back attachment "With Cats".
+- Enjoy many more Battle Pass rewards, including free rewards.
+Start of Invasion Season Battle Supply Shop
+- The new Invasion Season Battle Supply Shop arrives.
+- The Battle Supply Shop is all free. Level up your Battle Pass and obtain various skins.
+- Acquire Bunny's "Golden Afterimage" body skin and "Voltage Control Mask" head skin.
+- Acquire Valby's "Liquefaction Acceleration" body skin and "Hydraulic Adjustment Helmet" head skin.
+Added New Products 
+- Added Hailey to the list of standard Descendants in the shop.
+- Added "Hailey's Sniper Squad Full-Dress Uniform" premium skin package.
+- Added Hailey's "Typical Army Beret" premium head skin.
+- Added Hailey's "Hair & Makeup 1” and "Hair & Makeup 2" packages which include her head skin.
+- Added Hailey's "Southern Front" and "Color from the Unknown" body skins.
+- Added Hailey's "Milk Tea" makeup.
+- Added "Lepic's Infectious Agent Survivor" premium skin package.
+- Added "Yujin's Nightmare on Med Street" premium skin package.
+- Added Ajax's "Mk. Dominator 02 Set" evolving skin.
+- Added “Twisted Worship” female event skin. 
+- Added "Colossus: Dead Bride Skin Set" female event skin.
+- Added "Colossus: Executioner Skin Set" male event skin.
+- Added "Albion Fire Brigade Set" unisex event skin.
+- Added "Gentlemanly" male event skin.
+- Added 10 types of paint.
+Clear Red-Orange, Glossy Cerise Pink, Matte Candlelight Yellow, Clear Fog Blue, Echo Swamp Brown, Sun-Kissed Beige,
+Sand Dust Beige, Milk Tea Beige, Enamel Deep Black, Real Matte Black
+■ Hotfix 1.1.0
+Content Improvements 
+(1) Content
+- Added visual hints (Ecive effects, chat messages) for locating Encrypted Vaults.
+# Director's Comment
+Recently, we've received feedback that players who are hard of hearing find it difficult to locate Encrypted Vaults. Therefore, we've added visual cues to the Encrypted Vaults hint to help more players feel comfortable playing The First Descendant. We hope this small change helps players with hearing loss, and we will continue to work hard to improve accessibility so that everyone can have a better gaming experience.
+- Replaced missions in Hard Infiltration Operations with more combat-oriented ones.
+- Increased the EXP reward for completing Hard Infiltration Operations. Also increased EXP for defeating monsters by 1.5 times.
+- You can now acquire rare basic materials as a reward for completing Hard Infiltration Operations.
+- Increased EXP for defeating monsters in Normal Infiltration Operations by 1.5 times.
+# Director's Comment
+The 1.1.0 update brings many changes to Hard Infiltration Operations. We've changed some of the pre-existing missions such as Occupation, Defense, and Escort to Extermination or Destruction to give players a run-and-gun styled fast-paced combat experience as they enjoy repeated farming. The reward system has also been adjusted to reflect this: we've significantly increased the amount of EXP gained from defeating monsters and completing missions in Hard Infiltration Operations, and while Special Operations are still the better option for farming EXP, Infiltration Operations can now provide a decent amount of EXP as players farm items. Additionally, we've increased the amount of rare basic materials you can receive from clearing Hard Infiltration Operations. We'll continue to add more content that allows players to enjoy their favorite styles of combat.
+- Added directions to appear when using Ecive during missions.
+- Monsters will no longer target players who are participating in other missions.
+- Story dialogues will no longer be repeated in Hard Difficulty missions. As a result, Hard Difficulty missions will not play additional voice lines or subtitles.
+- Changed the Immunity mechanics of certain Named Monsters. Replaced the sphere destruction mechanic of Eterllick, Celdir, Dmigor, and Plaudia with shooting weak points.
+- Increased the barrier hit range of Named Monster Eterllick.
+- Players will no longer be teleported when joining Largescale Outpost missions.
+- Increased the Gold reward for completing Hard Difficulty Largescale Outposts by approximately 3 times.
+- Improved the routes so that shards acquired from Void Fragments can be used on the Fusion Reactor in the same battlefield.
+- More than doubled the amount of shards obtained from Void Fragments.
+- Changed monster types and spawn locations in certain Void Fragment missions.
+ ㄴ "Hagios: Dune Base," "Vespers: Moonlight Lake," "Echo Swamp: Abandoned Zone," and "Fortress: Frozen Valley"
+- Removed the starting requirements (Void Shards) of Void Fusion Reactors and added requirements (Void Shards) to the Reconstructed Devices that appear in Fusion Reactors.
+- Made an improvement so that only one type of shard is required when using the Reconstructed Device in a Void Fusion Reactor.
+- Reduced the time to interact with Reconstructed Devices.
+- Summoned Reconstructed Devices now expire 10 seconds after all participants have used them.
+# Director's Comment
+With the 1.1.0 update, we've made adjustments so that a single playthrough of a Void Fragment will yield enough Void Shards to use the Reconstructed Devices in Fusion Reactors once. We've also improved accessibility by making Void Fragments and Fusion Reactors on the same battlefield drop and require the same type of shards. While you can still obtain two types of shards from Void Fragments, the Reconstructed Devices in Fusion Reactors now require only one type of shard, further improving accessibility.
+We are constantly monitoring feedback to further improve Outposts and Void Fragments. For long-term improvements, the dev team is considering ideas to evolve Outposts into a non-stop combat experience, as well as improving the farming accessibility of Void Fragments and Fusion Reactors with the integration of content.
+In this 1.1.0 update, we've also changed the spawn location of certain Void Fragment missions to provide an efficient way to farm shards for each attribute. In addition, we've added snipers in certain Void Fragment areas to prevent the use of macros. 
+in certain Void Fragment areas
+We hope these changes will make your farming experience more enjoyable.
+- Players can now view the "Past Mission Results" from the menu after completing Special Operations, allowing them to restart the mission.
+- Improved display of the mission tooltip information on the Special Operation and Infiltration Operation World Map screen.
+- More than doubled the amount of shards that can be picked up in Special Operations.
+- Acquire additional Descendant EXP when completing waves in Special Operations.
+# Director's Comment
+We've made adjustments to Special Operations so that there is improved efficiency when farming EXP. While we recognize many players enjoy leveling up through Sterile Land Mine Blocking, we still believe it's not as rewarding as other EXP farms that require a simpler play, such as Void Fragments. 
+As a result, in this update, we've added EXP when clearing waves in Special Operations. The fastest, "Mine Blockade," will now give you about 1.5 times more EXP than before, while "Resource Defense" and "Neutralize Experiment" will give you 2 times more EXP. We hope this will help players level up more efficiently across various Special Operations.
+(2) UI/UX 
+- Fixed issue to allow multiple socket types to be assigned to a single module socket.
+ㄴ The socket type applied to Loadout Setting 1 can also be used for Settings 2 and 3 as well.
+- For slots with multiple socket types, the socket type can be changed from the selected menu
+ㄴ Each socket type for Loadout Settings 1, 2, 3 can be changed so they all may differ.
+- Fixed issue to allow the dismantling of equipment during combat.
+- Added dead zone settings to the game controller options.
+- Made improvements so that the Amorphous Materials linked to Fusion Reactors are displayed in the acquisition information, like Intercept Battles.
+ - Made improvements to allow the ability to designate the quantity of researches when researching enhancement materials.
+- Reduced research time for [Standard/Precision] Ion Accelerator, Phase Exchanger, and Adjustment Control Axis.
+# Director's Comment
+We have added the ability to select the quantity of researches when researching enhancement materials. One consequence of this change is that only two studies in the research list will result for each enhancement material. This means, previously, multiple Adjustment Control Axis could be simultaneously created; now, when it comes to Adjustment Control Axis, only two can be researched at the same time.
+With the addition of the research quantity selection feature, players can now research up to 500 Adjustment Control Axis at a time. This allows them to conduct more research in one go, reducing the number of visits to Anais. However, the inability to simultaneously conduct multiple research will reduce the amount of enhancement materials that can be acquired in a short period of time.
+While we want to give players new features, we also want to make sure that players in certain situations aren't losing out. As a result, we've shortened the time it takes to research enhancement materials so that despite only doing one research at a time, you'll still acquire a similar amount of enhancement materials as before. We hope this will help players research and utilize enhancement materials more efficiently.
+- Made improvements to display only modules you have in duplicate when combining modules.
+- Increased the number of symbols that can be displayed, when designating them as Attached Items, to 8.
+- Made improvements to allow the ability to set an "Equipment Option" category in "Filter all as junk" for Reactors and External Components in equipment.
+- Changed the display location and design of the random options to improve inventory slots. Removed displays for the Reactor's attributes/Arche type and fixed the display for External Components set effects.
+- The Reactor icon has changed so that it now varies, depending on the Arche type.
+- Changed some External Component icons to differentiate their appearance based on their DEF, Shield, and HP stats.
+# Director's Comment
+Previously, in Update 1.0.7, we added information for random options, Arche type of Reactors, and External Component sets for item icons. The feedback we received was, that players were distracted, as there was too much information included. Based on this, we've made improvements so that the icon information is presented in a cleaner, more organized way. Dev Team will continue to listen to the valuable feedback given by community and players as we continue to make improvements to the game.
+- Schematized the "Amount of Owned Equipment" tooltip in inventory.
+- Significantly increased the quantity of Shape Stabilizer you own.
+- Improved the map to show the location of records needed to be found when progressing Descendant related quests.
+- Made improvements by adding a Tracking On tab when researching, making it easier to view the tracked target.
+- Improved the Intercept Battle screen to display the number of Linked Amorphous Materials players have at each Intercept Battle.
+- Improved the ability to view "Mission Details" through the mission tooltip on the map.
+- Improved the display of the red dot when there are unacquired Battle Pass items.
+- Improved the ability to purchase a one-time, large quantity of enhancement materials at the shop.
+- Improved the ability to preview each component of a bundled product without moving the screen.
+- Improved the ability to view each Evolution Stage of an evolving skin in the shop.
+- [Console] Added attributes and Arche keywords, by type, to the Descendant and Weapon Module screens, making it easier to find modules on console platforms as well.
+(3) Descendants
+- Jayber
+ㄴ Fixed an issue where some stats were not reflected in Jayber"s "Turret."
+Skill Power Modifier, Additional ATK for skills when attacking Colossus/Legion of Darkness/Order of Truth/Legion of Immortality, Incoming Damage Modifier
+ㄴ Improved Jayber's "Turret Sync" effect to apply to summoned turrets.
+ㄴ When equipping skill module "Turret Engineering," instead of improving summoned turrets to create a "Turret Zone," increased cooldown of "Turret Engineering."
+- Blair
+ㄴ Improved Blair's "Pitmaster" Skill so it now increases the Critical Hit Rate by the number of "Flame Zones" he has, up to a maximum of 5.
+ㄴ Increased Blair's "Flame Zone" Skill DMG.
+ㄴ Increased the DMG dealt by Blair's "Burn" Skill effect.
+ㄴ Made changes so that Blair's "Extinguish" Skill no longer retrieves "Flame Zones."
+ㄴ Improved "Taste of Aggression" effect to stack for the "Extinguish" Skill.
+ㄴ Improved the MP Heal per "Flame Zone" from the "Taste of Aggression" and "Power of Fire" effects to be proportional to Blair's Max MP.
+ㄴ Increased the maximum amount of "Flame Zones" that can be absorbed through the "Extinguish" Skill.
+ㄴ Increased the duration of the "Blaze Up" Skill, reducing its MP cost.
+ㄴ Improved the "Burn Taste" Skill so that the skill can be halted when pressing the button during use.
+• Increased skill DMG of the "Burn Taste" skill and improved it to be affected by duration-related modules.
+• Increased the Max Stack when equipping the "Incendiary Bomb" skill module, and reduced MP cost.
+• Increased the number of "Small Fireballs" for the "Deadly Cuisine" skill when the "Classic Chef" skill module is equipped, and increased the effect of the "Pitmaster" skill based on the Flame Zone count.
+- Ajax
+• Improved Ajax's "Orbit Barrier" and "Hyper Cube" barrier to be affected by attribute resistances, and increased the barriers' HP and DEF ratios.
+• Increased the ratios of barrier-related stats when the "Life Barrier" and "Void Barrier" skill modules are equipped.
+• Fixed an issue with continuously recovering shield for "Void Walk" and "Matrix Recomputation" skills and increased the Max Shield Up ratio.
+• Improved the "Void Walk" skill to have faster motion transitions when used while enhanced.
+• Modified the "Body Enhancement" skill to increase HP, DEF, and Shield, and improved it to grant 100% Void Energy when used, but increased the Cooldown and Skill Cost.
+• Changed the "Void Walk" skill so that it can be stacked when the "Void Charge" skill module is equipped, and increased the damage dealt proportional to DEF when using the "Void Walk" and "Expulsion" skills.
+• Improved "Void Charge" to restore "Void Walk" stacks and reset the Cooldown of "Expulsion" when used while enhanced.
+# Director's Comment
+In this update, we've made balance adjustments to Ajax, Blair, and Jayber. We've been closely analyzing feedback from the community and continue to monitor all Descendants and Ultimate Weapons. As we move forward with this Invasion Season, we'll continue to balance more Descendants and Ultimate Weapons based on your feedback. We'll do our best to make your experience more enjoyable and fair.
+- Improved level balance for Descendant spawn sounds.
+- Removed a voice that would play repetitively whenever hitting a note while Luna's "Noise Surge" skill module was equipped.
+(4) Equipment
+- Changed the 4-piece set effect of the Ultimate External Component "Bravery" to increase "Skill Duration" without any conditions.
+- Increased the "Incoming Damage Modifier" values for the "Pain Reliever", "Sensory Dep (HP)", "Sensory Dep (MP)", and "Psychological Victory" modules.
+Optimization Improvements
+- Made some performance improvements when fighting many enemies.
+- [PC, PS5, XSX] Made some performance improvements when using ray tracing.
+- [PC] Optimized the Shader preparation stage.
+Bug Fixes
+(1) UI/UX
+- Fixed an issue in the inventory where the DPS value within the weapon icon would change when designated as junk while in "View Module Stats" mode.
+- Fixed an issue where the quantity tracker on the HUD would not update if you have Tracking On for an item you do not have on the Library screen.
+- Fixed an issue where the "Start with the current squad" button would not display on the results screen after completing the final wave of Special Operations.
+- Changed the squad recruitment countdown to no longer appear in the center of the screen when "Restart Mission" is selected in matchmaking.
+- Fixed an issue where the icons for High-Value Mark for Arrest and Mark for Arrest's icon looked unnatural when viewing their acquisition information.
+- Changed "Firearm Critical Hit Resistance" to display to 3 decimal points in the inventory's info screen as well.
+- Fixed an issue with the Kingston Special Operation not being counted for the Resource Defense award.
+- Fixed an issue where the "None" setting was showing as "Friends Only" in the Support Requests options.
+- Fixed an issue where skipping the Descendant and Weapon research cutscenes would skip the acquisition result screen sound.
+- Improved the display of names and weak points for enemy commanders and assassination targets so that they are now only displayed within the Ecive radius.
+(2) Descendants
+- Fixed an issue where, when using Bunny's "Lightning Emission" and "High-Voltage" skills, the first hit's connection effect would not appear.
+- Fixed an issue where the status effect icon for Bunny's "Electric Transition" skill would appear to be the same as her Speed of Light icon.
+- Fixed an issue where the "Ice Sphere" for "Viessa" and "Ultimate Viessa" looked the same.
+- Fixed an issue where notes would not display in certain situations while Luna's "Noise Surge" skill module was equipped.
+- Fixed an issue where some Descendants' skill damage was not being applied correctly to Void Fragments.
+(3) Equipment
+- Fixed an issue with the Ultimate Weapon "Smithereens" where the Fire Rate reduction from the effect of the Unique Ability "Fearlessness" was slower than stated.
+- Fixed an issue where each effect's icon looked the same on the Unique Ability info screen of "The Final Masterpiece".
+- Fixed an issue where some Ultimate External Components would display the same icon when triggering their set effects. (Annihilation, Polar Night, Venom Essence, Frozen Heart, Active Volcano)
+(4) Modules 
+- Fixed an issue where the Shotgun module "Targeted Vulnerability" module would appear to have the same name as the "Weak Point Sight" module.
+- Fixed an issue where icons for effects triggered by some ultimate modules were displayed as icons for other modules (Decimator, Passionate Sponsor, Mental Focus, Real-Life Fighter)
+(5) Miscellaneous 
+- Improved an issue where characters would get stuck in some areas of the world.
+- Fixed an issue where characters could move through terrain that was not intended to be traversable.
+- Fixed an issue that caused effects to remain in some areas.
+- Fixed an issue where the named monster Sigvore's Grenade skill generated 2 AOEs.
+- Fixed an issue where the named monster Sigvore's Explosive skill was generated mid-air.
+- Fixed an issue where named monsters would intermittently fail to teleport in their immunity phase.
+- Fixed an issue where pressing the number 0 key in Kingston would briefly pan the camera to a different area.
+- Fixed an issue where the target items would be flung around excessively in Seizure missions.
+- Fixed an issue with the Void Fragment sound overlapping when restarting after aborting a Void Fragment mission.
+# Director's Additional Comment
+Hello, Descendants. This is the Director of The First Descendant, Minseok Joo.
+Thank you to all of our players for your love for The First Descendant. Since launching The First Descendant, our development team has been working hard every day to bring you a better experience. We're constantly thinking about how we can better meet your expectations, and we're committed to becoming better.
+We've faced a lot of challenges and issues during the Pre-Season, and we've learned a lot from them. We're continuing to improve the game based on our lessons learned and your feedback, and we're excited to bring this Invasion Season to you as the first step in that process. Throughout this Invasion Season, we'll do our best to continue to deliver a gaming experience you can be satisfied with.
+We're incredibly grateful for the support of our players, and we can't wait to see you in Albion today.
+Thank you.

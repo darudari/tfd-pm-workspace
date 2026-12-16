@@ -1,0 +1,48 @@
+name: dashboard refresh
+# 수집 작업(매일 수집·라이브 확인·방송 채팅)이 끝날 때마다, 그리고 main에 화면 파일이 바뀔 때마다
+# 대시보드 데이터를 다시 만들고 GitHub Pages 사이트에 올린다. 키 없음 · 비용 0원 (공개 저장소).
+on:
+  workflow_run:
+    workflows: ["daily-collect", "YouTube live check", "YouTube stream chat analysis", "Steam CCU samples", "weekly-pm-report"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["docs/pm-dashboard/**", "scripts/make_pm_dashboard.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/make_pm_dashboard.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/pm-dashboard
+          if ! git diff --cached --quiet; then
+            git commit -m "dashboard: $(TZ=Asia/Seoul date '+%F %H:%M') 데이터 갱신"
+            git pull --rebase --autostash && git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/pm-dashboard
+      - id: deploy
+        uses: actions/deploy-pages@v4
