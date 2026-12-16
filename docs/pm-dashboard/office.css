@@ -9,7 +9,7 @@
 #view-office .ofroom small{color:#6b7280;font-size:14px;font-weight:400}
 #view-office .ofi{width:34px;height:34px;border-radius:10px;background:#f1f3f6;display:grid;place-items:center;font-size:17px;color:#374151;flex:none}
 #view-office .ofc{display:flex;flex-direction:column;min-width:0}
-#view-office .ofstage{position:relative;flex:1;min-height:560px}
+#view-office .ofstage{position:relative;flex:1;min-height:340px}
 #view-office #ofcv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #view-office .oftag.fade{opacity:0}
 #view-office .oftag.warn{border-color:#f5b3b1;background:#fff5f5}
@@ -84,3 +84,18 @@
 #view-office .ofrc .ofemo{font-size:24px;width:30px}
 #view-office .ofrc b{display:block;font-size:15px;color:#111827}
 #view-office .ofrc small{display:block;font-size:13px;color:#6b7280;margin-top:2px}
+#view-office .ofl{padding-top:60px}
+#view-office .ofc{gap:14px}
+#view-office .ofban{position:relative;height:150px;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(17,24,39,.12)}
+#view-office .ofban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+#view-office .ofban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,40,.85) 0%,rgba(10,18,40,.45) 55%,rgba(10,18,40,0) 100%)}
+#view-office .ofbtx{position:relative;z-index:1;padding:28px 30px}
+#view-office .ofbeye{margin:0;font-size:14px;font-weight:700;letter-spacing:.1em;color:#cfe0f5}
+#view-office .ofbt{margin:10px 0 0;font-size:28px;font-weight:800;color:#fff}
+#view-office .offlow h3{margin:0 0 8px 2px;font-size:15px;color:#374151}
+#view-office .offlow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+#view-office .offlow li{position:relative;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.92);border-radius:14px;padding:14px;box-shadow:0 12px 32px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.05)}
+#view-office .offlow li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:16px;color:#9aa1ad;z-index:1}
+#view-office .offlow .ofemo{text-align:left;font-size:24px}
+#view-office .offlow b{font-size:15px;color:#111827;margin-top:4px}
+#view-office .offlow small{font-size:13px;color:#6b7280}
