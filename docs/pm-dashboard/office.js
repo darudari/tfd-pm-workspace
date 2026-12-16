@@ -117,21 +117,22 @@ if (view && cv) {
     mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
   const npatch = cal.find(c => c.kind === 'patch'), sentOk = /보냄/.test(B.ops?.last?.slack || '');
   const HOME = [
+    { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
     { r: 'overview', ic: 'clock', name: '다음 패치', sum: npatch ? [/[\d.]+/.exec(npatch.name)?.[0], dayWord(npatch.date), rk ? `위험 ${rk.level}` : ''].filter(Boolean).join(' · ') : '—' },
     { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
     { r: 'biz', t: 'r', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
-  let room = 'overview', tab = 'd';
+  let room = 'overview', tab = 'd', sel = 1;
   const rbox = $('ofrooms'), pd = $('ofp-d');
   const draw = () => {
-    if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${h.r === room ? ' on' : ''}" data-i="${i}"><span class="ofi">${ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');
+    if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${i === sel ? ' on' : ''}" data-i="${i}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');
     const R = ROOMS.find(r => r.id === room);
     if (pd && R) pd.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name}</p>${R.rows.map(([k, v, s]) => v === '' ? `<p class="ofsub">${esc(k)}</p>` : `<div class="ofkv${String(v).length > 14 ? ' wide' : ''}"><span>${esc(k)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}<a class="ofgo" href="#${R.id}">${R.name} 전체 보기 →</a></div>`;
     document.querySelectorAll('#view-office .oftabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     drawThread?.();
     ['d', 'r', 's'].forEach(k => { const p = $('ofp-' + k); if (p) p.hidden = k !== tab; });
   };
-  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const h = HOME[b.dataset.i]; room = h.r; if (h.t) tab = h.t; draw(); } });
+  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const h = HOME[b.dataset.i]; sel = +b.dataset.i; room = h.r; if (h.t) tab = h.t; draw(); } });
   document.querySelector('#view-office .oftabs')?.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } });
   const pr = $('ofp-r');
   if (pr) {
