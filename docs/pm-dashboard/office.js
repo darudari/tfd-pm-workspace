@@ -9,10 +9,9 @@ if (view && cv) {
   const route = () => {
     const on = location.hash === '#office';
     view.hidden = !on;
-    $('tab-office').setAttribute('aria-current', on ? 'page' : 'false');
+    const back = $('ofback'); if (back) back.hidden = on;
     if (on) {
       document.querySelectorAll('main > section').forEach(s => { if (s !== view) s.hidden = true; });
-      document.querySelectorAll('nav.side a[id^="tab-"]').forEach(a => { if (a.id !== 'tab-office') a.setAttribute('aria-current', 'false'); });
       document.querySelector('.app')?.classList.add('nochat');
       start();
     }
@@ -20,11 +19,7 @@ if (view && cv) {
   addEventListener('hashchange', () => setTimeout(route, 30));
   setTimeout(route, 30);
 
-  // ---------- 시계 (한국 시간)
-  const tick = () => { const c = $('ofclock'); if (c) c.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }); };
-  tick(); setInterval(tick, 20000);
-
-  // ---------- 비서 "PM될래요": 실제 데이터로 말풍선·점검 카드 채우기
+  // ---------- 비서 "PM될래요": 실제 데이터로 말풍선 채우기
   const J = id => { try { return JSON.parse($(id)?.textContent || '{}'); } catch { return {}; } };
   const D = J('dash-data'), B = J('biz-data');
   const n = v => Number(v).toLocaleString('ko-KR');
@@ -68,6 +63,7 @@ if (view && cv) {
   };
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
+  // ---------- 오른쪽 스레드: PM될래요 · 자동 수집 점검 · 지금 하는 일
   const sb = $('ofst');
   if (sb) { sb.textContent = issues.length ? `확인 필요 ${issues.length}` : '모두 정상'; sb.classList.toggle('warn', !!issues.length); }
   const need = $('ofneed');
@@ -85,94 +81,31 @@ if (view && cv) {
     ].map(([c, b, s]) => `<li class="${c}"><b>${b}</b><small>${esc(s)}</small>${c === 'now' ? '<span class="ofpb"><i></i></span>' : ''}</li>`).join('');
   }
 
-
-  // ---------- 왼쪽 방 목록 · 오른쪽 상세/결과/스레드
-  const pct = (a, b) => `${a >= b ? '+' : ''}${((a / b - 1) * 100).toFixed(1)}%`;
-  const prev = (B.ccu || []).at(-2);
-  const ccuMonth = cc ? `${+cc[0].slice(5)}월 ${n(cc[1])}명` : '—';
-  const posPct = st?.total_reviews ? `${(st.total_positive / st.total_reviews * 100).toFixed(1)}%` : '—';
+  // ---------- 홈 카드
   const rv = Object.entries(B.last30 || {}).sort((a, b) => b[1] - a[1]);
   const lv = D.live?.lives?.length || 0, streams = D.stream?.streams || [];
-  const wk = /한 줄 요약\**:?\s*(.+)/.exec(B.weekly || '');
-  const ROOMS = [
-    { id: 'biz', ic: '₩', name: '사업 KPI', sum: cc ? `${ccuMonth} 평균 동접` : '—',
-      rows: [['월 평균 동접', ccuMonth, cc && prev ? `전월 대비 ${pct(cc[1], prev[1])}` : ''],
-             ['최근 30일 평균 동접', B.last30?.TFD ? `${n(B.last30.TFD)}명` : '—', 'Steam 기준'],
-             ['이번 주 판단', wk ? wk[1].replace(/\*\*/g, '') : '—', B.weekly_date ? `${md(B.weekly_date)} 리포트` : '']] },
-    { id: 'overview', ic: '◎', name: '업데이트 분석', sum: up ? `최신 ${up[0]} · 위험 ${rk?.level || '—'}` : '—',
-      rows: [['최신 업데이트', up ? up[0] : '—', up ? `${md(up[1])} 적용` : ''],
-             ['예상 위험도', rk ? `${rk.level} (+${rk.predicted_pp}%p)` : '—', '패치노트로 본 비추천 변화 예상'],
-             ['다음 패치', cal.find(c => c.kind === 'patch') ? md(cal.find(c => c.kind === 'patch').date) : '—', cal.find(c => c.kind === 'patch')?.name.replace(/ \(KST\)/, '') || ''],
-             ['마지막으로 잰 업데이트', D.measured ? `${D.measured.version} · ${D.measured.change7_pp >= 0 ? '+' : ''}${D.measured.change7_pp}%p` : '—', '7일 비추천 변화']] },
-    { id: 'stream', ic: '▶', name: '유튜브 반응', sum: lv ? `라이브 ${lv}개 진행 중` : '지금 라이브 없음',
-      rows: [['지금 라이브', `${lv}개`, D.live?.checked_at_kst ? `${String(D.live.checked_at_kst).slice(11, 16)} 확인` : ''],
-             ['분석한 방송', `${streams.length}개`, '채팅 반응 분석'],
-             ['채팅 수 합계', `${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개`, '분석한 방송 기준']] },
-  ];
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 왼쪽 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 오른쪽에 그 방 상세
+  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 그 화면으로 이동
   const ICON = {
-    clock: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
-  const npatch = cal.find(c => c.kind === 'patch'), sentOk = /보냄/.test(B.ops?.last?.slack || '');
+  const sentOk = /보냄/.test(B.ops?.last?.slack || '');
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
-    { r: 'overview', ic: 'clock', name: '다음 패치', sum: npatch ? [/[\d.]+/.exec(npatch.name)?.[0], dayWord(npatch.date), rk ? `위험 ${rk.level}` : ''].filter(Boolean).join(' · ') : '—' },
     { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
-    { r: 'biz', t: 'r', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
+    { r: 'biz', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
-  let room = 'overview', tab = 'd', sel = 1;
-  const rbox = $('ofrooms'), pd = $('ofp-d');
-  const draw = () => {
-    if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${i === sel ? ' on' : ''}" data-i="${i}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');
-    const R = ROOMS.find(r => r.id === room);
-    if (pd && R) pd.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name}</p>${R.rows.map(([k, v, s]) => v === '' ? `<p class="ofsub">${esc(k)}</p>` : `<div class="ofkv${String(v).length > 14 ? ' wide' : ''}"><span>${esc(k)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}<a class="ofgo" href="#${R.id}">${R.name} 전체 보기 →</a></div>`;
-    document.querySelectorAll('#view-office .oftabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    drawThread?.();
-    ['d', 'r', 's'].forEach(k => { const p = $('ofp-' + k); if (p) p.hidden = k !== tab; });
-  };
-  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const h = HOME[b.dataset.i]; sel = +b.dataset.i; room = h.r; if (h.t) tab = h.t; draw(); } });
-  document.querySelector('#view-office .oftabs')?.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } });
-  const pr = $('ofp-r');
-  if (pr) {
-    const body = String(B.weekly || '').split('\n').filter(l => l.trim()).slice(0, 14).map(l => {
-      const t = esc(l.replace(/^\s*-\s*/, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-      return /^\s*-/.test(l) ? `<li>${t}</li>` : `<p>${t}</p>`;
-    }).join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul class="ofneed-list">${m}</ul>`);
-    pr.innerHTML = `<div class="ofcard"><p class="ofkt">📨 이번 주 리포트 ${B.weekly_date ? `· ${md(B.weekly_date)}` : ''}</p><div class="ofrep">${body || '<p>아직 리포트가 없어요.</p>'}</div><a class="ofgo" href="#biz">사업 KPI에서 전체 보기 →</a></div>`;
-  }
-  // ---------- 스레드: 고른 방마다 PM될래요 메모 + 그 방에 쓰는 데이터 수집 상태
-  const NODE = Object.fromEntries(nodes.map(x => [x.id, x]));
-  const stl = (D.steam || []), st0 = stl.at(-2);
-  const nxp = cal.find(c => c.kind === 'patch');
-  const rexp = (B.ai?.timing?.rival_expected || []).filter(r => r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const rec = (B.ai?.timing?.recommend || [])[0];
-  const THREAD = {
-    biz: { src: ['steam_ccu', 'actions'], memo: [
-      wk ? `이번 주 판단: ${wk[1].replace(/\*\*/g, '')}` : '',
-      cc && prev ? `${+cc[0].slice(5)}월 평균 동접 ${n(cc[1])}명, 전월보다 ${pct(cc[1], prev[1])}예요.` : '',
-      cal.find(c => c.kind === 'sale' && c.date >= today) ? `다음 판매 일정: ${dayWord(cal.find(c => c.kind === 'sale' && c.date >= today).date)} ${cal.find(c => c.kind === 'sale' && c.date >= today).name}.` : ''] },
-    overview: { src: ['steam_reviews', 'steam_news', 'summary', 'stats'], memo: [
-      up && rk ? `${up[0]}는 패치노트로 보면 위험도 ${rk.level}이에요 (비추천 +${rk.predicted_pp}%p 예상).` : '',
-      D.measured ? `마지막으로 실제로 잰 ${D.measured.version}는 7일 비추천이 ${D.measured.change7_pp >= 0 ? '+' : ''}${D.measured.change7_pp}%p 변했어요.` : '',
-      nxp ? `다음 패치는 ${dayWord(nxp.date)}예요. 7일치 리뷰가 쌓이면 바로 잴게요.` : ''] },
-    stream: { src: [], memo: [
-      D.live ? (lv ? `지금 TFD 라이브 ${lv}개가 진행 중이에요.` : `지금 진행 중인 TFD 라이브는 없어요.`) + (D.live.checked_at_kst ? ` (${String(D.live.checked_at_kst).slice(11, 16)} 확인)` : '') : '',
-      streams.length ? `최근 방송 ${streams.length}개의 채팅 ${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개를 분석했어요.` : '',
-      '업데이트 후 7일 동안은 방송 채팅을 더 자주 모아요.'] },
-  };
-  const ps = $('ofp-s');
-  const drawThread = () => {
-    if (!ps) return;
-    const R = ROOMS.find(r => r.id === room), T = THREAD[room] || { src: [], memo: [] };
-    const bad = T.src.map(id => NODE[id]).filter(x => x && x.status !== 'ok');
-    const memo = [...bad.map(x => `⚠ ${x.label}${iga(x.label)} ${STAT[x.status] || '이상해요'}. ${x.fix || ''}`), ...T.memo.filter(Boolean)];
-    const time = builtAt ? builtAt.slice(11, 16) : '';
-    ps.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name} 스레드</p>${memo.map(m => `<div class="ofmsg${m.startsWith('⚠') ? ' warn' : ''}"><p class="ofwho">PM될래요 <small>${time}</small></p><p>${esc(m)}</p></div>`).join('')}</div>`
-      + (T.src.length ? `<h4 class="ofh">이 방 데이터 수집</h4><div class="ofcard">${T.src.map(id => NODE[id]).filter(Boolean).map(x => `<div class="ofnode"><i class="${x.status === 'ok' ? 'ok' : 'bad'}">${x.status === 'ok' ? '✓' : '!'}</i><span>${esc(x.label)}</span><small>${esc(String(x.last || '').slice(5, 10).replace('-', '/'))}</small></div>`).join('')}</div>` : '');
-  };
-  draw();
+  // 왼쪽 메뉴: 각 화면으로 이동 (보조 줄은 키워드 하나)
+  const MENU = [
+    { h: 'biz', ic: '₩', name: '사업 KPI', sum: cc ? `${+cc[0].slice(5)}월 평균 ${n(cc[1])}명` : '' },
+    { h: 'overview', ic: '◎', name: '업데이트 분석', sum: up ? `${up[0]}${rk ? ` · 위험 ${rk.level}` : ''}` : '' },
+    { h: 'stream', ic: '▶', name: '유튜브 반응', sum: streams.length ? `분석 방송 ${streams.length}개` : '' },
+    { h: 'games', ic: '▦', name: '경쟁작 분석', sum: rv.length ? `${rv.length}개 중 ${rv.findIndex(r => r[0] === 'TFD') + 1}위` : '' },
+  ];
+  const mbox = $('ofmenu');
+  if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofroom big" href="#${m.h}"><span class="ofi">${m.ic}</span><div><b>${m.name}</b><small>${esc(m.sum)}</small></div></a>`).join('');
+  const rbox = $('ofrooms');
+  if (rbox) rbox.innerHTML = HOME.map(h => `<a class="ofroom big" href="#${h.r}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></a>`).join('');
 
   let started = false;
   function start() {

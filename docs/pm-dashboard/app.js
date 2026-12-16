@@ -7,12 +7,7 @@ const NS='http://www.w3.org/2000/svg',svg=(t,a)=>{const e=document.createElement
 const pct=v=>v==null?'–':v.toFixed(1)+'%',num=v=>Number(v).toLocaleString('ko-KR'),press=(b,on)=>b.setAttribute('aria-pressed',on);
 const addDays=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-
-// 머리말
-$('sub').textContent=`화면 만든 시각 ${D.built} (KST) · 리뷰 기준일 ${D.today}`;
-const lr=D.last_run||{},okRun=lr.status==='success'&&!(lr.errors||[]).length;
-const st=el('span','badge '+(lr.status?(okRun?'ok':'bad'):'warn'),lr.status?(okRun?'✓ 마지막 수집 정상':'✕ 마지막 수집 문제'):'수집 기록 없음');
-$('status').append(st,el('div','muted',lr.run_at_kst?('마지막 수집 '+lr.run_at_kst.replace('T',' ').slice(0,16)):''));
+const lr=D.last_run||{};
 
 // 7일 롤링
 const R=D.daily,roll=R.map((_,i)=>{let u=0,d=0;for(let j=Math.max(0,i-6);j<=i;j++){u+=R[j][1];d+=R[j][2]}return{n:u+d,p:u+d?d*100/(u+d):null}});
@@ -391,9 +386,9 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
 
 // ---- 탭 · 파이프라인 상태 ----
 {const PS=D.pipeline;const LBL={ok:'✓ 정상',stale:'! 늦음',failed:'✕ 끊김',off:'– 안 켬'},COL={ok:'#34c38f',stale:'#e0a106',failed:'#f0524f',off:'#6b7280'};
- function route(){const VS=['insight','report','games','stream','chat','detail'],h=location.hash.slice(1),v=VS.includes(h)?h:'overview';['overview',...VS].forEach(k=>{$('view-'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-current',k===v?'page':'false')});const app=document.querySelector('.app'),A=document.querySelector('aside.chat');app.classList.toggle('nochat',v!=='chat');app.classList.toggle('chatpage',v==='chat');if(A){if(v==='chat'){if(A.parentNode!==$('view-chat'))$('view-chat').append(A)}else if(A.parentNode!==app)app.append(A)}if(VS.includes(h))window.scrollTo(0,0)}
+ function route(){const VS=['insight','report','games','stream','chat','detail'],h=location.hash.slice(1),v=VS.includes(h)?h:'overview';['overview',...VS].forEach(k=>{$('view-'+k).hidden=k!==v});const app=document.querySelector('.app'),A=document.querySelector('aside.chat');app.classList.toggle('nochat',v!=='chat');app.classList.toggle('chatpage',v==='chat');if(A){if(v==='chat'){if(A.parentNode!==$('view-chat'))$('view-chat').append(A)}else if(A.parentNode!==app)app.append(A)}if(VS.includes(h))window.scrollTo(0,0)}
  window.addEventListener('hashchange',route);
- if(PS){const N=PS.nodes,byid=Object.fromEntries(N.map(n=>[n.id,n])),bad=N.filter(n=>n.status==='failed'||n.status==='stale');$('pipebadge').textContent=bad.length||'';
+ if(PS){const N=PS.nodes,byid=Object.fromEntries(N.map(n=>[n.id,n])),bad=N.filter(n=>n.status==='failed'||n.status==='stale');
   $('pnote').textContent=`확인 시각 ${PS.checked_at_kst}`;const cnt=k=>N.filter(n=>n.status===k).length;$('psum').textContent=bad.length?`정상 ${cnt('ok')}곳 · 늦음 ${cnt('stale')}곳 · 끊김 ${cnt('failed')}곳 (아래를 펼치면 어디를 고치면 되는지 나옵니다)`:`✓ ${N.length}단계 모두 정상`;$('psum').className='psum '+(cnt('failed')?'failed':cnt('stale')?'stale':'ok');
   if(!bad.length)$('issues').append(el('div','issue allok','✓ 끊긴 곳 없음'));
   N.filter(n=>n.status!=='ok').sort((a,b)=>({failed:0,stale:1,off:2})[a.status]-({failed:0,stale:1,off:2})[b.status]).forEach(n=>{const down=N.filter(m=>m.upstream_issue&&m.upstream_issue.includes(n.label)).map(m=>m.label);

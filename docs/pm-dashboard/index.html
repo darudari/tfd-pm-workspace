@@ -5,21 +5,8 @@
 <link rel="stylesheet" href="office.css">
 <link rel="stylesheet" href="light.css">
 </head><body>
+<a class="ofback" id="ofback" href="#office" hidden>← 오피스</a>
 <div class="app">
-<nav class="side" aria-label="화면">
- <div class="brand"><span class="logo">T</span><div><b class="bigname">퍼스트 디센던트</b></div></div>
- <a href="#office" id="tab-office"><i>◰</i>오피스</a>
- <a href="#lounge" id="tab-lounge"><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></i>홈</a>
- <a href="#biz" id="tab-biz"><i>₩</i>사업 KPI</a>
- <a href="#overview" id="tab-overview"><i>◎</i>업데이트 분석</a>
- <a href="#stream" id="tab-stream"><i>▶</i>유튜브 반응</a>
- <a href="#games" id="tab-games"><i>▦</i>경쟁작 분석</a>
- <a href="#ops" id="tab-ops"><i>✦</i>AI 운영 센터 <span id="pipebadge"></span></a>
- <a href="#detail" id="tab-detail"><i>≡</i>원본 데이터</a>
- 
- <span hidden><a href="#chat" id="tab-chat">챗봇</a><a href="#report" id="tab-report">리포트</a><a href="#insight" id="tab-insight">인사이트</a><a href="#checklist" id="tab-checklist">체크리스트</a></span>
- <div class="sidefoot"><div id="status"></div><div class="muted" id="sub"></div></div>
-</nav>
 <main>
 <section id="view-biz" hidden>
  <div class="bhead"><div class="pagehead"><h2 class="h1">퍼스트 디센던트 사업 지표</h2><p class="bsrc"><span>Steam API</span></p><p class="verdict" id="bverdict" hidden></p></div></div><section class="panel btodo" id="btodo"><h2>AI 인사이트</h2><ul id="btodol"></ul></section>
@@ -119,19 +106,23 @@
 <section id="view-office" hidden>
  <div class="ofw">
   <aside class="ofl">
-   <div id="ofrooms"></div>
+   <div class="ofbrand"><b>퍼스트 디센던트 사업 분석</b></div>
+   <nav id="ofmenu" aria-label="화면"></nav>
   </aside>
   <div class="ofc">
-   <div class="ofch"><div><h2>사업PM 팀</h2><small>PM될래요가 오늘 현황을 지켜보고 있어요</small></div><span class="oflive"><i></i>live <b id="ofclock">--:--</b></span></div>
    <div class="ofstage"><canvas id="ofcv" aria-label="3D 사무실에서 비서 PM될래요가 컴퓨터로 일하는 장면"></canvas>
     <div class="oftag" id="oftag" aria-live="polite"><span id="oftagt">오늘 현황 확인 중…</span></div>
     <div class="ofname" id="ofname">PM될래요</div></div>
   </div>
   <aside class="ofr">
-   <div class="oftabs" role="tablist"><button type="button" class="on" data-t="d">상세</button><button type="button" data-t="r">결과</button><button type="button" data-t="s">스레드</button></div>
-   <div class="ofpane" id="ofp-d"></div>
-   <div class="ofpane" id="ofp-r" hidden></div>
-   <div class="ofpane" id="ofp-s" hidden></div>
+   <div class="ofpane" id="ofp-s">
+    <div class="ofcard"><div class="ofag"><span class="ofav">PM</span><div><b>PM될래요</b><small>사업PM 비서</small></div><span class="ofst" id="ofst">확인 중</span></div><p class="ofmut">자동 수집이 막히면 뭐가 문제인지 먼저 알려드려요.</p></div>
+    <h4 class="ofh">자동 수집 점검</h4>
+    <div class="ofcard need" id="ofneed"><p>확인 중이에요.</p></div>
+    <h4 class="ofh">지금 하는 일</h4>
+    <ol class="ofsteps" id="ofsteps"></ol>
+   </div>
+   <div id="ofrooms"></div>
   </aside>
  </div>
 </section>

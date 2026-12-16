@@ -47,10 +47,10 @@ function ex(){const X=$('lex');X.replaceChildren();const h=E('div','lexh');h.app
  if(PL){const b=PL.parse(it.line,new Date('2026-12-16'));if(/무료/.test(it.line)){b.kind='무료';b.price=0}const q=PL.qaChecklist(b,D).items.filter(i=>!(b.price===0&&/가격 확정/.test(i.check))).slice(0,3);q.forEach(i=>c3.append(E('p',null,'· '+i.area+': '+i.check.slice(0,48))))}
  g.append(c1,c2,c3);X.append(g)}
 if($('lex'))ex();
-if(!location.hash)history.replaceState(null,'','#lounge');
+if(!location.hash)history.replaceState(null,'','#office');
 const v=$('view-lounge');
-function route(){const on=location.hash==='#lounge';v.hidden=!on;$('tab-lounge').setAttribute('aria-current',on?'page':'false');
- if(on){document.querySelectorAll('main > section').forEach(s=>{if(s!==v)s.hidden=true});document.querySelectorAll('nav.side a[id^="tab-"]').forEach(a=>{if(a.id!=='tab-lounge')a.setAttribute('aria-current','false')})}}
+function route(){const on=location.hash==='#lounge';v.hidden=!on;
+ if(on){document.querySelectorAll('main > section').forEach(s=>{if(s!==v)s.hidden=true})}}
 addEventListener('hashchange',()=>setTimeout(route,5));setTimeout(route,5);
 
 // 1.4.11 업데이트 분석 (voc.json: Steam 리뷰 원문을 읽고 정리 · compare: 업데이트 전후 리뷰 집계)

@@ -5,7 +5,6 @@
 :is(#view-lounge,#view-biz,#view-overview) .lbwrap *:not(.lbtn){color:#fff!important} :is(#view-lounge,#view-biz,#view-overview) .lbwrap :is(.lkl,.lins b,.lbeye){color:#cfe0f5!important}
 /* from style.css */
 :is(#view-lounge,#view-biz,#view-overview) .panel, :is(#view-lounge,#view-biz,#view-overview) .card, :is(#view-lounge,#view-biz,#view-overview) .hero, :is(#view-lounge,#view-biz,#view-overview) aside.chat, :is(#view-lounge,#view-biz,#view-overview) .tile, :is(#view-lounge,#view-biz,#view-overview) .nums div, :is(#view-lounge,#view-biz,#view-overview) .kpis div{box-shadow:inset 0 1px 0 rgba(17,24,39,.04)}
-:is(#view-lounge,#view-biz,#view-overview) #pipebadge{color:#111827}
 :is(#view-lounge,#view-biz,#view-overview) textarea{background:rgba(17,24,39,0.030)}
 :is(#view-lounge,#view-biz,#view-overview) .hero .card{background:rgba(17,24,39,0.026)}
 :is(#view-lounge,#view-biz,#view-overview) .lead{color:#374151}
@@ -486,4 +485,3 @@
 :is(#view-lounge,#view-biz,#view-overview) .tg.ok{color:#24a876}
 :is(#view-lounge,#view-biz,#view-overview) .tg.src{color:#bc8910}
 :is(#view-lounge,#view-biz,#view-overview) .apc code{color:#135ab9}
-:is(#view-lounge,#view-biz,#view-overview) .slkbtn .slg{color:#bb8711}
