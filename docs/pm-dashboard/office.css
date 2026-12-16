@@ -7,11 +7,10 @@
 #view-office .ofroom.big{padding:14px 12px}
 #view-office .ofroom.on{border-color:#9bb8f5;box-shadow:0 0 0 3px rgba(91,140,240,.15)}
 #view-office .ofroom div{flex:1;min-width:0}
-#view-office .ofroom b{display:block;font-size:14px}
-#view-office .ofroom small{color:#6b7280;font-size:12.5px}
-#view-office .ofi{width:34px;height:34px;border-radius:10px;background:#f1f3f6;display:grid;place-items:center;font-size:17px}
+#view-office .ofroom b{display:block;font-size:16px;font-weight:600;color:#111827}
+#view-office .ofroom small{color:#6b7280;font-size:14px;font-weight:400}
+#view-office .ofi{width:34px;height:34px;border-radius:10px;background:#f1f3f6;display:grid;place-items:center;font-size:17px;color:#374151;flex:none}
 #view-office .ofdots{color:#9aa1ad}
-#view-office .oflt{display:flex;justify-content:space-between;font-size:12.5px;color:#6b7280;margin-top:8px;padding:0 4px}
 #view-office .ofnew{background:#fff;border:1px solid #e6e8ec;border-radius:12px;padding:9px;color:#374151;cursor:default}
 #view-office .ofc{display:flex;flex-direction:column;min-width:0}
 #view-office .ofch{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 6px 0}
@@ -76,7 +75,6 @@
 #view-office #ofrooms{display:flex;flex-direction:column;gap:8px}
 #view-office button.ofroom{width:100%;text-align:left;cursor:pointer;color:inherit}
 #view-office button.ofroom:hover{border-color:#c7d6fb}
-#view-office #ofsched{cursor:pointer}
 #view-office .ofkt{margin:0 0 8px;font-size:15px;font-weight:800;color:#111827}
 #view-office .ofsub{margin:2px 0 6px;font-size:13px;font-weight:700;color:#374151}
 #view-office .ofkv{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0;border-top:1px solid #f0f1f4}
