@@ -71,7 +71,7 @@
 @media(max-width:1200px){#view-office .ofw{grid-template-columns:minmax(0,1fr)}#view-office .ofl{display:none}}
 
 /* 닉네임(머리 바로 위)과 말풍선(그 위): 위치는 office.js가 머리를 따라 매 프레임 정함 */
-#view-office .ofname{position:absolute;left:50%;top:30%;transform:translate(-50%,-100%);background:#ea7a12;color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap;box-shadow:0 3px 10px rgba(234,122,18,.3);pointer-events:none}
+#view-office .ofname{position:absolute;left:50%;top:30%;transform:translate(-50%,-100%);color:#111827;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #fff,0 0 8px #fff}
 #view-office .oftag{position:absolute;left:50%;top:20%;transform:translate(-50%,-100%);background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:9px 14px;font-size:14px;font-weight:600;line-height:1.45;box-shadow:0 6px 18px rgba(20,30,50,.1);max-width:min(380px,80%);width:max-content;text-align:center;color:#111827;transition:opacity .35s;pointer-events:none}
 #view-office #ofrooms{display:flex;flex-direction:column;gap:8px}
 #view-office button.ofroom{width:100%;text-align:left;cursor:pointer;color:inherit}
@@ -88,3 +88,14 @@
 #view-office .ofrep p{margin:6px 0}
 #view-office .ofkv.wide{grid-template-columns:1fr}
 #view-office .ofkv.wide b{text-align:left;font-size:14px;line-height:1.5;margin-top:3px}
+#view-office .ofmsg{padding:10px 0;border-top:1px solid #f0f1f4}
+#view-office .ofmsg p{margin:0;font-size:14px;line-height:1.55;color:#1f2937}
+#view-office .ofmsg .ofwho{font-size:13px;font-weight:800;color:#111827;margin-bottom:3px}
+#view-office .ofmsg .ofwho small{font-weight:500;color:#6b7280;margin-left:4px}
+#view-office .ofmsg.warn p:last-child{color:#b91c1c}
+#view-office .ofnode{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:14px}
+#view-office .ofnode i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+#view-office .ofnode i.ok{background:#e9f8ef;color:#16a34a}
+#view-office .ofnode i.bad{background:#fdecec;color:#dc2626}
+#view-office .ofnode span{flex:1}
+#view-office .ofnode small{color:#6b7280;font-size:13px}
