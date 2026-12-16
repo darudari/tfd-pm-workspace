@@ -54,7 +54,7 @@
 #view-office .ofrl-i b{font-size:13px;font-weight:700;text-align:center;line-height:1.3;word-break:keep-all}
 #view-office .ofrl-i:hover .ofi{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
 /* 떠 있는 카드 느낌 */
-#view-office .ofcard,#view-office .ofroom,#view-office .ofsteps{background:#fff;border:1px solid #fff;box-shadow:0 12px 32px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.05)}
+#view-office .ofcard,#view-office .ofroom,#view-office .ofsteps{background:#171b22;border:1px solid #2a303b;box-shadow:0 12px 32px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.05)}
 #view-office .ofroom.big{padding:16px 14px}
 #view-office .ofemo{font-size:28px;line-height:1;width:36px;text-align:center;flex:none;filter:drop-shadow(0 3px 4px rgba(17,24,39,.18))}
 #view-office .ofrl-i .ofi{box-shadow:0 8px 20px rgba(17,24,39,.08),0 1px 3px rgba(17,24,39,.06);border-color:rgba(255,255,255,.9)}
@@ -63,12 +63,26 @@
 
 #view-office .ofr{display:flex;flex-direction:column;gap:10px}
 #view-office .ofc{min-width:0}
-#view-office .ofrl-i.on .ofi{background:linear-gradient(160deg,#2b4bb3,#14286b);border-color:#14286b;color:#fff}
+#view-office .ofrl-i.on .ofi{background:#dbeafe;border-color:#bfdbfe;color:#1e3a8a}
 #view-office .ofrl-i.on b{color:#14286b}
 /* 검정 배경 */
 #view-office #view-lounge{background:transparent;padding:0}
 #view-office .ofrail{border-right-color:#2a303b}
 #view-office .ofrl-i{color:#e5e7eb}
-#view-office .ofrl-i.on b{color:#c7d2fe}
+#view-office .ofrl-i.on b{color:#bfdbfe}
 #view-office .ofh{color:#cbd5e1}
-#view-lounge .lsh svg{vertical-align:-6px;margin-right:8px}
+#view-office .lsh svg{vertical-align:-6px;margin-right:8px}
+/* 오른쪽 카드: 기존 어두운 카드 색 */
+#view-office .ofr :is(.ofcard,.ofroom,.ofsteps){color:#e9edf3}
+#view-office .ofr :is(.ofroom b,.ofag b,.ofsteps b,.ofcard p){color:#fff}
+#view-office .ofr :is(.ofroom small,.ofag small,.ofsteps small,.ofmut){color:#9aa3b2}
+#view-office .ofsteps li::before{background:#171b22;border-color:#4b5563}
+#view-office .ofsteps li::after{background:#2a303b}
+#view-office .ofsteps li.done::before{background:#e9edf3;border-color:#e9edf3}
+#view-office .ofsteps li:not(.done):not(.now) b{color:#6b7280}
+#view-office .ofpb{background:#2a303b}
+#view-office .ofst{background:rgba(52,195,143,.18);color:#6fe0b5}
+#view-office .ofr .lside{border-radius:14px;padding:16px 18px}
+#view-office .ofr .lsh{font-size:17px}
+#view-office .ofr .lrr b{font-size:15px}
+#view-office .ofr .lrr span{font-size:14px}

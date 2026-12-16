@@ -62,7 +62,7 @@ if (view) {
     yt: '<svg viewBox="0 0 28 20" width="30" height="22" aria-label="유튜브"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6v8l7-4z" fill="#fff"/></svg>' };
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
-    { r: 'stream', logo: 'yt', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
+    { r: 'stream', logo: 'yt', name: '실시간 방송 리뷰 수집', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
   ];
   // 맨 왼쪽 아이콘 메뉴: 각 화면으로 이동
   const SV = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
