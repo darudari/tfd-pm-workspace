@@ -1,4 +1,4 @@
-"""홈 · 사업 KPI · 업데이트 분석 화면을 흰 배경으로 바꾸는 docs/pm-dashboard/light.css 를 만든다.
+"""홈 화면을 흰 배경으로 바꾸는 docs/pm-dashboard/light.css 를 만든다.
 
 사용법:  python scripts/make_light_css.py
 원래 어두운 CSS 규칙에서 색만 골라 밝은 색으로 바꿔 같은 화면에만 덮어쓴다. 원래 CSS를 고친 뒤 다시 돌리면 된다.
@@ -7,7 +7,7 @@ import re,colorsys,sys
 from pathlib import Path
 D=str(Path(__file__).resolve().parent.parent/'docs'/'pm-dashboard')+'/'
 FILES=['style.css','biz.css','kpi.css','focus.css','war.css','sim.css','val.css','aid.css']
-S=':is(#view-lounge,#view-biz,#view-overview)'
+S='#view-lounge'
 def hex2rgb(h):
     h=h.lstrip('#')
     if len(h)==3: h=''.join(c*2 for c in h)
@@ -61,7 +61,7 @@ def scope(sel):
     for s in sel.split(','):
         s=s.strip()
         if not s or s.startswith(':root') or s in('body','html','*') or s.startswith('body') or s.startswith('.app') or s.startswith('.side') or s.startswith('nav') or '#view-office' in s or re.search(r'\.(lbwrap|lban|lbkpi|lbtx|lbeye|lbseason|lbimg)\b',s) or s.startswith('@'): continue
-        m=re.match(r'(#view-(lounge|biz|overview))(.*)',s)
+        m=re.match(r'(#view-lounge)(.*)',s)
         if m: out.append(s if True else s); continue
         if s.startswith('#view-'): continue
         out.append(f'{S} {s}')
@@ -105,7 +105,7 @@ def convert(rs):
             if nv!=v: decls.append(f'{p}:{nv}')
         if decls: out.append(sc+'{'+';'.join(decls)+'}')
     return out
-res=['/* scripts/make_light_css.py 가 만듦. 직접 고치지 말 것. 홈 · 사업 KPI · 업데이트 분석을 흰 배경으로 덮어씀 */',
+res=['/* scripts/make_light_css.py 가 만듦. 직접 고치지 말 것. 홈을 흰 배경으로 덮어씀 */',
  f'{S}{{--bg:#f4f5f7;--glass:#fff;--glass2:#fff;--line:#e6e8ec;--line2:#d5d9e0;--tx:#111827;--mu:#4b5563;--acc:#b7791f;--up:#2563eb;--dn:#dc2626;--ok:#16a34a;--stale:#b45309;--bad:#dc2626;color-scheme:light;color:#111827;background:#f4f5f7;border-radius:22px;padding:18px}}',
  f'{S} :is(.panel,.card,.hero,.tile,.nums div,.kpis div){{background:#fff;border-color:#e6e8ec;box-shadow:0 1px 2px rgba(20,30,50,.04);backdrop-filter:none;-webkit-backdrop-filter:none}}']
 res.append(f'{S} [stroke="#e6e9ef"]{{stroke:#374151}} {S} [fill="#e6e9ef"],{S} [fill="#e9edf3"]{{fill:#4b5563}} {S} text[style*="e6e9ef"]{{fill:#374151 !important}} {S} [stroke="#2a303b"]{{stroke:#e6e8ec}} {S} :is([stroke="#0d1118"],[stroke="#0b0f17"]){{stroke:#fff}}')
