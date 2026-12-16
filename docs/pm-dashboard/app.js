@@ -550,11 +550,6 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    S.forEach(({t})=>t[key].forEach(([m,x])=>{const g=out.find(o=>o.re.test(x))||etc;g.c++;g.langs.add(t.lang);if(g.q.length<2)g.q.push(x)}));return[...out.filter(g=>g.c).sort((a,b)=>b.c-a.c),etc].filter(g=>g.c)};
   tp=S.reduce((a,x)=>a+x.t.pos.length,0),tn=S.reduce((a,x)=>a+x.t.neg.length,0),tc=S.reduce((a,x)=>a+x.t.n,0);
   {const NG=group('neg',NEG).filter(g=>g.n!=='기타'),K=$('srk');K.textContent='';[['분석한 방송',S.length+'개','YouTube 라이브'],['분석한 채팅',num(tc)+'개','긍정 '+tp+' · 부정 '+tn],['부정 비율',Math.round(tn/Math.max(1,tp+tn)*100)+'%','긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배'],['1위 불만',NG[0]?NG[0].n:'–',NG[0]?NG[0].c+'건':'']].forEach(([l,v,sub],i)=>{const d=el('div','panel'+(i===2?' bad':''));d.append(el('div','l',l),el('div','v',v),el('div','s',sub));K.append(d)})}
-  {const B=$('lsr');if(B){const L=D.live||{},lv=L.lives||[],NG=group('neg',NEG).filter(g=>g.n!=='기타');B.textContent='';
-   const st=el('div','srst'+(lv.length?' on':''));st.append(el('i','dot'),el('b','',lv.length?`지금 라이브 ${lv.length}개`:'지금 라이브 없음'));
-   B.append(el('h3','lsh','실시간 방송 알림'),st);
-   [['분석한 방송',S.length+'개'],['분석한 채팅',num(tc)+'개'],['부정 비율',Math.round(tn/Math.max(1,tp+tn)*100)+'%'],['1위 불만',NG[0]?NG[0].n:'–']].forEach(([a,b],i)=>{const d=el('div','lsk'+(i===2?' lskbad':''));d.append(el('span','',a),el('b','',b));B.append(d)});
-   B.append(el('span','lsmore','유튜브 반응 자세히 →'))}}
   {const L=$('srail');if(L){L.textContent='';const VL=window.__vocLines||[],inSteam=g=>g.sre&&VL.slice(1,-1).some(x=>g.sre.test(x)),NG=group('neg',NEG).filter(g=>g.n!=='기타'),PG=group('pos',POS).filter(g=>g.n!=='기타'),only=NG.filter(g=>VL.length&&!inSteam(g)),mv=Math.max(0,...SR.streams.map(x=>x.avg_viewers||0));
    const it=[['부정 우세','분석한 채팅 '+num(tc)+'개 중 부정이 긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배예요. 방송 분위기도 좋지 않아요.'],
     NG[0]?['1위 불만',NG[0].n+' 불만이 가장 많아요.'+(inSteam(NG[0])?' Steam 리뷰에서도 나온 문제라 우선 대응이 필요해요.':'')]:null,

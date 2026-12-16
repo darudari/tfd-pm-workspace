@@ -92,7 +92,7 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
 {const B=document.getElementById('lrep');if(B){let Z={};try{Z=JSON.parse(document.getElementById('biz-data').textContent)}catch(e){}
  const O=Z.ops||{},H=(O.history||[]).slice(0,4),LS=O.last||{},W=['일','월','화','수','목','금','토'],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const md=d=>{const x=new Date(d+'T00:00:00Z');return `${x.getUTCMonth()+1}/${x.getUTCDate()} (${W[x.getUTCDay()]})`};
- B.append(E('h3','lsh','디스코드 주간 리포트'));
+ {const h=E('h3','lsh');h.innerHTML='<svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#5865f2"/><path d="M8 9.5c3.8-2 8.2-2 12 0 1.3 2.5 2 5.2 2 8-1.5 1.2-3 2-4.6 2.4l-1-1.6c-2.2.6-4.6.6-6.8 0l-1 1.6C7 19.5 5.5 18.7 4 17.5c0-2.8.7-5.5 2-8z" fill="#fff"/><circle cx="11" cy="14.5" r="1.7" fill="#5865f2"/><circle cx="17" cy="14.5" r="1.7" fill="#5865f2"/></svg>';h.append('디스코드 주간 리포트');B.append(h)}
  const last=H[0]?H[0].date:LS.date;let nx=null;if(last){const x=new Date(last+'T00:00:00Z');do{x.setUTCDate(x.getUTCDate()+1)}while(x.getUTCDay()!==1);nx=x.toISOString().slice(0,10)}
  if(nx){const d=E('div','lrr lrnx');d.append(E('i','ck','○'),E('b','',md(nx)),E('span','','09:47 예정'));B.append(d)}
  H.forEach(h=>{const ok=h.date===LS.date?/200/.test(LS.slack||''):true;const d=E('div','lrr'+(ok?' lrok':' lrno'));d.append(E('i','ck',ok?'✓':'✕'),E('b','',md(h.date)),E('span','',h.date===LS.date&&LS.sent_at?LS.sent_at.slice(11)+(ok?' 보냄':' 실패'):'보냄'));B.append(d)});

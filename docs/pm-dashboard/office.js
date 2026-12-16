@@ -56,16 +56,13 @@ if (view) {
   // ---------- 홈 카드
   const lv = D.live?.lives?.length || 0;
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 오른쪽 지금 하는 일 아래 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
-  // 실시간 방송은 유튜브, 주간 리포트는 디스코드 로고
+  // 오른쪽 지금 하는 일 아래 카드 2개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
+  // 실시간 방송은 유튜브 로고
   const LOGO = {
-    yt: '<svg viewBox="0 0 28 20" width="30" height="22" aria-label="유튜브"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6v8l7-4z" fill="#fff"/></svg>',
-    dc: '<svg viewBox="0 0 28 28" width="30" height="30" aria-label="디스코드"><rect width="28" height="28" rx="8" fill="#5865f2"/><path d="M8 9.5c3.8-2 8.2-2 12 0 1.3 2.5 2 5.2 2 8-1.5 1.2-3 2-4.6 2.4l-1-1.6c-2.2.6-4.6.6-6.8 0l-1 1.6C7 19.5 5.5 18.7 4 17.5c0-2.8.7-5.5 2-8z" fill="#fff"/><circle cx="11" cy="14.5" r="1.7" fill="#5865f2"/><circle cx="17" cy="14.5" r="1.7" fill="#5865f2"/></svg>' };
-  const sentOk = /보냄/.test(B.ops?.last?.slack || '');
+    yt: '<svg viewBox="0 0 28 20" width="30" height="22" aria-label="유튜브"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6v8l7-4z" fill="#fff"/></svg>' };
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
     { r: 'stream', logo: 'yt', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
-    { r: 'biz', logo: 'dc', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
   // 맨 왼쪽 아이콘 메뉴: 각 화면으로 이동
   const SV = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
