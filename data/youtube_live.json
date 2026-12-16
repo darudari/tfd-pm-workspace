@@ -1,5 +1,26 @@
 {
- "checked_at_kst": "2026-12-16T16:21",
+ "checked_at_kst": "2026-12-17T05:46",
  "query": "퍼스트 디센던트|The First Descendant",
- "lives": []
+ "lives": [
+  {
+   "video_id": "kt61H6y7HEI",
+   "title": "SERENA 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+   "channel": "ISR👑Princess👑AEL",
+   "lang": "en",
+   "viewers": 9,
+   "started": "2026-12-16T19:58:45Z",
+   "url": "https://www.youtube.com/watch?v=kt61H6y7HEI"
+  }
+ ],
+ "alerts": [
+  {
+   "at_kst": "2026-12-17T05:46",
+   "video_id": "kt61H6y7HEI",
+   "title": "SERENA 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+   "channel": "ISR👑Princess👑AEL",
+   "viewers": 9,
+   "url": "https://www.youtube.com/watch?v=kt61H6y7HEI",
+   "slack": "건너뜀"
+  }
+ ]
 }
