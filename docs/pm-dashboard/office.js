@@ -95,11 +95,6 @@ if (view && cv) {
   const lv = D.live?.lives?.length || 0, streams = D.stream?.streams || [];
   const wk = /한 줄 요약\**:?\s*(.+)/.exec(B.weekly || '');
   const ROOMS = [
-    { id: 'lounge', ic: '🏠', name: '홈', sum: st ? `지금 동접 ${n(st.current_players)}명` : '—',
-      rows: [['지금 동접', st ? `${n(st.current_players)}명` : '—', st ? `${md(st.date)} ${String(st.collected_at_kst).slice(11, 16)} 수집` : ''],
-             ['최근 7일 비추천', neg ? neg[1] : '—', neg ? `리뷰 ${neg[2]}건` : ''],
-             ['Steam 전체 추천', posPct, st ? `리뷰 ${n(st.total_reviews)}건` : ''],
-             ['최신 업데이트', up ? up[0] : '—', up ? `${md(up[1])} 적용` : '']] },
     { id: 'biz', ic: '₩', name: '사업 KPI', sum: cc ? `${ccuMonth} 평균 동접` : '—',
       rows: [['월 평균 동접', ccuMonth, cc && prev ? `전월 대비 ${pct(cc[1], prev[1])}` : ''],
              ['최근 30일 평균 동접', B.last30?.TFD ? `${n(B.last30.TFD)}명` : '—', 'Steam 기준'],
@@ -113,23 +108,31 @@ if (view && cv) {
       rows: [['지금 라이브', `${lv}개`, D.live?.checked_at_kst ? `${String(D.live.checked_at_kst).slice(11, 16)} 확인` : ''],
              ['분석한 방송', `${streams.length}개`, '채팅 반응 분석'],
              ['채팅 수 합계', `${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개`, '분석한 방송 기준']] },
-    { id: 'games', ic: '▦', name: '경쟁작 분석', sum: rv.length ? `TFD ${rv.findIndex(r => r[0] === 'TFD') + 1}위 / ${rv.length}개` : '—',
-      rows: rv.map(([g, v], i) => [`${i + 1}. ${g}`, `${n(v)}명`, g === 'TFD' ? '우리 게임' : '']) },
   ];
-  ROOMS.at(-1).rows.unshift(['최근 30일 평균 동접', '', '']);
-  let room = 'lounge', tab = 'd';
+  const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
+  // 왼쪽 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 오른쪽에 그 방 상세
+  const ICON = {
+    clock: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
+  const npatch = cal.find(c => c.kind === 'patch'), sentOk = /보냄/.test(B.ops?.last?.slack || '');
+  const HOME = [
+    { r: 'overview', ic: 'clock', name: '다음 패치', sum: npatch ? [/[\d.]+/.exec(npatch.name)?.[0], dayWord(npatch.date), rk ? `위험 ${rk.level}` : ''].filter(Boolean).join(' · ') : '—' },
+    { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
+    { r: 'biz', t: 'r', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
+  ];
+  let room = 'overview', tab = 'd';
   const rbox = $('ofrooms'), pd = $('ofp-d');
   const draw = () => {
-    if (rbox) rbox.innerHTML = ROOMS.map(r => `<button type="button" class="ofroom${r.id === room ? ' on' : ''}" data-r="${r.id}"><span class="ofi">${r.ic}</span><div><b>${r.name}</b><small>${esc(r.sum)}</small></div></button>`).join('');
+    if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${h.r === room ? ' on' : ''}" data-i="${i}"><span class="ofi">${ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');
     const R = ROOMS.find(r => r.id === room);
     if (pd && R) pd.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name}</p>${R.rows.map(([k, v, s]) => v === '' ? `<p class="ofsub">${esc(k)}</p>` : `<div class="ofkv${String(v).length > 14 ? ' wide' : ''}"><span>${esc(k)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}<a class="ofgo" href="#${R.id}">${R.name} 전체 보기 →</a></div>`;
     document.querySelectorAll('#view-office .oftabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     drawThread?.();
     ['d', 'r', 's'].forEach(k => { const p = $('ofp-' + k); if (p) p.hidden = k !== tab; });
   };
-  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { room = b.dataset.r; draw(); } });
+  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const h = HOME[b.dataset.i]; room = h.r; if (h.t) tab = h.t; draw(); } });
   document.querySelector('#view-office .oftabs')?.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } });
-  $('ofsched')?.addEventListener('click', () => { room = 'overview'; tab = 'd'; draw(); });
   const pr = $('ofp-r');
   if (pr) {
     const body = String(B.weekly || '').split('\n').filter(l => l.trim()).slice(0, 14).map(l => {
@@ -138,20 +141,13 @@ if (view && cv) {
     }).join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul class="ofneed-list">${m}</ul>`);
     pr.innerHTML = `<div class="ofcard"><p class="ofkt">📨 이번 주 리포트 ${B.weekly_date ? `· ${md(B.weekly_date)}` : ''}</p><div class="ofrep">${body || '<p>아직 리포트가 없어요.</p>'}</div><a class="ofgo" href="#biz">사업 KPI에서 전체 보기 →</a></div>`;
   }
-  const sc = $('ofschedt');
-  if (sc && cal[0]) { const d0 = cal[0].date; sc.textContent = `${d0 === today ? '오늘' : d0 === tmr ? '내일' : md(d0)} ${cal.filter(c => c.date === d0).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}`; }
   // ---------- 스레드: 고른 방마다 PM될래요 메모 + 그 방에 쓰는 데이터 수집 상태
   const NODE = Object.fromEntries(nodes.map(x => [x.id, x]));
   const stl = (D.steam || []), st0 = stl.at(-2);
   const nxp = cal.find(c => c.kind === 'patch');
-  const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
   const rexp = (B.ai?.timing?.rival_expected || []).filter(r => r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
   const rec = (B.ai?.timing?.recommend || [])[0];
   const THREAD = {
-    lounge: { src: ['steam_ccu', 'steam_reviews', 'steam_news'], memo: [
-      st ? `오늘 수집한 동접은 ${n(st.current_players)}명이에요.${st0 ? ` 직전 수집(${md(st0.date)})은 ${n(st0.current_players)}명이었어요. 수집 시각마다 차이가 커서 하루 값만으로는 판단하지 않아요.` : ''}` : '',
-      neg ? `최근 7일 리뷰 비추천은 ${neg[1]}예요 (${neg[2]}건).` : '',
-      nxp ? `${dayWord(nxp.date)} ${nxp.name.replace(/ \(KST\)/, '')}가 있어요. 이후 7일 리뷰를 따로 지켜볼게요.` : ''] },
     biz: { src: ['steam_ccu', 'actions'], memo: [
       wk ? `이번 주 판단: ${wk[1].replace(/\*\*/g, '')}` : '',
       cc && prev ? `${+cc[0].slice(5)}월 평균 동접 ${n(cc[1])}명, 전월보다 ${pct(cc[1], prev[1])}예요.` : '',
@@ -164,10 +160,6 @@ if (view && cv) {
       D.live ? (lv ? `지금 TFD 라이브 ${lv}개가 진행 중이에요.` : `지금 진행 중인 TFD 라이브는 없어요.`) + (D.live.checked_at_kst ? ` (${String(D.live.checked_at_kst).slice(11, 16)} 확인)` : '') : '',
       streams.length ? `최근 방송 ${streams.length}개의 채팅 ${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개를 분석했어요.` : '',
       '업데이트 후 7일 동안은 방송 채팅을 더 자주 모아요.'] },
-    games: { src: ['rivals', 'bungie', 'rival_rep'], memo: [
-      rv.length ? `최근 30일 평균 동접은 TFD가 ${rv.length}개 중 ${rv.findIndex(r => r[0] === 'TFD') + 1}위예요.` : '',
-      rexp ? `다음 경쟁작 업데이트 예상: ${rexp.game} ${md(rexp.date)} (지난 간격으로 추정).` : '',
-      rec ? `겹치지 않는 업데이트 날짜 후보는 ${md(rec.date)}(${rec.weekday})예요.` : ''] },
   };
   const ps = $('ofp-s');
   const drawThread = () => {
