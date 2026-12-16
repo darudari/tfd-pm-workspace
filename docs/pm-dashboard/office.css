@@ -10,24 +10,13 @@
 #view-office .ofroom small{color:#6b7280;font-size:14px;font-weight:400}
 #view-office .ofi{width:34px;height:34px;border-radius:10px;background:#f1f3f6;display:grid;place-items:center;font-size:17px;color:#374151;flex:none}
 #view-office .ofc{display:flex;flex-direction:column;min-width:0}
-#view-office .ofch{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 6px 0}
-#view-office .ofch h2{margin:0;font-size:22px;color:#111827}
-#view-office .ofch small{color:#6b7280;font-size:12.5px}
-#view-office .oflive{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#16a34a;background:#fff;border:1px solid #e6e8ec;border-radius:999px;padding:5px 10px}
-#view-office .oflive i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-#view-office .oflive b{color:#374151;font-weight:600}
 #view-office .ofstage{position:relative;flex:1;min-height:520px}
 #view-office #ofcv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #view-office .oftag.fade{opacity:0}
 #view-office .oftag.warn{border-color:#f5b3b1;background:#fff5f5}
 #view-office .oftag.warn::after{background:#fff5f5;border-color:#f5b3b1}
-#view-office .ofneed-list{margin:6px 0 0;padding-left:18px;font-size:13.5px}
-#view-office .ofneed-list li{margin:4px 0}
 #view-office .ofneed a{color:#2563eb;font-weight:700;text-decoration:none}
 #view-office .oftag::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;transform:translateX(-50%) rotate(45deg)}
-#view-office .oftabs{display:flex;gap:4px;background:#fff;border:1px solid #e6e8ec;border-radius:999px;padding:4px}
-#view-office .oftabs button{border:0;background:none;cursor:pointer;flex:1;text-align:center;font-size:13px;padding:7px 0;border-radius:999px;color:#4b5563;font-weight:600}
-#view-office .oftabs button.on{background:#111827;color:#fff}
 #view-office .ofcard{background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:12px 14px}
 #view-office .ofcard p{margin:4px 0;font-size:13.5px;line-height:1.5}
 #view-office .ofh{margin:8px 2px 0;font-size:12.5px;color:#6b7280;font-weight:700}
@@ -41,16 +30,6 @@
 #view-office button.ofroom{width:100%;text-align:left;cursor:pointer;color:inherit}
 #view-office button.ofroom:hover{border-color:#c7d6fb}
 #view-office .ofkt{margin:0 0 8px;font-size:15px;font-weight:800;color:#111827}
-#view-office .ofsub{margin:2px 0 6px;font-size:13px;font-weight:700;color:#374151}
-#view-office .ofkv{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 0;border-top:1px solid #f0f1f4}
-#view-office .ofkv span{font-size:13.5px;color:#374151}
-#view-office .ofkv b{font-size:15px;color:#111827;text-align:right}
-#view-office .ofkv small{grid-column:1/-1;font-size:12.5px;color:#6b7280}
-#view-office .ofgo{display:inline-block;margin-top:10px;color:#2563eb;font-weight:700;font-size:13.5px;text-decoration:none}
-#view-office .ofrep{font-size:13.5px;line-height:1.55;color:#1f2937;max-height:560px;overflow:auto}
-#view-office .ofrep p{margin:6px 0}
-#view-office .ofkv.wide{grid-template-columns:1fr}
-#view-office .ofkv.wide b{text-align:left;font-size:14px;line-height:1.5;margin-top:3px}
 #view-office .ofmsg{padding:10px 0;border-top:1px solid #f0f1f4}
 #view-office .ofmsg p{margin:0;font-size:14px;line-height:1.55;color:#1f2937}
 #view-office .ofmsg .ofwho{font-size:13px;font-weight:800;color:#111827;margin-bottom:3px}
@@ -66,7 +45,6 @@
 #view-office a.ofroom{text-decoration:none;color:inherit}
 #view-office a.ofroom:hover{border-color:#c7d6fb}
 #view-office .ofbrand{display:flex;align-items:center;gap:10px;padding:4px 4px 8px}
-#view-office .ofbrand .ofi{background:#f5b544;color:#1a1205;font-weight:800}
 #view-office .ofbrand b{font-size:18px;color:#111827}
 /* 오피스 밖 화면: 오른쪽 위 "← 오피스" */
 .ofback{position:fixed;top:36px;right:44px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;color:#111827;border:1px solid #e6e8ec;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(20,30,50,.08)}

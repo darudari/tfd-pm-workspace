@@ -19,10 +19,6 @@ if (view && cv) {
   addEventListener('hashchange', () => setTimeout(route, 30));
   setTimeout(route, 30);
 
-  // ---------- 시계 (한국 시간)
-  const tick = () => { const c = $('ofclock'); if (c) c.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }); };
-  tick(); setInterval(tick, 20000);
-
   // ---------- 비서 "PM될래요": 실제 데이터로 말풍선 채우기
   const J = id => { try { return JSON.parse($(id)?.textContent || '{}'); } catch { return {}; } };
   const D = J('dash-data'), B = J('biz-data');
@@ -67,28 +63,16 @@ if (view && cv) {
   };
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
-  // ---------- 오른쪽 상세/결과/스레드 · 홈 카드
+  // ---------- 오른쪽 스레드 · 홈 카드
   const pct = (a, b) => `${a >= b ? '+' : ''}${((a / b - 1) * 100).toFixed(1)}%`;
   const prev = (B.ccu || []).at(-2);
-  const ccuMonth = cc ? `${+cc[0].slice(5)}월 ${n(cc[1])}명` : '—';
-  const posPct = st?.total_reviews ? `${(st.total_positive / st.total_reviews * 100).toFixed(1)}%` : '—';
   const rv = Object.entries(B.last30 || {}).sort((a, b) => b[1] - a[1]);
   const lv = D.live?.lives?.length || 0, streams = D.stream?.streams || [];
   const wk = /한 줄 요약\**:?\s*(.+)/.exec(B.weekly || '');
   const ROOMS = [
-    { id: 'biz', ic: '₩', name: '사업 KPI', sum: cc ? `${ccuMonth} 평균 동접` : '—',
-      rows: [['월 평균 동접', ccuMonth, cc && prev ? `전월 대비 ${pct(cc[1], prev[1])}` : ''],
-             ['최근 30일 평균 동접', B.last30?.TFD ? `${n(B.last30.TFD)}명` : '—', 'Steam 기준'],
-             ['이번 주 판단', wk ? wk[1].replace(/\*\*/g, '') : '—', B.weekly_date ? `${md(B.weekly_date)} 리포트` : '']] },
-    { id: 'overview', ic: '◎', name: '업데이트 분석', sum: up ? `최신 ${up[0]} · 위험 ${rk?.level || '—'}` : '—',
-      rows: [['최신 업데이트', up ? up[0] : '—', up ? `${md(up[1])} 적용` : ''],
-             ['예상 위험도', rk ? `${rk.level} (+${rk.predicted_pp}%p)` : '—', '패치노트로 본 비추천 변화 예상'],
-             ['다음 패치', cal.find(c => c.kind === 'patch') ? md(cal.find(c => c.kind === 'patch').date) : '—', cal.find(c => c.kind === 'patch')?.name.replace(/ \(KST\)/, '') || ''],
-             ['마지막으로 잰 업데이트', D.measured ? `${D.measured.version} · ${D.measured.change7_pp >= 0 ? '+' : ''}${D.measured.change7_pp}%p` : '—', '7일 비추천 변화']] },
-    { id: 'stream', ic: '▶', name: '유튜브 반응', sum: lv ? `라이브 ${lv}개 진행 중` : '지금 라이브 없음',
-      rows: [['지금 라이브', `${lv}개`, D.live?.checked_at_kst ? `${String(D.live.checked_at_kst).slice(11, 16)} 확인` : ''],
-             ['분석한 방송', `${streams.length}개`, '채팅 반응 분석'],
-             ['채팅 수 합계', `${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개`, '분석한 방송 기준']] },
+    { id: 'biz', ic: '₩', name: '사업 KPI' },
+    { id: 'overview', ic: '◎', name: '업데이트 분석' },
+    { id: 'stream', ic: '▶', name: '유튜브 반응' },
   ];
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
   // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 오른쪽에 그 방 상세
@@ -99,7 +83,7 @@ if (view && cv) {
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
     { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
-    { r: 'biz', t: 'r', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
+    { r: 'biz', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
   // 왼쪽 메뉴: 각 화면으로 이동 (보조 줄은 키워드 하나)
   const MENU = [
@@ -110,26 +94,13 @@ if (view && cv) {
   ];
   const mbox = $('ofmenu');
   if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofroom big" href="#${m.h}"><span class="ofi">${m.ic}</span><div><b>${m.name}</b><small>${esc(m.sum)}</small></div></a>`).join('');
-  let room = 'overview', tab = 'd', sel = 0;
-  const rbox = $('ofrooms'), pd = $('ofp-d');
+  let room = 'overview', sel = 0;
+  const rbox = $('ofrooms');
   const draw = () => {
     if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${i === sel ? ' on' : ''}" data-i="${i}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');
-    const R = ROOMS.find(r => r.id === room);
-    if (pd && R) pd.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name}</p>${R.rows.map(([k, v, s]) => v === '' ? `<p class="ofsub">${esc(k)}</p>` : `<div class="ofkv${String(v).length > 14 ? ' wide' : ''}"><span>${esc(k)}</span><b>${esc(v)}</b>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}<a class="ofgo" href="#${R.id}">${R.name} 전체 보기 →</a></div>`;
-    document.querySelectorAll('#view-office .oftabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     drawThread?.();
-    ['d', 'r', 's'].forEach(k => { const p = $('ofp-' + k); if (p) p.hidden = k !== tab; });
   };
-  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const h = HOME[b.dataset.i]; sel = +b.dataset.i; room = h.r; if (h.t) tab = h.t; draw(); } });
-  document.querySelector('#view-office .oftabs')?.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } });
-  const pr = $('ofp-r');
-  if (pr) {
-    const body = String(B.weekly || '').split('\n').filter(l => l.trim()).slice(0, 14).map(l => {
-      const t = esc(l.replace(/^\s*-\s*/, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-      return /^\s*-/.test(l) ? `<li>${t}</li>` : `<p>${t}</p>`;
-    }).join('').replace(/(<li>.*?<\/li>)+/g, m => `<ul class="ofneed-list">${m}</ul>`);
-    pr.innerHTML = `<div class="ofcard"><p class="ofkt">📨 이번 주 리포트 ${B.weekly_date ? `· ${md(B.weekly_date)}` : ''}</p><div class="ofrep">${body || '<p>아직 리포트가 없어요.</p>'}</div><a class="ofgo" href="#biz">사업 KPI에서 전체 보기 →</a></div>`;
-  }
+  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; room = HOME[sel].r; draw(); } });
   // ---------- 스레드: 고른 방마다 PM될래요 메모 + 그 방에 쓰는 데이터 수집 상태
   const NODE = Object.fromEntries(nodes.map(x => [x.id, x]));
   const stl = (D.steam || []), st0 = stl.at(-2);
