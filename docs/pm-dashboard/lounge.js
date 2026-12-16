@@ -90,11 +90,11 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
 }).catch(()=>{});
 })();
 
-// 홈 · 배너 옆: Slack 주간 리포트 발송 기록
+// 홈 · 배너 옆: 디스코드 주간 리포트 발송 기록
 {const B=document.getElementById('lrep');if(B){let Z={};try{Z=JSON.parse(document.getElementById('biz-data').textContent)}catch(e){}
  const O=Z.ops||{},H=(O.history||[]).slice(0,4),LS=O.last||{},W=['일','월','화','수','목','금','토'],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const md=d=>{const x=new Date(d+'T00:00:00Z');return `${x.getUTCMonth()+1}/${x.getUTCDate()} (${W[x.getUTCDay()]})`};
- B.append(E('h3','lsh','Slack 주간 리포트'));
+ B.append(E('h3','lsh','디스코드 주간 리포트'));
  const last=H[0]?H[0].date:LS.date;let nx=null;if(last){const x=new Date(last+'T00:00:00Z');do{x.setUTCDate(x.getUTCDate()+1)}while(x.getUTCDay()!==1);nx=x.toISOString().slice(0,10)}
  if(nx){const d=E('div','lrr lrnx');d.append(E('i','ck','○'),E('b','',md(nx)),E('span','','09:47 예정'));B.append(d)}
  H.forEach(h=>{const ok=h.date===LS.date?/200/.test(LS.slack||''):true;const d=E('div','lrr'+(ok?' lrok':' lrno'));d.append(E('i','ck',ok?'✓':'✕'),E('b','',md(h.date)),E('span','',h.date===LS.date&&LS.sent_at?LS.sent_at.slice(11)+(ok?' 보냄':' 실패'):'보냄'));B.append(d)});

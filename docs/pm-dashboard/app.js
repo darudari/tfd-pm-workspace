@@ -423,7 +423,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    a_upd:[310,595,20,'📉','업데이트 전후',['summary']],a_win:[390,595,20,'🗓️','구간 통계',['stats']],a_riv:[470,595,20,'⚖️','루트슈터 비교',['rival_rep']],a_sr:[550,595,20,'🎬','방송 반응',null,srOk],a_risk:[630,595,20,'🛡️','패치 리스크',null,repOk],
    dash:[830,495,34,'📈','대시보드',['dashboard']],
    chat:[725,590,20,'🤖','AI 챗봇',['chatbot']],voc:[935,590,20,'📝','VOC 정리',null],
-   rep:[760,680,20,'📨','Slack 주간 리포트',null,repOk],bot:[900,680,20,'💬','Slack 질문봇 · MCP',null]};
+   rep:[760,680,20,'📨','디스코드 주간 리포트',null,repOk],bot:[900,680,20,'💬','Slack 질문봇 · MCP',null]};
   // 넓은 첫 화면용 가로 배치
   if(L)Object.entries({src_steam:[127,115],src_nexon:[127,235],src_rival:[127,355],src_yt:[127,475],hub:[395,262],check:[700,130],c_miss:[590,95],c_log:[590,192],store:[840,130],s_rev:[965,92],s_meta:[965,192],s_live:[1068,142],ana:[825,335],a_upd:[600,470],a_win:[710,470],a_riv:[820,470],a_sr:[930,470],a_risk:[1040,470],dash:[1360,115],chat:[1212,285],voc:[1508,285],rep:[1262,440],bot:[1458,440]}).forEach(([k,[x,y]])=>{P[k][0]=x;P[k][1]=y});
   const DR=['hub','chat','a_sr','a_upd','rep'];const st=k=>{const p=P[k];return p[6]||(p[5]?worst(p[5]):null)};
@@ -482,13 +482,13 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
     ['📊','평소 대비 순위','같은 게임의 · 다른 날짜와 비교',['summary'],null],
     ['💬','대표 리뷰 고르기','원문에 있는지 · 확인',null,null],
     ['📈','요약·화면','전후 비교 카드 · 챗봇 자료',['dashboard'],null]]},
-   rep:{t:'Slack 주간 리포트',note:'매주 월요일 09:47(KST)에 GitHub Actions가 매출 신호와 위험을 모아 주간 리포트를 쓰고 Slack으로 보냅니다. 리포트 숫자가 실제 지표에 있는지 코드로 다시 검사합니다.',s:[
+   rep:{t:'디스코드 주간 리포트',note:'매주 월요일 09:47(KST)에 GitHub Actions가 매출 신호와 위험을 모아 주간 리포트를 쓰고 디스코드로 보냅니다. 리포트 숫자가 실제 지표에 있는지 코드로 다시 검사합니다.',s:[
     ['⏰','예약 실행','매주 월 09:47 · 수동 실행도 됨',null,null],
     ['🏆','판매 순위','Steam 주간 판매 · 미국·한국',null,null],
     ['💳','유료 상품 표','패스·콜라보·번들 · 출시 달 동접',null,null],
     ['🛡️','패치 리스크','AI가 패치노트 태깅 · 과거 23개와 비교',null,[['🤖','AI 태깅','모델']]],
     ['📝','주간 리포트','규칙 기반 · 키 넣으면 Claude 요약',null,[['🔎','숫자 검사','검사']],1],
-    ['📨','Slack 발송',BZ.ops&&BZ.ops.last?BZ.ops.last.sent_at+' · '+BZ.ops.last.slack:'웹훅',null,[['🔑','Slack 웹훅','키']]],
+    ['📨','디스코드 발송',BZ.ops&&BZ.ops.last?BZ.ops.last.sent_at+' · '+BZ.ops.last.slack:'웹훅',null,[['🔑','디스코드 웹훅','키']]],
     ['🩺','모니터링','라우팅 평가 · 검수 요약',null,null]]}};
   window.__drillKeys=Object.keys(F);let cur='hub';
   Object.entries(F).forEach(([k,f])=>{const b=el('button','',f.t);b.type='button';b.setAttribute('role','tab');b.dataset.k=k;b.onclick=()=>show(k);$('ptabs').append(b)});
@@ -579,7 +579,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
 {const box=$('srlive');if(box){const L=D.live||{},lv=L.lives||[],SR=D.stream||{},al=(L.alerts||[]).slice(0,5),TR=()=>window.__STR||{};
  const fmt=t=>t?t.slice(5,16).replace('-','/').replace('T',' '):'–';
  const draw=()=>{box.textContent='';const L1=el('div','srl1'),st=el('div','srst'+(lv.length?' on':''));st.append(el('i','dot'),el('b','',lv.length?`지금 라이브 ${lv.length}개`:'지금 라이브 없음'),el('span','',`마지막 확인 ${fmt(L.checked_at_kst)}`));
-  const how=el('div','srhow2');['매일 오후 6시부터 자정까지 1시간마다 라이브 방송을 확인해요.','업데이트 후 7일 동안은 방송 채팅을 빠짐없이 모아 반응을 분석해요.','새 라이브가 잡히면 Slack으로 자동 알림을 보내요.'].forEach(t=>how.append(el('p','',t)));
+  const how=el('div','srhow2');['매일 오후 6시부터 자정까지 1시간마다 라이브 방송을 확인해요.','업데이트 후 7일 동안은 방송 채팅을 빠짐없이 모아 반응을 분석해요.','새 라이브가 잡히면 디스코드로 자동 알림을 보내요.'].forEach(t=>how.append(el('p','',t)));
   L1.append(el('h2','srh','실시간 방송 알림'),st,how);
   const L2=el('div','srl2');L2.append(el('h3','srh3',lv.length?'지금 방송 중':'최근 감지한 방송'));
   const rows=lv.length?lv.slice(0,5).map(v=>({t:v.title,v:v.viewers,u:v.url,w:'LIVE'})):al.length?al.map(a=>({t:a.title,v:a.viewers,u:a.url,w:fmt(a.at_kst)})):(SR.streams||[]).slice(0,5).map(x=>({t:x.title,v:x.avg_viewers,u:'https://youtu.be/'+x.video_id,w:SR.generated?`${SR.generated.slice(4,6)}/${SR.generated.slice(6,8)}`:''}));

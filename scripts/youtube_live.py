@@ -12,7 +12,7 @@
   LIVE_DAYS_AFTER_UPDATE  업데이트 날부터 며칠 동안 확인할지 (기본 7)
   LIVE_FORCE=1            업데이트 기간이 아니어도 확인 (Actions 탭에서 수동 실행할 때)
 
-새 라이브가 잡히면 SLACK_WEBHOOK_URL 이 있을 때 Slack으로 알린다 (없으면 건너뜀, 무료).
+새 라이브가 잡히면 DISCORD_WEBHOOK_URL 이 있을 때 Discord로 알린다 (SLACK_WEBHOOK_URL 이 있으면 Slack에도. 없으면 건너뜀, 무료).
 알림 기록은 같은 파일의 alerts 에 최근 20개까지 남긴다.
 
 파일은 라이브가 있을 때, 또는 있던 라이브가 끝났을 때만 바꾼다 (방송이 없으면 커밋도 없음).
@@ -28,6 +28,7 @@ import urllib.request
 from datetime import datetime
 
 from common import CONFIG, DATA, KST, read_csv, read_json
+import discord
 
 API = "https://www.googleapis.com/youtube/v3/"
 QUERY = "퍼스트 디센던트|The First Descendant"
@@ -109,6 +110,20 @@ def slack_alert(new):
     except Exception as e:  # 알림 실패가 수집을 막지 않게
         return f"실패({type(e).__name__})"
 
+def discord_alert(new):
+    """새로 시작된 라이브를 Discord로 알린다. 웹후크가 없으면 건너뛴다."""
+    if not new:
+        return ""
+    lines = [f"🔴 퍼스트 디센던트 라이브 {len(new)}개 시작"]
+    for v in new[:5]:
+        viewers = f" · {v['viewers']:,}명" if v.get("viewers") is not None else ""
+        lines.append(f"• [{v['title'][:60]}](<{v['url']}>) ({v['channel']}{viewers})")
+    try:
+        return discord.send("\n".join(lines))
+    except Exception as e:  # 알림 실패가 수집을 막지 않게
+        return f"실패({type(e).__name__})"
+
+
 
 def set_output(changed):
     path = os.environ.get("GITHUB_OUTPUT")
@@ -135,7 +150,9 @@ def main():
     alerts = prev.get("alerts") or []
     seen = {v["video_id"] for v in before} | {a.get("video_id") for a in alerts}
     new = [v for v in lives if v["video_id"] not in seen]
-    sent = slack_alert(new)
+    sent = discord_alert(new)
+    if os.environ.get("SLACK_WEBHOOK_URL"):
+        slack_alert(new)
     for v in new:
         alerts.insert(0, {"at_kst": now.strftime("%Y-%m-%dT%H:%M"), "video_id": v["video_id"], "title": v["title"],
                           "channel": v["channel"], "viewers": v["viewers"], "url": v["url"], "slack": sent})
