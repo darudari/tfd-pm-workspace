@@ -9,10 +9,9 @@ if (view && cv) {
   const route = () => {
     const on = location.hash === '#office';
     view.hidden = !on;
-    $('tab-office').setAttribute('aria-current', on ? 'page' : 'false');
+    const back = $('ofback'); if (back) back.hidden = on;
     if (on) {
       document.querySelectorAll('main > section').forEach(s => { if (s !== view) s.hidden = true; });
-      document.querySelectorAll('nav.side a[id^="tab-"]').forEach(a => { if (a.id !== 'tab-office') a.setAttribute('aria-current', 'false'); });
       document.querySelector('.app')?.classList.add('nochat');
       start();
     }
@@ -102,6 +101,15 @@ if (view && cv) {
     { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
     { r: 'biz', t: 'r', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
+  // 왼쪽 메뉴: 각 화면으로 이동 (보조 줄은 키워드 하나)
+  const MENU = [
+    { h: 'biz', ic: '₩', name: '사업 KPI', sum: cc ? `${+cc[0].slice(5)}월 평균 ${n(cc[1])}명` : '' },
+    { h: 'overview', ic: '◎', name: '업데이트 분석', sum: up ? `${up[0]}${rk ? ` · 위험 ${rk.level}` : ''}` : '' },
+    { h: 'stream', ic: '▶', name: '유튜브 반응', sum: streams.length ? `분석 방송 ${streams.length}개` : '' },
+    { h: 'games', ic: '▦', name: '경쟁작 분석', sum: rv.length ? `${rv.length}개 중 ${rv.findIndex(r => r[0] === 'TFD') + 1}위` : '' },
+  ];
+  const mbox = $('ofmenu');
+  if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofroom big" href="#${m.h}"><span class="ofi">${m.ic}</span><div><b>${m.name}</b><small>${esc(m.sum)}</small></div></a>`).join('');
   let room = 'overview', tab = 'd', sel = 0;
   const rbox = $('ofrooms'), pd = $('ofp-d');
   const draw = () => {

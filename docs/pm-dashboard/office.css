@@ -1,7 +1,7 @@
 /* 오피스 탭: 밝은 카드 안에 대화방 목록 · 3D 사무실 · 상세 패널 (모양만, 기능 없음) */
-#view-office .ofw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;background:#f4f5f7;border-radius:22px;padding:18px;color:#1d2330;min-height:calc(100vh - 40px)}
+#view-office .ofw{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;gap:18px;background:#f4f5f7;border-radius:22px;padding:18px;color:#1d2330;min-height:calc(100vh - 40px)}
 #view-office .ofw button{font:inherit}
-#view-office .ofr{display:flex;flex-direction:column;gap:10px}
+#view-office .ofl,#view-office .ofr{display:flex;flex-direction:column;gap:10px}
 #view-office .ofroom{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
 #view-office .ofroom.big{padding:14px 12px}
 #view-office .ofroom.on{border-color:#9bb8f5;box-shadow:0 0 0 3px rgba(91,140,240,.15)}
@@ -62,3 +62,13 @@
 #view-office .ofnode i.bad{background:#fdecec;color:#dc2626}
 #view-office .ofnode span{flex:1}
 #view-office .ofnode small{color:#6b7280;font-size:13px}
+#view-office #ofmenu{display:flex;flex-direction:column;gap:8px}
+#view-office a.ofroom{text-decoration:none;color:inherit}
+#view-office a.ofroom:hover{border-color:#c7d6fb}
+#view-office .ofbrand{display:flex;align-items:center;gap:10px;padding:4px 4px 8px}
+#view-office .ofbrand .ofi{background:#f5b544;color:#1a1205;font-weight:800}
+#view-office .ofbrand b{font-size:18px;color:#111827}
+/* 오피스 밖 화면: 오른쪽 위 "← 오피스" */
+.ofback{position:fixed;top:36px;right:44px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#fff;color:#111827;border:1px solid #e6e8ec;border-radius:10px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(20,30,50,.08)}
+.ofback[hidden]{display:none}
+.ofback:hover{border-color:#c7d6fb}

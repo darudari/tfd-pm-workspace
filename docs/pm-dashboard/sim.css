@@ -1,5 +1,4 @@
 /* 시뮬레이션 모드: 실제 화면과 헷갈리지 않게 줄무늬·점선·"가상" 표시 */
-.side .simnav{border:1px dashed rgba(196,140,245,.5);color:#d8b4fe}
 #view-sim{background:repeating-linear-gradient(135deg,rgba(196,140,245,.035) 0 14px,transparent 14px 28px);border-radius:16px;padding:4px}
 #view-sim .simban{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#3b2358;border:2px dashed #c48cf5;border-radius:12px;padding:12px 16px;margin:0 0 14px}
 #view-sim .simban b{font-size:20px;color:#fff;letter-spacing:.04em}#view-sim .simban span{color:#e9d5ff;font-size:13.5px}

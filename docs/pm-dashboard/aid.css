@@ -21,6 +21,3 @@
 .apc>div{display:flex;gap:8px;align-items:baseline}.apc b{font-size:15px;color:#fff;line-height:1.35}.apc .ap3 span:last-child{font-size:14px;color:#cfd5de}
 .apc .tg{flex:none;font-size:12.5px;font-weight:700;padding:1px 7px;border-radius:6px}.tg.bad{color:#ff8a87;background:rgba(240,82,79,.14)}.tg.ok{color:#6fe0b5;background:rgba(52,195,143,.12)}.tg.src{color:#f5d58a;background:rgba(245,181,68,.12)}
 .apc code{margin-top:auto;font-size:13px;color:#9cc2f5;background:rgba(91,156,240,.08);padding:3px 8px;border-radius:6px;align-self:flex-start}
-.side a.slkbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:auto 6px 4px;padding:10px 12px;border-radius:10px;background:#4a154b;color:#fff;font-size:15px;font-weight:700;text-decoration:none;border:1px solid #6b2a6c}
-.side a.slkbtn:hover{background:#611f64}.slkbtn .slg{font-weight:800;color:#ecb22e}
-@media(max-width:820px){.side a.slkbtn{margin:6px 0 0}}
