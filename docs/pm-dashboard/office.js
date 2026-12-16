@@ -70,18 +70,13 @@ if (view && cv) {
   if (need) need.innerHTML = issues.length
     ? `<p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
     : `<p>자동 수집 ${nodes.length}개 모두 정상이에요.</p>${builtAt ? `<p class="ofmut">${md(builtAt)} ${builtAt.slice(11, 16)} 확인</p>` : ''}`;
-  // ---------- 가운데: 다음 패치 리스크 (AI 사전 점수 · 패치노트만으로)
-  const rbx = $('ofrisk'), RK = B.risk;
+  // ---------- 왼쪽 둘째 칸: 다음 패치 리스크 (업데이트별 체크할 점)
+  const rbx = $('ofrisk');
   if (rbx && rk) {
-    const lvC = ({ '높음': 'hi', '주의': 'mid' })[rk.level] || 'lo', sg = v => `${v > 0 ? '+' : ''}${v}%p`;
-    const has = new Set(rk.features || []);
-    const eff = (RK.effects || []).filter(e => Math.abs(e.effect_pp) >= 5);
-    const bk = RK.back;
-    rbx.innerHTML = `<div class="ofrh"><h2>다음 패치 리스크</h2><small>AI 사전 점수 · 패치노트만으로</small></div>
-      <div class="ofrtop"><div class="ofcard"><span>버전</span><b>${esc(rk.version)}</b></div><div class="ofcard"><span>위험도</span><b class="ofrl ${lvC}">${esc(rk.level)}</b></div><div class="ofcard"><span>7일 비추천 예측</span><b>${sg(rk.predicted_pp)}</b></div></div>
-      <div class="ofrg"><div class="ofcard"><h3>AI가 뽑은 핵심 변경</h3><ul class="ofrc">${(rk.major_changes || []).map(c => `<li><span>${esc(c.type)}</span><b>${esc(c.target)}</b></li>`).join('')}</ul></div>
-      <div class="ofcard"><h3>위험 신호 · 과거 패치 7일 비추천 영향</h3><ul class="ofrf">${eff.map(e => `<li class="${has.has(e.feature) ? 'on' : ''}"><i>${has.has(e.feature) ? '●' : '○'}</i><span>${esc(e.feature)}</span><b class="${e.effect_pp > 0 ? 'hi' : 'lo'}">${sg(e.effect_pp)}</b><small>${e.n}회</small></li>`).join('')}</ul></div></div>
-      ${bk ? `<p class="ofrb">검증 <b>${bk.n}개 패치</b> · 높음·주의 → 악화 <b class="hi">${bk.flag_worse_pct}%</b> · 낮음 → <b class="lo">${bk.low_worse_pct}%</b></p>` : ''}`;
+    const CHK = { '신규 콘텐츠': ['🏟️', '난이도·보상 반응'], '신규 캐릭터·무기': ['⚔️', '성능 밸런스 반응'], '시스템 개편': ['🛠️', '기존 빌드 불만'], '과금 추가·변경': ['💎', '가격·과금 반응'] };
+    rbx.innerHTML = `<div class="ofrh"><h2>다음 패치 리스크</h2><span class="ofver">${esc(rk.version)} 업데이트</span></div>
+      <p class="ofrp">7일 비추천 <b>${rk.predicted_pp > 0 ? '+' : ''}${rk.predicted_pp}%p</b> 예상</p>
+      <ul class="ofrc">${(rk.major_changes || []).map(c => { const [e, w] = CHK[c.type] || ['📌', '유저 반응']; return `<li><span class="ofemo">${e}</span><div><b>${esc(c.target)}</b><small>${w}</small></div></li>`; }).join('')}</ul>`;
   } else if (rbx) rbx.hidden = true;
   const steps = $('ofsteps');
   if (steps) {
@@ -97,27 +92,25 @@ if (view && cv) {
   // ---------- 홈 카드
   const lv = D.live?.lives?.length || 0;
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
-  const ICON = {
-    play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
+  // 왼쪽 둘째 칸 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
   const sentOk = /보냄/.test(B.ops?.last?.slack || '');
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
-    { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
-    { r: 'biz', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
+    { r: 'stream', emo: '🎥', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
+    { r: 'biz', emo: '📨', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
   // 맨 왼쪽 아이콘 메뉴: 각 화면으로 이동
+  const SV = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const MENU = [
-    { h: 'biz', ic: '₩', name: '사업 KPI' },
-    { h: 'overview', ic: '◎', name: '업데이트 분석' },
-    { h: 'stream', ic: '▶', name: '유튜브 반응' },
-    { h: 'games', ic: '▦', name: '경쟁작 분석' },
+    { h: 'biz', ic: SV('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), name: '사업 KPI' },
+    { h: 'overview', ic: SV('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'), name: '업데이트 분석' },
+    { h: 'stream', ic: SV('<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>'), name: '유튜브 반응' },
+    { h: 'games', ic: SV('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>'), name: '경쟁작 분석' },
   ];
   const mbox = $('ofmenu');
   if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofrl-i" href="#${m.h}"><span class="ofi">${m.ic}</span><b>${m.name}</b></a>`).join('');
   const rbox = $('ofrooms');
-  if (rbox) rbox.innerHTML = HOME.map(h => `<div class="ofroom big"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></div>`).join('');
+  if (rbox) rbox.innerHTML = HOME.map(h => `<div class="ofroom big"><span class="ofemo">${h.emo}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></div>`).join('');
 
   let started = false;
   function start() {
@@ -130,8 +123,8 @@ if (view && cv) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
-    const cam = new THREE.OrthographicCamera(-5, 5, 5, -5, 0.1, 100);
-    cam.position.set(10, 8.6, 10); cam.lookAt(0, 0.7, 0);
+    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    const CDIR = new THREE.Vector3(10, 8.6, 10).normalize(), LOOK = new THREE.Vector3(0, 1.0, 0);
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe3ea, 1.6));
     const sun = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -223,8 +216,9 @@ if (view && cv) {
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false);
-      const a = w / h, hw = Math.max(1.5 * a, 2.25), hh = hw / a; // 책상 묶음이 잘리지 않게 가로 기준으로 맞춤
-      Object.assign(cam, { left: -hw, right: hw, top: hh + 0.75, bottom: -hh + 0.75 });
+      // 원근 카메라: 책상 묶음(반지름 약 3.4)이 화면에 다 들어오는 거리
+      const a = w / h, t = Math.tan(THREE.MathUtils.degToRad(15)), d = 3.4 / (t * Math.min(1, a));
+      cam.aspect = a; cam.position.copy(CDIR).multiplyScalar(d).add(LOOK); cam.lookAt(LOOK);
       cam.updateProjectionMatrix();
     };
     new ResizeObserver(fit).observe(stage); fit();
