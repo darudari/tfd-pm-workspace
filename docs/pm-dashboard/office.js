@@ -63,19 +63,29 @@ if (view && cv) {
   };
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
-  // ---------- 오른쪽 스레드 · 홈 카드
-  const pct = (a, b) => `${a >= b ? '+' : ''}${((a / b - 1) * 100).toFixed(1)}%`;
-  const prev = (B.ccu || []).at(-2);
+  // ---------- 오른쪽 스레드: PM될래요 · 자동 수집 점검 · 지금 하는 일
+  const sb = $('ofst');
+  if (sb) { sb.textContent = issues.length ? `확인 필요 ${issues.length}` : '모두 정상'; sb.classList.toggle('warn', !!issues.length); }
+  const need = $('ofneed');
+  if (need) need.innerHTML = issues.length
+    ? `<p><span class="ofnb">확인 필요</span> PM될래요</p><p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
+    : `<p><span class="ofnb">수집 상태</span> PM될래요</p><p>자동 수집 ${nodes.length}개 모두 정상이에요. ${builtAt ? `(${md(builtAt)} ${builtAt.slice(11, 16)} 확인)` : ''}</p>`;
+  const steps = $('ofsteps');
+  if (steps) {
+    const nx = cal.find(c => c.kind === 'patch');
+    steps.innerHTML = [
+      ['done', '자동 수집 확인', issues.length ? `문제 ${issues.length}개 발견` : `${nodes.length}개 모두 정상`],
+      ['done', '오늘 현황 정리', '동접 · 리뷰 · 라이브 방송'],
+      ['now', nx ? '다음 패치 지켜보기' : '업데이트 반응 지켜보기', nx ? `${nx.name.replace(/ \(KST\)/, '')} · ${md(nx.date)}` : (up ? `${up[0]} 이후 리뷰` : '')],
+      ['', '주간 리포트', '매주 월요일 아침'],
+    ].map(([c, b, s]) => `<li class="${c}"><b>${b}</b><small>${esc(s)}</small>${c === 'now' ? '<span class="ofpb"><i></i></span>' : ''}</li>`).join('');
+  }
+
+  // ---------- 홈 카드
   const rv = Object.entries(B.last30 || {}).sort((a, b) => b[1] - a[1]);
   const lv = D.live?.lives?.length || 0, streams = D.stream?.streams || [];
-  const wk = /한 줄 요약\**:?\s*(.+)/.exec(B.weekly || '');
-  const ROOMS = [
-    { id: 'biz', ic: '₩', name: '사업 KPI' },
-    { id: 'overview', ic: '◎', name: '업데이트 분석' },
-    { id: 'stream', ic: '▶', name: '유튜브 반응' },
-  ];
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 오른쪽에 그 방 상세
+  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 그 화면으로 이동
   const ICON = {
     play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
@@ -94,44 +104,8 @@ if (view && cv) {
   ];
   const mbox = $('ofmenu');
   if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofroom big" href="#${m.h}"><span class="ofi">${m.ic}</span><div><b>${m.name}</b><small>${esc(m.sum)}</small></div></a>`).join('');
-  let room = 'overview', sel = 0;
   const rbox = $('ofrooms');
-  const draw = () => {
-    if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${i === sel ? ' on' : ''}" data-i="${i}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');
-    drawThread?.();
-  };
-  rbox?.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; room = HOME[sel].r; draw(); } });
-  // ---------- 스레드: 고른 방마다 PM될래요 메모 + 그 방에 쓰는 데이터 수집 상태
-  const NODE = Object.fromEntries(nodes.map(x => [x.id, x]));
-  const stl = (D.steam || []), st0 = stl.at(-2);
-  const nxp = cal.find(c => c.kind === 'patch');
-  const rexp = (B.ai?.timing?.rival_expected || []).filter(r => r.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
-  const rec = (B.ai?.timing?.recommend || [])[0];
-  const THREAD = {
-    biz: { src: ['steam_ccu', 'actions'], memo: [
-      wk ? `이번 주 판단: ${wk[1].replace(/\*\*/g, '')}` : '',
-      cc && prev ? `${+cc[0].slice(5)}월 평균 동접 ${n(cc[1])}명, 전월보다 ${pct(cc[1], prev[1])}예요.` : '',
-      cal.find(c => c.kind === 'sale' && c.date >= today) ? `다음 판매 일정: ${dayWord(cal.find(c => c.kind === 'sale' && c.date >= today).date)} ${cal.find(c => c.kind === 'sale' && c.date >= today).name}.` : ''] },
-    overview: { src: ['steam_reviews', 'steam_news', 'summary', 'stats'], memo: [
-      up && rk ? `${up[0]}는 패치노트로 보면 위험도 ${rk.level}이에요 (비추천 +${rk.predicted_pp}%p 예상).` : '',
-      D.measured ? `마지막으로 실제로 잰 ${D.measured.version}는 7일 비추천이 ${D.measured.change7_pp >= 0 ? '+' : ''}${D.measured.change7_pp}%p 변했어요.` : '',
-      nxp ? `다음 패치는 ${dayWord(nxp.date)}예요. 7일치 리뷰가 쌓이면 바로 잴게요.` : ''] },
-    stream: { src: [], memo: [
-      D.live ? (lv ? `지금 TFD 라이브 ${lv}개가 진행 중이에요.` : `지금 진행 중인 TFD 라이브는 없어요.`) + (D.live.checked_at_kst ? ` (${String(D.live.checked_at_kst).slice(11, 16)} 확인)` : '') : '',
-      streams.length ? `최근 방송 ${streams.length}개의 채팅 ${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개를 분석했어요.` : '',
-      '업데이트 후 7일 동안은 방송 채팅을 더 자주 모아요.'] },
-  };
-  const ps = $('ofp-s');
-  const drawThread = () => {
-    if (!ps) return;
-    const R = ROOMS.find(r => r.id === room), T = THREAD[room] || { src: [], memo: [] };
-    const bad = T.src.map(id => NODE[id]).filter(x => x && x.status !== 'ok');
-    const memo = [...bad.map(x => `⚠ ${x.label}${iga(x.label)} ${STAT[x.status] || '이상해요'}. ${x.fix || ''}`), ...T.memo.filter(Boolean)];
-    const time = builtAt ? builtAt.slice(11, 16) : '';
-    ps.innerHTML = `<div class="ofcard"><p class="ofkt">${R.ic} ${R.name} 스레드</p>${memo.map(m => `<div class="ofmsg${m.startsWith('⚠') ? ' warn' : ''}"><p class="ofwho">PM될래요 <small>${time}</small></p><p>${esc(m)}</p></div>`).join('')}</div>`
-      + (T.src.length ? `<h4 class="ofh">이 방 데이터 수집</h4><div class="ofcard">${T.src.map(id => NODE[id]).filter(Boolean).map(x => `<div class="ofnode"><i class="${x.status === 'ok' ? 'ok' : 'bad'}">${x.status === 'ok' ? '✓' : '!'}</i><span>${esc(x.label)}</span><small>${esc(String(x.last || '').slice(5, 10).replace('-', '/'))}</small></div>`).join('')}</div>` : '');
-  };
-  draw();
+  if (rbox) rbox.innerHTML = HOME.map(h => `<a class="ofroom big" href="#${h.r}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></a>`).join('');
 
   let started = false;
   function start() {
