@@ -63,13 +63,20 @@ if (view && cv) {
   };
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
-  // ---------- 오른쪽 스레드: PM될래요 · 자동 수집 점검 · 지금 하는 일
+  // ---------- 오른쪽 스레드: PM될래요 수집 상태 · 지금 하는 일
   const sb = $('ofst');
   if (sb) { sb.textContent = issues.length ? `확인 필요 ${issues.length}` : '모두 정상'; sb.classList.toggle('warn', !!issues.length); }
-  const need = $('ofneed');
+  const need = $('ofneedb');
   if (need) need.innerHTML = issues.length
-    ? `<p><span class="ofnb">확인 필요</span> PM될래요</p><p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
-    : `<p><span class="ofnb">수집 상태</span> PM될래요</p><p>자동 수집 ${nodes.length}개 모두 정상이에요. ${builtAt ? `(${md(builtAt)} ${builtAt.slice(11, 16)} 확인)` : ''}</p>`;
+    ? `<p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
+    : `<p>자동 수집 ${nodes.length}개 모두 정상이에요.</p>${builtAt ? `<p class="ofmut">${md(builtAt)} ${builtAt.slice(11, 16)} 확인</p>` : ''}`;
+  // ---------- 왼쪽 위: 다음 패치 리스크 (AI 사전 점수)
+  const rbx = $('ofrisk');
+  if (rbx) {
+    if (rk) rbx.innerHTML = `<p class="ofrk">다음 패치 리스크</p><div class="ofrv"><b>${esc(rk.version)}</b><span class="ofrl ${({ '높음': 'hi', '주의': 'mid' })[rk.level] || 'lo'}">${esc(rk.level)}</span></div><p class="ofrp">7일 비추천 예측 ${rk.predicted_pp > 0 ? '+' : ''}${rk.predicted_pp}%p</p>`
+      + `<ul class="ofrc">${(rk.major_changes || []).slice(0, 4).map(c => `<li><span>${esc(c.type)}</span><b>${esc(c.target)}</b></li>`).join('')}</ul>`;
+    else rbx.hidden = true;
+  }
   const steps = $('ofsteps');
   if (steps) {
     const nx = cal.find(c => c.kind === 'patch');
@@ -85,7 +92,7 @@ if (view && cv) {
   const rv = Object.entries(B.last30 || {}).sort((a, b) => b[1] - a[1]);
   const lv = D.live?.lives?.length || 0, streams = D.stream?.streams || [];
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 그 화면으로 이동
+  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
   const ICON = {
     play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
@@ -105,7 +112,7 @@ if (view && cv) {
   const mbox = $('ofmenu');
   if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofroom big" href="#${m.h}"><span class="ofi">${m.ic}</span><div><b>${m.name}</b><small>${esc(m.sum)}</small></div></a>`).join('');
   const rbox = $('ofrooms');
-  if (rbox) rbox.innerHTML = HOME.map(h => `<a class="ofroom big" href="#${h.r}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></a>`).join('');
+  if (rbox) rbox.innerHTML = HOME.map(h => `<div class="ofroom big"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></div>`).join('');
 
   let started = false;
   function start() {
