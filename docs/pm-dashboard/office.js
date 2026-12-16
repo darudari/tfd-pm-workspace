@@ -24,7 +24,7 @@ if (view && cv) {
   const tick = () => { const c = $('ofclock'); if (c) c.textContent = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }); };
   tick(); setInterval(tick, 20000);
 
-  // ---------- 비서 "PM될래요": 실제 데이터로 말풍선·점검 카드 채우기
+  // ---------- 비서 "PM될래요": 실제 데이터로 말풍선 채우기
   const J = id => { try { return JSON.parse($(id)?.textContent || '{}'); } catch { return {}; } };
   const D = J('dash-data'), B = J('biz-data');
   const n = v => Number(v).toLocaleString('ko-KR');
@@ -68,25 +68,7 @@ if (view && cv) {
   };
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
-  const sb = $('ofst');
-  if (sb) { sb.textContent = issues.length ? `확인 필요 ${issues.length}` : '모두 정상'; sb.classList.toggle('warn', !!issues.length); }
-  const need = $('ofneed');
-  if (need) need.innerHTML = issues.length
-    ? `<p><span class="ofnb">확인 필요</span> PM될래요</p><p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
-    : `<p><span class="ofnb">수집 상태</span> PM될래요</p><p>자동 수집 ${nodes.length}개 모두 정상이에요. ${builtAt ? `(${md(builtAt)} ${builtAt.slice(11, 16)} 확인)` : ''}</p>`;
-  const steps = $('ofsteps');
-  if (steps) {
-    const nx = cal.find(c => c.kind === 'patch');
-    steps.innerHTML = [
-      ['done', '자동 수집 확인', issues.length ? `문제 ${issues.length}개 발견` : `${nodes.length}개 모두 정상`],
-      ['done', '오늘 현황 정리', '동접 · 리뷰 · 라이브 방송'],
-      ['now', nx ? '다음 패치 지켜보기' : '업데이트 반응 지켜보기', nx ? `${nx.name.replace(/ \(KST\)/, '')} · ${md(nx.date)}` : (up ? `${up[0]} 이후 리뷰` : '')],
-      ['', '주간 리포트', '매주 월요일 아침'],
-    ].map(([c, b, s]) => `<li class="${c}"><b>${b}</b><small>${esc(s)}</small>${c === 'now' ? '<span class="ofpb"><i></i></span>' : ''}</li>`).join('');
-  }
-
-
-  // ---------- 왼쪽 방 목록 · 오른쪽 상세/결과/스레드
+  // ---------- 오른쪽 상세/결과/스레드 · 홈 카드
   const pct = (a, b) => `${a >= b ? '+' : ''}${((a / b - 1) * 100).toFixed(1)}%`;
   const prev = (B.ccu || []).at(-2);
   const ccuMonth = cc ? `${+cc[0].slice(5)}월 ${n(cc[1])}명` : '—';
@@ -110,19 +92,17 @@ if (view && cv) {
              ['채팅 수 합계', `${n(streams.reduce((s, x) => s + (x.chats || 0), 0))}개`, '분석한 방송 기준']] },
   ];
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 왼쪽 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 오른쪽에 그 방 상세
+  // 오른쪽 아래 홈 카드 3개 (문구는 docs/UI_COPY_GUIDE.md): 누르면 오른쪽에 그 방 상세
   const ICON = {
-    clock: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
-  const npatch = cal.find(c => c.kind === 'patch'), sentOk = /보냄/.test(B.ops?.last?.slack || '');
+  const sentOk = /보냄/.test(B.ops?.last?.slack || '');
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
-    { r: 'overview', ic: 'clock', name: '다음 패치', sum: npatch ? [/[\d.]+/.exec(npatch.name)?.[0], dayWord(npatch.date), rk ? `위험 ${rk.level}` : ''].filter(Boolean).join(' · ') : '—' },
     { r: 'stream', ic: 'play', name: '실시간 방송', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
     { r: 'biz', t: 'r', ic: 'mail', name: '주간 리포트', sum: B.ops?.last ? (sentOk ? '✓ 전송완료' : '🔴 발송 실패') : '—' },
   ];
-  let room = 'overview', tab = 'd', sel = 1;
+  let room = 'overview', tab = 'd', sel = 0;
   const rbox = $('ofrooms'), pd = $('ofp-d');
   const draw = () => {
     if (rbox) rbox.innerHTML = HOME.map((h, i) => `<button type="button" class="ofroom big${i === sel ? ' on' : ''}" data-i="${i}"><span class="ofi">${h.emo || ICON[h.ic]}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></button>`).join('');

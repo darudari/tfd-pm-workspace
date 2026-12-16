@@ -1,8 +1,7 @@
 /* 오피스 탭: 밝은 카드 안에 대화방 목록 · 3D 사무실 · 상세 패널 (모양만, 기능 없음) */
-#view-office .ofw{display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:18px;background:#f4f5f7;border-radius:22px;padding:18px;color:#1d2330;min-height:calc(100vh - 40px)}
+#view-office .ofw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;background:#f4f5f7;border-radius:22px;padding:18px;color:#1d2330;min-height:calc(100vh - 40px)}
 #view-office .ofw button{font:inherit}
-#view-office .ofl,#view-office .ofr{display:flex;flex-direction:column;gap:10px}
-#view-office .oflh{font-size:18px;padding:6px 4px 4px}
+#view-office .ofr{display:flex;flex-direction:column;gap:10px}
 #view-office .ofroom{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:10px 12px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
 #view-office .ofroom.big{padding:14px 12px}
 #view-office .ofroom.on{border-color:#9bb8f5;box-shadow:0 0 0 3px rgba(91,140,240,.15)}
@@ -10,8 +9,6 @@
 #view-office .ofroom b{display:block;font-size:16px;font-weight:600;color:#111827}
 #view-office .ofroom small{color:#6b7280;font-size:14px;font-weight:400}
 #view-office .ofi{width:34px;height:34px;border-radius:10px;background:#f1f3f6;display:grid;place-items:center;font-size:17px;color:#374151;flex:none}
-#view-office .ofdots{color:#9aa1ad}
-#view-office .ofnew{background:#fff;border:1px solid #e6e8ec;border-radius:12px;padding:9px;color:#374151;cursor:default}
 #view-office .ofc{display:flex;flex-direction:column;min-width:0}
 #view-office .ofch{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 6px 0}
 #view-office .ofch h2{margin:0;font-size:22px;color:#111827}
@@ -24,50 +21,18 @@
 #view-office .oftag.fade{opacity:0}
 #view-office .oftag.warn{border-color:#f5b3b1;background:#fff5f5}
 #view-office .oftag.warn::after{background:#fff5f5;border-color:#f5b3b1}
-#view-office .ofst.warn{color:#dc2626;background:#fdecec}
 #view-office .ofneed-list{margin:6px 0 0;padding-left:18px;font-size:13.5px}
 #view-office .ofneed-list li{margin:4px 0}
 #view-office .ofneed a{color:#2563eb;font-weight:700;text-decoration:none}
 #view-office .oftag::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#fff;border-right:1px solid #e6e8ec;border-bottom:1px solid #e6e8ec;transform:translateX(-50%) rotate(45deg)}
-#view-office .ofbar{display:flex;justify-content:space-between;align-items:center;padding:6px}
-#view-office .ofbar button{background:#fff;border:1px solid #e6e8ec;border-radius:10px;padding:7px 12px;color:#374151;font-size:13px;cursor:default}
-#view-office .ofin{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e6e8ec;border-radius:999px;padding:7px 8px 7px 8px;margin:4px 40px 0;box-shadow:0 2px 8px rgba(20,30,50,.05)}
-#view-office .ofme{background:#111827;color:#fff;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
-#view-office .ofin input{flex:1;border:0;background:none;font-size:14px;color:#111827;outline:none}
-#view-office .ofsend{color:#6b7280;padding:0 8px}
 #view-office .oftabs{display:flex;gap:4px;background:#fff;border:1px solid #e6e8ec;border-radius:999px;padding:4px}
 #view-office .oftabs button{border:0;background:none;cursor:pointer;flex:1;text-align:center;font-size:13px;padding:7px 0;border-radius:999px;color:#4b5563;font-weight:600}
 #view-office .oftabs button.on{background:#111827;color:#fff}
 #view-office .ofcard{background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:12px 14px}
 #view-office .ofcard p{margin:4px 0;font-size:13.5px;line-height:1.5}
-#view-office .ofag{display:flex;align-items:center;gap:10px}
-#view-office .ofag div{flex:1}
-#view-office .ofag b{display:block;font-size:14px}
-#view-office .ofag small{color:#6b7280;font-size:12px}
-#view-office .ofav{width:32px;height:32px;border-radius:50%;background:#ffb27a;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
-#view-office .ofst{font-size:11.5px;font-weight:700;color:#16a34a;background:#e9f8ef;border-radius:999px;padding:3px 8px}
-#view-office .ofmut{color:#6b7280}
 #view-office .ofh{margin:8px 2px 0;font-size:12.5px;color:#6b7280;font-weight:700}
-#view-office .ofcard.need{border-color:#c7d6fb}
-#view-office .ofnb{background:#111827;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;margin-right:4px}
-#view-office .ofbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
-#view-office .ofbtn button{background:#fff;border:1px solid #e6e8ec;border-radius:8px;padding:6px 12px;font-size:13px;color:#374151;cursor:default}
-#view-office .ofbtn button.pri{color:#2563eb;font-weight:700}
-#view-office .ofsteps{list-style:none;margin:0;padding:12px 14px;background:#fff;border:1px solid #e6e8ec;border-radius:14px;position:relative}
-#view-office .ofsteps li{position:relative;padding:0 0 16px 28px}
-#view-office .ofsteps li:last-child{padding-bottom:0}
-#view-office .ofsteps li::before{content:"";position:absolute;left:4px;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid #cbd0d8;background:#fff}
-#view-office .ofsteps li::after{content:"";position:absolute;left:10px;top:19px;bottom:0;width:2px;background:#e6e8ec}
-#view-office .ofsteps li:last-child::after{display:none}
-#view-office .ofsteps li.done::before{background:#111827;border-color:#111827}
-#view-office .ofsteps li.now::before{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
-#view-office .ofsteps b{display:block;font-size:13.5px}
-#view-office .ofsteps small{color:#6b7280;font-size:12px}
-#view-office .ofsteps li:not(.done):not(.now){color:#9aa1ad}
-#view-office .ofpb{display:block;height:4px;border-radius:4px;background:#e6e8ec;margin-top:6px;overflow:hidden}
-#view-office .ofpb i{display:block;height:100%;width:40%;background:#2563eb;border-radius:4px;animation:ofpb 2.4s ease-in-out infinite alternate}
 @keyframes ofpb{to{width:85%}}
-@media(max-width:1200px){#view-office .ofw{grid-template-columns:minmax(0,1fr)}#view-office .ofl{display:none}}
+@media(max-width:1200px){#view-office .ofw{grid-template-columns:minmax(0,1fr)}}
 
 /* 닉네임(머리 바로 위)과 말풍선(그 위): 위치는 office.js가 머리를 따라 매 프레임 정함 */
 #view-office .ofname{position:absolute;left:50%;top:30%;transform:translate(-50%,-100%);color:#111827;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #fff,0 0 8px #fff}
