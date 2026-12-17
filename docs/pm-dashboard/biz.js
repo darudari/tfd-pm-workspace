@@ -30,12 +30,6 @@ hb($('briv'),riv,{lab:r=>r.g,val:r=>r.c,txt:r=>pct(r.c),aux:r=>(r.a/1000).toFixe
 $('btop2').textContent=riv.filter(r=>r.g!=='TFD').slice(0,2).map(r=>r.g+' '+pct(r.c)).join(', ');
 const SN={'1.1.0':'시즌 1','1.3.0':'시즌 3','1.4.0':'시즌 4'};
 hb($('bneg'),D.season_neg,{lab:r=>SN[r[0]]||r[0],val:r=>r[1],txt:r=>'+'+r[1]+'%p',aux:r=>r[0],col:r=>r[1]>=10?'var(--bad)':'#6b7280'});
-// patch risk
-if(D.risk){const R=D.risk,L=R.latest,lc={'높음':'bb','주의':'bw','낮음':'bg'}[L.level];
-const rv=$('brv');rv.append(E('span','rver',L.version),E('b','rlv '+lc,L.level),E('span','rpp','7일 비추천 예측 '+(L.predicted_pp>0?'+':'')+L.predicted_pp+'%p'));
-L.major_changes.forEach(c=>{const li=E('li');li.append(E('span','rt',c.type),E('span',null,c.target));li.title=c.quote;$('brc').append(li)});
-const has=new Set(L.features);R.effects.filter(e=>Math.abs(e.effect_pp)>=5).forEach(e=>{const li=E('li',has.has(e.feature)?'on':'');li.append(E('i',null,has.has(e.feature)?'●':'○'),E('span',null,e.feature),E('b',e.effect_pp>0?'bb':'bg',(e.effect_pp>0?'+':'')+e.effect_pp+'%p'),E('small',null,e.n+'회'));$('brf').append(li)});
-const B=R.back;$('brb').append('검증 ',E('b',null,B.n+'개 패치'),' · 높음·주의 → 악화 ',E('b','bb',B.flag_worse_pct+'%'),' · 낮음 → ',E('b','bg',B.low_worse_pct+'%'))}
 // ===== AI 운영 센터 =====
 const REPO='https://github.com/darudari/tfd-pm-workspace';
 const O=D.ops||{last:{},history:[]},LS=O.last||{};

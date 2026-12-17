@@ -1,0 +1,272 @@
+"""사업 PM AI 에이전트: 매일 데이터를 스스로 골라 보고, 홈의 AI 요약·다음 패치 리스크·판단 글을 새로 쓴다.
+
+흐름
+  1) 계획: 오늘 상황을 보고 어떤 도구(데이터)를 볼지 AI가 고른다
+  2) 조사: 고른 도구를 실행해 실제 숫자·리뷰·패치노트를 모은다
+  3) 작성: 모은 근거로 요약·리스크 3개·판단·경고 수준을 쓴다
+  4) 검증: 글에 나온 숫자가 근거에 실제로 있는지 확인. 틀리면 한 번 고쳐 쓰게 하고, 그래도 틀리면 이전 글을 둔다
+  5) 경고: 위험도가 '높음'이면 디스코드로 한 번 알린다 (패치마다 한 번)
+
+사용법:  python scripts/pm_agent.py            (GEMINI_API_KEY 가 없으면 아무것도 안 하고 끝남)
+         AGENT_FORCE=1 python scripts/pm_agent.py  (오늘 이미 썼어도 다시 씀)
+비용: 제미나이 API 무료 등급. 하루 한 번(패치가 새로 나오면 그때도 한 번), 호출 3~4번.
+"""
+import glob
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DASH = ROOT / "docs" / "pm-dashboard"
+OUT = DASH / "agent.json"
+KST = timezone(timedelta(hours=9))
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.8-flash", "gemini-flash-latest"] if m]
+API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
+
+
+# ---------- 데이터 읽기 (대시보드가 이미 만들어 둔 묶음을 그대로 씀)
+def blocks():
+    h = (DASH / "index.html").read_text(encoding="utf-8")
+    get = lambda i: json.loads(re.search(rf'<script id="{i}" type="application/json">(.*?)</script>', h, re.S).group(1))
+    return get("biz-data"), get("dash-data")
+
+
+def today():
+    return datetime.now(KST).strftime("%Y-%m-%d")
+
+
+def patch_versions(B):
+    t = today()
+    cal = [c for c in (B.get("warroom") or {}).get("calendar", []) if c.get("kind") == "patch"]
+    ver = lambda c: (re.search(r"\d+\.\d+\.\d+", c.get("name", "")) or [None])[0]
+    done = [ver(c) for c in sorted(cal, key=lambda c: c["date"]) if c["date"] <= t and ver(c)]
+    nxt = [ver(c) for c in sorted(cal, key=lambda c: c["date"]) if c["date"] > t and ver(c)]
+    return (done[-1] if done else (B.get("risk") or {}).get("latest", {}).get("version")), (nxt[0] if nxt else None)
+
+
+# ---------- 도구: 에이전트가 골라 쓰는 데이터 조회
+def t_ccu(B, D):
+    rows = B.get("ccu", [])[-13:]
+    m = {r[0]: r[1] for r in rows}
+    last = rows[-1]
+    y, mo = map(int, last[0].split("-"))
+    prev = f"{y if mo > 1 else y - 1}-{(mo - 2) % 12 + 1:02d}"
+    ly = f"{y - 1}-{mo:02d}"
+    pct = lambda a, b: round((a / b - 1) * 100) if a and b else None
+    st = (D.get("steam") or [])[-1:] or [{}]
+    return {"월별 평균 동접(최근 6개월)": {r[0]: r[1] for r in rows[-6:]}, "최근 달": last[0],
+            "전월 대비 %": pct(last[1], m.get(prev)), "작년 같은 달 대비 %": pct(last[1], m.get(ly)),
+            "오늘 현재 동접": st[0].get("current_players"), "기준일": st[0].get("date")}
+
+
+def t_reviews(B, D, days=7):
+    R = json.loads((DASH / "reviews.json").read_text(encoding="utf-8"))
+    since = (datetime.now(KST) - timedelta(days=days)).strftime("%Y-%m-%d")
+    prev = (datetime.now(KST) - timedelta(days=days * 3)).strftime("%Y-%m-%d")
+    cur = [r for r in R if r.get("d", "") >= since]
+    old = [r for r in R if prev <= r.get("d", "") < since]
+    neg = lambda xs: round(sum(1 for r in xs if not r.get("up")) / len(xs) * 100) if xs else None
+    pick = lambda xs, up, k: [{"추천": up, "플레이시간": r.get("h"), "언어": r.get("lang"), "글": str(r.get("t", ""))[:220]}
+                              for r in sorted([r for r in xs if bool(r.get("up")) == up], key=lambda r: -len(str(r.get("t", ""))))[:k]]
+    return {"기간": f"최근 {days}일", "리뷰 수": len(cur), "비추천 %": neg(cur),
+            f"그 전 {days * 2}일 비추천 %": neg(old), "비추천 리뷰 예시": pick(cur, False, 25), "추천 리뷰 예시": pick(cur, True, 10)}
+
+
+def t_patch_notes(B, D):
+    out = []
+    for f in sorted(glob.glob(str(ROOT / "data/steam/news/*.json")))[-15:][::-1]:
+        d = json.loads(Path(f).read_text(encoding="utf-8"))
+        title = d.get("title", "")
+        if re.search(r"patch|update|hotfix|패치|업데이트", title, re.I):
+            body = re.sub(r"\[/?[^\]]+\]|<[^>]+>", " ", d.get("contents", ""))
+            out.append({"날짜": Path(f).name[:10], "제목": title, "내용": re.sub(r"\s+", " ", body)[:3500]})
+        if len(out) >= 2:
+            break
+    return {"최근 패치 공지": out}
+
+
+def t_patch_effects(B, D):
+    R = B.get("risk") or {}
+    return {"설명": "과거 패치에 이런 변경이 있었을 때 패치 뒤 7일 비추천 비율이 평균 몇 %p 달라졌는지",
+            "변경 종류별 영향": [{"종류": e["feature"], "영향 %p": e["effect_pp"], "사례 수": e["n"]} for e in R.get("effects", [])],
+            "검증": R.get("back")}
+
+
+def t_paid(B, D):
+    rows = B.get("paid", [])
+    by = {}
+    for r in rows:
+        if r[4] is not None:
+            by.setdefault(r[2], []).append(r[4])
+    med = lambda xs: sorted(xs)[len(xs) // 2]
+    return {"설명": "유료 상품이 나온 달 동접의 전월 대비 변화 %", "종류별 중앙값": {k: med(v) for k, v in by.items()},
+            "최근 유료 업데이트": [{"버전": r[0], "날짜": r[1], "종류": r[2], "상품": r[3], "동접 변화 %": r[4]} for r in rows[-5:]]}
+
+
+def t_rivals(B, D):
+    l30 = B.get("last30") or {}
+    order = sorted(l30.items(), key=lambda kv: -kv[1])
+    return {"최근 30일 평균 동접": l30, "TFD 순위": [k for k, _ in order].index("TFD") + 1 if "TFD" in l30 else None, "비교 게임 수": len(l30)}
+
+
+def t_live(B, D):
+    L = D.get("live") or {}
+    return {"확인 시각": L.get("checked_at_kst"), "진행 중 방송 수": len(L.get("lives") or []),
+            "방송": [{"제목": v.get("title"), "시청자": v.get("viewers")} for v in (L.get("lives") or [])[:5]]}
+
+
+def t_calendar(B, D):
+    t = today()
+    return {"다가오는 일정": [c for c in (B.get("warroom") or {}).get("calendar", []) if c.get("date", "") >= t][:8]}
+
+
+TOOLS = {
+    "ccu": (t_ccu, "동접 흐름: 월별 평균, 전월·작년 대비, 오늘 동접"),
+    "reviews": (t_reviews, "최근 7일 Steam 리뷰: 비추천 비율, 그 전과 비교, 리뷰 원문 예시"),
+    "patch_notes": (t_patch_notes, "최근 패치·업데이트 공지 원문"),
+    "patch_effects": (t_patch_effects, "과거 패치에서 변경 종류별로 7일 비추천이 얼마나 달라졌는지"),
+    "paid": (t_paid, "유료 상품(패스·번들·콜라보)이 나온 달 동접 변화"),
+    "rivals": (t_rivals, "비슷한 게임들과 최근 30일 동접 비교"),
+    "live": (t_live, "지금 진행 중인 유튜브 방송"),
+    "calendar": (t_calendar, "다가오는 패치·판매·휴일 일정"),
+}
+
+
+# ---------- 제미나이 호출
+def ask(prompt, key):
+    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}).encode("utf-8")
+    last = None
+    for m in MODELS:
+        req = urllib.request.Request(API.format(m), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                j = json.load(r)
+        except urllib.error.HTTPError as e:
+            last = f"{m}: HTTP {e.code}"
+            if e.code in (404, 400):
+                continue  # 모델 이름이 바뀐 경우 다음 후보로
+            raise RuntimeError(last)
+        parts = j["candidates"][0]["content"]["parts"]
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+        return m, json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
+    raise RuntimeError(last or "모델 없음")
+
+
+RULES = """규칙:
+- 한국어, '~해요/~예요' 말투. 짧고 쉬운 문장. 영어 약어·전문용어 대신 쉬운 말.
+- 숫자는 아래 근거에 있는 숫자만 그대로 써요. 계산해서 새 숫자를 만들지 마요.
+- 회사 이름, 사람 이름, 논문·외부 자료 이름은 쓰지 마요. 게임 이름도 '우리 게임'이라고 써요.
+- 확실하지 않으면 '확인이 필요해요'라고 써요."""
+
+
+def plan(key, ctx):
+    cat = "\n".join(f"- {k}: {v[1]}" for k, v in TOOLS.items())
+    p = f"""너는 게임 사업 PM을 돕는 AI 에이전트야. 목표는 다음 업데이트를 어떻게 할지 PM이 판단하도록 돕는 거야.
+오늘 상황: {json.dumps(ctx, ensure_ascii=False)}
+볼 수 있는 데이터 도구:
+{cat}
+오늘 판단에 꼭 필요한 도구를 3~6개 골라. JSON으로만 답해: {{"tools": ["이름", ...], "why": "한 문장"}}"""
+    m, j = ask(p, key)
+    picked = [t for t in j.get("tools", []) if t in TOOLS] or list(TOOLS)
+    for must in ("reviews", "patch_effects"):  # 리스크 판단의 최소 근거
+        if must not in picked:
+            picked.append(must)
+    return m, picked, j.get("why", "")
+
+
+def write(key, ctx, evidence, fix=None):
+    p = f"""너는 게임 사업 PM을 돕는 AI 에이전트야. 아래 근거만 보고 홈 화면 글을 써.
+오늘 상황: {json.dumps(ctx, ensure_ascii=False)}
+다음 패치가 아직 공지되지 않았으면, 방금 나온 운영 중 버전을 지켜볼 때의 위험과 다음 패치에서 챙길 점을 써.
+근거(도구 결과): {json.dumps(evidence, ensure_ascii=False)}
+{RULES}
+{('지난번 글에서 근거에 없는 숫자가 나왔어: ' + ', '.join(fix) + '. 이 숫자를 빼거나 근거의 숫자로 고쳐서 다시 써.') if fix else ''}
+JSON으로만 답해:
+{{"summary": "지금 상황 한 문장 (60자 안팎)",
+  "risks": [{{"title": "다음 패치에서 주의할 점 (20자 안팎, '~인지'로 끝남)", "text": "왜 위험한지 근거 숫자와 함께, 무엇을 확인할지 (2문장)"}}, 3개],
+  "judgment": "다음 패치를 어떻게 할지 PM에게 주는 판단 (3문장 안팎)",
+  "level": "낮음|주의|높음",
+  "level_reason": "위험도 이유 한 문장"}}"""
+    return ask(p, key)
+
+
+def numbers(text):
+    return {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
+
+
+def check(out, evidence, ctx):
+    have = numbers(json.dumps([evidence, ctx], ensure_ascii=False))
+    have |= {str(i) for i in range(0, 11)}  # '3개', '7일' 같은 작은 수는 허용
+    text = " ".join([out.get("summary", ""), out.get("judgment", ""), out.get("level_reason", "")] +
+                    [r.get("title", "") + " " + r.get("text", "") for r in out.get("risks", [])])
+    bad = sorted(n for n in numbers(text) if n not in have and n.rstrip("0").rstrip(".") not in have)
+    ok = bool(out.get("summary")) and len(out.get("risks", [])) >= 2 and bool(out.get("judgment")) and out.get("level") in ("낮음", "주의", "높음")
+    return ok, bad
+
+
+def main():
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        print("GEMINI_API_KEY 없음: 에이전트 건너뜀")
+        return 0
+    B, D = blocks()
+    cur, nxt = patch_versions(B)
+    prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    if not os.environ.get("AGENT_FORCE") and prev.get("date") == today() and prev.get("version") == cur and prev.get("status") == "ok":
+        print("오늘 이미 썼음: 건너뜀")
+        return 0
+    ctx = {"오늘": today(), "운영 중 버전": cur, "다음 패치": nxt or "아직 공지 없음"}
+    log = []
+    try:
+        model, picked, why = plan(key, ctx)
+        log.append({"step": "계획", "tools": picked, "why": why})
+        evidence = {}
+        for t in picked:
+            try:
+                evidence[t] = TOOLS[t][0](B, D)
+            except Exception as e:  # 도구 하나가 실패해도 나머지로 진행
+                evidence[t] = {"오류": str(e)[:200]}
+        log.append({"step": "조사", "tools": list(evidence)})
+        model, out = write(key, ctx, evidence)
+        ok, bad = check(out, evidence, ctx)
+        if bad or not ok:
+            log.append({"step": "검증", "result": "다시 씀", "bad_numbers": bad})
+            model, out = write(key, ctx, evidence, fix=bad or ["형식 오류"])
+            ok, bad = check(out, evidence, ctx)
+        log.append({"step": "검증", "result": "통과" if ok and not bad else "실패", "bad_numbers": bad})
+        if not ok or bad:
+            raise RuntimeError("검증 실패: 이전 글 유지")
+    except Exception as e:
+        print("에이전트 실패:", e)
+        prev.update({"status": "failed", "error": str(e)[:300], "tried_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M")})
+        OUT.write_text(json.dumps(prev, ensure_ascii=False, indent=1), encoding="utf-8")
+        return 0  # 수집·대시보드 작업은 멈추지 않음
+
+    res = {"status": "ok", "date": today(), "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "model": model,
+           "version": cur, "next": nxt, "summary": out["summary"], "risks": out["risks"][:3], "judgment": out["judgment"],
+           "level": out["level"], "level_reason": out.get("level_reason", ""), "steps": log,
+           "alerted": prev.get("alerted", [])}
+    target = nxt or cur
+    if res["level"] == "높음" and target not in res["alerted"]:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from discord import send
+        msg = "\n".join([f"**[사업 PM AI 에이전트] {target} 리스크 높음**", res["level_reason"], ""] +
+                        [f"- {r['title']}: {r['text']}" for r in res["risks"]] + ["", "판단: " + res["judgment"]])
+        try:
+            print("디스코드:", send(msg))
+            res["alerted"].append(target)
+        except Exception as e:
+            print("디스코드 실패:", e)
+    OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("에이전트 완료:", res["level"], res["summary"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

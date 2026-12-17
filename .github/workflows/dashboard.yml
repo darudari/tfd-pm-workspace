@@ -32,6 +32,12 @@ jobs:
           python-version: "3.12"
       - run: python scripts/make_dashboard.py   # 홈 숫자·수집 상태(dash-data)를 최신 데이터로 다시 만듦
       - run: python scripts/make_pm_dashboard.py
+      - name: 사업 PM AI 에이전트 (제미나이 무료 등급, 하루 한 번)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python scripts/pm_agent.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
@@ -39,7 +45,7 @@ jobs:
           git add docs/pm-dashboard docs/dashboard data/pipeline_status.json
           if ! git diff --cached --quiet; then
             git commit -m "dashboard: $(TZ=Asia/Seoul date '+%F %H:%M') 데이터 갱신"
-            for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
+            for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
