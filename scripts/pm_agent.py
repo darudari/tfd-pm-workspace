@@ -61,7 +61,7 @@ def t_ccu(B, D):
     pct = lambda a, b: round((a / b - 1) * 100) if a and b else None
     st = (D.get("steam") or [])[-1:] or [{}]
     return {"월별 평균 동접(최근 6개월)": {r[0]: r[1] for r in rows[-6:]}, "최근 달": last[0],
-            "전월 대비 %": pct(last[1], m.get(prev)), "작년 같은 달 대비 %": pct(last[1], m.get(ly)),
+            "전월 대비 변화": f"{pct(last[1], m.get(prev))}%", "작년 같은 달 대비 변화": f"{pct(last[1], m.get(ly))}%",
             "오늘 현재 동접": st[0].get("current_players"), "기준일": st[0].get("date")}
 
 
