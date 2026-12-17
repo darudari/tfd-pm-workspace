@@ -1,0 +1,97 @@
+{
+ "season_start": false,
+ "summary": "신규 계승자 '모네'와 신규 초월 무기 '엑스카바 펄서', 신규 기동 작전 '헤노시스 성소'가 추가되었으며, 그래플링 훅과 보조 슬롯 시스템 개편 및 보조 공격 삭제가 진행되었습니다. 또한 역배열 강화 트리 개편과 에시모·에이젝스 밸런스 조정, 시즌 4 에피소드 2 배틀패스가 도입되었습니다.",
+ "top3": [
+  "신규 계승자 '모네(Monet)' 및 신규 초월 무기 '엑스카바 펄서(EXCAVA Pulsar)' 추가",
+  "그래플링 훅 독립 시스템화 및 보조 공격 시스템 삭제·보조 슬롯 개편",
+  "신규 기동 작전 '헤노시스 성소' 추가 및 역배열 강화 트리 구조 개편"
+ ],
+ "tags": [
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "모네 (Monet)",
+   "detail": "시간과 우산을 다루는 신규 계승자 '모네' 및 전용 초월 모듈 1종 추가",
+   "quote": "Added a new Descendant, Monet.",
+   "major": true
+  },
+  {
+   "type": "신규 캐릭터·무기",
+   "target": "엑스카바 펄서 (EXCAVA Pulsar)",
+   "detail": "과충전 특이점과 펄스 볼트를 발사하는 신규 초월 무기 돌격소총 '엑스카바 펄서' 추가",
+   "quote": "Added the new Transcendent Weapon \"EXCAVA Pulsar.\"",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "헤노시스 성소 (Henosis Sanctuary)",
+   "detail": "신규 지휘관 '신성모독자 아샤다르'와 3종의 기믹이 등장하는 신규 기동 작전 추가",
+   "quote": "Added a new Maneuvering Operation, \"Henosis Sanctuary.\"",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "그래플링 훅",
+   "detail": "모듈 시스템에서 분리되어 별도 레벨업(최대 20) 및 기동 유닛을 장착하는 독립 시스템으로 개편",
+   "quote": "The Grappling Hook has been separated into an independent system.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "보조 공격 및 보조 슬롯",
+   "detail": "보조 공격 시스템 및 관련 모듈 12종 삭제, 보조 모듈이 수용량을 소모하도록 변경 및 기본 수용량 23 증가, 신규 서브 모듈 17종 추가",
+   "quote": "The Sub Attack system has been removed, and Charged Sub Attack and Sub Attack can no longer be used.",
+   "major": true
+  },
+  {
+   "type": "시스템 개편",
+   "target": "역배열 강화",
+   "detail": "최대 레벨을 8로 축소하고 트리 구조로 개편하여 동시 최대 8개 효과를 활성화하도록 개편",
+   "quote": "Improved the Inversion Reinforcement system by reorganizing it into a tree structure.",
+   "major": true
+  },
+  {
+   "type": "성능 상향",
+   "target": "에시모 / 얼티밋 에시모",
+   "detail": "스킬 레벨 효과 통일, 방어막 비례 최대 피해량 상향 및 주요 스킬·초월 모듈 피해량 대폭 상향",
+   "quote": "Standardized the values across skill levels 1–4 using the skill level 4 values. The same effect now applies at all four levels.",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "에이젝스 / 얼티밋 에이젝스",
+   "detail": "동기화 계수 상향, 방어력 계수 및 최대 피해량 증가, 공간 도약 및 추방 등의 스킬 피해량 대폭 상향",
+   "quote": "Increased the DEF scaling ratio and Max Damage Increase for skills whose damage scales with DEF.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "아이언하트 입자 획득량",
+   "detail": "플레이 소요 시간을 기준으로 각 미션별 아이언하트 입자 획득량 상향 조정",
+   "quote": "Adjusted the amount of Ironheart Particles that can be earned from specific content.",
+   "major": false
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "배틀패스 업그레이드 상품",
+   "detail": "시즌 4 에피소드 2 배틀패스 전용 프리미엄, 얼티밋 업그레이드, 얼티밋 업그레이드 번들 상품 추가",
+   "quote": "Added 3 types of Battle Pass Upgrade products.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "추천 빌드 및 저장된 빌드",
+   "detail": "계승자별 다빈도 빌드를 조회 및 저장할 수 있는 추천 빌드 기능 및 빌드 가상 장착 편의 기능 추가",
+   "quote": "Added a \"Recommended Build\" feature that allows you to view a build for each Descendant.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "부착물 위치 조정",
+   "detail": "가슴 및 등 부착물의 위치, 회전, 크기를 커스터마이즈 화면에서 직접 미세 조정할 수 있는 기능 추가",
+   "quote": "Added a \"Position Adjustment\" feature to Customize, allowing you to adjust the position, rotation, and size of chest and back attachments.",
+   "major": false
+  }
+ ],
+ "version": "1.4.9",
+ "tagged_by": "gemini-3.8-flash"
+}
