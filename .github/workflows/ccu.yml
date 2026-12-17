@@ -26,4 +26,4 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/steam/ccu_samples.csv data/steam/most_played.csv data/steam/ccu_monthly_api.csv
           git diff --cached --quiet || git commit -m "steam ccu sample"
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
+          for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도

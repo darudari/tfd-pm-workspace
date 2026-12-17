@@ -57,6 +57,8 @@ if (view) {
   if (rc?.descendant) lines.push({ t: `요즘 상위권은 ${rc.descendant}를 많이 써요 (${rc.battle})` });
   if (!issues.length && nodes.length) lines.push({ t: `자동 수집 ${nodes.length}개 모두 정상이에요` });
 
+  // 사업 PM AI 에이전트가 오늘 쓴 판단 (agent.json)
+  fetch('agent.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(A => { if (A?.level && A.summary) lines.unshift({ w: A.level === '높음' ? 1 : 0, t: `AI 판단: 위험도 ${A.level}이에요. ${A.summary}` }); }).catch(() => {});
   const tag = $('oftag'), tagt = $('oftagt');
   let li = 0;
   const say = () => {
