@@ -22,13 +22,11 @@ if (view) {
   // ---------- 데이터
   const J = id => { try { return JSON.parse($(id)?.textContent || '{}'); } catch { return {}; } };
   const D = J('dash-data'), B = J('biz-data');
-  const n = v => Number(v).toLocaleString('ko-KR');
   const md = s => { const [, m, d] = String(s).slice(0, 10).split('-'); return `${+m}/${+d}`; };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const kday = off => new Date(Date.now() + off * 864e5).toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
   const today = kday(0), tmr = kday(1);
   const nodes = D.pipeline?.nodes || [];
-  const STAT = { stale: '늦어지고 있어요', failed: '끊겼어요', off: '꺼져 있어요' };
   const issues = nodes.filter(x => x.status && x.status !== 'ok' && x.status !== 'off');
   (D.last_run?.errors || []).forEach(e => issues.push({ label: '마지막 수집', status: 'failed', note: String(e) }));
   // 데이터가 하루 넘게 안 바뀌면 그것도 문제
@@ -39,34 +37,24 @@ if (view) {
   const up = (D.updates || []).at(-1);
   const cal = (B.warroom?.calendar || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
-  // ---------- 비서 "PM될래요" 말풍선: 실제 데이터로 채우기
-  const iga = w => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? '이' : '가'; };
-  const lines = [];
-  issues.forEach(x => lines.push({ w: 1, t: `${x.label}${iga(x.label)} ${STAT[x.status] || '이상해요'}. 오른쪽 스레드에 적어뒀어요` }));
-  const st = (D.steam || []).at(-1);
-  if (st?.current_players) lines.push({ t: `지금 동접 ${n(st.current_players)}명이에요 (${md(st.date)} 수집)` });
-  const neg = /7일 비추천 ([\d.]+%)\((\d+)건\)/.exec(D.tiles?.summary || '');
-  if (neg) lines.push({ t: `최근 7일 리뷰 비추천은 ${neg[1]}예요 (${neg[2]}건)` });
-  const rk = B.risk?.latest;
-  if (up) lines.push({ t: `최신 업데이트는 ${up[0]} (${md(up[1])})` + (rk?.version === up[0] ? `, 위험도 ${rk.level} 예상이에요` : '이에요') });
-  if (cal[0]) { const d0 = cal[0].date, same = cal.filter(c => c.date === d0).map(c => c.name.replace(/ \(KST\)/, '')); lines.push({ t: `${d0 === today ? '오늘' : d0 === tmr ? '내일' : md(d0)} 일정: ${same.join(' · ')}` }); }
-  const cc = (B.ccu || []).at(-1);
-  if (cc) lines.push({ t: `${+cc[0].slice(5)}월 평균 동접은 ${n(cc[1])}명이었어요` });
-  if (D.live) lines.push({ t: D.live.lives?.length ? `지금 유튜브 라이브 ${D.live.lives.length}개 진행 중이에요` : `지금 진행 중인 TFD 라이브 방송은 없어요 (${(D.live.checked_at_kst || '').slice(11, 16)} 확인)` });
-  const rc = B.lbx?.reco;
-  if (rc?.descendant) lines.push({ t: `요즘 상위권은 ${rc.descendant}를 많이 써요 (${rc.battle})` });
-  if (!issues.length && nodes.length) lines.push({ t: `자동 수집 ${nodes.length}개 모두 정상이에요` });
-
-  // 사업 PM AI 에이전트가 오늘 쓴 판단 (agent.json)
-  fetch('agent.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(A => { if (A?.level && A.summary) lines.unshift({ w: A.level === '높음' ? 1 : 0, t: `AI 판단: 위험도 ${A.level}이에요. ${A.summary}` }); }).catch(() => {});
-  const tag = $('oftag'), tagt = $('oftagt');
-  let li = 0;
-  const say = () => {
-    if (!tag || !lines.length) return;
-    tag.classList.add('fade');
-    setTimeout(() => { const L = lines[li++ % lines.length]; tagt.textContent = L.t; tag.classList.toggle('warn', !!L.w); tag.classList.remove('fade'); }, 350);
-  };
-  setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
+  // ---------- PM될래요 옆 상태 표시: 키워드 + 색 점 (초록 정상 · 노랑 주의 · 빨강 문제 · 파랑 진행 중 · 회색 없음)
+  const stat = $('ofstat');
+  if (stat) {
+    const lvN = (D.live?.lives || []).length;
+    const nx = cal.find(c => c.kind === 'patch');
+    const row = (c, k, v) => `<li><i class="d ${c}"></i><b>${esc(k)}</b><span>${esc(v)}</span></li>`;
+    const draw = A => {
+      const lc = { '낮음': 'g', '주의': 'y', '높음': 'r' }[A?.level] || 'n';
+      stat.innerHTML = [
+        row(issues.length ? 'r' : 'g', '자동 수집', issues.length ? `문제 ${issues.length}개` : '정상'),
+        row(A?.status === 'ok' ? lc : 'n', 'AI 판단', A?.status === 'ok' ? `위험도 ${A.level}` : '확인 못 함'),
+        row('b', '지금 하는 일', nx ? `${nx.name.replace(/ \(KST\)/, '')} ${nx.date === today ? '반응 점검 중' : '대비 중'}` : (up ? `${up[0]} 반응 점검 중` : '점검 중')),
+        row(lvN ? 'r' : 'n', '라이브 방송', lvN ? `${lvN}개 진행 중` : '없음'),
+      ].join('');
+    };
+    draw(null);
+    fetch('agent.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(draw).catch(() => {});
+  }
 
   // ---------- 오른쪽 스레드: PM될래요 수집 상태 · 지금 하는 일
   const steps = $('ofsteps');
@@ -216,13 +204,12 @@ if (view) {
     };
     new ResizeObserver(fit).observe(stage); fit();
 
-    // 닉네임은 머리 바로 위, 말풍선은 그 위에 (3D 머리 위치를 화면 좌표로 바꿔 따라감)
-    const nameEl = $('ofname'), tagEl = $('oftag'), hp = new THREE.Vector3();
+    // 닉네임은 머리 바로 위 (3D 머리 위치를 화면 좌표로 바꿔 따라감)
+    const nameEl = $('ofname'), hp = new THREE.Vector3();
     const placeTag = () => {
-      head.getWorldPosition(hp); hp.y += 1.02; hp.project(cam);
+      head.getWorldPosition(hp); hp.y += 0.95; hp.project(cam);
       const x = (hp.x + 1) / 2 * stage.clientWidth, y = (1 - hp.y) / 2 * stage.clientHeight;
       if (nameEl) { nameEl.style.left = x + 'px'; nameEl.style.top = y + 'px'; }
-      if (tagEl) { tagEl.style.left = x + 'px'; tagEl.style.top = (y - 30) + 'px'; }
     };
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => {
