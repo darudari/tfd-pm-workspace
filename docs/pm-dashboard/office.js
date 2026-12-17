@@ -72,7 +72,7 @@ if (view) {
   const need = $('ofneedb');
   if (need) need.innerHTML = issues.length
     ? `<p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
-    : `<p>자동 수집 ${nodes.length}개 모두 정상이에요.</p>${builtAt ? `<p class="ofmut">${md(builtAt)} ${builtAt.slice(11, 16)} 확인</p>` : ''}`;
+    : `${builtAt ? `<p class="ofmut">${md(builtAt)} ${builtAt.slice(11, 16)} 확인</p>` : ''}`;
   const steps = $('ofsteps');
   if (steps) {
     const nx = cal.find(c => c.kind === 'patch');
