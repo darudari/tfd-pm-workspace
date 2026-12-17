@@ -1,0 +1,76 @@
+{
+ "season_start": false,
+ "summary": "신규 이벤트 패스인 '윈터 패스'와 다양한 겨울 시즌 상품이 추가되었으며, 홀리데이 기념 이벤트 및 초월 무기 획득 부스트가 진행됩니다. 또한 콜로세움-A 리스폰 무적 부여, 트라이얼 로테이션 빌드 상향 및 매칭 풀 통합, 400% 침투 작전 몬스터 스폰 개선 등 콘텐츠 편의성 개선과 버그 수정이 적용되었습니다.",
+ "top3": [
+  "신규 이벤트 패스 '윈터 패스' 및 겨울 테마 신규 스킨·번들 출시",
+  "연말 홀리데이 이벤트 진행 및 초월 무기 획득 부스트 20% 적용",
+  "콜로세움-A 리스폰 무적(5초) 추가 및 트라이얼 로테이션 빌드 상향·매칭 통합"
+ ],
+ "tags": [
+  {
+   "type": "과금 추가·변경",
+   "target": "윈터 패스",
+   "detail": "신규 이벤트 패스 '윈터 패스'가 추가되었으며 캘리버를 통해 프리미엄 업그레이드 및 레벨 구매가 가능합니다.",
+   "quote": "A new Event Pass, the Winter Pass, has been added.",
+   "major": true
+  },
+  {
+   "type": "과금 추가·변경",
+   "target": "상점 신규 상품",
+   "detail": "2026 스킨 콘테스트 번들, 한겨울 휴가 번들, 겨울 요정 번들 등 다양한 한정 스킨 및 디오라마 번들이 상점에 추가되었습니다.",
+   "quote": "Added new products.",
+   "major": true
+  },
+  {
+   "type": "신규 콘텐츠",
+   "target": "홀리데이 이벤트",
+   "detail": "홀리데이 다이스 런 및 반짝이는 홀리데이 상점 이벤트가 시작되어 다양한 보상을 획득할 수 있습니다.",
+   "quote": "Added a new Dice Event, \"Holiday Dice Run.\"",
+   "major": true
+  },
+  {
+   "type": "보상 상향",
+   "target": "연말 홀리데이 혜택 부스트",
+   "detail": "2주간 초월 무기 획득 부스트 수치가 20%로 증가합니다.",
+   "quote": "For 2 weeks only! The Transcendent Weapon Acquisition Boost increases to 20%! Wrap up this year in style and get ready for the next.",
+   "major": true
+  },
+  {
+   "type": "편의 개선",
+   "target": "콜로세움-A",
+   "detail": "콜로세움-A에서 리스폰 시 5초간 피해 면역 및 행동 불가 면역 효과를 얻도록 개선되었습니다.",
+   "quote": "Descendants now gain Invincibility for a certain period of time when they respawn in \"Colosseum-A.\"",
+   "major": false
+  },
+  {
+   "type": "성능 상향",
+   "target": "트라이얼 로테이션 빌드",
+   "detail": "트라이얼 로테이션 계승자들의 빌드 프리셋 세팅이 상향되어 솔로 플레이 기반 고효율 모듈 및 무기로 개편되었습니다.",
+   "quote": "Buffed the build settings for the rotating Descendants so the builds can be used across all sections.",
+   "major": false
+  },
+  {
+   "type": "시스템 개편",
+   "target": "트라이얼 매칭",
+   "detail": "트라이얼에서 로테이션 빌드 사용자와 일반 계승자 사용자의 매칭 풀이 하나로 통합되었습니다.",
+   "quote": "Merged matchmaking for Rotational Builds and regular Descendants in Trials.",
+   "major": false
+  },
+  {
+   "type": "편의 개선",
+   "target": "400% 침투 작전",
+   "detail": "침투 작전 '신비의 끝'과 '씨앗 보관소' 특정 구역의 몬스터가 더 빠르고 밀집되어 스폰되도록 개선되었습니다.",
+   "quote": "Improved monster spawns in certain areas of the \"400% Infiltration Operation\" dungeons \"Mystery's End\" and \"Seed Vault\" so that monsters spawn faster and in tighter groups.",
+   "major": false
+  },
+  {
+   "type": "보상 상향",
+   "target": "특수 작전",
+   "detail": "알비온 자원 방어와 카이퍼 광산 저지에서 지휘관 처치 시 '과포화 용액'을 획득할 수 있도록 보상이 추가되었습니다.",
+   "quote": "Added \"Supersaturated Solution\" to the rewards for the Special Operations \"Albion Resource Defense\" and \"Kuiper Mine Blockade.\"",
+   "major": false
+  }
+ ],
+ "version": "1.4.12",
+ "tagged_by": "gemini-3.8-flash"
+}

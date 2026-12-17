@@ -1,7 +1,7 @@
 {
  "latest": {
-  "version": "1.4.11",
-  "date": "2026-12-10",
+  "version": "1.4.12",
+  "date": "",
   "predicted_pp": 3.0,
   "level": "낮음",
   "score": 58,
@@ -9,33 +9,32 @@
   "reasons": [],
   "features": [
    "과금 추가·변경",
-   "시스템 개편",
-   "신규 캐릭터·무기",
+   "보상 상향",
    "신규 콘텐츠"
   ],
   "major_changes": [
    {
-    "type": "신규 콘텐츠",
-    "target": "콜로세움-A",
-    "quote": "Added new content, \"Colosseum-A.\""
-   },
-   {
-    "type": "신규 캐릭터·무기",
-    "target": "초월 근접무기 썬더클랩",
-    "quote": "Added the new Transcendent Melee Weapon \"Thunderclap.\""
-   },
-   {
-    "type": "시스템 개편",
-    "target": "근접무기 연계 스킬·초월 모듈",
-    "quote": "Adjusted the following \"Gley/Ultimate Gley\" Skill effects."
+    "type": "과금 추가·변경",
+    "target": "윈터 패스",
+    "quote": "A new Event Pass, the Winter Pass, has been added."
    },
    {
     "type": "과금 추가·변경",
-    "target": "겨울 한정 스킨 번들",
-    "quote": "First Snow Festival Bundle"
+    "target": "상점 신규 상품",
+    "quote": "Added new products."
+   },
+   {
+    "type": "신규 콘텐츠",
+    "target": "홀리데이 이벤트",
+    "quote": "Added a new Dice Event, \"Holiday Dice Run.\""
+   },
+   {
+    "type": "보상 상향",
+    "target": "연말 홀리데이 혜택 부스트",
+    "quote": "For 2 weeks only! The Transcendent Weapon Acquisition Boost increases to 20%! Wrap up this year in style and get ready for the next."
    }
   ],
-  "tagged_by": "Claude Opus 5.5 (패치노트만 읽고 태깅, 2026-12-16)"
+  "tagged_by": "gemini-3.8-flash"
  },
  "model": {
   "base_pp": 3.0,

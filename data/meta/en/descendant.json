@@ -4856,7 +4856,7 @@
    {
     "arche_type": "Tech",
     "element_type": "Toxic",
-    "skill_description": "Jumps forward and deals damage on landing.\nGains Protective Barrier proportional to the number of enemies hit.\nIf no target is hit, the Cooldown of Site Intrusion is partially refunded.",
+    "skill_description": "Jumps forward and deals damage on landing.\nGains Protective Barrier proportional to the number of enemies hit.\nIf no target is hit, the Cooldown of Site Intrusion is partially refunded.\n* Damage Increase Based on Stats applies",
     "skill_image_url": "https://open.api.nexon.com/static/tfd/img/a37d6bf5dfcc0afbf0db129a3dbd3629",
     "skill_name": "Site Intrusion",
     "skill_type": "Active Skill"
@@ -4864,7 +4864,7 @@
    {
     "arche_type": "Fusion",
     "element_type": "Toxic",
-    "skill_description": "Enters Designate Danger Zone. Consumes Toxin, to deal damage to nearby enemies.\nInflicts Spray Hazardous Substance on hit enemies.\nGrants buffs while in Designate Danger Zone.",
+    "skill_description": "Enters Designate Danger Zone. Consumes Toxin, to deal damage to nearby enemies.\nInflicts Spray Hazardous Substance on hit enemies.\nGrants buffs while in Designate Danger Zone.\n* Damage Increase Based on Stats applies",
     "skill_image_url": "https://open.api.nexon.com/static/tfd/img/00ca00a3c311745787c0750197fbacad",
     "skill_name": "Designate Danger Zone",
     "skill_type": "Active Skill"
@@ -4872,7 +4872,7 @@
    {
     "arche_type": "Fusion",
     "element_type": "Toxic",
-    "skill_description": "The NOVA System emits a Cutting Laser over a wide area.\nInflicts Toxic Contamination on enemies hit by Cutting Laser.\nGrants DEF proportional to the number of enemies hit by Cutting Laser.",
+    "skill_description": "The NOVA System emits a Cutting Laser over a wide area.\nInflicts Toxic Contamination on enemies hit by Cutting Laser.\nGrants DEF proportional to the number of enemies hit by Cutting Laser.\n* Damage Increase Based on Stats applies",
     "skill_image_url": "https://open.api.nexon.com/static/tfd/img/be00cb6f3479364b0fd9b4b0be8ce530",
     "skill_name": "Waste Disposal",
     "skill_type": "Active Skill"

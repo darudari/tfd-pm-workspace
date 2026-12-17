@@ -1,0 +1,304 @@
+The First Descendant Patch 1.4.12
+Greetings, Descendants!
+Here are the details of The First Descendant Patch 1.4.12.
+Descendants, please reconnect to the game for smoother gameplay.
+■ Patch Date
+- 12.17.2026 (Thu) 00:00 PST
+■ Platforms
+- Steam, XBOX, PS5
+■ Patch Details
+Battle Pass
+{STEAM_CLAN_IMAGE}/42627465/158e10d586add6616abd70233586778fc6502d89.jpg
+(1) Event Pass
+- A new Event Pass, the Winter Pass, has been added.
+ㄴ Available 12.16.2026 (Wed) 23:00 – 01.20.2027 (Wed) 22:59 PST.
+ㄴ The "Winter Pass" can be found in the "Event Pass" menu at the bottom right of the Battle Pass screen.
+ㄴ You can use Caliber to purchase \[Premium Upgrade] and \[Premium Upgrade Bundle] for the "Winter Pass."
+ㄴ Even without purchasing the "Winter Pass," you can earn "Winter Pass EXP" by completing challenges and claim free rewards at some levels.
+ㄴ The max level of the "Winter Pass" is 50, and levels can also be purchased with Caliber.
+- Winter Pass challenges have been added.
+ㄴ Challenges can be found in the "Winter Pass Challenge" tab on the Battle Pass Challenge screen. You can reach the max level without completing all challenges.
+ㄴ Challenges consist of One-time Challenges and Progressive Challenges. EXP rewards vary by mission.
+- The main rewards for the Winter Pass are as follows.
+Achieved Level
+Main Rewards
+Type
+Lv. 1
+Glacial Storm (Thunderclap Weapon Skin)
+Premium
+Lv. 15
+Armed Mobility Gear: Taurus Horns (Women's Head Skin)
+Free
+Lv. 15
+Armed Mobility Suit: Taurus (Women's Body Skin)
+Premium
+Lv. 50
+Royal Kingston Academy (Serena Head Skin)
+Free
+Lv. 50
+Royal Kingston Academy (Serena Body Skin)
+Premium
+ㄴ Depending on service conditions and regulations in certain countries, different items may be displayed in place of specific products.
+- If you have applied the Battle Pass Upgrade but have not upgraded the Event Pass, an Event Pass Upgrade pop-up appears when you open the Battle Pass screen.
+Shop
+(1) Shop
+- Added new products.
+ㄴ The following products are available for purchase starting 12.17.2026 (Thu) 00:00 PST.
+Main Category
+Sub Category
+Product Name
+Special Bundle
+Limited Bundle
+2026 Skin Contest Bundle
+Special Bundle
+Limited Bundle
+Midwinter Vacation Bundle
+Special Bundle
+Limited Bundle
+Nell's Gravity Anchor Bundle
+Themed Skin
+Limited Skin
+Boutique Selection: Celestial Discipline Set
+Themed Skin
+Limited Skin
+Boutique Selection: Blood-Red Crescent Set
+Themed Skin
+Limited Skin
+Monet's Deserted Island Vacation Set
+Themed Skin
+Limited Skin
+Raven's Deserted Island Vacation Set
+Premium Skin
+Descendant Skin
+Nell's Gravity Anchor
+Cosmetic Item
+Back Attachment
+Void Stabilizer
+Cosmetic Item
+Chest Attachment
+Void Limiter Badge
+Cosmetic Item
+Emote
+Leisurely Vacation
+Vehicle
+Vehicle Skin
+Boutique Selection: Revelator
+Vehicle
+Vehicle Attachment
+Revelator Hard Saddlebag
+Vehicle
+Vehicle Attachment
+Heavy Highway Guard
+Vehicle
+Vehicle Attachment
+Wide Tool Roll
+ㄴ The following products are available for purchase starting 12.23.2026 (Wed) 23:00 PST.
+Main Category
+Sub Category
+Product Name
+Special Bundle
+Limited Bundle
+Winter Fairy Bundle
+Special Bundle
+Limited Bundle
+Albion Winter Festival Bundle
+Special Bundle
+Limited Bundle
+Polar Observation Camouflage Bundle
+Special Bundle
+Limited Bundle
+\[Lounge] Albion Winter Festival Diorama Bundle
+Themed Skin
+Limited Skin
+Hailey's Winter Fairy Set
+Themed Skin
+Limited Skin
+Valby's Winter Fairy Set
+Themed Skin
+Limited Skin
+Bunny's Winter Fairy Set
+Themed Skin
+Limited Skin
+Snowman Camouflage Set
+Themed Skin
+Limited Skin
+Serena's Winter Soldier Costume
+Themed Skin
+Limited Skin
+Gley's Cozy Winter Set
+Themed Skin
+Limited Skin
+Freyna's Winter Reindeer Set
+Themed Skin
+Limited Skin
+Viessa's Cozy Winter Set
+Themed Skin
+Limited Skin
+Polar Observation Camouflage Set
+Cosmetic Item
+Back Attachment
+Gift Tree Doll
+Cosmetic Item
+Emote
+Build Snowman
+Cosmetic Item
+Emote
+Snowball Fight
+Cosmetic Item
+Ecive
+Winter Night
+Cosmetic Item
+UI Theme/Name Card
+Snowball Fight
+Cosmetic Item
+UI Theme/Name Card
+Snowball Fight
+Lounge
+Diorama
+Albion Winter Festival
+Lounge
+Figurine
+Jayber (S) - Winter Festival 1
+Lounge
+Figurine
+Serena (S) - Winter Festival 1
+Lounge
+Figurine
+Gley (S) - Winter Festival 1
+Lounge
+Figurine
+Freyna (S) - Winter Festival 1
+Lounge
+Figurine
+Viessa (S) - Winter Festival 1
+Lounge
+Ornament
+Fancy Commemorative Tree
+Lounge
+Ornament
+Plain Commemorative Tree
+Lounge
+Ornament
+Bare Commemorative Tree
+Events
+(1) Holiday Dice Run
+- Added a new Dice Event, "Holiday Dice Run."
+ㄴ You can now acquire Dice from the Event Challenge "\[Event Challenge] Holiday Dice Run" and join the Dice Run.
+ㄴ Completing the full Dice Run earns you a variety of rewards based on the number of completions, including the Transcendent Wave Modulator, Transcendent Alignment Device, and Sparkling Tokens.
+ㄴ Period: 12.23.2026 (Wed) 23:00 – 01.06.2027 (Wed) 22:59 PST
+(2) Event Challenge
+- Added a new Event Challenge, "Year-End Holiday Benefit Boost."
+ㄴ For 2 weeks only! The Transcendent Weapon Acquisition Boost increases to 20%! Wrap up this year in style and get ready for the next.
+ㄴ Rewards include the "Transcendent Weapon Acquisition Boost Increase" and various other items.
+ㄴ Period: 12.23.2026 (Wed) 23:00 – 01.06.2027 (Wed) 22:59 PST
+- Added a new Event Challenge, "\[Event Challenge] Sparkling Holiday Shop."
+ㄴ We hope all Descendants have an even brighter journey ahead.
+ㄴ During the Event Period, "Sparkling Tokens" drop in Albion.
+ㄴ Defeat enemies to collect tokens and acquire rewards at NPC BB-On's "Sparkling Holiday Shop"!
+ㄴ Rewards include "Transcendent Weapon Loot (1–400)" and various other items.
+ㄴ Period: 12.23.2026 (Wed) 23:00 – 01.06.2027 (Wed) 22:59 PST
+(3) Event Token & Event Shop Event
+- Added a new Event Token & Event Shop Event, "Sparkling Holiday Shop."
+ㄴ Rewards include "Transcendent Weapon Loot (1–400)" and various other items.
+ㄴ Period: 12.23.2026 (Wed) 23:00 – 01.06.2027 (Wed) 22:59 PST
+Content Improvements
+(1) Content
+- Improved detection of Descendants within the overlap range of the "Colossus Resonance Device."
+ㄴ When priority ends, the system now checks again for Descendants within the overlap range.
+- Descendants now gain Invincibility for a certain period of time when they respawn in "Colosseum-A."
+ㄴ Descendants gain Damage Immunity and Immunity to Immobilized for 5s after respawning.
+ㄴ The effect ends on the first attack attempt, even if fewer than 5s have passed.
+- Improved phase transitions in "Colosseum-A" so that the environmental visuals change at each transition.
+ㄴ Added environmental visuals so that the "PvE Phase" and "PvP Phase" can be visually distinguished in-game.
+- Improved the Rotational Builds for the Descendants in "Trials."
+ㄴ Buffed the build settings for the rotating Descendants so the builds can be used across all sections.
+ㄴ Affected Descendants: "Ultimate Valby," "Ultimate Blair," "Kyle," "Raven," "Ultimate Viessa," "Ultimate Luna"
+ㄴ Updated the preset equipment based on builds commonly used in solo runs of "Trials."
+ㆍ Modules, Trigger Modules, Weapons, Reactors, External Components, Fellows, Arche Tuning
+ㆍ For each Descendant, the build includes the 3 weapons with the highest equip rates.
+ㄴ "Ancestors Modules" are also equipped.
+ㄴ Adjusted the Option values for "Transcendent Weapons."
+(2) Missions
+- Improved monster spawns in certain areas of the "400% Infiltration Operation" dungeons "Mystery's End" and "Seed Vault" so that monsters spawn faster and in tighter groups.
+(3) Party
+- Merged matchmaking for Rotational Builds and regular Descendants in Trials.
+ㄴ Whether you use a Rotational Build or a regular Descendant, you form squads through the same matchmaking pool. Rewards are still based on how you joined.
+(4) UI & UX
+- Notification display rules have been applied to the "Season Content" button in the "Colosseum-A" entry UI.
+ㄴ A notification appears if there are Milestone rewards available to claim or if the Season Content list has been rotated but not yet checked.
+ㄴ The notification disappears when you claim all Milestone rewards or when, after a rotation, you check either the "Season Content" pop-up or the "Season Content" tab on the Mission Board.
+- Improved the visibility of the remaining season duration on the Season Content screen and in the Season Content pop-up on the Colosseum-A entry screen.
+(5) Colosseum-A
+- Improved the "Colosseum-A" results screen to make your score section easier to distinguish.
+- Added a button to view the guide for "Colosseum-A" in the "Colosseum-A" entry UI.
+- In "Colosseum-A," the marker now indicates when the "Energy Amplifier" effect is paused due to a Disruptor.
+ㄴ When the Disruptor is eliminated, the pause indicator is also removed.
+- Added a note to some "Mission Complete" Challenge descriptions clarifying that "Intercept Battle" and "Colosseum-A" do not count as missions.
+(6) Descendants
+- Reduced the height to which monsters are lifted by "Void Shackles" from Nell's Transcendent Module "Scattered Mind" (750 → 500).
+Bug Fixes
+(1) Descendants
+- Fixed an issue where "Glacial Wedge" failed to deal damage to enemies near Dia when her Transcendent Module "Chill Brand" was equipped.
+- Fixed an issue where the effect of "Remix" intermittently persisted even after the skill ended when Ultimate Luna's Transcendent Module "Battlefield Artist" was equipped.
+- Fixed an issue where the text "* Damage Increase Based on Stats applies" was missing from the tooltips for Harris's "Site Intrusion," "Designate Danger Zone," and "Waste Disposal" skills if the game language was set to a language other than Korean.
+- Fixed an issue where the cooldown reduction effect was applied when using "Twist of Fate" from Monet's Transcendent Module "Shackles of Regression."
+- Fixed an issue where Kyle's "Magnetism Spurt" skill restored the Shield of the "Energy Amplifier" in "Colosseum-A."
+- Fixed an issue where the "Additional Damage on Firearm Attack" effect of the following skills also triggered on melee weapon attacks.
+ㄴ Viessa: Frost Bullet
+ㄴ Raven: Law of the Back Alley
+ㄴ Ines: Plasma Bullet
+(2) Nell
+- Fixed an issue where the Ecive Scan HUD intermittently failed to display when Nell used "Ring of Breach" to attack enemies while the "Fuse of Insight" module was equipped.
+- Fixed an issue where information about "Encrypted Vault" was missing from the skill description of Nell's "Tenacious Suspicion."
+- Fixed an issue where the "Acceleration Enhancement" category was not displayed in the "Void Shackles" skill tooltip when Nell had the "Scattered Mind" module equipped.
+- Fixed an issue where the Max Expandable Range shown in the "Abyssal Spike" skill tooltip did not match the actual range increase value when Nell had the "Scattered Mind" module equipped.
+- Fixed an issue where some targets were suspended too low in the air when Nell applied shackles using "Void Shackles" with the "Scattered Mind" module equipped.
+- Fixed an issue where Nell was intermittently forced to dismount when mounting a Vehicle after using "Ring of Breach."
+(3) Equipment & Modules
+- Fixed an issue where the range displayed in the tooltip for "Current Pulse" of the Transcendent Weapon "Thunderclap" was smaller than its actual range.
+- Fixed an issue where Excessive Bleeding damage was not applied when firing the Transcendent Weapon "Unleashed Instinct" in full auto with a Fire Rate increase at or above a certain threshold.
+ㄴ The damage interval of Excessive Bleeding has been reduced from 0.5s to 0.3s.
+ㄴ The damage of Excessive Bleeding has been reduced from a maximum of 320% to a maximum of 195%.
+- Fixed an issue where the sale price of the Transcendent Weapon "Thunderclap" in "Deslin" Shop differed from that of other Transcendent Weapons.
+- Fixed an issue where the tooltip for the Ultimate Descendant Module "Technique Manual" displayed incorrect values at each enhancement level.
+ㄴ +0: 140% → 131.3%
+ㄴ +1: 150% → 140.6%
+ㄴ +2: 170% → 159.4%
+ㄴ +3: 190% → 178.1%
+ㄴ +4: 220% → 206.3%
+ㄴ +5: 250% → 234.4%
+ㄴ +6: 290% → 271.9%
+ㄴ +7: 330% → 309.4%
+ㄴ +8: 370% → 346.9%
+ㄴ +9: 420% → 393.8%
+ㄴ +10: 480% → 450%
+- Fixed an issue where Descendant Trigger Module Option values were displayed as a range in the "Colosseum-A" Rotational Build.
+(4) Content
+- Fixed an issue where the "Colosseum-A" season Weekly Goals rewards were not being granted.
+- Fixed an issue where progress toward quest objectives related to monster kills and damage was not tracked after taking control of a Colossus in "Colosseum-A."
+ㄴ Fixed progress tracking for combat conditions such as monster kills, cumulative damage dealt, single-hit damage, Weak Point hits, and damage taken.
+- Fixed an issue in "Colosseum-A" where a base mission did not start immediately if a Descendant was already inside the base when the activation timer expired.
+- Fixed an issue where Descendants would sometimes get stuck on a black screen when trying to enter another Descendant's Lounge.
+- Fixed an issue in "Colosseum-A" where the equipment for rotating Descendants "Nell" and "Valby" was configured incorrectly.
+ㄴ Fixed an issue where "Valby" was assigned two different firearms.
+ㄴ Fixed an issue where the Ancestors Module Option for Nell did not match the Arche type of the Reactor.
+- Fixed an issue in "Sigma Sector" where Descendants did not recover rounds when they interacted with another Pickup Weapon while one was already equipped.
+- Fixed an issue where switching to "Viessa" after completing the S4E1 quest "Moving Forward Together" with another Descendant temporarily prevented progress in her exclusive quest.
+- Added "Supersaturated Solution" to the rewards for the Special Operations "Albion Resource Defense" and "Kuiper Mine Blockade."
+ㄴ You can acquire 1x "Supersaturated Solution" by defeating a Commander.
+ㄴ Up to 4 per run
+(5) Monsters
+- Fixed an issue where Take Over was applied to multiple clones at once before Commander Ashadar went berserk.
+- Fixed an issue where projectiles that collided with the "Attack Absorption Barrier" used by the Commander "Corrupted Ledras" dealt explosion damage to monsters inside the barrier.
+(6) UI & UX
+- Fixed an issue where the removed "Sub Attack Power" Option still appeared in the list of Reactor Options in the Detailed "Reactor" Filter.
+- Fixed an issue where the Descendant Module "Barrier Collector" was incorrectly listed as "Fighting Spirit" in the Module Shop.
+- Fixed an issue where two equipment tooltips still appeared in "Saved Builds" after turning the Comparison Tooltip on and then off in the Inventory.
+- Fixed an issue where the scroll button did not appear on long equipment tooltips in "Saved Builds."
+- Fixed an issue where the red dot did not appear on the item acquisition pop-up when Descendants obtained two or more new non-stackable items at once.
+- Fixed an issue in "Colosseum-A" where the remaining phase time shown at the top of the HUD did not match the end countdown.
+(7) Miscellaneous
+- Fixed the Quest reward UI to display the weapon level according to the actual reward criteria.
+- Fixed an issue where the upper and lower body models for some Descendants appeared distorted when the "Rabbit Game" skin was equipped.
+- Fixed an issue where the "Vehicle - Mod Frame Skill Key" setting was missing from the list in Options > Controller > Normal Button Settings > User Settings > Vehicle Settings.
+Thank you.

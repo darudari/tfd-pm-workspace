@@ -10410,57 +10410,57 @@
    {
     "level": 0,
     "module_capacity": 6,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 140%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 131.3%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 1,
     "module_capacity": 7,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 150%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 140.6%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 2,
     "module_capacity": 8,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 170%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 159.4%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 3,
     "module_capacity": 9,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 190%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 178.1%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 4,
     "module_capacity": 10,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 220%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 206.3%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 5,
     "module_capacity": 11,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 250%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 234.4%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 6,
     "module_capacity": 12,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 290%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 271.9%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 7,
     "module_capacity": 13,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 330%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 309.4%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 8,
     "module_capacity": 14,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 370%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 346.9%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 9,
     "module_capacity": 15,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 420%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 393.8%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    },
    {
     "level": 10,
     "module_capacity": 16,
-    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 480%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
+    "value": "When landing a Skill Attack that does not trigger a Skill Critical Hit, has a 32.5% chance to deal 450%[x] of Max HP as Additional Damage to the target (Up to 40000 of Max HP)"
    }
   ],
   "module_tier_id": "Tier3",
