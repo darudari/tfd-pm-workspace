@@ -8,7 +8,6 @@ const sg=v=>(v>0?'+':'')+v,fmt=n=>n.toLocaleString('en-US'),nm=k=>k==='기타'?'
 const ym=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return y+'-'+String(mo).padStart(2,'0')};
 const M={};(D.ccu||[]).forEach(r=>M[r[0]]=r);const ccu=D.ccu||[],last=ccu[ccu.length-1],L=last[0];
 const mom=M[ym(L,-1)]?Math.round((last[1]/M[ym(L,-1)][1]-1)*100):null;
-const yoy=M[ym(L,-12)]?Math.round((last[1]/M[ym(L,-12)][1]-1)*100):null;
 const s4b=M[ym('2026-08',-1)][1],bump=Math.round((Math.max(M['2026-08'][1],M['2026-09'][1])/s4b-1)*100),keep=Math.round(M['2026-10'][1]/s4b*100);
 const km=Object.entries(KM).sort((a,b)=>b[1].median-a[1].median),up=km.filter(x=>x[1].median>0),dn=km.filter(x=>x[1].median<0);
 const n1=(V.neg||[])[0],pay=(O.pay||[]).slice(-1)[0],ideas=((O.ideas||{}).ideas||[]);
@@ -23,14 +22,10 @@ const PV=(W.calendar||[]).filter(c=>c.kind==='patch'&&c.date<=TODAY).map(c=>(c.n
 const SEASON={no:4,ver:PV||(O.risk&&O.risk.version)||'1.4.11'};
 // 핵심 지표 (실제 데이터)
 {const K=$('lkpi'); K.append(E('h3','lh3big','시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중'));
+ // AI 요약: VOC 요약(voc.json voc_take)을 한 문장으로
+ {const p=E('p','lins lai');const v=E('span',null,'새 재미를 더하는 방향이지만 반복 파밍·성장 체감 부족이 그대로라 기존 유저가 빠지고 있어요.');v.id='lnow';p.append(E('b',null,'AI 요약'),v);K.append(p)}
  const g=E('div','lkg');[[(+L.slice(0,4))+'년 '+(+L.slice(5))+'월 평균 동접',fmt(last[1])+'명',''],['전월 대비 동접',mom!=null?sg(mom)+'%':'-',''],['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'-',''],['이번 달 비추천 비율',pay?Math.round(pay.neg/pay.reviews*100)+'%':'-','']]
   .forEach(([a,b,c])=>{const x=E('div','lk1');x.append(E('p','lkl',a),E('p','lkv2',b));g.append(x)});K.append(g);
- [[(+L.slice(0,4)-1)+'년 '+(+L.slice(5))+'월 동접 대비',sg(yoy)+'%','lyoy'],
-  ['시즌 4 방향성','…','ldir'],
-  ['현재 상황','새 재미를 더하는 방향이지만 반복 파밍·성장 체감 부족이 그대로라 기존 유저가 빠지고 있어요.','lnow']]
-  .forEach(([t,x,id])=>{const p=E('p','lins');const v=E('span',null,x);v.id=id;p.append(E('b',null,t),v);K.append(p)});
- // 방향성: 업데이트 분석 > 업데이트 내용의 방향성 문장(voc.json patch_take)
- fetch('voc.json').then(r=>r.json()).then(j=>{if(j.patch_take)$('ldir').innerHTML=j.patch_take}).catch(()=>{});
 }
 // 기획안 예시: 데이터 추천 이벤트로 (이벤트 = 무료 이벤트, BM = 판매 상품)
 const EX={'이벤트':ideas.find(x=>x.id==='less_grind')||ideas[0],'BM · 상품':ideas.find(x=>x.id==='return_pass')||ideas[1]};
