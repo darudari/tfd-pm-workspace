@@ -394,8 +394,8 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   N.filter(n=>n.status!=='ok').sort((a,b)=>({failed:0,stale:1,off:2})[a.status]-({failed:0,stale:1,off:2})[b.status]).forEach(n=>{const down=N.filter(m=>m.upstream_issue&&m.upstream_issue.includes(n.label)).map(m=>m.label);
    $('issues').append(el('div','issue '+n.status,`${LBL[n.status]} ${n.label}: ${n.last?`마지막 데이터 ${n.last.replace('T',' ').slice(0,16)}${n.age_days!=null?` (${n.age_days}일 전)`:''}`:'데이터 없음'}${n.note?' · '+n.note:''}${down.length?` → 영향: ${down.join(', ')}`:''}${n.fix?` · 고치는 곳: ${n.fix}`:''}`))});
   N.forEach(n=>{const tr=el('tr'),s=el('td');s.append(el('span','st '+n.status,LBL[n.status]));tr.append(el('td','',n.label),s,el('td','',n.last?n.last.replace('T',' ').slice(0,16):'–'),el('td','n',n.count==null?'':num(n.count)+' '+n.unit),el('td','',[n.note,n.fix].filter(Boolean).join(' · ')));$('ptab').append(tr)});
-  drawMap(byid);drawMap(byid,'pmap2');drill(byid);
-  {const lw={};const re=()=>['pmap','pmap2'].forEach(id=>{const e=$(id);if(!e)return;const w=e.parentNode.clientWidth;if(!w)return;const m=w>=900;if(m!==lw[id]){lw[id]=m;drawMap(byid,id)}});addEventListener('resize',re);addEventListener('hashchange',()=>{setTimeout(re,60);setTimeout(re,400)});setTimeout(re,60)}}
+  drawMap(byid);drawMap(byid,'pmap2');drawMap(byid,'pmap3');drill(byid);
+  {const lw={};const re=()=>['pmap','pmap2','pmap3'].forEach(id=>{const e=$(id);if(!e)return;const w=e.parentNode.clientWidth;if(!w)return;const m=w>=900;if(m!==lw[id]){lw[id]=m;drawMap(byid,id)}});addEventListener('resize',re);addEventListener('hashchange',()=>{setTimeout(re,60);setTimeout(re,400)});setTimeout(re,60)}}
  // 흐름도: 아이콘 동그라미 + 점선 묶음 + 선 위를 움직이는 점. 상태는 D.pipeline 노드에서 가져온다
  function drawMap(byid,sid='pmap'){const g=$(sid);if(!g)return;const L=g.parentNode.clientWidth>=900;g.textContent='';g.setAttribute('viewBox',L?'0 0 1600 560':'0 0 1000 750');const RK={failed:0,stale:1,ok:2,off:3};
   const worst=ids=>{const s=ids.map(i=>byid[i]&&byid[i].status).filter(Boolean).sort((a,b)=>RK[a]-RK[b]);return s[0]||null};
