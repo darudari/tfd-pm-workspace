@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -60,7 +61,7 @@ def t_ccu(B, D):
     pct = lambda a, b: round((a / b - 1) * 100) if a and b else None
     st = (D.get("steam") or [])[-1:] or [{}]
     return {"월별 평균 동접(최근 6개월)": {r[0]: r[1] for r in rows[-6:]}, "최근 달": last[0],
-            "전월 대비 %": pct(last[1], m.get(prev)), "작년 같은 달 대비 %": pct(last[1], m.get(ly)),
+            "전월 대비 변화": f"{pct(last[1], m.get(prev))}%", "작년 같은 달 대비 변화": f"{pct(last[1], m.get(ly))}%",
             "오늘 현재 동접": st[0].get("current_players"), "기준일": st[0].get("date")}
 
 
@@ -143,15 +144,20 @@ def ask(prompt, key):
                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}).encode("utf-8")
     last = None
     for m in MODELS:
-        req = urllib.request.Request(API.format(m), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                j = json.load(r)
-        except urllib.error.HTTPError as e:
-            last = f"{m}: HTTP {e.code}"
-            if e.code in (404, 400):
-                continue  # 모델 이름이 바뀐 경우 다음 후보로
-            raise RuntimeError(last)
+        j = None
+        for wait in (0, 10, 30, 60):  # 서버가 붐빌 때(429·500·503)는 기다렸다 다시
+            time.sleep(wait)
+            req = urllib.request.Request(API.format(m), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    j = json.load(r)
+                break
+            except urllib.error.HTTPError as e:
+                last = f"{m}: HTTP {e.code}"
+                if e.code not in (429, 500, 502, 503, 504):
+                    break  # 400·404(모델 이름 바뀜 등)는 바로 다음 모델로
+        if j is None:
+            continue
         parts = j["candidates"][0]["content"]["parts"]
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         return m, json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
