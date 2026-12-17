@@ -110,7 +110,7 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
  if(nx){const d=E('div','lrr lrnx');d.append(E('i','ck','○'),E('b','',md(nx)),E('span','','09:47 예정'));B.append(d)}
  H.forEach(h=>{const ok=h.date===LS.date?/200/.test(LS.slack||''):true;const d=E('div','lrr'+(ok?' lrok':' lrno'));d.append(E('i','ck',ok?'✓':'✕'),E('b','',md(h.date)),E('span','',h.date===LS.date&&LS.sent_at?LS.sent_at.slice(11)+(ok?' 보냄':' 실패'):'보냄'));B.append(d)});
  if(!H.length)B.append(E('p','muted','아직 없음'));
- B.append(E('span','lsmore','리포트 내용 보기 →'))}}
+}}
 
 // 업데이트 VOC: 솔로 랭킹 + 넥슨 추천 빌드 (biz-data.lbx, make_pm_dashboard.py lb_extra)
 function lbxPanel(){let X;try{X=JSON.parse(document.getElementById('biz-data').textContent).lbx}catch(e){return null}if(!X||(!X.solo&&!X.reco))return null;
