@@ -67,12 +67,6 @@ if (view) {
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
   // ---------- 오른쪽 스레드: PM될래요 수집 상태 · 지금 하는 일
-  const sb = $('ofst');
-  if (sb) { sb.textContent = issues.length ? `확인 필요 ${issues.length}` : '모두 정상'; sb.classList.toggle('warn', !!issues.length); }
-  const need = $('ofneedb');
-  if (need) need.innerHTML = issues.length
-    ? `<p>자동 수집에 문제가 ${issues.length}개 있어요.</p><ul class="ofneed-list">${issues.map(x => `<li><b>${esc(x.label)}</b>: ${esc(STAT[x.status] || '이상')}${x.fix ? ` · ${esc(x.fix)}` : ''}</li>`).join('')}</ul><p><a href="#ops">AI 운영 센터에서 자세히 보기 →</a></p>`
-    : `${builtAt ? `<p class="ofmut">${md(builtAt)} ${builtAt.slice(11, 16)} 확인</p>` : ''}`;
   const steps = $('ofsteps');
   if (steps) {
     const nx = cal.find(c => c.kind === 'patch');

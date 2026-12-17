@@ -27,6 +27,16 @@ const SEASON={no:4,ver:PV||(O.risk&&O.risk.version)||'1.4.11'};
  const g=E('div','lkg');[[(+L.slice(0,4))+'년 '+(+L.slice(5))+'월 평균 동접',fmt(last[1])+'명',''],['전월 대비 동접',mom!=null?sg(mom)+'%':'-',''],['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'-',''],['이번 달 비추천 비율',pay?Math.round(pay.neg/pay.reviews*100)+'%':'-','']]
   .forEach(([a,b,c])=>{const x=E('div','lk1');x.append(E('p','lkl',a),E('p','lkv2',b));g.append(x)});K.append(g);
 }
+// 다음 패치 리스크: 다음 패치에서 주의할 점과 판단 글 (과거 패치 7일 비추천 영향 = D.risk.effects)
+{const X=$('lrisk');if(X){const ef=f=>((D.risk&&D.risk.effects)||[]).find(e=>e.feature===f)||{};const pp=f=>{const e=ef(f);return e.effect_pp!=null?(e.effect_pp>0?'+':'')+e.effect_pp+'%p ('+e.n+'회)':'-'};
+ const nx=(W.calendar||[]).filter(c=>c.kind==='patch'&&c.date>=TODAY).map(c=>(c.name.match(/\d+\.\d+\.\d+/)||[])[0]).filter(Boolean)[0]||SEASON.ver;
+ X.append(E('h2','lrh','다음 패치 리스크'));
+ const ul=E('ul','lrl');[
+  ['유료 상품에 성능이 섞이는지','새 이벤트 패스·상품이 들어와요. 유료 성능 상품이 있던 패치는 7일 비추천이 '+pp('유료 성능 상품')+' 늘었어요. 외형·편의 위주인지 확인해야 해요.'],
+  ['패스 과제가 반복 파밍을 늘리는지','지금 비추천의 중심은 반복 파밍·성장 체감 부족이에요. 과제가 같은 판을 여러 번 돌게 하면 기존 유저 이탈이 빨라져요.'],
+  ['콘텐츠 개선에 보상 하향이 숨어 있는지','보상 하향이 있던 패치는 7일 비추천이 '+pp('보상 하향')+' 늘었어요. 드롭률·보상 수치 변경을 따로 봐야 해요.']
+ ].forEach(([t,x])=>{const li=E('li');li.append(E('b',null,t),E('span',null,x));ul.append(li)});X.append(ul);
+ const j=E('div','lrj');j.append(E('b',null,'AI 판단'),E('p',null,nx+'는 새 이벤트 패스와 상품이 중심이라 수익은 기대할 수 있어요. 다만 유저 불만이 반복 파밍에 몰려 있어서, 패스 보상은 외형 위주로 두고 과제는 짧게 가져가는 게 안전해요. 패치 뒤 7일 동안 비추천 비율이 이번 달 '+(pay?Math.round(pay.neg/pay.reviews*100)+'%':'수준')+'보다 오르는지 지켜봐요.'));X.append(j)}}
 // 기획안 예시: 데이터 추천 이벤트로 (이벤트 = 무료 이벤트, BM = 판매 상품)
 const EX={'이벤트':ideas.find(x=>x.id==='less_grind')||ideas[0],'BM · 상품':ideas.find(x=>x.id==='return_pass')||ideas[1]};
 let cur='이벤트';

@@ -1,7 +1,7 @@
 /* 핵심만 보기 (12/16, 사용자 요청): 탭마다 가장 중요한 칸 하나만 남기고 나머지는 잠깐 숨긴다.
    다시 보이게 하려면 해당 줄을 지우면 된다 (내용·코드는 그대로 있음). */
 /* 사업 대시보드: 월 평균 동접 그래프 */
-#view-biz #bops,#view-biz #bkpi,#view-biz>.insh,#view-biz>.insgrid,#view-biz #brisk,#view-biz>details.pdet{display:none!important}
+#view-biz #bops,#view-biz #bkpi,#view-biz>.insh,#view-biz>.insgrid,#view-biz>details.pdet{display:none!important}
 /* KPI: 스코어카드 */
 #view-kpi #ktree,#view-kpi .krevp{display:none!important}
 /* 검증 실험: ① 범용 AI vs 자체 에이전트 */
