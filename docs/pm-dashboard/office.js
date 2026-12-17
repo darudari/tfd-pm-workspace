@@ -152,9 +152,9 @@ if (view) {
     const sph = r => new THREE.SphereGeometry(r, 32, 24);
 
     const white = mat(0xf7f8fa), mid = mat(0xd5d9e0);
-    // 그림자만 받는 투명 바닥
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.18 }));
-    ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+    // 바닥 판 (큰 네모 발판)
+    const light = mat(0xeceef2);
+    add(rbox(6.0, 0.5, 6.0, 0.22), white, 0, -0.25, 0);
     // 책상·의자·사람 묶음: 사람이 카메라 쪽(대각선)을 보고 앉아 얼굴이 보이게
     const set = new THREE.Group(); scene.add(set); set.rotation.y = -0.55; set.position.set(-0.3, 0, -0.3);
     add(rbox(3.0, 0.04, 2.6, 0.02), mat(0xe8ebf1), 0.3, 0.02, 0, set); // 러그
@@ -180,6 +180,13 @@ if (view) {
     add(rbox(0.14, 0.7, 0.8, 0.07), mat(0xffd36e), -0.4, 1.08, 0, chair);
     add(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 12), mid, 0, 0.36, 0, chair);
     add(new THREE.CylinderGeometry(0.4, 0.4, 0.06, 24), mid, 0, 0.08, 0, chair);
+
+    // 큰 화분 · 서랍장
+    add(new THREE.CylinderGeometry(0.32, 0.25, 0.55, 24), mat(0xf1f2f4), 1.8, 0.28, -2.1);
+    const leaf = mat(0x7fc77a);
+    [[0, 0.85, 0, 0.32], [0.18, 1.1, 0.1, 0.24], [-0.15, 1.05, -0.12, 0.26], [0.05, 1.32, -0.05, 0.2]].forEach(([x, y, z, r]) => add(sph(r), leaf, 1.8 + x, y, -2.1 + z));
+    add(rbox(0.6, 0.8, 1.0, 0.05), white, -2.3, 0.4, 1.5);
+    add(rbox(0.5, 0.02, 0.9, 0.01), light, -1.99, 0.55, 1.5);
 
     // ---------- 사람: 넓적한 큰 얼굴 · 큰 귀 · 동그란 눈 (말랑한 장난감 느낌)
     const toy = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.4, ...o });
@@ -227,8 +234,8 @@ if (view) {
     const fit = () => {
       const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false);
-      const a = w / h, hw = Math.max(1.5 * a, 2.25), hh = hw / a; // 책상 묶음이 잘리지 않게 가로 기준으로 맞춤
-      Object.assign(cam, { left: -hw, right: hw, top: hh + 0.75, bottom: -hh + 0.75 });
+      const a = w / h, hw = Math.max(2.7 * a, 4.3), hh = hw / a; // 바닥 판이 잘리지 않게 가로 기준으로 맞춤
+      Object.assign(cam, { left: -hw, right: hw, top: hh + 0.3, bottom: -hh + 0.3 });
       cam.updateProjectionMatrix();
     };
     new ResizeObserver(fit).observe(stage); fit();
