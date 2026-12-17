@@ -335,10 +335,7 @@
 .lupdx .bmc span{font-size:17px;color:#e6e9ef;line-height:1.5}
 /* 홈 오른쪽: 디스코드 주간 리포트 */
 #view-office .lside{display:flex;flex-direction:column;gap:10px;background:#171b22;border:1px solid #2a303b;border-radius:24px;padding:22px 22px;color:#e9edf3;text-decoration:none}
-#view-office .lside:hover{border-color:var(--acc)}
 #view-office .lsh{font-size:20px;margin:0 0 2px;color:#fff}
-#view-office .lsmore{margin-top:auto;font-size:15px;font-weight:700;color:var(--acc)}
-#view-office .lsmore{margin-top:6px}
 #view-office .lrr{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #2a303b}
 #view-office .lrr .ck{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800}
 #view-office .lrr.lrok .ck{background:rgba(52,195,143,.18);color:#6fe0b5}
