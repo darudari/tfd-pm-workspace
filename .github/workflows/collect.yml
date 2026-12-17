@@ -3,7 +3,7 @@ name: daily-collect
 on:
   schedule:
     - cron: "17 0 * * *"   # 매일 09:17 KST (UTC 00:17)
-    - cron: "37 6 * * *"   # 예비 15:37 KST. GitHub 예약 실행이 몇 시간씩 밀리거나 빠지는 날을 대비
+    - cron: "37 8 * * *"   # 17:37 KST. 목요일 패치노트(16시께 공지)를 당일 반영 + 예약 실행이 밀리거나 빠지는 날 대비
   workflow_dispatch: {}     # Actions 탭에서 수동 실행
   push:
     branches: [main]
@@ -29,6 +29,19 @@ jobs:
         env:
           NEXON_API_KEY: ${{ secrets.NEXON_API_KEY }}
         run: python scripts/collect.py
+      - name: Patch calendar   # 일정 공지·패치노트로 달력과 업데이트 목록을 자동으로 채운다 (네트워크 안 씀)
+        continue-on-error: true
+        run: python scripts/patch_calendar.py
+      - name: Update effects   # 업데이트별 직후 7·14일 비추천 변화 (새 날짜만 받음)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/tfd_history.py --keep
+      - name: Patch risk   # 새 패치노트를 AI(제미나이 무료 등급)가 태깅하고 위험도 다시 계산
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/patch_risk.py && python scripts/paid_updates.py
       - name: Rivals   # 비교 루트슈터 5종: 날짜별 추천·비추천 수, 공지 제목, 동접 (config/rivals.csv)
         continue-on-error: true
         run: python scripts/rival.py
@@ -49,7 +62,7 @@ jobs:
         run: |
           git config user.name "tfd-collector-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports/rivals.json
+          git add data reports/rivals.json reports/tfd_history.csv reports/patch_risk.json reports/paid_updates.csv config/warroom_calendar.csv config/tfd_updates.csv
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

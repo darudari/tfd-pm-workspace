@@ -16,18 +16,16 @@ import json
 import os
 import re
 import sys
-import time
-import urllib.error
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gemini  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DASH = ROOT / "docs" / "pm-dashboard"
 OUT = DASH / "agent.json"
 KST = timezone(timedelta(hours=9))
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.8-flash", "gemini-flash-latest"] if m]
-API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent"
 
 
 # ---------- 데이터 읽기 (대시보드가 이미 만들어 둔 묶음을 그대로 씀)
@@ -35,6 +33,11 @@ def blocks():
     h = (DASH / "index.html").read_text(encoding="utf-8")
     get = lambda i: json.loads(re.search(rf'<script id="{i}" type="application/json">(.*?)</script>', h, re.S).group(1))
     return get("biz-data"), get("dash-data")
+
+
+def basis_of(B):
+    """글의 바탕이 되는 패치노트 버전. 같은 날이라도 새 패치노트가 들어오면(패치 당일 오후) 다시 쓴다."""
+    return ((B.get("risk") or {}).get("latest") or {}).get("version")
 
 
 def today():
@@ -117,7 +120,14 @@ def t_rivals(B, D):
 
 def t_live(B, D):
     L = D.get("live") or {}
-    return {"확인 시각": L.get("checked_at_kst"), "진행 중 방송 수": len(L.get("lives") or []),
+    at = L.get("checked_at_kst")
+    try:
+        age = (datetime.now(KST) - datetime.fromisoformat(at.replace(" ", "T")).replace(tzinfo=KST)).total_seconds() / 60
+    except (AttributeError, ValueError):
+        age = None
+    if age is None or age > 90:  # 오래된 확인 결과는 '지금 방송 중'이 아님
+        return {"확인 시각": at, "참고": "최근 90분 안에 확인한 결과가 없어 지금 방송 수는 알 수 없음"}
+    return {"확인 시각": at, "진행 중 방송 수": len(L.get("lives") or []),
             "방송": [{"제목": v.get("title"), "시청자": v.get("viewers")} for v in (L.get("lives") or [])[:5]]}
 
 
@@ -138,30 +148,9 @@ TOOLS = {
 }
 
 
-# ---------- 제미나이 호출
-def ask(prompt, key):
-    body = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}).encode("utf-8")
-    last = None
-    for m in MODELS:
-        j = None
-        for wait in (0, 10, 30, 60):  # 서버가 붐빌 때(429·500·503)는 기다렸다 다시
-            time.sleep(wait)
-            req = urllib.request.Request(API.format(m), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
-            try:
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    j = json.load(r)
-                break
-            except urllib.error.HTTPError as e:
-                last = f"{m}: HTTP {e.code}"
-                if e.code not in (429, 500, 502, 503, 504):
-                    break  # 400·404(모델 이름 바뀜 등)는 바로 다음 모델로
-        if j is None:
-            continue
-        parts = j["candidates"][0]["content"]["parts"]
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-        return m, json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
-    raise RuntimeError(last or "모델 없음")
+# ---------- 제미나이 호출 (scripts/gemini.py: 재시도·모델 교체 포함)
+def ask(prompt, key=None):
+    return gemini.ask_json(prompt)
 
 
 RULES = """규칙:
@@ -186,13 +175,21 @@ def plan(key, ctx):
     return m, picked, j.get("why", "")
 
 
+def fixmsg(fix):
+    if not fix:
+        return ""
+    if fix == ["형식 오류"]:
+        return "지난번 글은 형식이나 길이가 맞지 않았어. 요약 60자 안팎, 리스크 제목 20자 안팎, 리스크 설명 2문장으로 다시 써."
+    return "지난번 글에서 근거에 없는 숫자가 나왔어: " + ", ".join(fix) + ". 이 숫자를 빼거나 근거의 숫자로 고쳐서 다시 써."
+
+
 def write(key, ctx, evidence, fix=None):
     p = f"""너는 게임 사업 PM을 돕는 AI 에이전트야. 아래 근거만 보고 홈 화면 글을 써.
 오늘 상황: {json.dumps(ctx, ensure_ascii=False)}
 다음 패치가 아직 공지되지 않았으면, 방금 나온 운영 중 버전을 지켜볼 때의 위험과 다음 패치에서 챙길 점을 써.
 근거(도구 결과): {json.dumps(evidence, ensure_ascii=False)}
 {RULES}
-{('지난번 글에서 근거에 없는 숫자가 나왔어: ' + ', '.join(fix) + '. 이 숫자를 빼거나 근거의 숫자로 고쳐서 다시 써.') if fix else ''}
+{fixmsg(fix)}
 JSON으로만 답해:
 {{"summary": "지금 상황 한 문장 (60자 안팎)",
   "risks": [{{"title": "다음 패치에서 주의할 점 (20자 안팎, '~인지'로 끝남)", "text": "왜 위험한지 근거 숫자와 함께, 무엇을 확인할지 (2문장)"}}, 3개],
@@ -213,6 +210,9 @@ def check(out, evidence, ctx):
                     [r.get("title", "") + " " + r.get("text", "") for r in out.get("risks", [])])
     bad = sorted(n for n in numbers(text) if n not in have and n.rstrip("0").rstrip(".") not in have)
     ok = bool(out.get("summary")) and len(out.get("risks", [])) >= 2 and bool(out.get("judgment")) and out.get("level") in ("낮음", "주의", "높음")
+    # 화면에 깔끔하게 들어가는 길이인지 (말풍선·리스크 카드)
+    ok = ok and len(out["summary"]) <= 90 and all(len(r.get("title", "")) <= 30 and 0 < len(r.get("text", "")) <= 220
+                                                   for r in out["risks"]) and len(out["judgment"]) <= 400
     return ok, bad
 
 
@@ -224,8 +224,15 @@ def main():
     B, D = blocks()
     cur, nxt = patch_versions(B)
     prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    if not os.environ.get("AGENT_FORCE") and prev.get("date") == today() and prev.get("version") == cur and prev.get("status") == "ok":
+    basis = basis_of(B)
+    if not os.environ.get("AGENT_FORCE") and prev.get("date") == today() and prev.get("version") == cur \
+            and prev.get("status") == "ok" and prev.get("basis", basis) == basis:
         print("오늘 이미 썼음: 건너뜀")
+        return 0
+    tried = prev.get("tried_at")
+    if not os.environ.get("AGENT_FORCE") and prev.get("status") == "failed" and tried and \
+            datetime.now(KST) - datetime.strptime(tried, "%Y-%m-%d %H:%M").replace(tzinfo=KST) < timedelta(hours=2):
+        print("2시간 안에 실패했음: 한도 아끼려고 건너뜀")
         return 0
     ctx = {"오늘": today(), "운영 중 버전": cur, "다음 패치": nxt or "아직 공지 없음"}
     log = []
@@ -257,7 +264,7 @@ def main():
     res = {"status": "ok", "date": today(), "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "model": model,
            "version": cur, "next": nxt, "summary": out["summary"], "risks": out["risks"][:3], "judgment": out["judgment"],
            "level": out["level"], "level_reason": out.get("level_reason", ""), "steps": log,
-           "alerted": prev.get("alerted", [])}
+           "alerted": prev.get("alerted", []), "basis": basis}
     target = nxt or cur
     if res["level"] == "높음" and target not in res["alerted"]:
         sys.path.insert(0, str(ROOT / "scripts"))

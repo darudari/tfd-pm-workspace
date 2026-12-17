@@ -36,7 +36,15 @@ if (view) {
   const hrs = builtAt ? (Date.now() - new Date(builtAt.replace(' ', 'T') + '+09:00')) / 36e5 : 0;
   if (hrs > 30) issues.unshift({ label: '대시보드 갱신', status: 'stale', note: `${Math.floor(hrs)}시간째 새 데이터가 없어요`, fix: 'GitHub Actions의 daily-collect 실행 기록 확인' });
 
-  const up = (D.updates || []).at(-1);
+  // 가장 최근 패치: 달력(Steam 일정 공지·패치노트로 자동 갱신)에서 오늘까지 나온 것. 없으면 큰 업데이트 목록
+  const lastPatch = (B.warroom?.calendar || []).filter(c => c.kind === 'patch' && c.date <= today && /\d+\.\d+\.\d+/.test(c.name))
+    .sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+  const up = lastPatch ? [lastPatch.name.match(/\d+\.\d+\.\d+/)[0], lastPatch.date] : (D.updates || []).at(-1);
+  // 라이브: 확인한 지 90분이 넘은 값은 '지금' 상황이 아니다 (확인은 업데이트 후 7일 저녁 매시 + 하루 4번)
+  const liveAt = D.live?.checked_at_kst ? new Date(D.live.checked_at_kst.replace(' ', 'T') + '+09:00') : null;
+  const liveFresh = liveAt && Date.now() - liveAt < 90 * 6e4;
+  const liveHM = D.live?.checked_at_kst ? D.live.checked_at_kst.slice(11, 16) : '';
+  const liveWhen = liveAt ? (D.live.checked_at_kst.slice(0, 10) === today ? liveHM : `${md(D.live.checked_at_kst.slice(0, 10))} ${liveHM}`) : '';
   const cal = (B.warroom?.calendar || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 
   // ---------- PM될래요 옆 상태 표시: 키워드 + 색 점 (초록 정상 · 노랑 주의 · 빨강 문제 · 파랑 진행 중 · 회색 없음)
@@ -48,7 +56,7 @@ if (view) {
       const lc = { '낮음': 'g', '주의': 'y', '높음': 'r' }[A?.level] || 'n';
       stat.innerHTML = [
         row(issues.length ? 'r' : 'g', '자동 수집', issues.length ? `문제 ${issues.length}개` : '정상'),
-        row(A?.status === 'ok' ? lc : 'n', '패치 위험도', A?.status === 'ok' ? A.level : '확인 못 함'),
+        row(A?.level ? lc : 'n', '패치 위험도', A?.level || '확인 전'),  // 오늘 호출이 실패해도 마지막으로 쓴 판단을 보여 줌
         row('b', '지금 하는 일', nx ? `${nx.name.replace(/ \(KST\)/, '')} ${nx.date === today ? '반응 점검 중' : '대비 중'}` : (up ? `${up[0]} 반응 점검 중` : '점검 중')),
       ].join('');
     };
@@ -69,7 +77,7 @@ if (view) {
   if (cal[0]) { const d0 = cal[0].date, same = cal.filter(c => c.date === d0).map(c => c.name.replace(/ \(KST\)/, '')); lines.push({ t: `${d0 === today ? '오늘' : d0 === tmr ? '내일' : md(d0)} 일정: ${same.join(' · ')}` }); }
   const cc = (B.ccu || []).at(-1);
   if (cc) lines.push({ t: `${+cc[0].slice(5)}월 평균 동접은 ${n(cc[1])}명이었어요` });
-  if (D.live) lines.push({ t: D.live.lives?.length ? `지금 유튜브 라이브 ${D.live.lives.length}개 진행 중이에요` : `지금 진행 중인 TFD 라이브 방송은 없어요 (${(D.live.checked_at_kst || '').slice(11, 16)} 확인)` });
+  if (D.live && liveFresh) lines.push({ t: D.live.lives?.length ? `지금 유튜브 라이브 ${D.live.lives.length}개 진행 중이에요` : `지금 진행 중인 TFD 라이브 방송은 없어요 (${liveHM} 확인)` });
   const rc = B.lbx?.reco;
   if (rc?.descendant) lines.push({ t: `요즘 상위권은 ${rc.descendant}를 많이 써요 (${rc.battle})` });
   if (!issues.length && nodes.length) lines.push({ t: `자동 수집 ${nodes.length}개 모두 정상이에요` });
@@ -98,7 +106,7 @@ if (view) {
   }
 
   // ---------- 홈 카드
-  const lv = D.live?.lives?.length || 0;
+  const lv = liveFresh ? (D.live?.lives?.length || 0) : 0;
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
   // 오른쪽 지금 하는 일 아래 카드 2개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
   // 실시간 방송은 유튜브 로고
@@ -106,7 +114,7 @@ if (view) {
     yt: '<svg viewBox="0 0 28 20" width="30" height="22" aria-label="유튜브"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6v8l7-4z" fill="#fff"/></svg>' };
   const HOME = [
     { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
-    { r: 'stream', logo: 'yt', name: '실시간 방송 리뷰 수집', sum: lv ? `라이브 ${lv}개 진행 중` : '라이브 없음' },
+    { r: 'stream', logo: 'yt', name: '실시간 방송 리뷰 수집', sum: lv ? `라이브 ${lv}개 진행 중` : liveFresh ? `지금 라이브 없음 · ${liveHM} 확인` : liveWhen ? `마지막 확인 ${liveWhen}` : '라이브 없음' },
   ];
   // 맨 왼쪽 아이콘 메뉴: 각 화면으로 이동
   const SV = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;

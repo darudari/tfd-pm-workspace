@@ -566,10 +566,10 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   fetch('stream_tr.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j&&j.streams){TRS=j.streams;window.__STR=TRS;dispatchEvent(new Event('stream-tr'));fillTab();pick();show();renderSum()}})}}
 
 // ---- 방송 반응 탭: 실시간 방송 알림 ----
-{const box=$('srlive');if(box){const L=D.live||{},lv=L.lives||[],SR=D.stream||{},al=(L.alerts||[]).slice(0,5),TR=()=>window.__STR||{};
+{const box=$('srlive');if(box){const L=D.live||{},la=L.checked_at_kst?new Date(L.checked_at_kst.replace(' ','T')+'+09:00'):null,lv=la&&Date.now()-la<90*6e4?(L.lives||[]):[],SR=D.stream||{},al=(L.alerts||[]).slice(0,5),TR=()=>window.__STR||{};
  const fmt=t=>t?t.slice(5,16).replace('-','/').replace('T',' '):'–';
  const draw=()=>{box.textContent='';const L1=el('div','srl1'),st=el('div','srst'+(lv.length?' on':''));st.append(el('i','dot'),el('b','',lv.length?`지금 라이브 ${lv.length}개`:'지금 라이브 없음'),el('span','',`마지막 확인 ${fmt(L.checked_at_kst)}`));
-  const how=el('div','srhow2');['매일 오후 6시부터 자정까지 1시간마다 라이브 방송을 확인해요.','업데이트 후 7일 동안은 방송 채팅을 빠짐없이 모아 반응을 분석해요.','새 라이브가 잡히면 디스코드로 자동 알림을 보내요.'].forEach(t=>how.append(el('p','',t)));
+  const how=el('div','srhow2');['업데이트 후 7일 동안은 저녁 6시부터 자정까지 1시간마다 라이브 방송을 확인해요.','평소에도 하루 4번(오후 1시·7시·9시·11시) 방송 채팅을 30분씩 모아 반응을 분석해요.','새 라이브가 잡히면 디스코드로 자동 알림을 보내요.'].forEach(t=>how.append(el('p','',t)));
   L1.append(el('h2','srh','실시간 방송 알림'),st,how);
   const L2=el('div','srl2');L2.append(el('h3','srh3',lv.length?'지금 방송 중':'최근 감지한 방송'));
   const rows=lv.length?lv.slice(0,5).map(v=>({t:v.title,v:v.viewers,u:v.url,w:'LIVE'})):al.length?al.map(a=>({t:a.title,v:a.viewers,u:a.url,w:fmt(a.at_kst)})):(SR.streams||[]).slice(0,5).map(x=>({t:x.title,v:x.avg_viewers,u:'https://youtu.be/'+x.video_id,w:SR.generated?`${SR.generated.slice(4,6)}/${SR.generated.slice(6,8)}`:''}));
