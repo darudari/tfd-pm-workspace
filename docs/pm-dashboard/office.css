@@ -86,3 +86,40 @@
 #view-office .oftag::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid #111827;border-bottom:2px solid #111827;transform:translateX(-50%) rotate(45deg)}
 #view-office .oftag.fade{opacity:0}
 #view-office .oftag.warn,#view-office .oftag.warn::after{background:#fff5f5}
+
+/* ===== 휴대폰 (가로 700px 이하): 한 줄로 쌓고, 메뉴는 위쪽 가로 줄, 글자는 잘리지 않게 ===== */
+@media (max-width:700px){
+  #view-office .ofw{padding:12px;gap:14px;border-radius:0;min-height:0}
+  #view-office .ofrail{flex-direction:row;justify-content:space-between;gap:4px;padding:0 0 12px;border-right:0;border-bottom:1px solid #2a303b}
+  #view-office .ofrl-i{width:auto;flex:1;min-width:0;gap:4px}
+  #view-office .ofrl-i .ofi{width:42px;height:42px;border-radius:12px}
+  #view-office .ofrl-i b{font-size:11.5px}
+  #view-office .ofrl-i b br{display:none}
+  #view-lounge .lban{height:auto;min-height:130px;padding:22px 18px}
+  #view-lounge .lbimg{width:70%;opacity:.55}
+  #view-lounge .lbgoal{font-size:23px}
+  #view-lounge .lbkpi{padding:4px 18px 18px}
+  #view-lounge .lbkpi .lh3big{font-size:21px;margin:16px 0 12px}
+  #view-lounge .lbkpi .lai{display:block;font-size:17px;line-height:1.6;padding:0 0 16px}
+  #view-lounge .lbkpi .lai b{display:block;margin:0 0 4px;font-size:15px}
+  #view-lounge .lbkpi .lkg{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  #view-lounge .lbkpi .lkl{font-size:13px}
+  #view-lounge .lbkpi .lkv2{font-size:24px}
+  #view-office .ofagent{flex-direction:column;align-items:stretch;gap:14px;margin:18px 0}
+  #view-office .ofagent .ofstage{width:100%;max-width:none;height:320px}
+  #view-office .ofside{width:100%}
+  #view-office .ofstat li{font-size:14px}
+  #view-office .ofstat b{min-width:84px}
+  #view-office .ofstat span{min-width:0;word-break:keep-all}
+  #view-office .oftag{font-size:13px;max-width:86%;width:max-content}
+  #view-lounge .lrisk{padding:18px}
+  .ofback{top:auto;bottom:16px;right:16px}
+  #bpaidk.bpdg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #bpaidk .bpd svg{width:120px;height:120px;max-width:100%}
+  #view-biz .ach{grid-template-columns:minmax(0,1fr) 56px 64px;gap:8px}
+  #view-biz .ach>:nth-child(2){grid-column:1/-1;order:3}
+  #view-biz .ach span{font-size:13px}#view-biz .ach strong{font-size:15px}#view-biz .ach em{font-size:13px}
+  .kpiwrap .kb div{white-space:normal}
+  #rvchart{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #rvchart svg{min-width:760px}
+}
