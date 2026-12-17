@@ -210,6 +210,16 @@ def share(rows, start, n):
     return (100 * down / (up + down), up + down) if up + down else None
 
 
+def chart_share(rows, start, n):
+    """차트용 14일 이동 비추천 비율. 스팀 어워드 기간(EXCLUDE)은 빼고 남은 날로 계산해 선이 끊기지 않게 한다.
+    남은 날이 3분의 1(4일) 미만이거나 빠진 날이 있으면 None."""
+    days = [start + i * DAY for i in range(n) if not any(a <= start + i * DAY <= b for a, b in EXCLUDE)]
+    if len(days) < n // 3 or any(d not in rows for d in days):
+        return None
+    up, down = sum(rows[d][0] for d in days), sum(rows[d][1] for d in days)
+    return (100 * down / (up + down), up + down) if up + down else None
+
+
 def reactions(rows, updates):
     out = []
     for u in updates:
@@ -260,7 +270,7 @@ def summarize(name, rows, news, updates, ccu):
     # 14일 이동 비추천 비율 (차트용)
     series, d = [], START + 13 * DAY
     while d < TODAY:
-        s = share(rows, d - 13 * DAY, 14)
+        s = chart_share(rows, d - 13 * DAY, 14)
         series.append([d.isoformat(), round(s[0], 1) if s else None])
         d += DAY
     ccu_vals = [int(r["current_players"]) for r in ccu if str(r.get("current_players") or "").isdigit()]

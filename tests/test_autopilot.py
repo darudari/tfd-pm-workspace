@@ -214,3 +214,22 @@ def test_all_commit_loops_resolve_conflicts():
         t = p.read_text(encoding="utf-8")
         if "git push" in t:
             assert "-X theirs" in t, p.name
+
+
+# ---------- 경쟁작 차트
+def test_rival_chart_line_continues_through_award_period():
+    import rival
+    day = dt.date(2026, 11, 20)
+    rows = {day + dt.timedelta(days=i): (8, 2) for i in range(40)}
+    # 스팀 어워드 기간(11/23~12/1)이 끼어도 남은 날로 계산해 값이 나옴
+    for i in range(20):
+        s = rival.chart_share(rows, day + dt.timedelta(days=i), 14)
+        assert s is not None and round(s[0]) == 20
+    # 비교 통계용 share 는 여전히 그 기간을 빼고 계산하지 않음
+    assert rival.share(rows, day, 14) is None
+
+
+def test_page_title_and_report_link():
+    h = (ROOT / "docs" / "pm-dashboard" / "index.html").read_text(encoding="utf-8")
+    assert "<title>퍼스트 디센던트 AI 에이전트</title>" in h
+    assert 'class="ofrep" href="#report"' in h
