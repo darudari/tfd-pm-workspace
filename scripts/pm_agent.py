@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -143,15 +144,20 @@ def ask(prompt, key):
                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.3}}).encode("utf-8")
     last = None
     for m in MODELS:
-        req = urllib.request.Request(API.format(m), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                j = json.load(r)
-        except urllib.error.HTTPError as e:
-            last = f"{m}: HTTP {e.code}"
-            if e.code in (404, 400):
-                continue  # 모델 이름이 바뀐 경우 다음 후보로
-            raise RuntimeError(last)
+        j = None
+        for wait in (0, 10, 30, 60):  # 서버가 붐빌 때(429·500·503)는 기다렸다 다시
+            time.sleep(wait)
+            req = urllib.request.Request(API.format(m), data=body, headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    j = json.load(r)
+                break
+            except urllib.error.HTTPError as e:
+                last = f"{m}: HTTP {e.code}"
+                if e.code not in (429, 500, 502, 503, 504):
+                    break  # 400·404(모델 이름 바뀜 등)는 바로 다음 모델로
+        if j is None:
+            continue
         parts = j["candidates"][0]["content"]["parts"]
         text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
         return m, json.loads(re.sub(r"^```(json)?|```$", "", text.strip()))
