@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ["scripts/pm_tools.py", "scripts/mcp_server.py", "scripts/slack_agent.py", "scripts/warroom.py", "scripts/warroom_agents.py", "tests/**"]
+    paths: ["scripts/**", ".github/workflows/**", "tests/**"]
 jobs:
   test:
     runs-on: ubuntu-latest

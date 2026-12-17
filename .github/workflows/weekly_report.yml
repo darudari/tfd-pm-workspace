@@ -1,6 +1,6 @@
 name: weekly-pm-report
 # 매주 월요일 09:47 KST: Steam 주간 판매 순위 수집 -> 유료 상품 표 갱신 -> 주간 사업 리포트 에이전트
-# ANTHROPIC_API_KEY 가 없으면 규칙 기반 요약, DISCORD_WEBHOOK_URL 이 없으면 발송을 건너뛴다.
+# AI 키(Gemini 무료 등급)가 없으면 규칙 기반 요약. 화면은 이 작업이 끝난 뒤 대시보드 작업이 다시 만든다, DISCORD_WEBHOOK_URL 이 없으면 발송을 건너뛴다.
 on:
   schedule:
     - cron: "47 0 * * 1"
@@ -30,22 +30,22 @@ jobs:
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/patch_risk.py
       - name: Weekly report agent
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: python scripts/weekly_pm_report.py
       - name: 모니터링 (라우팅 평가·Q&A 검수 요약)
         run: python scripts/qa_monitor.py
-      - name: Refresh PM dashboard data
-        run: python scripts/make_pm_dashboard.py
       - name: Commit
         run: |
           git config user.name "tfd-collector-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/steam/topsellers.csv reports/paid_updates.csv reports/weekly reports/patch_risk.json data/tfd_history/tags docs/pm-dashboard/index.html reports/qa_monitor.json || true
+          git add data/steam/topsellers.csv reports/paid_updates.csv reports/weekly reports/patch_risk.json data/tfd_history/tags reports/qa_monitor.json || true
           git diff --cached --quiet && exit 0
           git commit -m "weekly: $(TZ=Asia/Seoul date +%F) 사업 리포트"
           for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도

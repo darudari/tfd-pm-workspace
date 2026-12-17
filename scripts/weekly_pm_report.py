@@ -1,6 +1,6 @@
 """주간 사업 리포트 에이전트: 동접·매출 신호·유저 반응을 모아 사업PM용 주간 요약을 쓴다.
 
-사용법:  python scripts/weekly_pm_report.py            (ANTHROPIC_API_KEY 가 있으면 Claude가 요약, 없으면 규칙 기반)
+사용법:  python scripts/weekly_pm_report.py            (ANTHROPIC_API_KEY 면 Claude, GEMINI_API_KEY 면 제미나이(무료)가 요약, 없으면 규칙 기반)
          python scripts/weekly_pm_report.py --dry-run  (지표만 계산해 출력, 저장·발송 안 함)
 
 1) 지표 계산 (코드): 최근 7일 vs 직전 7일 동접(TFD·경쟁 5종, 하루 한 번 수집한 순간값),
@@ -301,6 +301,14 @@ def main():
             text, engine = claude_summary(m), MODEL
         except Exception as e:
             print(f"Claude 요약 실패, 규칙 기반으로 대체: {e}")
+    else:
+        import gemini
+        if gemini.available():  # 무료 등급
+            try:
+                engine, text = gemini.ask_text("<metrics>\n" + json.dumps(m, ensure_ascii=False, indent=1)
+                                               + "\n</metrics>\n이번 주 리포트를 써 주세요.", system=SYSTEM)
+            except Exception as e:
+                print(f"제미나이 요약 실패, 규칙 기반으로 대체: {e}")
     if text is None:
         text = rule_summary(m)
     unknown = numbers_ok(text, m)

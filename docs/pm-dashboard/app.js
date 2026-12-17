@@ -175,7 +175,7 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
  const cards={};G.forEach(g=>{const b=el('button','gcard');b.type='button';b.setAttribute('aria-label',g.name+' 자세히 보기');
   const body=el('div','gbody');
   body.append(el('b','',g.name));b.append(gimg(g),body);cards[g.short]=b;$('gcards').append(b)});
- function pick(sh){RS=sh;Object.entries(cards).forEach(([k,b])=>press(b,k===sh));if(window.__gSync)__gSync(sh);const g=G.find(x=>x.short===sh);$('gdetail').hidden=false;
+ function pick(sh){RS=sh;Object.entries(cards).forEach(([k,b])=>press(b,k===sh));{const bp=$('bg');if(bp&&bp.dataset.ok)bp.hidden=!['TFD','D2'].includes(sh)}/* 메타 집중도는 TFD·Destiny 2 비교라 그 둘에서만 */if(window.__gSync)__gSync(sh);const g=G.find(x=>x.short===sh);$('gdetail').hidden=false;
   const bn=$('gbanner');bn.textContent='';const info=el('div');const a=el('a','',`Steam 상점 페이지 ↗`);a.href=`https://store.steampowered.com/app/${g.appid}/`;a.target='_blank';a.rel='noopener';
   info.append(el('p','eyebrow',tag(g)),el('h2','h1',g.name),el('p','muted',g===O?'퍼스트 디센던트 자체의 업데이트 주기와 업데이트 뒤 반응입니다.':`퍼스트 디센던트와 같은 기간(최근 1년)을 같은 방법으로 잰 값입니다. 업데이트는 Steam 공지 제목에서 자동으로 골랐습니다.`),a);bn.append(gimg(g,true),info);
   const gs=$('gstats');gs.textContent='';[['최근 1년 업데이트',g.updates+'건'],['업데이트 간격',(g.median_gap_days??'–')+'일'],['14일 비추천 변화',pp(g.median_change14_pp)],['비추천 늘어난 업데이트',`${g.worse14} / ${g.measured14}`],['7일 리뷰량',xx(g.median_volume7_x)],['최근 동접',g.ccu_last==null?'–':num(g.ccu_last)]].forEach(([k,v])=>{const d=el('div');d.append(el('span','',k),el('b','',v));gs.append(d)});
@@ -202,7 +202,7 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
  pick(G[1].short)}
 
 // ---- D2 메타 집중도 (Bungie API) ----
-if(D.bungie&&D.bungie.groups){const BG=D.bungie.groups['엔드게임 PvE'];if(BG&&BG.players){$('rival').hidden=false;$('bg').hidden=false;
+if(D.bungie&&D.bungie.groups){const BG=D.bungie.groups['엔드게임 PvE'];if(BG&&BG.players){$('rival').hidden=false;$('bg').dataset.ok='1';$('bg').hidden=!['TFD','D2'].includes(document.querySelector('#gdots button[aria-pressed="true"]')?.dataset.g||'TFD');
  const fill=(id,list)=>list.slice(0,8).forEach(([k,v])=>{const t=el('div','t'),i=el('i');i.style.width=v+'%';t.append(i);$(id).append(el('div','',k),t,el('div','n',v.toFixed(0)+'%'),el('div',''))});
  const tb=Object.keys(P).find(b=>b.includes('요격전 4'));if(tb){const ds=Object.keys(P[tb]).sort(),L=P[tb][ds[ds.length-1]].pick;fill('bgt',Object.entries(L).sort((a,b)=>b[1]-a[1]))}
  fill('bgw',BG.weapon_share);fill('bgc',BG.class_share);
@@ -566,10 +566,10 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   fetch('stream_tr.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j&&j.streams){TRS=j.streams;window.__STR=TRS;dispatchEvent(new Event('stream-tr'));fillTab();pick();show();renderSum()}})}}
 
 // ---- 방송 반응 탭: 실시간 방송 알림 ----
-{const box=$('srlive');if(box){const L=D.live||{},lv=L.lives||[],SR=D.stream||{},al=(L.alerts||[]).slice(0,5),TR=()=>window.__STR||{};
+{const box=$('srlive');if(box){const L=D.live||{},la=L.checked_at_kst?new Date(L.checked_at_kst.replace(' ','T')+'+09:00'):null,lv=la&&Date.now()-la<90*6e4?(L.lives||[]):[],SR=D.stream||{},al=(L.alerts||[]).slice(0,5),TR=()=>window.__STR||{};
  const fmt=t=>t?t.slice(5,16).replace('-','/').replace('T',' '):'–';
  const draw=()=>{box.textContent='';const L1=el('div','srl1'),st=el('div','srst'+(lv.length?' on':''));st.append(el('i','dot'),el('b','',lv.length?`지금 라이브 ${lv.length}개`:'지금 라이브 없음'),el('span','',`마지막 확인 ${fmt(L.checked_at_kst)}`));
-  const how=el('div','srhow2');['매일 오후 6시부터 자정까지 1시간마다 라이브 방송을 확인해요.','업데이트 후 7일 동안은 방송 채팅을 빠짐없이 모아 반응을 분석해요.','새 라이브가 잡히면 디스코드로 자동 알림을 보내요.'].forEach(t=>how.append(el('p','',t)));
+  const how=el('div','srhow2');['업데이트 후 7일 동안은 저녁 6시부터 자정까지 1시간마다 라이브 방송을 확인해요.','평소에도 하루 4번(오후 1시·7시·9시·11시) 방송 채팅을 30분씩 모아 반응을 분석해요.','새 라이브가 잡히면 디스코드로 자동 알림을 보내요.'].forEach(t=>how.append(el('p','',t)));
   L1.append(el('h2','srh','실시간 방송 알림'),st,how);
   const L2=el('div','srl2');L2.append(el('h3','srh3',lv.length?'지금 방송 중':'최근 감지한 방송'));
   const rows=lv.length?lv.slice(0,5).map(v=>({t:v.title,v:v.viewers,u:v.url,w:'LIVE'})):al.length?al.map(a=>({t:a.title,v:a.viewers,u:a.url,w:fmt(a.at_kst)})):(SR.streams||[]).slice(0,5).map(x=>({t:x.title,v:x.avg_viewers,u:'https://youtu.be/'+x.video_id,w:SR.generated?`${SR.generated.slice(4,6)}/${SR.generated.slice(6,8)}`:''}));

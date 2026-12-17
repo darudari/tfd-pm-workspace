@@ -53,8 +53,7 @@ jobs:
           for v in ${{ steps.pick.outputs.ids }}; do args="$args --video $v"; done
           timeout 33m python run.py $args --minutes 30 || true
           ls reports | tail -3
-      - name: Commit
-        if: steps.pick.outputs.ids != ''
+      - name: Commit   # 방송이 없어도 라이브 확인 시각은 올린다
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

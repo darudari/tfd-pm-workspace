@@ -1,6 +1,8 @@
 """퍼스트 디센던트 출시 이후 큰 업데이트마다 리뷰 반응을 같은 방법으로 잰다.
 
-사용법:  python scripts/tfd_history.py
+사용법:  python scripts/tfd_history.py            (공지를 다시 받아 목록부터 새로 만든다)
+        python scripts/tfd_history.py --keep     (매일 자동 실행용: config/tfd_updates.csv 를 그대로 쓰고 숫자만 갱신.
+                                                  새 업데이트는 patch_calendar.py 가 목록에 덧붙인다)
 
 1) Steam 공지에서 제목에 "Update x.y.z"가 붙은 글을 모두 고른다 (리뷰 숫자를 보기 전에 정한 규칙).
    적용일은 공지를 올린 날(UTC). 패치노트는 점검이 끝나 서버가 열릴 때 올라온다.
@@ -46,13 +48,22 @@ def updates():
     return list(found.values())
 
 
-def main():
-    evs = updates()
-    with (ROOT / "config" / "tfd_updates.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, ["version", "posted_utc", "date", "title", "gid"])
-        w.writeheader()
-        w.writerows(evs)
+def main(argv=None):
+    import sys
+    argv = sys.argv[1:] if argv is None else argv
+    if "--keep" in argv:
+        with (ROOT / "config" / "tfd_updates.csv").open(encoding="utf-8", newline="") as f:
+            evs = list(csv.DictReader(f))
+    else:
+        evs = updates()
+        with (ROOT / "config" / "tfd_updates.csv").open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, ["version", "posted_utc", "date", "title", "gid"], lineterminator="\n")
+            w.writeheader()
+            w.writerows(evs)
     cg.FIRST = LAUNCH
+    # 그저께(UTC)까지 받는다: 한 번 받은 날짜는 다시 받지 않으니 막 끝난 날은 하루 묵혀 숫자가 다 찬 뒤 받는다.
+    # 고정된 끝 날짜를 쓰면 새 업데이트의 직후 7·14일 변화가 영영 계산되지 않는다
+    cg.LAST = dt.datetime.now(dt.timezone.utc).date() - 2 * cg.DAY
     rows = {d: v for d, v in cg.daily(APPID).items()
             if not any(a in ("*", APPID) and s <= d <= e for a, s, e in cg.EXCLUDE)}
     out = []

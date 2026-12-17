@@ -19,7 +19,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -30,15 +30,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: 새 생방송 채팅 한국어 번역 (제미나이 무료 등급, 새 방송만)
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/stream_translate.py
       - run: python scripts/make_dashboard.py   # 홈 숫자·수집 상태(dash-data)를 최신 데이터로 다시 만듦
       - run: python scripts/make_pm_dashboard.py
       - name: 사업 PM AI 에이전트 (제미나이 무료 등급, 하루 한 번)
         continue-on-error: true
+        timeout-minutes: 8
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python scripts/pm_agent.py
       - name: Commit
+        continue-on-error: true   # 올리기가 실패해도 화면 배포는 한다 (다음 실행이 다시 올림)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

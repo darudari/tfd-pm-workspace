@@ -15,7 +15,7 @@
 새 라이브가 잡히면 DISCORD_WEBHOOK_URL 이 있을 때 Discord로 알린다 (SLACK_WEBHOOK_URL 이 있으면 Slack에도. 없으면 건너뜀, 무료).
 알림 기록은 같은 파일의 alerts 에 최근 20개까지 남긴다.
 
-파일은 라이브가 있을 때, 또는 있던 라이브가 끝났을 때만 바꾼다 (방송이 없으면 커밋도 없음).
+API로 확인했으면 방송이 없어도 확인 시각(checked_at_kst)을 남긴다.
 바뀌었으면 GitHub Actions 출력 changed=true 를 남긴다.
 """
 import datetime as dt
@@ -156,8 +156,8 @@ def main():
     for v in new:
         alerts.insert(0, {"at_kst": now.strftime("%Y-%m-%dT%H:%M"), "video_id": v["video_id"], "title": v["title"],
                           "channel": v["channel"], "viewers": v["viewers"], "url": v["url"], "slack": sent})
-    # 방송이 없고 원래도 없었으면 파일을 그대로 둔다 → 커밋 없음
-    changed = bool(lives) or bool(before)
+    # 확인할 때마다 확인 시각을 남긴다: 화면이 '지금 라이브 0개'와 '한동안 확인 안 함'을 구분할 수 있게
+    changed = True
     if changed:
         out = {"checked_at_kst": now.strftime("%Y-%m-%dT%H:%M"), "query": QUERY, "lives": lives, "alerts": alerts[:20]}
         OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
