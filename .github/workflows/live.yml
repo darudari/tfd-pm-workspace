@@ -2,10 +2,17 @@ name: YouTube live check
 # 새 업데이트 반응을 보려는 것이라, 최신 업데이트 뒤 7일 동안(scripts/youtube_live.py 가 판단)
 # 저녁 KST 18:05~00:05 에만 매시 확인한다. 한 번에 약 101유닛 → 업데이트 기간에만 하루 최대 약 707유닛.
 # 확인했으면 방송이 없어도 확인 시각을 커밋한다 (화면의 '지금 라이브 0개'가 오래된 값인지 구분용).
+# GitHub이 예약 실행을 자주 빼먹어서(12/17~18 이틀 동안 14번 중 1번만 실행) 매시 3번 걸어 둔다.
+# 스크립트가 마지막 확인 뒤 40분 안이면 API를 부르지 않으므로 실제 확인은 대략 매시 1번, 할당량은 그대로다.
 on:
   schedule:
-    - cron: "5 9-15 * * *"   # UTC 09~15시 = KST 18~24시, 매시 5분
+    - cron: "5,25,45 9-15 * * *"   # UTC 09~15시 = KST 18~24시, 매시 5·25·45분 (빠지는 예약 대비)
   workflow_dispatch:         # 수동 실행은 업데이트 기간이 아니어도 확인
+    inputs:
+      discord_test:
+        description: "라이브 확인 대신 디스코드로 테스트 글만 보내기"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -27,6 +34,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           LIVE_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          DISCORD_TEST: ${{ inputs.discord_test && '1' || '0' }}
         run: python scripts/youtube_live.py
       - name: Commit
         if: steps.live.outputs.changed == 'true'
