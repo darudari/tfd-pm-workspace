@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>퍼스트 디센던트 AI 에이전트</title>
 <meta name="claude:search" content="퍼스트 디센던트 사업PM 대시보드. Steam 동시접속자(동접)를 핵심 지표로, 시즌 효과 유지율, 유료 상품(패스·콜라보·번들) 출시 달 동접 변화, 루트슈터 경쟁작 대비 동접 변화를 보고 PM 액션을 제시합니다. AI 패치노트 분류, 주간 사업 리포트 에이전트, MCP 질문형 에이전트를 소개합니다. 어두운 유리 카드에 금색 강조, 왼쪽 메뉴."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="biz.css"><link rel="stylesheet" href="kpi.css"><link rel="stylesheet" href="sim.css"><link rel="stylesheet" href="val.css"><link rel="stylesheet" href="war.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="aid.css">
-<link rel="stylesheet" href="office.css">
+<link rel="stylesheet" href="office.css"><link rel="stylesheet" href="me.css">
 </head><body>
 <a class="ofback" id="ofback" href="#office" hidden>← 홈</a>
 <div class="app">
@@ -102,6 +102,7 @@
 <div class="panel papi"><p class="eyebrow">데이터 출처</p><h2>데이터 출처 API</h2><p class="muted">GitHub Actions가 매일 09:17(KST)에 아래 API를 차례로 불러 저장소에 쌓아요. Steam API는 키 없이, 넥슨·Bungie·YouTube는 API 키로 불러요.</p><div class="scroll"><table class="rtab"><thead><tr><th>출처</th><th>API</th><th>받아오는 데이터</th><th>쌓인 양</th></tr></thead><tbody><tr><td><b>Steam 리뷰</b></td><td><code>IUserReviewsService/GetAppReviews</code></td><td>리뷰 원문, 추천 여부, 작성 시점 플레이 시간, 일별 추천·비추천 수</td><td>집계 112,627건(893일) · 원문 1,425건</td></tr><tr><td><b>Steam 공지</b></td><td><code>ISteamNews/GetNewsForApp</code></td><td>패치노트 제목·본문·날짜 → 업데이트 날짜와 변경 내용</td><td>TFD 업데이트 27개</td></tr><tr><td><b>Steam 동접</b></td><td><code>ISteamUserStats/GetNumberOfCurrentPlayers</code></td><td>현재 동시접속자 수</td><td>하루 1번</td></tr><tr><td><b>Steam 업적</b></td><td><code>ISteamUserStats/GetGlobalAchievementPercentagesForApp</code></td><td>업적별 달성률 → 진행도·이탈 지점</td><td>TFD 업적 24개</td></tr><tr><td><b>넥슨 오픈 API · 메타</b></td><td><code>/static/tfd/meta/*</code></td><td>계승자·무기·모듈 데이터(한/영). 매일 덮어쓰고 git 기록을 버전 이력으로 씀</td><td>파일 56개</td></tr><tr><td><b>넥슨 오픈 API · 리더보드</b></td><td><code>/tfd/v1/leaderboard/* · /tfd/v1/recommendation/module</code></td><td>보이드 요격전·침식 정화 상위 기록, 추천 모듈 → 계승자 사용 비율</td><td>하루 약 80개 표</td></tr><tr><td><b>경쟁작 5종</b></td><td><code>위 Steam API 4개를 같은 방식으로</code></td><td>Destiny 2 · Warframe · Division 2 · Borderlands 4 · Once Human 업데이트 반응</td><td>게임 5개</td></tr><tr><td><b>Bungie API</b></td><td><code>Destiny2/Stats/PostGameCarnageReport · Manifest</code></td><td>Destiny 2 엔드게임 장비 메타 (TFD 메타 집중도와 비교)</td><td>하루 1번</td></tr><tr><td><b>YouTube Data API v3</b></td><td><code>search.list · videos.list</code></td><td>진행 중인 라이브 방송 찾기, 방송 정보 → 방송 반응 분석</td><td>하루 약 101유닛</td></tr></tbody></table></div></div>
  </div>
 </section>
+<section id="view-me" hidden aria-label="개인 화면"></section>
 <section id="view-office" hidden>
  <div class="ofw">
   <nav class="ofrail" id="ofmenu" aria-label="화면"></nav>
@@ -297,4 +298,5 @@
 <script src="router.js"></script><script src="plan.js"></script><script src="biz.js"></script><script src="kpi.js"></script><script src="val.js"></script><script src="lounge.js"></script>
 <script src="aidesign.js"></script>
 <script type="module" src="office.js"></script>
+<script src="me.js"></script>
 </body></html>
