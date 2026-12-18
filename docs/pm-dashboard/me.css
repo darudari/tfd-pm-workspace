@@ -1,0 +1,80 @@
+/* 개인 화면 (#me): 게임 · 스터디. 오피스와 같은 어두운 바탕, 포인트 색만 다르게 (민트) */
+#view-me{--mk:#5ec8a0;--mk2:rgba(94,200,160,.16)}
+#view-me .mew{background:#0b0d12;border-radius:22px;padding:18px 20px 14px;min-height:calc(100vh - 40px);color:#e6e9ef;display:flex;flex-direction:column;gap:14px}
+#view-me.slin .mew{animation:meslide .32s ease-out}
+@keyframes meslide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+#view-me button{font:inherit;cursor:pointer}
+#view-me .mehd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#view-me .meback{color:var(--mu);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}
+#view-me .meback:hover{color:#fff;border-color:var(--line2)}
+#view-me .metabs{display:flex;gap:4px;background:rgba(255,255,255,.05);padding:4px;border-radius:12px}
+#view-me .metabs button{background:none;border:0;color:var(--mu);padding:8px 16px;border-radius:9px;font-size:15px;font-weight:600}
+#view-me .metabs button[aria-selected=true]{background:var(--mk2);color:var(--mk)}
+#view-me .medate{margin-left:auto;color:var(--mu);font-size:14px}
+#view-me .mepane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#view-me .mepane[hidden]{display:none}
+#view-me .mecard{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+#view-me .mech{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+#view-me .mech h3{margin:0;font-size:15px}
+#view-me .mech small{color:var(--mu);font-size:12.5px;margin-left:auto}
+#view-me ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#view-me li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035)}
+#view-me li label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
+#view-me li label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me li.ok span{color:var(--mu);text-decoration:line-through}
+#view-me li em{font-style:normal;color:var(--mu);font-size:12px;white-space:nowrap}
+#view-me li b{flex:1;font-weight:600}
+#view-me input[type=checkbox]{accent-color:var(--mk);width:17px;height:17px}
+#view-me .meempty{color:var(--mu);font-size:13.5px;background:none}
+#view-me .mex{background:none;border:0;color:var(--mu);font-size:17px;line-height:1;padding:2px 6px;border-radius:6px;opacity:.55}
+#view-me .mex:hover{opacity:1;color:var(--bad)}
+#view-me .meadd{display:flex;gap:6px;margin-top:10px}
+#view-me .meadd input{flex:1;min-width:0}
+#view-me input,#view-me select,#view-me textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);color:inherit;border-radius:9px;padding:8px 10px;font:inherit;font-size:14px}
+#view-me textarea{width:100%;box-sizing:border-box;resize:vertical}
+#view-me input:focus,#view-me select:focus,#view-me textarea:focus{outline:2px solid var(--mk2);border-color:var(--mk)}
+#view-me .meadd button,#view-me .mebtns button,#view-me .memanual button,#view-me .mepr button,#view-me .mefoot button,#view-me .meimp{background:rgba(255,255,255,.07);border:1px solid var(--line);color:inherit;border-radius:9px;padding:7px 12px;font-size:13.5px}
+#view-me .meadd button:hover,#view-me .mebtns button:hover,#view-me .memanual button:hover,#view-me .mepr button:hover{border-color:var(--mk)}
+#view-me .mepr{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+#view-me .mepr b{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me .mepr span{color:var(--mk);font-weight:700;margin-right:6px;font-variant-numeric:tabular-nums}
+#view-me .mepr button{padding:4px 8px;font-size:12.5px}
+#view-me .mebars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:110px;margin-top:14px;align-items:end}
+#view-me .mebars div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+#view-me .mebars i{width:70%;min-height:2px;background:var(--mk);border-radius:4px 4px 0 0;opacity:.85}
+#view-me .mebars small{color:var(--mu);font-size:11.5px}
+#view-me .meclock{font-size:64px;font-weight:700;text-align:center;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:10px 0 14px;color:#fff}
+#view-me .mebtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#view-me .mebtns button.on{border-color:var(--mk);color:var(--mk)}
+#view-me .mebtns .go{background:var(--mk);color:#0b0d12;border-color:var(--mk);font-weight:700;min-width:82px}
+#view-me .mehint{color:var(--mu);font-size:12.5px;text-align:center;margin:10px 0 0}
+#view-me .mekpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#view-me .mekpi div{background:rgba(255,255,255,.035);border-radius:12px;padding:10px 12px}
+#view-me .mekpi small{display:block;color:var(--mu);font-size:12px}
+#view-me .mekpi b{font-size:20px;color:#fff}
+#view-me .megoal{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+#view-me .mebar{height:8px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+#view-me .mebar i{display:block;height:100%;background:var(--mk);transition:width .3s}
+#view-me .megoal label{color:var(--mu);font-size:13px}
+#view-me .megoal input{width:80px;padding:4px 8px;margin:0 4px}
+#view-me .memanual{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+#view-me .memanual span{color:var(--mu);font-size:13px;margin-right:4px}
+#view-me .megr{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+#view-me .megr i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.06)}
+#view-me .megr i.l1{background:rgba(94,200,160,.3)}#view-me .megr i.l2{background:rgba(94,200,160,.5)}
+#view-me .megr i.l3{background:rgba(94,200,160,.75)}#view-me .megr i.l4{background:var(--mk)}
+#view-me .megr i.lf{background:none;outline:1px dashed rgba(255,255,255,.06);outline-offset:-1px}
+#view-me .mefoot{display:flex;align-items:center;gap:8px;margin-top:auto;color:var(--mu);font-size:12.5px}
+#view-me .mefoot span{margin-right:auto}
+#view-me .mefoot button,#view-me .meimp{padding:5px 10px;font-size:12.5px;cursor:pointer}
+#view-me .metoast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:#1b2230;border:1px solid var(--mk);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:.25s;pointer-events:none;z-index:60}
+#view-me .metoast.on{opacity:1;transform:translate(-50%,0)}
+/* 오피스에서만 보이는 오른쪽 끝 화살표 */
+.meedge{display:none;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;width:22px;height:64px;align-items:center;justify-content:center;color:rgba(255,255,255,.28);background:rgba(255,255,255,.03);border-radius:10px 0 0 10px;text-decoration:none;font-size:22px}
+.meedge:hover{color:#fff;background:rgba(255,255,255,.1)}
+body:has(#view-office:not([hidden])) .meedge{display:flex}
+@media(max-width:900px){#view-me .mepane{grid-template-columns:minmax(0,1fr)}#view-me .meclock{font-size:52px}}
+body.me-on .ofback{display:none!important}
+#view-me input[type=checkbox]{flex:none}
+#view-me .meadd button{flex:none;white-space:nowrap}
+@media(max-width:600px){#view-me .meadd{flex-wrap:wrap}#view-me .meadd input{flex:1 1 100%;order:-1}#view-me .meadd select{flex:1}#view-me .mew{padding:14px 12px}}
