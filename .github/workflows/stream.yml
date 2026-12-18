@@ -25,6 +25,7 @@ jobs:
       - name: Find live streams
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}   # 여기서 먼저 찾은 라이브도 알림 (없으면 '본 방송'으로만 기록돼 live.yml이 다시 알리지 않음)
           LIVE_FORCE: "1"
         run: python scripts/youtube_live.py
       - name: Pick up to 3 streams (Korean first, then most viewers)

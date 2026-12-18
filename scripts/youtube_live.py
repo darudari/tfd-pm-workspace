@@ -11,6 +11,9 @@
 환경 변수:
   LIVE_DAYS_AFTER_UPDATE  업데이트 날부터 며칠 동안 확인할지 (기본 7)
   LIVE_FORCE=1            업데이트 기간이 아니어도 확인 (Actions 탭에서 수동 실행할 때)
+  LIVE_MIN_GAP_MIN        마지막 확인 뒤 이 분 안이면 건너뜀 (기본 40). GitHub이 예약을 자주 빼먹어서
+                          예약을 매시 3번 걸어 두고, 실제 확인은 대략 매시 1번만 하게 하는 장치 (할당량 그대로)
+  DISCORD_TEST=1          라이브 확인 없이 디스코드로 테스트 글 하나만 보냄 (Actions 탭 수동 실행 옵션)
 
 새 라이브가 잡히면 DISCORD_WEBHOOK_URL 이 있을 때 Discord로 알린다 (SLACK_WEBHOOK_URL 이 있으면 Slack에도. 없으면 건너뜀, 무료).
 알림 기록은 같은 파일의 alerts 에 최근 20개까지 남긴다.
@@ -125,6 +128,18 @@ def discord_alert(new):
 
 
 
+def recently_checked(prev, now, gap_min):
+    """마지막 확인(checked_at_kst)이 gap_min 분 안이면 True. 예약을 여러 번 걸어도 할당량이 늘지 않게."""
+    at = (prev or {}).get("checked_at_kst")
+    if not at or gap_min <= 0:
+        return False
+    try:
+        last = datetime.strptime(at, "%Y-%m-%dT%H:%M").replace(tzinfo=KST)
+    except ValueError:
+        return False
+    return dt.timedelta(0) <= now - last < dt.timedelta(minutes=gap_min)
+
+
 def set_output(changed):
     path = os.environ.get("GITHUB_OUTPUT")
     if path:
@@ -133,6 +148,11 @@ def set_output(changed):
 
 
 def main():
+    if os.environ.get("DISCORD_TEST") == "1":
+        now = datetime.now(KST)
+        print("디스코드 테스트:", discord.send(f"✅ [테스트] tfd-pm-workspace 디스코드 연결 확인 ({now:%Y-%m-%d %H:%M} KST)"))
+        set_output(False)
+        return 0
     key = os.environ.get("YOUTUBE_API_KEY")
     if not key:
         print("YOUTUBE_API_KEY 없음: 건너뜀")
@@ -144,8 +164,13 @@ def main():
         print(f"youtube_live: {why} → API 안 부름 (할당량 0)")
         set_output(False)
         return 0
-    lives = find_lives(key)
     prev = read_json(OUT, {}) or {}
+    gap = int(os.environ.get("LIVE_MIN_GAP_MIN") or 40)
+    if os.environ.get("LIVE_FORCE") != "1" and recently_checked(prev, now, gap):
+        print(f"youtube_live: {prev.get('checked_at_kst')}에 이미 확인함 ({gap}분 안) → 건너뜀")
+        set_output(False)
+        return 0
+    lives = find_lives(key)
     before = prev.get("lives") or []
     alerts = prev.get("alerts") or []
     seen = {v["video_id"] for v in before} | {a.get("video_id") for a in alerts}
