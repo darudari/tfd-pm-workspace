@@ -1,0 +1,27 @@
+name: study discord
+# 스터디 디스코드 채널로 사업PM될래용 알림 보내기 (지금은 연결 확인용 테스트만, 손으로 실행)
+# 저장소 비밀값 DISCORD_STUDY_WEBHOOK_URL 이 없으면 건너뛴다
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "알림 종류 (test: 연결 확인 메시지)"
+        required: true
+        default: test
+        type: choice
+        options: [test]
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send
+        env:
+          DISCORD_STUDY_WEBHOOK_URL: ${{ secrets.DISCORD_STUDY_WEBHOOK_URL }}
+        run: python scripts/study_notify.py "${{ inputs.kind }}"

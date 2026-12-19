@@ -26,13 +26,23 @@ def chunks(text):
     return out
 
 
-def send(text):
-    url = os.environ.get("DISCORD_WEBHOOK_URL")
+def payload(part, username=None, avatar_url=None):
+    body = {"content": part, "allowed_mentions": {"parse": []}}
+    if username:
+        body["username"] = username[:80]
+    if avatar_url:
+        body["avatar_url"] = avatar_url
+    return body
+
+
+def send(text, url_env="DISCORD_WEBHOOK_URL", username=None, avatar_url=None):
+    """url_env: 어느 웹후크로 보낼지 (기본은 기존 알림 채널). username·avatar_url: 보내는 이름·사진을 이 글에만 바꿈."""
+    url = os.environ.get(url_env)
     if not url:
-        return "건너뜀(DISCORD_WEBHOOK_URL 없음)"
+        return f"건너뜀({url_env} 없음)"
     status = None
     for part in chunks(text):
-        body = json.dumps({"content": part, "allowed_mentions": {"parse": []}}).encode("utf-8")
+        body = json.dumps(payload(part, username, avatar_url)).encode("utf-8")
         req = urllib.request.Request(url + ("&" if "?" in url else "?") + "wait=true", data=body,
                                      headers={"Content-Type": "application/json", "User-Agent": "tfd-pm-workspace (github actions, 1.0)"})
         with urllib.request.urlopen(req, timeout=20) as r:
