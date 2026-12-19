@@ -122,3 +122,12 @@
  #view-me .mob-l,#view-me .mob-r{display:none}
 }
 @media (prefers-reduced-motion:reduce){#view-me .mospin{animation-duration:3s}#view-me .mobar i{transition:none}}
+
+/* 잠자는 루다: 머리 옆에서 z z Z 가 천천히 떠오름 */
+#view-me .mozzz{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;transition:opacity .6s ease-in-out;will-change:transform}
+#view-me .mozzz i{position:absolute;left:0;bottom:0;font-style:normal;font-weight:800;color:#6f7fb8;text-shadow:0 2px 10px rgba(255,255,255,.9);opacity:0;animation:mozz 3.6s ease-in-out infinite}
+#view-me .mozzz i:nth-child(1){font-size:14px;animation-delay:0s}
+#view-me .mozzz i:nth-child(2){font-size:19px;animation-delay:1.2s}
+#view-me .mozzz i:nth-child(3){font-size:25px;animation-delay:2.4s}
+@keyframes mozz{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}18%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(26px,-58px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){#view-me .mozzz i{animation-duration:7s}}

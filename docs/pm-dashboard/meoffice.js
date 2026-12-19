@@ -258,20 +258,38 @@ function AIWorkspace() {
 
   // 모니터 화면: 대기 / 로딩 / 막대 / 선 / 도넛 / 문서 / 완료 (실제 데이터가 없으면 '데이터 없음', 숫자를 지어내지 않음)
   function drawMonitor(m, u) {
-    const g = m.c.getContext('2d'), W = m.c.width, H = m.c.height, v = m.view, d = v.data || {}, t = (performance.now() - v.at) / 1000, accent = u.color;
+    const g = m.c.getContext('2d'), W = m.c.width, H = m.c.height, v = m.view, t = (performance.now() - v.at) / 1000, accent = u.color;
     const soft = new THREE.Color(u.color), rgba = a => `rgba(${Math.round(soft.r * 255)},${Math.round(soft.g * 255)},${Math.round(soft.b * 255)},${a})`;
+    const body = (vv, tt) => drawBody(m, u, vv, tt, g, W, H, accent, rgba);
     g.clearRect(0, 0, W, H);
     const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, 'rgba(255,255,255,.5)'); bg.addColorStop(1, 'rgba(226,234,255,.34)');
     g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, W, H, 46); g.fill();
     g.fillStyle = 'rgba(133,133,148,.7)'; [0, 1, 2].forEach(i => { g.beginPath(); g.arc(56 + i * 28, 52, 9, 0, 7); g.fill(); });
+    // 손으로 쓸어 내리면: 이전 화면은 위로 밀려 나가고 새 화면이 아래에서 올라온다
+    const SW = 0.55, age = t, e = ease(Math.min(1, age / SW));
+    const layer = (vv, tt, dy, alpha) => { g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 46); g.clip(); g.globalAlpha = alpha; g.translate(0, dy); body(vv, tt); g.restore(); };
+    if (v.prev && age < SW) { layer(v.prev, (performance.now() - v.prev.at) / 1000, -e * H * 0.55, 1 - e); layer(v, t, (1 - e) * H * 0.55, e); }
+    else layer(v, t, 0, 1);
+    if (m.typing) {   // 타이핑 중: 아래쪽 입력 줄에 글자가 찍히는 표시
+      const n = Math.floor((performance.now() / 1000 * 9) % 12), y = 52;
+      g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.roundRect(150, y - 16, 300, 32, 16); g.fill();
+      g.fillStyle = accent; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(170 + i * 22, y, 5, 0, 7); g.fill(); }
+      if ((performance.now() / 500 | 0) % 2) g.fillRect(166 + n * 22, y - 11, 3, 22);
+    }
+    // 오른쪽 스크롤 막대: 화면을 넘길 때마다 아래로
+    if (v.kind !== 'idle') { const th = H * 0.18, ty = 90 + ((v.seq || 0) % 6) / 5 * (H - 200 - th) * (v.prev && age < SW ? e : 1) + (v.prev && age < SW ? ((v.prev.seq || 0) % 6) / 5 * (H - 200 - th) * (1 - e) : 0);
+      g.fillStyle = 'rgba(36,36,46,.08)'; g.beginPath(); g.roundRect(W - 22, 90, 8, H - 200, 4); g.fill(); g.fillStyle = rgba(0.55); g.beginPath(); g.roundRect(W - 22, ty, 8, th, 4); g.fill(); }
+  }
+  function drawBody(m, u, v, t, g, W, H, accent, rgba) {
+    const d = v.data || {};
     const title = s => { g.fillStyle = C.mu; g.font = `600 34px ${FONT}`; g.textAlign = 'right'; g.fillText(s, W - 46, 64); g.textAlign = 'left'; };
     const none = () => { g.fillStyle = C.mu; g.font = `600 44px ${FONT}`; g.textAlign = 'center'; g.fillText('데이터 없음', W / 2, H / 2 + 14); g.textAlign = 'left'; };
     const k = ease(Math.min(1, t / 1.1));
     if (v.kind === 'idle') { title('대기 중'); return; }
     if (v.kind === 'load') {
       title('데이터 수집');
-      for (let i = 0; i < 10; i++) { const a = t * 3.5 + i / 10 * Math.PI * 2; g.fillStyle = accent; g.globalAlpha = 0.15 + 0.85 * (i / 10); g.beginPath(); g.arc(W / 2 + Math.cos(a) * 80, H / 2 + 24 + Math.sin(a) * 80, 15, 0, 7); g.fill(); }
-      g.globalAlpha = 1; return;
+      const ga = g.globalAlpha; for (let i = 0; i < 10; i++) { const a = t * 3.5 + i / 10 * Math.PI * 2; g.fillStyle = accent; g.globalAlpha = ga * (0.15 + 0.85 * (i / 10)); g.beginPath(); g.arc(W / 2 + Math.cos(a) * 80, H / 2 + 24 + Math.sin(a) * 80, 15, 0, 7); g.fill(); }
+      g.globalAlpha = ga; return;
     }
     if (v.kind === 'bars') {
       title('데이터 분석'); const b = (d.bars || []).filter(x => x[1] > 0).slice(0, 5); if (!b.length) return none();
@@ -353,7 +371,12 @@ function AIWorkspace() {
     ws.badge = document.createElement('div'); ws.badge.className = 'mobadge'; ws.badge.dataset.s = 'idle';
     ws.badge.innerHTML = `<span class="mobst" style="--c:${u.color}">${spin(u.color)}<i></i></span><b>${esc(u.nickname)}</b><span class="mobtx"></span>`;
     $('mobadges').appendChild(ws.badge);
-    Object.assign(ws, { mode: 'monitor', tap: 0, wave: 0, present: 0, nod: 0, sleep: 0, ringPulse: 0, monOn: 0.5, monK: 0.5, look: new THREE.Vector3() });
+    Object.assign(ws, { mode: 'monitor', typing: 0, workK: 0, swipeAt: -1e9, awake: false, wave: 0, present: 0, sleep: 1, ringPulse: 0, monOn: 0.35, monK: 0.35, look: new THREE.Vector3() });
+    // 일하는 자리: 홀로그램 화면 바로 뒤 (얼굴은 화면 위로 보이고, 두 손이 유리 화면에 닿음)
+    const n = new THREE.Vector3(Math.sin(MON.ry), 0, Math.cos(MON.ry)), tg = new THREE.Vector3(Math.cos(MON.ry), 0, -Math.sin(MON.ry));
+    ws.workPos = new THREE.Vector3(MON.x, 0, MON.z).addScaledVector(n, -0.5).addScaledVector(tg, -0.12);
+    ws.zzz = document.createElement('div'); ws.zzz.className = 'mozzz'; ws.zzz.setAttribute('aria-hidden', 'true'); ws.zzz.innerHTML = '<i>z</i><i>z</i><i>Z</i>';
+    $('mobadges').appendChild(ws.zzz);
     scene.add(ws.group);
     return ws;
   }
@@ -482,33 +505,38 @@ function AIWorkspace() {
       <ol class="mosteps" style="--c:${ws.u.color}">${j.steps.map((s, i) => `<li class="${j.st[i]}">${ico(j.st[i])}<span>${esc(s)}</span></li>`).join('')}</ol>`;
   };
   const sleepMs = ms => new Promise(r => setTimeout(r, reduce ? ms * 0.4 : ms));
-  const show = (ws, kind, data) => { ws.mon.view = { kind, data, at: performance.now() }; };
+  const show = (ws, kind, data) => {
+    const prev = ws.mon.view; prev.prev = null;
+    ws.mon.view = { kind, data, at: performance.now(), prev, seq: (prev.seq || 0) + 1 };
+    if (ws.typing) ws.swipeAt = performance.now();   // 화면을 넘길 때 한 손으로 쓸어 내림
+  };
   async function run(ws, q) {
-    if (ws.busy) return; ws.busy = true; wake();
+    if (ws.busy) return; ws.busy = true; ws.awake = true;
     const D = await loadData();
     if (!D) {   // 데이터가 없으면 숫자를 만들지 않고 '확인 필요'
       setStatus(ws, 'check'); ws.mode = 'user'; sumEl.innerHTML = '<p class="moempty">데이터를 불러오지 못했어요. 잠시 뒤 다시 요청해 주세요.</p>';
-      await sleepMs(2500); ws.mode = 'monitor'; setStatus(ws, 'idle'); ws.busy = false; return;
+      await sleepMs(2500); ws.busy = false; setStatus(ws, 'idle'); doze(ws, 1500); return;
     }
     const P = plan(q, D);
     ws.job = { ...P, st: P.steps.map(() => 'wait') }; drawTask(ws);
     sumEl.innerHTML = `<p class="moload">${spin(ws.u.color)}분석하고 있어요…</p>`; btnD.disabled = btnA.disabled = true; btnA.textContent = '승인';
     const step = async (i, kind, data, ms) => { ws.job.st[i] = 'run'; drawTask(ws); if (kind) show(ws, kind, data); await sleepMs(ms); ws.job.st[i] = 'done'; drawTask(ws); };
-    setStatus(ws, 'analyze'); ws.mode = 'user'; await sleepMs(700);          // 요청을 들으며 사용자를 봄
-    ws.mode = 'monitor'; ws.monOn = 1; ws.tap = 1;                          // 작업 시작: 모니터 켜고 양팔로 조작
-    await step(0, 'load', null, 1300);
-    ws.tap = 0; ws.nod = 1;                                                   // 분석 중: 그래프를 보며 끄덕·기울임
-    await step(1, 'bars', { bars: P.bars }, 1900);
-    await step(2, 'line', { series: P.series, label: P.label }, 1900);
-    await step(3, 'donut', { parts: P.parts }, 1900);
-    ws.nod = 0; setStatus(ws, 'work'); ws.tap = 1;                            // 보고서 작성
-    await step(4, 'doc', { lines: P.lines }, 2300);
-    ws.tap = 0; show(ws, 'done', null);
+    setStatus(ws, 'analyze'); ws.mode = 'user'; await sleepMs(800);          // 깨어나 요청을 들으며 사용자를 봄
+    ws.mode = 'monitor'; ws.monOn = 1; ws.typing = 1; ws.mon.typing = true;   // 모니터 뒤로 가서 두 손으로 타이핑
+    await sleepMs(900);
+    await step(0, 'load', null, 1500);
+    await step(1, 'bars', { bars: P.bars }, 2100);                           // 단계마다 화면을 손으로 쓸어 내려 넘김
+    await step(2, 'line', { series: P.series, label: P.label }, 2100);
+    await step(3, 'donut', { parts: P.parts }, 2100);
+    setStatus(ws, 'work');                                                    // 보고서 작성
+    await step(4, 'doc', { lines: P.lines }, 2600);
+    show(ws, 'done', null); ws.mon.typing = false; await sleepMs(500);
+    ws.typing = 0; await sleepMs(900);                                         // 제자리로 돌아와서
     setStatus(ws, 'done'); ws.mode = 'user'; ws.present = 1; ws.ringPulse = 1; // 완료: 사용자 쪽으로, 손을 들어 결과 소개, 링 은은하게
     sumEl.innerHTML = `<ul class="mosumul">${P.summary.map(s => `<li>${s}</li>`).join('')}</ul><p class="mosrc">출처: steam_games.json (${esc(D.built || D.today || '')})</p>`;
     sumEl.classList.remove('in'); void sumEl.offsetWidth; sumEl.classList.add('in'); btnD.disabled = btnA.disabled = false; ws.lastJob = P;
     await sleepMs(2800); ws.present = 0;
-    await sleepMs(2200); ws.mode = 'monitor'; ws.monOn = 0.5; show(ws, 'idle', null); setStatus(ws, 'idle'); ws.busy = false;
+    await sleepMs(2200); ws.monOn = 0.35; show(ws, 'idle', null); ws.busy = false; setStatus(ws, 'idle'); doze(ws, 600);   // 다시 잠들기
   }
   btnD.addEventListener('click', () => { const o = selected.lastJob?.open; if (o) window.dispatchEvent(new CustomEvent('me:open', { detail: o })); });
   btnA.addEventListener('click', () => { btnA.textContent = '승인됨'; btnA.disabled = true; });
@@ -520,78 +548,91 @@ function AIWorkspace() {
 
   // ---------- 입력: 마우스 → 시선·패럴랙스, 로봇 클릭 → 선택, 오래 안 쓰면 졸기
   const mouse = new THREE.Vector2(0, 0), par = { x: 0, y: 0 }; let lastInput = performance.now(), hovering = false;
-  const wake = () => { lastInput = performance.now(); workstations.forEach(ws => { if (ws.state === 'sleep') setStatus(ws, 'idle'); }); };
-  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); hovering = true; wake(); });
+  let dozeT = 0;
+  const doze = (ws, ms) => { clearTimeout(dozeT); dozeT = setTimeout(() => { if (!ws.busy && document.activeElement !== inp) { ws.awake = false; ws.mode = 'monitor'; } }, ms); };
+  const wake = () => { lastInput = performance.now(); const ws = selected; clearTimeout(dozeT); if (!ws.busy) { ws.awake = true; ws.mode = 'user'; } };
+  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); hovering = true; });
   box.addEventListener('pointerleave', () => { mouse.set(0, 0); hovering = false; });
   inp.addEventListener('focus', wake); inp.addEventListener('input', wake);
+  inp.addEventListener('blur', () => { if (!selected.busy) doze(selected, 3500); });
   const ray = new THREE.Raycaster();
   cv.addEventListener('click', e => {
     const r = box.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)), camera);
     const hit = workstations.find(ws => ray.intersectObject(ws.R.root, true).length);
     if (hit && hit !== selected) { selected = hit; applySelected(); drawTask(hit); }
   });
-  // 첫 접속: 사용자를 보며 한 손 인사 → 자기 모니터 쪽으로
-  let greeted = false; try { greeted = sessionStorage.getItem('me.office.hi') === '1'; } catch {}
-  const greet = () => {
-    if (greeted) return; greeted = true; try { sessionStorage.setItem('me.office.hi', '1'); } catch {}
-    const ws = selected; ws.mode = 'user'; ws.wave = 1; setTimeout(() => { ws.wave = 0; if (!ws.busy) ws.mode = 'monitor'; }, 2600);
-  };
 
   // ---------- 애니메이션
   let last = performance.now(), T = 0, raf = 0;
-  const tmp = new THREE.Vector3(), headW = new THREE.Vector3(), dirV = new THREE.Vector3();
+  const tmp = new THREE.Vector3(), headW = new THREE.Vector3(), dirV = new THREE.Vector3(), rootW = new THREE.Vector3();
   const yawTo = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
     par.x = damp(par.x, mouse.x, 2, dt); par.y = damp(par.y, mouse.y, 2, dt);
     camera.position.copy(camPos(par.x, par.y)); camera.lookAt(CAM.target);
-    const idleFor = (now - lastInput) / 1000;
     workstations.forEach(ws => {
       const R = ws.R, t = T * ws.speed + ws.phase;
-      if (!ws.busy && ws.state === 'idle' && idleFor > 45) setStatus(ws, 'sleep');          // 장시간 미사용
-      const sleeping = ws.state === 'sleep';
-      ws.sleep = damp(ws.sleep, sleeping ? 1 : 0, 1.2, dt);
-      R.bob.position.y = 1.15 + Math.sin(t * 1.25) * (reduce ? 0.02 : 0.07) * (1 - ws.sleep * 0.5);   // 부유
-      R.bob.rotation.z = Math.sin(t * 0.8) * 0.03;                                                    // 좌우 미세 흔들림
-      R.head.getWorldPosition(headW); ws.mon.g.getWorldPosition(tmp);
-      if (ws.mode === 'user') ws.look.copy(camera.position);
-      else if (hovering && !ws.busy && !sleeping) { dirV.set(mouse.x, mouse.y, 0.5).unproject(camera).sub(camera.position).normalize(); ws.look.copy(camera.position).addScaledVector(dirV, camera.position.distanceTo(headW)); }
-      else { ws.look.copy(tmp); if (!ws.busy && Math.sin(t * 0.23) > 0.93) ws.look.x += Math.sin(t) * 3 * ws.group.scale.x; if (ws.nod) ws.look.y += Math.sin(t * 2.2) * 0.25 * ws.group.scale.x; }
-      const inv = ws.group.rotation.y;
-      const toMon = yawTo(ws.group.position, tmp) - inv, toUser = yawTo(ws.group.position, camera.position) - inv;
-      const bodyT = ws.mode === 'user' ? toUser : ws.mode === 'monitor' ? toMon * (ws.busy ? 0.42 : 0.3) : toUser * 0.5;
-      R.body.rotation.y = damp(R.body.rotation.y, bodyT, 2.6, dt);
+      // 상태: 일 안 할 때는 잠 (입력창을 누르면 깸), 일할 때는 화면 뒤로 가서 타이핑
+      const sleeping = !ws.busy && !ws.awake;
+      if (sleeping && ws.state !== 'sleep') setStatus(ws, 'sleep'); else if (!sleeping && ws.state === 'sleep') setStatus(ws, 'idle');
+      ws.sleep = damp(ws.sleep, sleeping ? 1 : 0, sleeping ? 1.1 : 3.5, dt);
+      ws.workK = damp(ws.workK, ws.typing ? 1 : 0, 2.2, dt);
+      const wk = ease(Math.min(1, Math.max(0, ws.workK)));
+      R.root.position.set(ws.workPos.x * wk, 0, ws.workPos.z * wk);                                   // 제자리 ↔ 화면 뒤 작업 자리
+      const breathe = ws.sleep > 0.5 ? Math.sin(t * 0.7) * 0.03 : Math.sin(t * 1.25) * (reduce ? 0.02 : 0.06);
+      R.bob.position.y = 1.15 + wk * 0.56 - ws.sleep * 0.1 + breathe;                                // 잠잘 땐 낮게·천천히 숨쉬듯
+      R.bob.rotation.z = Math.sin(t * 0.8) * 0.03 * (1 - wk * 0.6);
+      R.head.getWorldPosition(headW); ws.mon.g.getWorldPosition(tmp); R.root.getWorldPosition(rootW);
+      if (wk > 0.5) { ws.look.copy(tmp); ws.look.y += 0.1 * ws.group.scale.x; }                       // 손이 닿는 화면을 봄
+      else if (hovering && ws.awake && !ws.busy && ws.mode !== 'user') { dirV.set(mouse.x, mouse.y, 0.5).unproject(camera).sub(camera.position).normalize(); ws.look.copy(camera.position).addScaledVector(dirV, camera.position.distanceTo(headW)); }
+      else ws.look.copy(camera.position);
+      const inv = ws.group.rotation.y, toUser = yawTo(rootW, camera.position) - inv;
+      const idleT = ws.mode === 'user' ? toUser : toUser * 0.45;
+      R.body.rotation.y = damp(R.body.rotation.y, idleT * (1 - wk) + MON.ry * wk, 2.6, dt);             // 일할 땐 화면과 같은 방향 (얼굴은 카메라 쪽)
       const hy = THREE.MathUtils.clamp(yawTo(headW, ws.look) - inv - R.body.rotation.y, -0.4, 0.4);
-      const hp = THREE.MathUtils.clamp(-Math.atan2(ws.look.y - headW.y, Math.hypot(ws.look.x - headW.x, ws.look.z - headW.z)), -0.18, 0.22);
+      const hp = THREE.MathUtils.clamp(-Math.atan2(ws.look.y - headW.y, Math.hypot(ws.look.x - headW.x, ws.look.z - headW.z)), -0.18, wk > 0.5 ? 0.26 : 0.22);
       R.head.rotation.y = damp(R.head.rotation.y, hy * (1 - ws.sleep), 4.5, dt);
-      R.head.rotation.x = damp(R.head.rotation.x, hp * (1 - ws.sleep) + ws.sleep * 0.28 + (ws.nod ? Math.max(0, Math.sin(t * 3.2)) * 0.12 : 0), 4.5, dt);
-      R.head.rotation.z = damp(R.head.rotation.z, ws.nod ? Math.sin(t * 1.6) * 0.08 : 0, 3, dt);
-      R.lean.rotation.x = damp(R.lean.rotation.x, hovering && !ws.busy && !sleeping ? 0.06 : 0, 2, dt);   // 사용자 접근 시 살짝 기울임
+      R.head.rotation.x = damp(R.head.rotation.x, hp * (1 - ws.sleep) + ws.sleep * 0.34 + wk * Math.sin(t * 6) * 0.02, 4, dt);   // 잠: 고개 숙임
+      R.head.rotation.z = damp(R.head.rotation.z, ws.sleep * 0.13 + Math.sin(t * 0.7) * 0.03 * ws.sleep, 2.5, dt);              // 잠: 고개 갸웃
+      R.lean.rotation.x = damp(R.lean.rotation.x, ws.sleep * 0.08 + wk * 0.06 + (hovering && ws.awake && !ws.busy ? 0.05 : 0), 2, dt);
+      const swipeP = (now - ws.swipeAt) / 700;   // 0~1 동안 한 손으로 화면을 쓸어 내림
       [R.armL, R.armR].forEach((a, i) => {
         const s = a.userData.s; let rz = s * (0.38 + Math.sin(t * 1.25 + i) * 0.04), rx = 0, hx = 0;
-        if (ws.tap) { rx = -1.1 - Math.max(0, Math.sin(t * 7 + i * Math.PI)) * 0.3; rz = s * 0.2; hx = 0.4; }   // 양팔로 화면 조작
-        if (ws.wave && s < 0) { rz = -2.4 + Math.sin(t * 9) * 0.32; rx = -0.15; }                              // 한 손 인사
-        if (ws.present && s < 0) { rz = -1.15; rx = -0.75; hx = -0.6; }                                        // 손바닥 펴서 결과 소개
-        if (sleeping) { rz = s * 0.22; rx = 0.1; }
-        a.rotation.z = damp(a.rotation.z, rz, 6, dt); a.rotation.x = damp(a.rotation.x, rx, 6, dt);
-        a.userData.hand.rotation.x = damp(a.userData.hand.rotation.x, hx, 6, dt);
+        if (ws.sleep > 0.5) { rz = s * 0.15; rx = 0.14; }                                               // 잠: 팔을 내려놓음
+        if (wk > 0.3) {   // 타이핑: 두 손을 유리 화면에 대고 번갈아 톡톡, 손 위치도 조금씩 옮김
+          const tap = Math.pow(Math.max(0, Math.sin(t * 13 + i * 2.1)), 4);
+          rx = -1.05 + tap * 0.15 + Math.sin(t * 1.7 + i * 1.3) * 0.06; rz = s * (0.05 + Math.sin(t * 2.3 + i) * 0.07); hx = 0.55 - tap * 0.3;
+          if (s < 0 && swipeP >= 0 && swipeP < 1) { rx = -1.4 + ease(swipeP) * 0.7; rz = s * 0.02; hx = 0.2; }
+        }
+        if (ws.wave && s < 0) { rz = -2.4 + Math.sin(t * 9) * 0.32; rx = -0.15; }
+        if (ws.present && s < 0) { rz = -1.15; rx = -0.75; hx = -0.6; }                                // 손바닥 펴서 결과 소개
+        const k2 = wk > 0.3 ? 14 : 6;
+        a.rotation.z = damp(a.rotation.z, rz, k2, dt); a.rotation.x = damp(a.rotation.x, rx, k2, dt);
+        a.userData.hand.rotation.x = damp(a.userData.hand.rotation.x, hx, k2, dt);
       });
+      // 눈: 잠잘 땐 감은 눈(︶), 타이핑 중엔 집중, 완료 땐 웃는 눈 크게
       const blink = ((t * 0.9) % 4.3) > 4.18 ? 0.15 : 1;
-      R.eyes.forEach(e => { e.scale.y = damp(e.scale.y, ws.state === 'done' ? 1.25 : sleeping ? 0.08 : blink, sleeping ? 2 : 16, dt); e.scale.x = damp(e.scale.x, ws.state === 'done' ? 1.12 : 1, 6, dt); });
-      R.M.glow.opacity = damp(R.M.glow.opacity, sleeping ? 0.04 : hovering || ws.busy ? 0.4 : 0.28, 3, dt);
-      if (ws.G) {   // 반사 로봇: 같은 자세
+      R.eyes.forEach(e => {
+        e.rotation.z = damp(e.rotation.z, ws.sleep > 0.55 ? Math.PI : 0, 7, dt);
+        e.scale.y = damp(e.scale.y, ws.sleep > 0.55 ? 0.5 : ws.state === 'done' ? 1.25 : wk > 0.5 ? 0.85 * blink : blink, 10, dt);
+        e.scale.x = damp(e.scale.x, ws.state === 'done' ? 1.12 : 1, 6, dt);
+      });
+      R.M.glow.opacity = damp(R.M.glow.opacity, ws.sleep > 0.5 ? 0.06 : ws.busy ? 0.4 : 0.28, 3, dt);
+      if (ws.G) {   // 반사 로봇: 같은 자리·자세
+        ws.G.root.position.x = R.root.position.x; ws.G.root.position.z = R.root.position.z;
         ['bob', 'lean', 'body', 'head', 'armL', 'armR'].forEach(k => { ws.G[k].position.copy(R[k].position); ws.G[k].rotation.copy(R[k].rotation); });
-        ws.G.eyes.forEach((e, i) => e.scale.copy(R.eyes[i].scale)); ws.G.handL.rotation.copy(R.handL.rotation); ws.G.handR.rotation.copy(R.handR.rotation);
+        ws.G.eyes.forEach((e, i) => { e.scale.copy(R.eyes[i].scale); e.rotation.copy(R.eyes[i].rotation); }); ws.G.handL.rotation.copy(R.handL.rotation); ws.G.handR.rotation.copy(R.handR.rotation);
       }
-      const hgt = R.bob.position.y - 1.15; ws.shadow.material.opacity = 0.5 - hgt * 1.6; ws.shadow.scale.setScalar(1 + hgt * 0.9);   // 부유 높이 ↔ 그림자
+      const hgt = R.bob.position.y - 1.15; ws.shadow.position.x = R.root.position.x; ws.shadow.position.z = R.root.position.z;
+      ws.shadow.material.opacity = THREE.MathUtils.clamp(0.5 - hgt * 1.2, 0.18, 0.6); ws.shadow.scale.setScalar(1 + Math.max(0, hgt) * 0.7);   // 부유 높이 ↔ 그림자
       ws.ringPulse = damp(ws.ringPulse, 0, 0.7, dt);
       ws.P.ring.material.opacity = 0.8 + Math.sin(t * 1.8) * 0.08 + ws.ringPulse * 0.2;
       ws.P.halo.material.opacity = 0.12 + ws.ringPulse * 0.45; ws.P.pool.material.opacity = 0.08 + ws.ringPulse * 0.18;
       ws.monK = damp(ws.monK, ws.monOn, 3, dt);
       ws.mon.screen.material.opacity = 0.5 + ws.monK * 0.5; ws.mon.halo.material.opacity = 0.12 + ws.monK * 0.2;
       const mv = ws.mon.view, age = (now - mv.at) / 1000;
-      if (ws.mon.drawn !== mv.kind || (mv.kind !== 'idle' && (age < 2.4 || ['load', 'bars', 'doc'].includes(mv.kind)))) { drawMonitor(ws.mon, ws.u); ws.mon.tex.needsUpdate = true; ws.mon.drawn = mv.kind; }
+      if (ws.mon.drawn !== mv.kind || age < 0.7 || ws.mon.typing || (mv.kind !== 'idle' && (age < 2.4 || ['load', 'bars', 'doc'].includes(mv.kind)))) { drawMonitor(ws.mon, ws.u); ws.mon.tex.needsUpdate = true; ws.mon.drawn = mv.kind; }
     });
     renderer.render(scene, camera);
     // NicknameBadge: 헤드밴드 위, 항상 정면, 일정한 글자 크기
@@ -600,13 +641,16 @@ function AIWorkspace() {
       tmp.set(0, ws.u.accessory ? 1.08 : 0.78, 0); ws.R.head.localToWorld(tmp); tmp.project(camera);
       ws.badge.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * r.width}px, ${(-tmp.y * 0.5 + 0.5) * r.height}px) translate(-50%, -100%)`;
       ws.badge.classList.toggle('sel', ws === selected && workstations.length > 1);
+      tmp.set(0.62, 0.62, 0); ws.R.head.localToWorld(tmp); tmp.project(camera);
+      ws.zzz.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * r.width}px, ${(-tmp.y * 0.5 + 0.5) * r.height}px)`;
+      ws.zzz.style.opacity = Math.max(0, Math.min(1, ws.sleep * 1.6 - 0.6)).toFixed(2);
     });
   }
 
   // 보이는 동안만 그린다 (브라우저 비활성·다른 탭이면 멈춤)
   const visible = () => !view.hidden && !pane.hidden && document.visibilityState === 'visible';
   const sync = () => {
-    if (visible()) { if (!raf) { layout(); last = performance.now(); raf = requestAnimationFrame(frame); setTimeout(greet, 600); } }
+    if (visible()) { if (!raf) { layout(); last = performance.now(); raf = requestAnimationFrame(frame); } }
     else if (raf) { cancelAnimationFrame(raf); raf = 0; }
   };
   window.addEventListener('me:tab', sync);
