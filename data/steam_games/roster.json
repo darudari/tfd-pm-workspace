@@ -38,7 +38,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 10,
   "name": "Hollow Knight: Silksong",
-  "new_rank": 85,
+  "new_rank": 83,
   "peak_today": 54990,
   "price": {
    "currency": "KRW",
@@ -337,7 +337,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 22,
   "name": "Cyberpunk 2077",
-  "new_rank": 4,
+  "new_rank": 3,
   "peak_today": 56777,
   "price": {
    "currency": "KRW",
@@ -403,7 +403,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 93,
   "name": "Total War: WARHAMMER III",
-  "new_rank": 79,
+  "new_rank": 81,
   "peak_today": 24312,
   "price": {
    "currency": "KRW",
@@ -458,7 +458,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 86,
   "name": "Ready or Not",
-  "new_rank": 36,
+  "new_rank": 37,
   "peak_today": 13746,
   "price": {
    "currency": "KRW",
@@ -673,7 +673,7 @@
   "last_new": "2026-12-19",
   "last_top": "",
   "name": "Enshrouded",
-  "new_rank": 28,
+  "new_rank": 30,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -724,7 +724,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 66,
   "name": "The Sims™ 4",
-  "new_rank": 69,
+  "new_rank": 67,
   "peak_today": 27480,
   "publishers": [
    "Electronic Arts"
@@ -777,7 +777,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 68,
   "name": "ELDEN RING",
-  "new_rank": 6,
+  "new_rank": 5,
   "peak_today": 33235,
   "price": {
    "currency": "KRW",
@@ -1085,7 +1085,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 90,
   "name": "It Takes Two",
-  "new_rank": 43,
+  "new_rank": 42,
   "peak_today": 42559,
   "price": {
    "currency": "KRW",
@@ -1137,7 +1137,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 53,
   "name": "Yu-Gi-Oh! Master Duel",
-  "new_rank": 64,
+  "new_rank": 65,
   "peak_today": 20091,
   "publishers": [
    "KONAMI"
@@ -1249,7 +1249,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 57,
   "name": "Palworld",
-  "new_rank": 23,
+  "new_rank": 24,
   "peak_today": 69925,
   "price": {
    "currency": "KRW",
@@ -1314,6 +1314,7 @@
   "last_top": "",
   "name": "Lies of P",
   "name_ko": "P의 거짓 (Lies of P)",
+  "new_rank": 99,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1421,7 +1422,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 42,
   "name": "ARC Raiders",
-  "new_rank": 88,
+  "new_rank": 84,
   "peak_today": 42538,
   "price": {
    "currency": "KRW",
@@ -1587,7 +1588,7 @@
   "last_top": "",
   "name": "DAVE THE DIVER",
   "name_ko": "데이브 더 다이버",
-  "new_rank": 99,
+  "new_rank": 92,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1787,7 +1788,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 18,
   "name": "Limbus Company",
-  "new_rank": 30,
+  "new_rank": 31,
   "peak_today": 66835,
   "publishers": [
    "ProjectMoon"
@@ -1986,7 +1987,7 @@
   "last_top": "",
   "name": "The First Descendant",
   "name_ko": "퍼스트 디센던트",
-  "new_rank": 48,
+  "new_rank": 50,
   "publishers": [
    "NEXON"
   ],
@@ -2043,6 +2044,52 @@
   },
   "status": "active",
   "store_cc": "US",
+  "tiers": [
+   "kr"
+  ],
+  "type": "game"
+ },
+ "2161710": {
+  "appid": "2161710",
+  "categories": [
+   "Single-player",
+   "Steam Achievements",
+   "Full controller support",
+   "DualShock Controller Support",
+   "DualShock Controller Support",
+   "DualSense Controller Support",
+   "DualSense Controller Support",
+   "Steam Input API Support",
+   "Family Sharing"
+  ],
+  "coming_soon": true,
+  "details_at": "2026-12-19",
+  "developers": [
+   "Neon Giant"
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "group": "액션 RPG",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2161710/6f386ecc7a0527b0c539b84eb5aa6f8f758e8c11/header.jpg?t=1787883186",
+  "is_free": false,
+  "kr_auto": "KRAFTON, Inc.",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "NO LAW",
+  "name_ko": "NO LAW",
+  "publishers": [
+   "KRAFTON, Inc."
+  ],
+  "release": "",
+  "release_text": "2027",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
   "tiers": [
    "kr"
   ],
@@ -2145,7 +2192,6 @@
   "last_top": "2026-12-19",
   "last_week_rank": 52,
   "name": "Monster Hunter Wilds",
-  "new_rank": 39,
   "peak_today": 38460,
   "price": {
    "currency": "KRW",
@@ -2277,7 +2323,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 32,
   "name": "Euro Truck Simulator 2",
-  "new_rank": 16,
+  "new_rank": 13,
   "peak_today": 44163,
   "price": {
    "currency": "KRW",
@@ -2399,7 +2445,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 12,
   "name": "Warframe",
-  "new_rank": 11,
+  "new_rank": 12,
   "peak_today": 85207,
   "publishers": [
    "Digital Extremes"
@@ -2525,7 +2571,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 13,
   "name": "War Thunder",
-  "new_rank": 31,
+  "new_rank": 33,
   "peak_today": 114152,
   "publishers": [
    "Gaijin Network Ltd"
@@ -3051,7 +3097,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 25,
   "name": "Rust",
-  "new_rank": 70,
+  "new_rank": 69,
   "peak_today": 128786,
   "price": {
    "currency": "KRW",
@@ -3137,6 +3183,50 @@
   "top_rank": 45,
   "type": "game"
  },
+ "2582960": {
+  "appid": "2582960",
+  "categories": [
+   "Multi-player",
+   "PvP",
+   "Online PvP",
+   "Co-op",
+   "Online Co-op",
+   "Family Sharing"
+  ],
+  "coming_soon": true,
+  "details_at": "2026-12-19",
+  "developers": [
+   "NEXON"
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Action",
+   "RPG",
+   "Simulation",
+   "Strategy"
+  ],
+  "group": "액션 RPG",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2582960/bc08e9d47d7d2233680aa09e63eacf3b5384f2a5/header.jpg?t=1796958678",
+  "is_free": false,
+  "kr_auto": "NEXON",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "NAKWON: LAST PARADISE",
+  "name_ko": "낙원: LAST PARADISE",
+  "publishers": [
+   "NEXON"
+  ],
+  "release": "",
+  "release_text": "2027",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
+  "tiers": [
+   "kr"
+  ],
+  "type": "game"
+ },
  "261550": {
   "appid": "261550",
   "categories": [
@@ -3173,7 +3263,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 78,
   "name": "Mount & Blade II: Bannerlord",
-  "new_rank": 55,
+  "new_rank": 54,
   "peak_today": 43277,
   "price": {
    "currency": "KRW",
@@ -3195,6 +3285,58 @@
    "top"
   ],
   "top_rank": 66,
+  "type": "game"
+ },
+ "2686570": {
+  "appid": "2686570",
+  "categories": [
+   "Single-player",
+   "Steam Achievements",
+   "Full controller support",
+   "Gamepad Recommended",
+   "DualShock Controller Support",
+   "DualSense Controller Support",
+   "Steam Cloud",
+   "Family Sharing"
+  ],
+  "coming_soon": false,
+  "details_at": "2026-12-19",
+  "developers": [
+   "Flyway Games, Inc."
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Action",
+   "Adventure",
+   "Casual"
+  ],
+  "group": "싱글 액션",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2686570/b64566030dcd0842a3f0c8eb4ed21681b828ed85/header.jpg?t=1796709170",
+  "is_free": false,
+  "kr_auto": "KRAFTON, Inc.",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "Waltz and Jam",
+  "name_ko": "왈츠앤잼",
+  "price": {
+   "currency": "KRW",
+   "discount": 0,
+   "final": 27000,
+   "initial": 27000
+  },
+  "publishers": [
+   "Flyway Games, Inc.",
+   "KRAFTON, Inc."
+  ],
+  "release": "2026-12-02",
+  "release_text": "2 Dec, 2026",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
+  "tiers": [
+   "kr"
+  ],
   "type": "game"
  },
  "2694490": {
@@ -3336,7 +3478,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 19,
   "name": "Marvel Rivals",
-  "new_rank": 82,
+  "new_rank": 85,
   "peak_today": 70868,
   "publishers": [
    "NetEase Games"
@@ -3416,6 +3558,50 @@
    "top"
   ],
   "top_rank": 40,
+  "type": "game"
+ },
+ "2814860": {
+  "appid": "2814860",
+  "categories": [
+   "Single-player",
+   "Multi-player",
+   "Co-op",
+   "Online Co-op",
+   "Gamepad Recommended",
+   "Partial Controller Support",
+   "Family Sharing"
+  ],
+  "coming_soon": true,
+  "details_at": "2026-12-19",
+  "developers": [
+   "NEXON"
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Action",
+   "Adventure",
+   "RPG"
+  ],
+  "group": "액션 RPG",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2814860/bef4b3aac33c5c856053133e73e8f93612d4a265/header.jpg?t=1797564189",
+  "is_free": false,
+  "kr_auto": "NEXON",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "Vindictus: Defying Fate",
+  "name_ko": "빈딕투스: 디파잉 페이트",
+  "publishers": [
+   "NEXON"
+  ],
+  "release": "",
+  "release_text": "2027",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
+  "tiers": [
+   "kr"
+  ],
   "type": "game"
  },
  "284160": {
@@ -3775,7 +3961,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 81,
   "name": "RimWorld",
-  "new_rank": 25,
+  "new_rank": 26,
   "peak_today": 29513,
   "price": {
    "currency": "KRW",
@@ -4011,7 +4197,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 40,
   "name": "R.E.P.O.",
-  "new_rank": 81,
+  "new_rank": 80,
   "peak_today": 32106,
   "price": {
    "currency": "KRW",
@@ -4065,7 +4251,7 @@
   "last_new": "2026-12-19",
   "last_top": "",
   "name": "FINAL FANTASY RESONANCE",
-  "new_rank": 57,
+  "new_rank": 58,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -4120,7 +4306,7 @@
   "last_top": "",
   "name": "Crimson Desert Enhanced",
   "name_ko": "붉은사막 Enhanced",
-  "new_rank": 5,
+  "new_rank": 6,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -4364,6 +4550,64 @@
   "top_rank": 59,
   "type": "game"
  },
+ "3432860": {
+  "appid": "3432860",
+  "categories": [
+   "Single-player",
+   "Steam Achievements",
+   "Full controller support",
+   "Color Alternatives",
+   "Custom Volume Controls",
+   "Adjustable Difficulty",
+   "Keyboard Only Option",
+   "Mouse Only Option",
+   "#category_playable_at_your_own_pace",
+   "Playable without Timed Input",
+   "Save Anytime",
+   "Stereo Sound",
+   "Subtitle Options",
+   "Steam Cloud",
+   "Family Sharing"
+  ],
+  "coming_soon": false,
+  "details_at": "2026-12-19",
+  "developers": [
+   "PHOSEPO"
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Adventure",
+   "Indie"
+  ],
+  "group": "어드벤처",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3432860/33e3be2e4a8757667a6d1faa894ab7ec954c6c01/header.jpg?t=1797310191",
+  "is_free": false,
+  "kr_auto": "Smilegate STOVE",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "Psycho-Sleuth",
+  "name_ko": "사이코 슬루스",
+  "price": {
+   "currency": "KRW",
+   "discount": 10,
+   "final": 21420,
+   "initial": 23800
+  },
+  "publishers": [
+   "Thermite Games",
+   "Smilegate STOVE"
+  ],
+  "release": "2026-11-04",
+  "release_text": "4 Nov, 2026",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
+  "tiers": [
+   "kr"
+  ],
+  "type": "game"
+ },
  "3489700": {
   "appid": "3489700",
   "categories": [
@@ -4410,7 +4654,7 @@
   "last_top": "",
   "name": "Stellar Blade™",
   "name_ko": "스텔라 블레이드™",
-  "new_rank": 50,
+  "new_rank": 47,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -4509,7 +4753,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 94,
   "name": "PEAK",
-  "new_rank": 93,
+  "new_rank": 89,
   "peak_today": 15450,
   "price": {
    "currency": "KRW",
@@ -4613,7 +4857,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 14,
   "name": "Tom Clancy's Rainbow Six Siege",
-  "new_rank": 59,
+  "new_rank": 62,
   "peak_today": 81946,
   "publishers": [
    "Ubisoft"
@@ -4787,6 +5031,57 @@
   "top_rank": 93,
   "type": "game"
  },
+ "3681780": {
+  "appid": "3681780",
+  "categories": [
+   "Single-player",
+   "Steam Achievements",
+   "Custom Volume Controls",
+   "Keyboard Only Option",
+   "Mouse Only Option",
+   "Save Anytime",
+   "Family Sharing"
+  ],
+  "coming_soon": false,
+  "details_at": "2026-12-19",
+  "developers": [
+   "IndieLab"
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Casual",
+   "Simulation"
+  ],
+  "group": "시뮬레이션",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3681780/fd0f19b8e1f601dba9b118d6ce42fb0c5973f4a9/header.jpg?t=1797313450",
+  "is_free": false,
+  "kr_auto": "Smilegate STOVE",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "WinMon",
+  "name_ko": "WinMon",
+  "price": {
+   "currency": "KRW",
+   "discount": 25,
+   "final": 4090,
+   "initial": 5450
+  },
+  "publishers": [
+   "IndieLab",
+   "Phoenix Game",
+   "Smilegate STOVE"
+  ],
+  "release": "2026-09-23",
+  "release_text": "23 Sep, 2026",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
+  "tiers": [
+   "kr"
+  ],
+  "type": "game"
+ },
  "381210": {
   "appid": "381210",
   "categories": [
@@ -4889,7 +5184,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 111,
   "name": "Escape from Tarkov",
-  "new_rank": 14,
+  "new_rank": 16,
   "peak_today": 32913,
   "price": {
    "currency": "KRW",
@@ -4942,7 +5237,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 43,
   "name": "Hearts of Iron IV",
-  "new_rank": 37,
+  "new_rank": 36,
   "peak_today": 44029,
   "price": {
    "currency": "KRW",
@@ -5067,7 +5362,7 @@
   "last_top": "",
   "name": "FreeStyle Football 2",
   "name_ko": "프리스타일 풋볼 2",
-  "new_rank": 58,
+  "new_rank": 57,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -5114,7 +5409,7 @@
   "last_new": "2026-12-19",
   "last_top": "",
   "name": "Dressmaker",
-  "new_rank": 86,
+  "new_rank": 82,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -5179,7 +5474,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 33,
   "name": "EA SPORTS FC™ 27",
-  "new_rank": 12,
+  "new_rank": 11,
   "peak_today": 66860,
   "price": {
    "currency": "KRW",
@@ -5241,7 +5536,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 35,
   "name": "Phantom Blade Zero",
-  "new_rank": 51,
+  "new_rank": 45,
   "peak_today": 51265,
   "price": {
    "currency": "KRW",
@@ -5305,7 +5600,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 71,
   "name": "Aniimo",
-  "new_rank": 47,
+  "new_rank": 46,
   "peak_today": 21613,
   "publishers": [
    "Pawprint Studio"
@@ -5414,7 +5709,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 11,
   "name": "Drunken Goddess Reflux",
-  "new_rank": 3,
+  "new_rank": 4,
   "peak_today": 41153,
   "price": {
    "currency": "KRW",
@@ -5437,6 +5732,51 @@
    "new"
   ],
   "top_rank": 21,
+  "type": "game"
+ },
+ "4155970": {
+  "appid": "4155970",
+  "categories": [
+   "Single-player",
+   "Custom Volume Controls",
+   "Keyboard Only Option",
+   "Mouse Only Option",
+   "Playable without Timed Input",
+   "Save Anytime",
+   "Touch Only Option",
+   "Family Sharing"
+  ],
+  "coming_soon": true,
+  "details_at": "2026-12-19",
+  "developers": [
+   "Pixelian studio"
+  ],
+  "first_seen": "2026-12-19",
+  "genres": [
+   "Action",
+   "Indie",
+   "Strategy"
+  ],
+  "group": "전략",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4155970/c87ba5631b86a385ebd2de881e661b9159cf50cd/header.jpg?t=1797468892",
+  "is_free": false,
+  "kr_auto": "Smilegate STOVE",
+  "kr_found": "신작·예정 검색",
+  "last_new": "",
+  "last_top": "",
+  "name": "Chrono Seoul",
+  "name_ko": "크로노 서울",
+  "publishers": [
+   "Smilegate STOVE"
+  ],
+  "release": "",
+  "release_text": "2027",
+  "sellers": {},
+  "status": "active",
+  "store_cc": "KR",
+  "tiers": [
+   "kr"
+  ],
   "type": "game"
  },
  "4162040": {
@@ -5686,7 +6026,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 30,
   "name": "VRChat",
-  "new_rank": 84,
+  "new_rank": 77,
   "peak_today": 55676,
   "publishers": [
    "VRChat Inc."
@@ -6152,7 +6492,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": -1,
   "name": "Defilade",
-  "new_rank": 32,
+  "new_rank": 28,
   "peak_today": 14534,
   "price": {
    "currency": "KRW",
@@ -6210,7 +6550,7 @@
   "last_new": "2026-12-19",
   "last_top": "",
   "name": "Potato Please",
-  "new_rank": 91,
+  "new_rank": 86,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -6271,7 +6611,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 173,
   "name": "Moon Sweepers",
-  "new_rank": 76,
+  "new_rank": 74,
   "peak_today": 20131,
   "price": {
    "currency": "KRW",
@@ -6330,7 +6670,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 146,
   "name": "Dying Light 2 Stay Human: Reloaded Edition",
-  "new_rank": 72,
+  "new_rank": 70,
   "peak_today": 23739,
   "price": {
    "currency": "KRW",
@@ -6470,7 +6810,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 24,
   "name": "HELLDIVERS™ 2",
-  "new_rank": 13,
+  "new_rank": 14,
   "peak_today": 46526,
   "price": {
    "currency": "KRW",
@@ -6527,7 +6867,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 2,
   "name": "Dota 2",
-  "new_rank": 46,
+  "new_rank": 48,
   "peak_today": 808060,
   "publishers": [
    "Valve"
@@ -6992,7 +7332,7 @@
   "last_top": "2026-12-19",
   "last_week_rank": 69,
   "name": "Valheim",
-  "new_rank": 89,
+  "new_rank": 91,
   "peak_today": 32452,
   "price": {
    "currency": "KRW",
