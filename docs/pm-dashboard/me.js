@@ -13,7 +13,7 @@
   const pct = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
   const TIER = { kr: '한국 회사', top: '동접100', new: '신작100' };
   const ST = { active: '추적 중', watch: '관찰', dropped: '이탈' };
-  const UI = Object.assign({ tab: 'list', f: 'all', g: '', q: '', sort: 'ccu', sel: '', grp: '' }, (() => { try { return JSON.parse(localStorage.getItem('me.ui') || '{}'); } catch { return {}; } })());
+  const UI = Object.assign({ tab: 'office', f: 'all', g: '', q: '', sort: 'ccu', sel: '', grp: '' }, (() => { try { return JSON.parse(localStorage.getItem('me.ui') || '{}'); } catch { return {}; } })());
   const keep = () => { try { localStorage.setItem('me.ui', JSON.stringify(UI)); } catch {} };
   let DATA = null;
 
@@ -23,12 +23,13 @@
     <a class="meback" href="#office" aria-label="업무 화면으로">‹ 업무</a>
     <h2 class="metitle">🎮 Steam 게임 분석</h2>
     <div class="metabs" role="tablist" aria-label="보기">
-     <button role="tab" data-t="list">게임</button><button role="tab" data-t="genre">장르 비교</button><button role="tab" data-t="rank">순위 변동</button>
+     <button role="tab" data-t="office">오피스</button><button role="tab" data-t="list">게임</button><button role="tab" data-t="genre">장르 비교</button><button role="tab" data-t="rank">순위 변동</button>
     </div>
     <span class="medate" id="medate"></span>
    </header>
    <div class="mecounts" id="mecounts"></div>
    <div class="mebody">
+    <div class="mepane meoffice" data-p="office" aria-label="오피스"></div>
     <div class="mepane" data-p="list">
      <div class="mefilt">
       <div class="mechips" id="mechips"></div>
@@ -78,6 +79,7 @@
     UI.tab = t; keep();
     view.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     view.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== t);
+    const mc = $('mecounts'); if (mc) mc.hidden = t === 'office';  // 오피스(홈)는 빈 화면: 게임 수 카드도 숨김
   };
   view.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
 
@@ -295,6 +297,7 @@
     document.querySelector('.app')?.classList.add('nochat');
     const back = $('ofback'); if (back) back.hidden = true;
     view.classList.remove('slin'); void view.offsetWidth; view.classList.add('slin');
+    UI.tab = 'office';  // 들어올 때는 항상 홈(오피스)부터
     if (DATA) drawAll(); else load();
     window.scrollTo(0, 0);
   };
