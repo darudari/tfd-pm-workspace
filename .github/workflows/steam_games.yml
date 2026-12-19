@@ -5,6 +5,9 @@ name: Steam game tracker
 on:
   schedule:
     - cron: "55 */3 * * *"   # UTC 0,3,…,21시 55분 = KST 9:55, 12:55, … 6:55
+  push:   # 수집 코드·한국 게임 목록을 고치면 바로 한 번 돈다
+    branches: [main]
+    paths: ["scripts/steam_games.py", "config/steam_kr_games.csv", "config/steam_kr_companies.txt"]
   workflow_dispatch:
 permissions:
   contents: write

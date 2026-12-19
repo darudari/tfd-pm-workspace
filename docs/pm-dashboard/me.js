@@ -11,7 +11,7 @@
   const n0 = v => v == null ? '–' : Math.round(v).toLocaleString('ko-KR');
   const kn = v => v == null ? '–' : v >= 1e8 ? (v / 1e8).toFixed(1) + '억' : v >= 1e4 ? (v / 1e4).toFixed(v >= 1e5 ? 0 : 1) + '만' : n0(v);
   const pct = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(d) + '%';
-  const TIER = { kr: '한국', top: '동접100', new: '신작100' };
+  const TIER = { kr: '한국 회사', top: '동접100', new: '신작100' };
   const ST = { active: '추적 중', watch: '관찰', dropped: '이탈' };
   const UI = Object.assign({ tab: 'list', f: 'all', g: '', q: '', sort: 'ccu', sel: '', grp: '' }, (() => { try { return JSON.parse(localStorage.getItem('me.ui') || '{}'); } catch { return {}; } })());
   const keep = () => { try { localStorage.setItem('me.ui', JSON.stringify(UI)); } catch {} };
@@ -37,8 +37,9 @@
        <option value="ccu">동접 많은 순</option><option value="wow">전주 대비 상승</option><option value="rank">동접 순위</option>
        <option value="pos">리뷰 긍정률</option><option value="depth">업적 깊이</option><option value="yt">유튜브 조회</option><option value="new">최근 출시</option>
       </select>
-      <input id="meq" type="search" placeholder="게임 찾기" aria-label="게임 찾기">
+      <input id="meq" type="search" placeholder="게임·회사 찾기" aria-label="게임·회사 찾기">
      </div>
+     <div class="mefnow" id="mefnow"></div>
      <div class="megrid">
       <section class="mecard melist"><div class="mehead"><span>게임</span><span>동접 · 7일</span><span>전주 대비</span><span>리뷰</span><span>업적 깊이</span></div><ul id="melist"></ul></section>
       <section class="mecard medetail" id="medetail"></section>
@@ -83,7 +84,7 @@
   function drawHead() {
     const c = DATA.counts || {};
     $('medate').textContent = DATA.built ? `갱신 ${DATA.built.slice(5).replace('-', '/')}` : '';
-    $('mecounts').innerHTML = [['한국 게임', c.kr, 'kr'], ['동접 100위', c.top, 'top'], ['인기 신작 100', c.new, 'new'], ['관찰 (빠진 뒤 14일)', c.watch, 'watch']]
+    $('mecounts').innerHTML = [['한국 회사 게임', c.kr, 'kr'], ['동접 100위', c.top, 'top'], ['인기 신작 100', c.new, 'new'], ['관찰 (빠진 뒤 14일)', c.watch, 'watch']]
       .map(([k, v, f]) => `<button class="mecnt ${UI.f === f ? 'on' : ''}" data-f="${f}"><small>${k}</small><b>${v ?? 0}</b></button>`).join('');
     const s = DATA.sources || {};
     $('mefoot').innerHTML = `<span>출처: ${esc(Object.values(s).join(' · '))}</span>`;
@@ -96,7 +97,7 @@
     if (UI.f === 'watch') L = L.filter(g => g.status === 'watch');
     else if (UI.f !== 'all') L = L.filter(g => g.tiers.includes(UI.f));
     if (UI.g) L = L.filter(g => g.group === UI.g);
-    if (q) L = L.filter(g => (g.name + ' ' + g.name_en + ' ' + g.dev + ' ' + g.pub).toLowerCase().includes(q));
+    if (q) L = L.filter(g => (g.name + ' ' + g.name_en + ' ' + g.dev + ' ' + g.pub + ' ' + g.kr_why).toLowerCase().includes(q));
     const key = {
       ccu: g => -(g.avg7 ?? g.ccu_now ?? -1), wow: g => -(g.wow ?? -1e9), rank: g => g.top_rank ?? 999,
       pos: g => -(g.reviews.pos ?? -1), depth: g => -(g.ach?.depth ?? -1), yt: g => -(g.yt?.views ?? -1), new: g => -(Date.parse(g.release) || 0)
@@ -111,8 +112,9 @@
   }
   const badges = g => g.tiers.map(t => `<i class="meb ${t}">${TIER[t]}${t === 'top' && g.top_rank ? ' ' + g.top_rank + '위' : t === 'new' && g.new_rank ? ' ' + g.new_rank + '위' : ''}</i>`).join('') + (g.status === 'watch' ? '<i class="meb watch">관찰</i>' : '');
   const wowCls = v => v == null ? '' : v > 5 ? 'up' : v < -5 ? 'dn' : '';
+  const filterText = () => [UI.f !== 'all' && ({ kr: '한국 회사', top: '동접100', new: '신작100', watch: '관찰' })[UI.f], UI.g && `장르 '${UI.g}'`, UI.q.trim() && `검색 '${UI.q.trim()}'`].filter(Boolean).join(' + ');
   function drawList() {
-    const chips = [['all', '전체'], ['kr', '한국'], ['top', '동접100'], ['new', '신작100'], ['watch', '관찰']];
+    const chips = [['all', '전체'], ['kr', '한국 회사'], ['top', '동접100'], ['new', '신작100'], ['watch', '관찰']];
     $('mechips').innerHTML = chips.map(([k, t]) => `<button class="mechip ${UI.f === k ? 'on' : ''}" data-f="${k}">${t}</button>`).join('');
     const groups = [...new Set(live().map(g => g.group))].sort();
     $('megsel').innerHTML = '<option value="">모든 장르</option>' + groups.map(g => `<option ${UI.g === g ? 'selected' : ''}>${esc(g)}</option>`).join('');
@@ -121,16 +123,23 @@
     if (!UI.sel || !L.some(g => g.appid === UI.sel)) UI.sel = L[0]?.appid || '';
     $('melist').innerHTML = L.length ? L.map(g => `
       <li class="${g.appid === UI.sel ? 'on' : ''}" data-id="${g.appid}" tabindex="0" role="button" aria-label="${esc(g.name)} 자세히">
-       <div class="men"><b>${esc(g.name)}</b><span>${badges(g)}<em>${esc(g.group)}</em></span></div>
+       <div class="men"><b>${esc(g.name)}</b><span>${badges(g)}${g.kr_why ? `<em class="meco">${esc(g.kr_why)}</em>` : ''}<em>${esc(g.group)}</em></span></div>
        <div class="mec"><b>${kn(g.ccu_now)}</b>${spark(g.series.slice(-56))}</div>
        <div class="mew2 ${wowCls(g.wow)}">${pct(g.wow)}</div>
        <div class="mer">${g.reviews.pos == null ? '–' : g.reviews.pos.toFixed(0) + '%'}</div>
        <div class="med">${g.ach?.depth == null ? '–' : Math.round(g.ach.depth * 100)}</div>
-      </li>`).join('') : `<li class="meempty">${DATA.games.length ? '조건에 맞는 게임이 없어요' : '첫 수집 전이에요. 3시간마다 자동으로 모입니다.'}</li>`;
+      </li>`).join('') : `<li class="meempty">${DATA.games.length ? `${esc(filterText())} 조건에 맞는 게임이 없어요 <button class="mereset" data-reset>필터 지우기</button>` : '첫 수집 전이에요. 3시간마다 자동으로 모입니다.'}</li>`;
+    $('mefnow').innerHTML = L.length && (UI.g || UI.q) ? `${esc(filterText())} · ${L.length}개 <button class="mereset" data-reset>필터 지우기</button>` : '';
     drawDetail();
   }
   view.addEventListener('click', e => {
-    const f = e.target.closest('[data-f]'); if (f && f.closest('#mechips,#mecounts')) { UI.f = UI.f === f.dataset.f && f.closest('#mecounts') ? 'all' : f.dataset.f; keep(); setTab('list'); drawHead(); drawList(); return; }
+    if (e.target.closest('[data-reset]')) { UI.g = ''; UI.q = ''; UI.f = 'all'; keep(); drawHead(); drawList(); return; }
+    const f = e.target.closest('[data-f]'); if (f && f.closest('#mechips,#mecounts')) {
+      const card = f.closest('#mecounts');
+      UI.f = card && UI.f === f.dataset.f ? 'all' : f.dataset.f;
+      if (card) { UI.g = ''; UI.q = ''; }
+      keep(); setTab('list'); drawHead(); drawList(); return;
+    }
     const li = e.target.closest('#melist li[data-id]'); if (li) { UI.sel = li.dataset.id; keep(); drawList(); if (innerWidth < 900) $('medetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     const gr = e.target.closest('[data-grp]'); if (gr) { UI.grp = gr.dataset.grp; keep(); drawGenre(); return; }
     const go = e.target.closest('[data-go]'); if (go) { UI.sel = go.dataset.go; UI.f = 'all'; UI.g = ''; UI.q = ''; keep(); setTab('list'); drawHead(); drawList(); window.scrollTo(0, 0); return; }
@@ -244,7 +253,7 @@
     const R = DATA.rules || {};
     $('merules').innerHTML = `
      <ol class="merl">
-      <li><b>1순위 한국 게임</b><span>목록 + 배급·개발사 자동 판별 · 항상 추적 · 이탈 없음</span></li>
+      <li><b>1순위 한국 회사 게임</b><span>목록 + 배급·개발사가 한국 회사면 자동 · 항상 추적 · 이탈 없음</span></li>
       <li><b>2순위 동접 100위</b><span>Steam 동접 순위 · 매일</span></li>
       <li><b>3순위 인기 신작 100</b><span>출시 ${R.new_days ?? 90}일 이내만 · 매일</span></li>
      </ol>
