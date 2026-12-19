@@ -1,541 +1,617 @@
-/* 개인 화면(#me) 오피스 탭: 밝은 3D AI 작업 공간.
-   - 사용자마다 고유 색 로봇 1개 + 독립 작업 공간 (지금은 '루다' 1명, 파란색). 개인정보(실명 등)는 넣지 않는다.
-   - 채팅 입력은 비용 0: 외부 AI를 부르지 않고 저장소의 steam_games.json 으로 정해진 분석을 돌린다.
-   - three.js 는 저장소 vendor 폴더 것을 쓴다. */
+/* 개인 화면(#me) 오피스 탭: 여러 사용자가 함께 쓰는 3D AI Workspace (지금은 '루다' 1명만 렌더링).
+   구조(React 프로젝트가 아니라 three.js 로 같은 구성을 함수로 나눔):
+     AIWorkspace → OfficeEnvironment · CameraController · Lighting · Workstation[Robot(Head·FaceDisplay·Eyes·Body·Arms·Accessories) ·
+     HologramMonitor · PlatformRing · NicknameBadge] · TaskGraph · ChatInput
+   개인정보: 사용자는 닉네임으로만 표시한다. 실명·이메일·사진을 쓰지 않고, 계정 정보를 닉네임으로 바꾸지 않는다.
+   채팅은 비용 0: 외부 AI 를 부르지 않고 저장소의 steam_games.json 으로 정해진 분석을 돌린다. 데이터가 없으면 숫자를 지어내지 않는다. */
 import * as THREE from './vendor/three.module.min.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
-// ---------- 사용자(로봇) 설정: 이름·색·위치·상태를 변수로 관리. 사용자를 늘리면 공간이 자동 배치된다.
+// ---------- 사용자 설정 (닉네임·색·액세서리·상태·위치). 실제 사용자가 생길 때만 추가한다. 빈 자리는 그리지 않는다.
+const LUDA = { main: '#105BFF', deep: '#003BCB', hi: '#489BFF', face: '#061125', eye: '#00F5FF' };
+const PALETTE = { Blue: '#105BFF', Pink: '#FF4C9D', Mint: '#13DDB1', Purple: '#974DFF', Yellow: '#FFBC00', Orange: '#FF7A32' };
+const NICK_POOL = ['루다', '모찌', '민트', '포포', '푸딩', '코코'];   // 가상 닉네임 예시 (개인정보 아님)
+const randomNick = taken => NICK_POOL.find(n => !taken.includes(n)) || '로봇' + Math.floor(100 + Math.random() * 900);
 const USERS = [
-  { id: 'luda', name: '루다', color: '#398BFF', glow: '#80DFFF', status: 'idle' },
-];
-const STATUS = { idle: '대기 중', analyze: '분석 중', work: '작업 중', done: '완료' };
-const C = { bg: '#F2F0F5', space: '#DEDFED', main: '#398BFF', sub: '#80DFFF', tx: '#24242E', mu: '#858594' };
+  { nickname: '루다', color: PALETTE.Blue, hi: LUDA.hi, accessory: 'silver_headset', status: 'idle', position: 'front_left' },
+].map((u, i, a) => ({ ...u, nickname: u.nickname || randomNick(a.map(x => x.nickname)) }));
+// 5인 배치 (작업 영역 기준 화면 좌표: 로봇 몸 중심). 6인 이상이면 SLOTS 를 다시 계산한다.
+const SLOTS = { back_left: [0.21, 0.32], back_center: [0.49, 0.32], back_right: [0.77, 0.32], front_left: [0.34, 0.68], front_right: [0.68, 0.68] };
+const STATUS = { idle: '대기 중', analyze: '분석 중', work: '작업 중', done: '완료', check: '확인 필요', sleep: '대기 중' };
+const C = { bg: '#EDE7F5', tx: '#24242E', mu: '#858594' };
 
 const view = document.getElementById('view-me');
 const pane = view && view.querySelector('[data-p="office"]');
-if (pane) init();
+if (pane) AIWorkspace();
 
-function init() {
+function AIWorkspace() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 820px)').matches || /Mobi|Android/i.test(navigator.userAgent);
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out
   const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const kn = v => v == null ? '–' : v >= 1e4 ? (v / 1e4).toFixed(v >= 1e5 ? 0 : 1) + '만' : Math.round(v).toLocaleString('ko-KR');
+  const FONT = '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
 
-  // ---------- 화면 뼈대 (3D 캔버스 + 떠 있는 UI)
-  const I = {  // Lucide 스타일 선 아이콘 (직접 그린 단순 경로)
+  // ---------- 떠 있는 UI (Lucide 스타일 선 아이콘은 직접 그린 단순 경로)
+  const I = {
     mic: '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/>',
-    clip: '<path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
     send: '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
-    chev: '<path d="M9 6l6 6-6 6"/>',
+    chev: '<path d="M6 9l6 6 6-6"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    graph: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4"/><path d="M8.2 13.2l7.6 4.4"/>',
+    doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
+    trend: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   };
   const svg = (k, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+  const spin = col => `<span class="mospin" style="--c:${col}" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span>`;
   pane.innerHTML = `
    <div class="mo">
-    <canvas class="mocv" aria-label="밝은 3D 사무 공간에서 파란색 AI 로봇 루다가 떠 있는 장면"></canvas>
-    <div class="moblur" aria-hidden="true"></div>
-    <div class="motag" id="motag"><i></i><b>${esc(USERS[0].name)}</b><span id="motags">${STATUS.idle}</span></div>
+    <canvas class="mocv" aria-label="밝은 3D 가상 사무실에서 실버 헤드셋을 쓴 파란색 AI 로봇 루다가 홀로그램 모니터 옆에 떠 있는 장면"></canvas>
+    <div class="moblur mob-top" aria-hidden="true"></div><div class="moblur mob-l" aria-hidden="true"></div><div class="moblur mob-r" aria-hidden="true"></div>
+    <div class="mobadges" id="mobadges"></div>
     <aside class="mopanel" id="mopanel" aria-label="작업 패널">
-     <button class="mofold" id="mofold" type="button" aria-expanded="true" aria-label="작업 패널 접기">${svg('chev', 18)}</button>
-     <section class="mosec">
-      <h3>Task Graph</h3>
-      <div class="motask" id="motask"><p class="moempty">아래 입력창에 요청을 적으면 루다가 작업을 시작해요.</p></div>
+     <section class="mocard">
+      <header class="mohd"><span class="moico">${svg('graph', 20)}</span><h3>Task Graph</h3><button class="mofold" id="mofold" type="button" aria-expanded="true" aria-label="작업 패널 접기">${svg('chev', 18)}</button></header>
+      <div class="mobody"><div class="motask" id="motask"><p class="moempty">아래 입력창에 요청을 적으면 <b class="monick"></b>가 작업을 시작해요.</p></div></div>
      </section>
-     <section class="mosec mosum">
-      <h3>Summary</h3>
+     <section class="mocard mosum mobody">
+      <header class="mohd"><span class="moico">${svg('doc', 20)}</span><h3>Summary</h3></header>
       <div id="mosum"><p class="moempty">작업 결과가 여기에 정리돼요.</p></div>
       <div class="mobtns"><button type="button" id="modetail" disabled>상세 확인</button><button type="button" class="pri" id="moapprove" disabled>승인</button></div>
      </section>
     </aside>
     <form class="mochat" id="mochat" autocomplete="off">
      <button type="button" class="moic" title="음성 입력 (준비 중)" aria-label="음성 입력 (준비 중)" disabled>${svg('mic')}</button>
-     <input id="moin" type="text" maxlength="120" placeholder="루다에게 요청하기 · 예: 오늘 Steam 동향, 한국 게임, 장르 비교" aria-label="루다에게 요청하기">
-     <button type="button" class="moic" title="파일 첨부 (준비 중)" aria-label="파일 첨부 (준비 중)" disabled>${svg('clip')}</button>
-     <button type="submit" class="mosend" aria-label="보내기">${svg('send')}</button>
+     <input id="moin" type="text" maxlength="120" aria-label="로봇에게 요청하기">
+     <button type="button" class="moic" title="파일 첨부 (준비 중)" aria-label="파일 첨부 (준비 중)" disabled>${svg('plus')}</button>
+     <button type="submit" class="mosend" aria-label="보내기">${svg('send', 18)}</button>
     </form>
    </div>`;
   const $ = id => document.getElementById(id);
-  const cv = pane.querySelector('.mocv'), box = pane.querySelector('.mo'), tagEl = $('motag'), tagS = $('motags');
+  const box = pane.querySelector('.mo'), cv = pane.querySelector('.mocv'), panel = $('mopanel'), form = $('mochat'), inp = $('moin');
 
-  // ---------- 렌더러·장면
+  // ---------- 렌더러
   let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  } catch (e) {
-    pane.querySelector('.mo').classList.add('nogl');
-    return;
-  }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: !mobile, powerPreference: 'high-performance' }); }
+  catch (e) { box.classList.add('nogl'); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.setClearColor(C.bg);
-
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(C.bg);
-  scene.fog = new THREE.Fog(C.bg, 20, 38);   // 먼 곳은 배경색으로 녹아 들어 연속된 공간처럼
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
+  scene.fog = new THREE.Fog('#ebe4f4', 28, 52);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 120);
 
-  // 부드러운 반사용 환경맵: 밝은 방 + 천장·창 쪽 넓은 빛 판 (RoomEnvironment 와 같은 생각을 작게)
-  {
-    const env = new THREE.Scene();
-    const room = new THREE.Mesh(new THREE.BoxGeometry(20, 10, 20), new THREE.MeshBasicMaterial({ color: '#e9e7f1', side: THREE.BackSide }));
-    env.add(room);
-    const panel = (w, h, x, y, z, ry, rx, c, k) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide }));
-      m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
-    };
-    panel(12, 8, 0, 4.9, 0, 0, Math.PI / 2, '#ffffff', 2.4);     // 천장 간접조명
-    panel(8, 5, -9.9, 1.5, 0, Math.PI / 2, 0, '#fff8f0', 2.0);   // 왼쪽 창 (자연광)
-    panel(5, 3, 9.9, 1.5, -3, -Math.PI / 2, 0, '#dfeaff', 1.2);  // 오른쪽 푸른 반사
-    const pm = new THREE.PMREMGenerator(renderer);
-    scene.environment = pm.fromScene(env, 0.04).texture;
-    pm.dispose();
-  }
-
-  // 조명: 은은한 전체광 + 왼쪽 위 자연광 + 뒤쪽 블루/시안 테두리광
-  scene.add(new THREE.HemisphereLight('#ffffff', '#cfcde0', 0.75));
-  const key = new THREE.DirectionalLight('#fffaf3', 2.3); key.position.set(-5, 9, 6); scene.add(key);
-  const rimA = new THREE.DirectionalLight('#8fdcff', 2.0); rimA.position.set(4, 3, -6); scene.add(rimA);
-  const rimB = new THREE.DirectionalLight('#6aa8ff', 0.9); rimB.position.set(-6, 2, -4); scene.add(rimB);
-  const fill = new THREE.DirectionalLight('#eef2ff', 0.45); fill.position.set(6, 2, 8); scene.add(fill);
-
-  // 부드러운 원형 그라디언트 텍스처 (접촉 그림자·바닥 반사광·발광용)
-  const radial = (stops) => {
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-    stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  };
-  const shadowTex = radial([[0, 'rgba(40,38,70,.55)'], [.45, 'rgba(40,38,70,.22)'], [1, 'rgba(40,38,70,0)']]);
-  const glowTex = radial([[0, 'rgba(255,255,255,1)'], [.25, 'rgba(255,255,255,.55)'], [1, 'rgba(255,255,255,0)']]);
-  const blob = (w, d, op, x, z, y = 0.004) => {
+  // ---------- 공용 텍스처·도형
+  const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const radial = stops => canvasTex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); });
+  const shadowTex = radial([[0, 'rgba(46,40,92,.62)'], [.4, 'rgba(46,40,92,.3)'], [1, 'rgba(46,40,92,0)']]);
+  const glowTex = radial([[0, 'rgba(255,255,255,1)'], [.3, 'rgba(255,255,255,.5)'], [1, 'rgba(255,255,255,0)']]);
+  const blob = (parent, w, d, op, x = 0, z = 0) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: op, depthWrite: false }));
-    m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; scene.add(m); return m;
+    m.rotation.x = -Math.PI / 2; m.position.set(x, 0.006, z); m.renderOrder = 2; parent.add(m); return m;
   };
-
-  // ---------- 공간: 벽과 바닥이 이어지는 곡면 (단면을 돌려 만든 큰 무대) + 은은한 유광 바닥
-  const SPACE = new THREE.Color(C.space).lerp(new THREE.Color(C.bg), 0.35);
-  {
-    // 단면: 바닥(앞) → 부드러운 곡선 → 뒷벽. x 방향으로 길게 밀어 만든다.
-    const sh = new THREE.Shape();
-    const R = 3.2, back = -5.2, top = 9;
-    sh.moveTo(9, -0.02); sh.lineTo(back + R, -0.02);
-    sh.absarc(back + R, R - 0.02, R, -Math.PI / 2, -Math.PI, true);
-    sh.lineTo(back, top); sh.lineTo(back - 0.2, top); sh.lineTo(back - 0.2, -0.3); sh.lineTo(9, -0.3); sh.closePath();
-    const g = new THREE.ExtrudeGeometry(sh, { depth: 30, bevelEnabled: false, curveSegments: 48 });
-    g.translate(0, 0, -15); g.rotateY(-Math.PI / 2);   // 단면의 x(앞뒤)를 z 로
-    const wall = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: SPACE, roughness: 0.9, metalness: 0 }));
-    wall.position.y = -0.0005; scene.add(wall);
-  }
-  // 유광 바닥: 반투명 판 아래에 로봇을 거꾸로 한 번 더 그려 은은한 반사를 만든다
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(9, 96), new THREE.MeshPhysicalMaterial({
-    color: SPACE, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.18, envMapIntensity: 0.9,
-    transparent: true, opacity: 0.86, depthWrite: true,
-  }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, -0.6); floor.renderOrder = 1; scene.add(floor);
-
-  // ---------- 주변 소품: 작은 식물과 미니멀 가구 (모두 부드러운 무광)
-  const matte = (c, r = 0.75) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
   const lathe = (pts, seg = 48) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
-  const plant = (x, z, s, leafCol) => {
-    const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s);
-    const pot = new THREE.Mesh(lathe([[0, 0], [0.34, 0], [0.4, 0.06], [0.42, 0.55], [0.38, 0.6], [0, 0.6]]), matte('#f7f6fa', 0.6));
-    g.add(pot);
-    const soil = new THREE.Mesh(new THREE.CircleGeometry(0.37, 32), matte('#b9b2a8', 1)); soil.rotation.x = -Math.PI / 2; soil.position.y = 0.58; g.add(soil);
-    const leafG = new THREE.SphereGeometry(0.5, 24, 16); leafG.scale(0.22, 1, 0.07);
-    const lm = matte(leafCol, 0.6);
-    for (let i = 0; i < 9; i++) {
-      const a = i / 9 * Math.PI * 2 + (i % 2) * 0.3, tilt = 0.35 + (i % 3) * 0.14, len = 0.8 + (i % 4) * 0.16;
-      const p = new THREE.Group(); p.position.y = 0.58; p.rotation.y = a;
-      const l = new THREE.Mesh(leafG, lm); l.scale.setScalar(len); l.position.set(0, 0.5 * len * Math.cos(tilt), 0.5 * len * Math.sin(tilt)); l.rotation.x = tilt;
-      p.add(l); g.add(p);
-    }
-    scene.add(g); blob(1.3 * s, 1.3 * s, 0.55, x, z);
-    return g;
-  };
-  plant(-5.6, -3.4, 1.15, '#9cc3a6');
-  plant(4.9, -3.9, 0.95, '#a9cdb2');
-  plant(-3.6, -4.1, 0.6, '#b4d3bb');
-  {  // 낮은 원형 사이드 테이블 + 책·컵
-    const t = new THREE.Group(); t.position.set(3.2, 0, -2.4);
-    const top = new THREE.Mesh(lathe([[0, 0.5], [0.62, 0.5], [0.66, 0.53], [0.66, 0.57], [0.62, 0.6], [0, 0.6]]), matte('#ffffff', 0.45)); t.add(top);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 0.5, 24), matte('#efeef4', 0.5)); leg.position.y = 0.25; t.add(leg);
-    const base = new THREE.Mesh(lathe([[0, 0], [0.36, 0], [0.38, 0.02], [0.34, 0.04], [0, 0.04]]), matte('#efeef4', 0.5)); t.add(base);
-    const book = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.06, 0.36, 2, 0.015), matte('#c9d6ff', 0.7)); book.position.set(-0.08, 0.63, 0.02); book.rotation.y = 0.3; t.add(book);
-    const cup = new THREE.Mesh(lathe([[0, 0], [0.08, 0], [0.095, 0.16], [0.085, 0.16], [0.07, 0.01], [0, 0.01]]), matte('#ffffff', 0.35)); cup.position.set(0.25, 0.6, -0.12); t.add(cup);
-    scene.add(t); blob(1.7, 1.7, 0.5, 3.2, -2.4);
+  const rrect = (s, w, h, r) => { s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return s; };
+
+  // ---------- Lighting: 흰 환경광 + 라벤더 간접광 + 웜 화이트 벽 조명 + 은은한 림 라이트 (강한 블룸 없음)
+  function Lighting() {
+    const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.BoxGeometry(24, 12, 24), new THREE.MeshBasicMaterial({ color: '#ebe6f3', side: THREE.BackSide })));
+    const panelL = (w, h, x, y, z, ry, rx, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m); };
+    panelL(14, 9, 0, 5.9, 0, 0, Math.PI / 2, '#ffffff', 2.2);       // 천장 간접광
+    panelL(10, 4, 0, 2.5, -11.9, 0, 0, '#fff3e3', 1.7);            // 뒷벽 웜 화이트
+    panelL(6, 4, -11.9, 2, 3, Math.PI / 2, 0, '#e8e2ff', 1.4);      // 라벤더
+    panelL(5, 3, 11.9, 2, -2, -Math.PI / 2, 0, '#dff4ff', 1.2);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.035).texture; pm.dispose();
+    scene.add(new THREE.HemisphereLight('#ffffff', '#dcdbe6', 0.6));
+    const key = new THREE.DirectionalLight('#ffffff', 2.0); key.position.set(-6, 12, 9); scene.add(key);
+    const rim = new THREE.DirectionalLight('#d9e6ff', 1.4); rim.position.set(5, 6, -10); scene.add(rim);
+    const fill = new THREE.DirectionalLight('#efe8ff', 0.5); fill.position.set(8, 3, 6); scene.add(fill);
   }
-  {  // 뒷벽 앞 낮은 벤치 + 작은 조약돌
-    const b = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.42, 0.7, 4, 0.18), matte('#f4f3f8', 0.6)); b.position.set(-1.6, 0.21, -4.2); scene.add(b); blob(3.4, 1.4, 0.45, -1.6, -4.2);
-    [[-2.4, 0.18], [-2.05, 0.12], [-1.0, 0.15]].forEach(([x, r], i) => {
-      const s = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), matte(i === 1 ? '#d6dcf5' : '#ffffff', 0.5)); s.scale.y = 0.7; s.position.set(x, 0.42 + r * 0.6, -4.15); scene.add(s);
+
+  // ---------- OfficeEnvironment: 넓은 곡면 사무실 (바닥 → 둥근 코브 → 곡면 벽), 큰 기둥, 벽 아래 웜 간접조명, 바닥 곡선
+  const R0 = 15.5, COVE = 1.8, PHI0 = Math.PI * 0.62, PHIL = Math.PI * 1.76;   // 바닥 반지름 · 코브 · 벽이 감싸는 각도 (앞쪽은 열림)
+  function OfficeEnvironment() {
+    const floorM = new THREE.MeshPhysicalMaterial({ color: '#e9e2f4', roughness: 0.35, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.25, transparent: true, opacity: 0.93 });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(R0 + 0.02, 128), floorM); floor.rotation.x = -Math.PI / 2; floor.renderOrder = 1; scene.add(floor);
+    const prof = [[R0 - 0.01, -0.01]];
+    for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; prof.push([R0 + Math.sin(a) * COVE, COVE - Math.cos(a) * COVE]); }
+    prof.push([R0 + COVE, 9]);
+    const wall = new THREE.Mesh(new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 160, PHI0, PHIL), new THREE.MeshStandardMaterial({ color: '#f3eef9', roughness: 0.9, side: THREE.BackSide }));
+    scene.add(wall);
+    // 웜 화이트 간접조명: 벽 하단 띠 (lathe 각도와 맞춤: 토러스 각 a ↔ 방위 φ = π/2 - a + δ)
+    const stripG = new THREE.Group(); stripG.rotation.y = PHI0 + PHIL - Math.PI / 2;
+    const strip = new THREE.Mesh(new THREE.TorusGeometry(R0 + 0.12, 0.045, 8, 220, PHIL), new THREE.MeshBasicMaterial({ color: '#fff4e4', toneMapped: false }));
+    strip.rotation.x = Math.PI / 2; strip.position.y = 0.09; stripG.add(strip); scene.add(stripG);
+    const warmM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#ffe9c9', transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending });
+    // 벽 위쪽 은은한 빛 패널 (높은 창)
+    const lightM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#fff6ea', transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
+    for (let i = -4; i <= 4; i++) {
+      const a = Math.PI + i * 0.2, r = R0 + COVE - 0.25;
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 3.4), lightM); p.position.set(Math.sin(a) * r, 5.6, Math.cos(a) * r); p.lookAt(0, 5.6, 0); scene.add(p);
+      const w = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.0), warmM); w.position.set(Math.sin(a) * (r - 0.05), 0.55, Math.cos(a) * (r - 0.05)); w.lookAt(0, 0.55, 0); scene.add(w);
+    }
+    // 큰 둥근 기둥
+    const pillarM = new THREE.MeshStandardMaterial({ color: '#f7f4fb', roughness: 0.8 });
+    [-0.66, -0.32, 0.32, 0.66].forEach(k => {
+      const a = Math.PI + k, r = R0 - 1.4;
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 9, 48), pillarM); p.position.set(Math.sin(a) * r, 4.5, Math.cos(a) * r); scene.add(p);
+      const foot = new THREE.Mesh(lathe([[0, 0], [1.25, 0], [1.15, 0.12], [0.92, 0.32], [0, 0.32]], 48), pillarM); foot.position.set(p.position.x, 0, p.position.z); scene.add(foot);
+      blob(scene, 3.6, 3.6, 0.32, p.position.x, p.position.z);
+    });
+    // 얇은 화이트 곡선: 공간의 흐름
+    const lineM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, toneMapped: false });
+    [[10.5, 0.15, 0.32], [12.6, 1.05, 0.28], [8.2, 4.25, 0.3], [13.4, 3.6, 0.22]].forEach(([r, start, len]) => {
+      const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 6, 160, Math.PI * len), lineM); t.rotation.set(-Math.PI / 2, 0, start); t.position.y = 0.012; t.renderOrder = 2; scene.add(t);
     });
   }
 
-  const rrect = (s, w, h, r) => { s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return s; };
-  // ---------- 로봇 (모델링 프롬프트: 무광 화이트 장난감 질감, 다리 없음, 넓은 둥근 머리 + 귀 캡, 어두운 코발트 유리 화면 + 시안 테두리, ∩ 눈, 달걀형 몸통, 떨어진 물방울 팔)
-  function makeRobot(u, ghost) {
-    const col = new THREE.Color(u.color), glow = new THREE.Color(u.glow);
-    const white = new THREE.MeshPhysicalMaterial({ color: '#f4f4f9', roughness: 0.5, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.6, sheen: 0.25, sheenColor: new THREE.Color('#dff3ff'), sheenRoughness: 0.5 });
-    const screenM = new THREE.MeshPhysicalMaterial({ color: col.clone().multiplyScalar(0.16).lerp(new THREE.Color('#0b1d55'), 0.5), roughness: 0.08, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6 });
-    const rimM = new THREE.MeshBasicMaterial({ color: glow.clone().lerp(new THREE.Color('#ffffff'), 0.15) });
-    const eyeM = new THREE.MeshBasicMaterial({ color: '#e9fdff' });
-    if (ghost) [white, screenM].forEach(m => { m.transparent = true; m.opacity = 0.9; });
-    const R = { root: new THREE.Group(), bob: new THREE.Group(), body: new THREE.Group(), head: new THREE.Group(), armL: new THREE.Group(), armR: new THREE.Group(), eyes: [] };
-    R.root.add(R.bob); R.bob.add(R.body); R.body.add(R.head);
-    // 머리
-    const head = new THREE.Mesh(new RoundedBoxGeometry(1.36, 0.98, 1.0, 10, 0.3), white); R.head.add(head);
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), white); dome.scale.set(1.12, 0.2, 0.84); dome.position.y = 0.36; R.head.add(dome);
-    const earG = lathe([[0, -0.07], [0.15, -0.07], [0.19, -0.04], [0.2, 0], [0.19, 0.04], [0.15, 0.07], [0, 0.07]], 40);
-    [-1, 1].forEach(s => { const e = new THREE.Mesh(earG, white); e.rotation.z = Math.PI / 2; e.position.set(s * 0.7, -0.02, 0); R.head.add(e); });
-    // 얼굴 화면: 테두리(시안 발광) 위에 볼록한 어두운 유리
-    const ring = rrect(new THREE.Shape(), 1.045, 0.685, 0.19); ring.holes.push(rrect(new THREE.Path(), 0.99, 0.63, 0.165));
-    const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(ring, { depth: 0.07, bevelEnabled: false, curveSegments: 16 }), rimM); rim.position.set(0, -0.02, 0.455); R.head.add(rim);
-    const scr = new THREE.Mesh(new RoundedBoxGeometry(1.0, 0.64, 0.3, 10, 0.145), screenM); scr.position.set(0, -0.02, 0.38); R.head.add(scr);
-    // ∩ 모양 웃는 눈
-    const eyeG = new THREE.TorusGeometry(0.095, 0.026, 12, 32, Math.PI);
-    [-1, 1].forEach(s => { const e = new THREE.Mesh(eyeG, eyeM); e.position.set(s * 0.2, -0.04, 0.535); R.head.add(e); R.eyes.push(e); });
-    if (!ghost) {  // 눈의 은은한 번짐(블룸 대신 더하기 혼합 스프라이트)
-      [-1, 1].forEach(s => {
-        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: glow, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
-        sp.scale.set(0.42, 0.3, 1); sp.position.set(s * 0.21, -0.02, 0.57); R.head.add(sp);
-      });
+  // 전경 식물 (화면 좌우 가장자리, CSS 로 아웃포커싱)
+  function Plant(x, z, s, leaf) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s);
+    const pot = new THREE.Mesh(lathe([[0, 0], [0.42, 0], [0.5, 0.08], [0.54, 0.7], [0.5, 0.76], [0, 0.76]]), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.25, clearcoat: 0.6 }));
+    g.add(pot);
+    const leafG = new THREE.SphereGeometry(0.5, 24, 16); leafG.scale(0.34, 1, 0.08);
+    const lm = new THREE.MeshStandardMaterial({ color: leaf, roughness: 0.45 });
+    for (let i = 0; i < 14; i++) {
+      const a = i / 14 * Math.PI * 2 + (i % 2) * 0.4, tilt = 0.55 + (i % 3) * 0.2, len = 1.0 + (i % 4) * 0.22;
+      const p = new THREE.Group(); p.position.y = 0.72; p.rotation.y = a;
+      const l = new THREE.Mesh(leafG, lm); l.scale.setScalar(len); l.position.set(0, 0.45 * len * Math.cos(tilt), 0.45 * len * Math.sin(tilt)); l.rotation.x = tilt; p.add(l); g.add(p);
     }
-    R.head.position.y = 0.62;
-    // 몸통: 머리보다 조금 작은 달걀형, 아래로 둥글게
-    const torso = new THREE.Mesh(lathe([[0, 0.1], [0.24, 0.09], [0.38, 0.02], [0.45, -0.14], [0.46, -0.3], [0.42, -0.46], [0.33, -0.6], [0.2, -0.7], [0.08, -0.745], [0, -0.75]], 56), white);
-    R.body.add(torso);
-    // 팔: 어깨에서 떨어진 짧은 물방울 캡슐, 환영하는 자세
-    const armG = lathe([[0, -0.3], [0.08, -0.28], [0.13, -0.2], [0.14, -0.1], [0.12, 0.02], [0.08, 0.1], [0, 0.13]], 32);
-    [[R.armL, 1], [R.armR, -1]].forEach(([g, s]) => {
-      const a = new THREE.Mesh(armG, white); a.position.y = -0.14; g.add(a);
-      g.position.set(s * 0.62, -0.06, 0.02); g.rotation.z = s * 0.42; g.userData.s = s; R.body.add(g);
+    scene.add(g); blob(g, 1.9, 1.9, 0.4); return g;
+  }
+
+  // ---------- Robot: 공유 Geometry (한 번만 만든다) + 사용자별 Material
+  const GEO = {
+    head: new RoundedBoxGeometry(1.3, 0.95, 1.02, 10, 0.34),                          // 가로로 넓은 둥근 큐브 (본체의 55%)
+    face: new RoundedBoxGeometry(1.08, 0.7, 0.34, 10, 0.16),                          // 전면을 넓게 덮는 볼록한 디스플레이
+    eye: new THREE.TorusGeometry(0.09, 0.03, 12, 32, Math.PI),                        // ∩
+    body: lathe([[0, 0.12], [0.26, 0.11], [0.42, 0.05], [0.49, -0.07], [0.48, -0.2], [0.42, -0.35], [0.32, -0.5], [0.2, -0.61], [0.09, -0.675], [0.03, -0.69], [0, -0.692]], 64),  // 역물방울 (본체의 45%)
+    arm: new THREE.CapsuleGeometry(0.115, 0.2, 8, 20),                                // 짧고 통통한 팔
+    hand: new THREE.SphereGeometry(0.105, 24, 16),
+    finger: new THREE.CapsuleGeometry(0.032, 0.06, 4, 10),
+    thumb: new THREE.CapsuleGeometry(0.034, 0.05, 4, 10),
+  };
+  function robotMaterials(u) {   // 사용자별로 분리 (한 로봇 색을 바꿔도 다른 로봇에 영향 없음)
+    return {
+      body: new THREE.MeshPhysicalMaterial({ color: new THREE.Color(u.color).multiplyScalar(0.9), metalness: 0.15, roughness: 0.25, clearcoat: 0.65, clearcoatRoughness: 0.2, envMapIntensity: 0.55, specularColor: new THREE.Color(u.hi || '#9cc2ff') }),
+      face: new THREE.MeshPhysicalMaterial({ color: LUDA.face, metalness: 0.1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5 }),
+      eye: new THREE.MeshBasicMaterial({ color: LUDA.eye, toneMapped: false }),
+      glow: new THREE.SpriteMaterial({ map: glowTex, color: LUDA.eye, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false }),
+    };
+  }
+  function Robot(u) {
+    const M = robotMaterials(u);
+    const R = { root: new THREE.Group(), bob: new THREE.Group(), lean: new THREE.Group(), body: new THREE.Group(), head: new THREE.Group(), armL: new THREE.Group(), armR: new THREE.Group(), handL: null, handR: null, eyes: [], acc: new THREE.Group(), M };
+    R.root.add(R.bob); R.bob.add(R.lean); R.lean.add(R.body); R.body.add(R.head);
+    // Head · FaceDisplay · Eyes
+    R.head.add(new THREE.Mesh(GEO.head, M.body));
+    const face = new THREE.Mesh(GEO.face, M.face); face.position.set(0, -0.03, 0.37); R.head.add(face);
+    [-1, 1].forEach(s => {
+      const e = new THREE.Mesh(GEO.eye, M.eye); e.position.set(s * 0.21, -0.05, 0.545); R.head.add(e); R.eyes.push(e);
+      const gl = new THREE.Sprite(M.glow); gl.scale.set(0.36, 0.26, 1); gl.position.set(s * 0.21, -0.03, 0.57); R.head.add(gl);
     });
-    R.bob.position.y = 1.32;
+    R.head.position.y = 0.6; R.head.add(R.acc);
+    // Body (하나의 매끄러운 메시, 다리·주머니 없음)
+    R.body.add(new THREE.Mesh(GEO.body, M.body));
+    // LeftArm · RightArm: 둥근 어깨에서 시작하는 통통한 팔 + 작은 손 (손가락 3 + 엄지), 양팔 독립
+    [[R.armL, 1], [R.armR, -1]].forEach(([g, s]) => {
+      const arm = new THREE.Mesh(GEO.arm, M.body); arm.position.y = -0.17; g.add(arm);
+      const hand = new THREE.Group(); hand.position.y = -0.36; g.add(hand);
+      hand.add(new THREE.Mesh(GEO.hand, M.body));
+      [-0.05, 0, 0.05].forEach(fx => { const f = new THREE.Mesh(GEO.finger, M.body); f.position.set(fx * 1.1, -0.1, 0.03); f.rotation.x = 0.25; f.rotation.z = fx * 1.6; hand.add(f); });
+      const th = new THREE.Mesh(GEO.thumb, M.body); th.position.set(s * -0.07, -0.04, 0.07); th.rotation.set(0.9, 0, s * -0.8); hand.add(th);
+      g.position.set(s * 0.5, -0.02, 0.04); g.rotation.z = s * 0.38; g.userData.s = s; g.userData.hand = hand; R.body.add(g);
+      if (s > 0) R.handL = hand; else R.handR = hand;
+    });
     return R;
   }
 
-  // ---------- 사용자 배치: 사용자 수에 맞춰 위치·카메라 거리를 정한다 (지금은 1명)
-  const n = USERS.length, spread = 3.4;
-  const bots = USERS.map((u, i) => {
-    const x = -1.25 + (i - (n - 1) / 2) * spread;
-    const R = makeRobot(u, false); R.root.position.set(x, 0, 0.2); scene.add(R.root);
-    const G = makeRobot(u, true); G.root.position.set(x, 0, 0.2); G.root.scale.y = -1; scene.add(G.root);   // 바닥 반사용
-    // 바닥 발광 링 + 링 안쪽 은은한 반사광 + 접촉 그림자
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.009, 8, 180), new THREE.MeshBasicMaterial({ color: new THREE.Color(u.glow).lerp(new THREE.Color('#ffffff'), 0.25), transparent: true, opacity: 0.9 }));
-    ring.rotation.x = Math.PI / 2; ring.position.set(x, 0.012, 0.2); ring.renderOrder = 3; scene.add(ring);
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), new THREE.MeshBasicMaterial({ map: glowTex, color: new THREE.Color(u.glow).lerp(new THREE.Color(u.color), 0.4), transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending }));
-    pool.rotation.x = -Math.PI / 2; pool.position.set(x, 0.008, 0.2); pool.renderOrder = 2; scene.add(pool);
-    const sh = blob(1.5, 1.5, 0.5, x, 0.2, 0.01);
-    return { u, R, G, ring, pool, sh, x, state: 'idle', look: new THREE.Vector3() };
-  });
-  const me = bots[0];
-
-  // ---------- 홀로그램 모니터: 로봇 앞쪽(오른쪽 앞), 몸을 가리지 않게 비스듬히
-  const MW = 2.2, MH = 1.38, mcv = document.createElement('canvas'); mcv.width = 1100; mcv.height = 686;
-  const mctx = mcv.getContext('2d'), mtex = new THREE.CanvasTexture(mcv); mtex.colorSpace = THREE.SRGBColorSpace; mtex.anisotropy = 4;
-  const mon = new THREE.Group(); mon.position.set(me.x + 2.35, 1.5, 1.25); mon.rotation.y = -0.4; scene.add(mon);
-  const glass = new THREE.Mesh(new RoundedBoxGeometry(MW, MH, 0.02, 6, 0.008), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.22, clearcoat: 1, envMapIntensity: 1.4, depthWrite: false }));
-  mon.add(glass);
-  const content = new THREE.Mesh(new THREE.PlaneGeometry(MW - 0.08, MH - 0.08), new THREE.MeshBasicMaterial({ map: mtex, transparent: true, toneMapped: false, depthWrite: false }));
-  content.position.z = 0.013; mon.add(content);
-  {  // 얇은 화이트 프레임 (둥근 사각 테)
-    const rr = rrect;
-    const outer = new THREE.Shape(); rr(outer, MW + 0.05, MH + 0.05, 0.09);
-    const hole = new THREE.Path(); rr(hole, MW - 0.02, MH - 0.02, 0.07); outer.holes.push(hole);
-    const fr = new THREE.Mesh(new THREE.ExtrudeGeometry(outer, { depth: 0.035, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 3, curveSegments: 12 }), matte('#ffffff', 0.35));
-    fr.position.z = -0.017; mon.add(fr);
+  // ---------- Accessories / SilverHeadset: 별도 그룹 (착용·해제 가능), 루다에게만. 로고·글자·마이크 없음
+  function SilverHeadset() {
+    const g = new THREE.Group(); g.name = 'silver_headset';
+    const metal = new THREE.MeshPhysicalMaterial({ color: '#c3c8d2', metalness: 0.85, roughness: 0.32, clearcoat: 0.3, envMapIntensity: 1.5 });
+    const fabric = new THREE.MeshStandardMaterial({ color: '#dcdde2', roughness: 0.95 });
+    const meshTex = canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#f7f7f9'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(160,165,180,.45)'; for (let y = 0; y < h; y += 8) for (let x = (y / 8) % 2 * 4; x < w; x += 8) { c.beginPath(); c.arc(x, y, 1.6, 0, 7); c.fill(); } });
+    meshTex.wrapS = meshTex.wrapT = THREE.RepeatWrapping; meshTex.repeat.set(10, 2);
+    const meshM = new THREE.MeshStandardMaterial({ color: '#ffffff', map: meshTex, roughness: 0.85 });
+    const cupG = new RoundedBoxGeometry(0.2, 0.52, 0.44, 8, 0.095), cushG = new RoundedBoxGeometry(0.09, 0.46, 0.38, 6, 0.04);
+    [-1, 1].forEach(s => {
+      const cup = new THREE.Mesh(cupG, metal); cup.position.set(s * 0.8, -0.02, -0.02); g.add(cup);          // 둥근 사각 이어컵
+      const cu = new THREE.Mesh(cushG, fabric); cu.position.set(s * 0.68, -0.02, -0.02); g.add(cu);         // 패브릭 쿠션
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 12), metal); stem.position.set(s * 0.8, 0.38, -0.02); g.add(stem);   // 얇은 연결 프레임
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), metal); cap.position.set(s * 0.8, 0.55, -0.02); g.add(cap);
+    });
+    // 머리 위 헤드밴드: 실버 프레임 아치 + 그 아래 화이트 메쉬 캐노피 (머리와 사이를 조금 띄움)
+    const arcPts = (cx, cy, rx, ry, a0, a1) => new THREE.CatmullRomCurve3(new THREE.EllipseCurve(cx, cy, rx, ry, a0, a1, false).getPoints(48).map(p => new THREE.Vector3(p.x, p.y, 0)));
+    const frame = new THREE.Mesh(new THREE.TubeGeometry(arcPts(0, 0.55, 0.8, 0.36, 0, Math.PI), 64, 0.024, 10, false), metal); frame.position.z = -0.02; g.add(frame);
+    const canopy = new THREE.Mesh(new THREE.TubeGeometry(arcPts(0, 0.52, 0.72, 0.29, 0.12, Math.PI - 0.12), 64, 0.05, 12, false), meshM); canopy.scale.z = 2.6; canopy.position.z = -0.02; g.add(canopy);
+    return g;
   }
-  const monGlow = new THREE.Mesh(new THREE.PlaneGeometry(MW * 1.7, MH * 1.9), new THREE.MeshBasicMaterial({ map: glowTex, color: C.main, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-  monGlow.position.z = -0.06; mon.add(monGlow);
-  const monPool = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), new THREE.MeshBasicMaterial({ map: glowTex, color: C.sub, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-  monPool.rotation.x = -Math.PI / 2; monPool.position.set(mon.position.x, 0.009, mon.position.z - 0.1); monPool.renderOrder = 2; scene.add(monPool);
-  const monTarget = new THREE.Vector3(); mon.getWorldPosition(monTarget);
+  const ACCESSORIES = { silver_headset: SilverHeadset };
+  const wear = (R, name) => { R.acc.clear(); if (name && ACCESSORIES[name]) R.acc.add(ACCESSORIES[name]()); };
 
-  // 모니터 화면 그리기: 대기 / 차트 / 문서 / 이미지(장르 지도)
-  let mview = { kind: 'idle', data: null, t: 0, at: performance.now() };
-  function drawMonitor() {
-    const W = mcv.width, H = mcv.height, g = mctx, d = mview.data || {};
+  // ---------- HologramMonitor: 반투명 유리 + 얇은 화이트 발광 테두리 + 투명 받침대. 사용자 색을 차트 포인트로
+  function HologramMonitor() {
+    const MW = 1.3 * 1.3, MH = 0.72 * 1.72;    // 머리 너비의 1.3배 · 본체 높이의 72%
+    const c = document.createElement('canvas'); c.width = 900; c.height = Math.round(900 * MH / MW);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const g = new THREE.Group();
+    const glass = new THREE.Mesh(new RoundedBoxGeometry(MW, MH, 0.03, 6, 0.012), new THREE.MeshPhysicalMaterial({ color: '#f4f7ff', roughness: 0.06, metalness: 0, transparent: true, opacity: 0.18, clearcoat: 1, envMapIntensity: 1.0, depthWrite: false }));
+    glass.renderOrder = 4; g.add(glass);
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(MW - 0.06, MH - 0.06), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false }));
+    screen.position.z = 0.02; screen.renderOrder = 6; g.add(screen);
+    const outer = rrect(new THREE.Shape(), MW + 0.035, MH + 0.035, 0.11); outer.holes.push(rrect(new THREE.Path(), MW - 0.005, MH - 0.005, 0.095));
+    const edge = new THREE.Mesh(new THREE.ExtrudeGeometry(outer, { depth: 0.04, bevelEnabled: false, curveSegments: 12 }), new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false }));
+    edge.position.z = -0.02; g.add(edge);
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(MW * 1.5, MH * 1.6), new THREE.MeshBasicMaterial({ map: glowTex, color: '#ffffff', transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.position.z = -0.05; halo.renderOrder = 3; g.add(halo);
+    const clear = new THREE.MeshPhysicalMaterial({ color: '#eef3ff', roughness: 0.1, transparent: true, opacity: 0.78, clearcoat: 1, envMapIntensity: 1.4, depthWrite: false });
+    const stem = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.62, 0.05, 3, 0.02), clear); stem.position.set(0, -MH / 2 - 0.3, -0.04); g.add(stem);
+    const base = new THREE.Mesh(new RoundedBoxGeometry(0.66, 0.04, 0.42, 3, 0.018), clear);
+    return { g, c, tex, screen, halo, base, MW, MH, view: { kind: 'idle', data: null, at: performance.now() }, drawn: '' };
+  }
+
+  // 모니터 화면: 대기 / 로딩 / 막대 / 선 / 도넛 / 문서 / 완료 (실제 데이터가 없으면 '데이터 없음', 숫자를 지어내지 않음)
+  function drawMonitor(m, u) {
+    const g = m.c.getContext('2d'), W = m.c.width, H = m.c.height, v = m.view, d = v.data || {}, t = (performance.now() - v.at) / 1000, accent = u.color;
+    const soft = new THREE.Color(u.color), rgba = a => `rgba(${Math.round(soft.r * 255)},${Math.round(soft.g * 255)},${Math.round(soft.b * 255)},${a})`;
     g.clearRect(0, 0, W, H);
-    const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, 'rgba(255,255,255,.62)'); bg.addColorStop(1, 'rgba(214,232,255,.5)');
-    g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, W, H, 34); g.fill();
-    g.font = '600 38px "Pretendard Variable", Pretendard, sans-serif'; g.fillStyle = C.mu; g.textBaseline = 'alphabetic';
-    const head = { idle: '대기 중', chart: '분석 · 차트', doc: '정리 · 문서', image: '시각화 · 지도' }[mview.kind];
-    g.fillText(head, 52, 78);
-    g.fillStyle = C.main; g.beginPath(); g.arc(W - 64, 60, 10, 0, 7); g.fill();
-    g.font = '700 60px "Pretendard Variable", Pretendard, sans-serif'; g.fillStyle = C.tx;
-    if (mview.kind === 'idle') {
-      g.fillText('무엇을 도와드릴까요?', 52, 168);
-      g.font = '500 42px "Pretendard Variable", Pretendard, sans-serif'; g.fillStyle = C.mu;
-      ['오늘 Steam 동향', '한국 회사 게임', '장르 비교', '게임 이름으로 분석'].forEach((s, i) => { g.fillText('· ' + s, 60, 270 + i * 82); });
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, 'rgba(255,255,255,.5)'); bg.addColorStop(1, 'rgba(226,234,255,.34)');
+    g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, W, H, 46); g.fill();
+    g.fillStyle = 'rgba(133,133,148,.7)'; [0, 1, 2].forEach(i => { g.beginPath(); g.arc(56 + i * 28, 52, 9, 0, 7); g.fill(); });
+    const title = s => { g.fillStyle = C.mu; g.font = `600 34px ${FONT}`; g.textAlign = 'right'; g.fillText(s, W - 46, 64); g.textAlign = 'left'; };
+    const none = () => { g.fillStyle = C.mu; g.font = `600 44px ${FONT}`; g.textAlign = 'center'; g.fillText('데이터 없음', W / 2, H / 2 + 14); g.textAlign = 'left'; };
+    const k = ease(Math.min(1, t / 1.1));
+    if (v.kind === 'idle') { title('대기 중'); return; }
+    if (v.kind === 'load') {
+      title('데이터 수집');
+      for (let i = 0; i < 10; i++) { const a = t * 3.5 + i / 10 * Math.PI * 2; g.fillStyle = accent; g.globalAlpha = 0.15 + 0.85 * (i / 10); g.beginPath(); g.arc(W / 2 + Math.cos(a) * 80, H / 2 + 24 + Math.sin(a) * 80, 15, 0, 7); g.fill(); }
+      g.globalAlpha = 1; return;
+    }
+    if (v.kind === 'bars') {
+      title('데이터 분석'); const b = (d.bars || []).filter(x => x[1] > 0).slice(0, 5); if (!b.length) return none();
+      const max = Math.max(...b.map(x => x[1]), 1), x0 = 70, y0 = H - 76, bw = (W - 140) / b.length;
+      b.forEach(([name, val], i) => {
+        const wob = 1 + Math.sin(t * 3 + i) * 0.025 * Math.min(1, t), h = (H - 240) * val / max * k * wob, x = x0 + i * bw + bw * 0.2, w = bw * 0.6;
+        const gr = g.createLinearGradient(0, y0 - h, 0, y0); gr.addColorStop(0, accent); gr.addColorStop(1, rgba(0.35));
+        g.fillStyle = gr; g.beginPath(); g.roundRect(x, y0 - h, w, Math.max(h, 1), 10); g.fill();
+        g.fillStyle = C.tx; g.font = `700 30px ${FONT}`; g.textAlign = 'center'; g.fillText(kn(val), x + w / 2, y0 - h - 14);
+        g.fillStyle = C.mu; g.font = `500 24px ${FONT}`; g.fillText(name.length > 6 ? name.slice(0, 5) + '…' : name, x + w / 2, y0 + 38); g.textAlign = 'left';
+      });
       return;
     }
-    g.fillText(d.title || '', 52, 152);
-    if (mview.kind === 'chart' && d.bars) {
-      const bars = d.bars.slice(0, 5), max = Math.max(...bars.map(b => b[1]), 1), x0 = 60, y0 = H - 76, bw = (W - 120) / bars.length;
-      const k = ease(Math.min(1, mview.t / 0.9));
-      bars.forEach(([name, v], i) => {
-        const h = (H - 330) * v / max * k, x = x0 + i * bw + bw * 0.18, w = bw * 0.64;
-        const gr = g.createLinearGradient(0, y0 - h, 0, y0); gr.addColorStop(0, C.main); gr.addColorStop(1, C.sub);
-        g.fillStyle = gr; g.beginPath(); g.roundRect(x, y0 - h, w, h, 12); g.fill();
-        g.fillStyle = C.tx; g.font = '700 34px "Pretendard Variable", Pretendard, sans-serif'; g.textAlign = 'center';
-        g.fillText(kn(v), x + w / 2, y0 - h - 14);
-        g.fillStyle = C.mu; g.font = '500 28px "Pretendard Variable", Pretendard, sans-serif';
-        g.fillText(name.length > 7 ? name.slice(0, 6) + '…' : name, x + w / 2, y0 + 42); g.textAlign = 'left';
-      });
-      if (d.unit) { g.fillStyle = C.mu; g.font = '500 30px "Pretendard Variable", Pretendard, sans-serif'; g.fillText(d.unit, 52, 206); }
-    } else if (mview.kind === 'doc' && d.lines) {
-      const shown = Math.ceil(d.lines.length * Math.min(1, mview.t / 1.4));
-      g.font = '500 40px "Pretendard Variable", Pretendard, sans-serif';
-      d.lines.slice(0, shown).forEach((s, i) => {
-        g.fillStyle = i === 0 ? C.main : C.tx; g.fillText((i === 0 ? '' : '· ') + s, 56, 236 + i * 76);
-      });
-    } else if (mview.kind === 'image' && d.dots) {
-      const k = ease(Math.min(1, mview.t / 1.0)), max = Math.max(...d.dots.map(p => p.v), 1);
-      d.dots.slice(0, 6).forEach((p, i) => {
-        const cx = 150 + (i % 3) * 330 + (Math.floor(i / 3) % 2) * 120, cy = 300 + Math.floor(i / 3) * 230, r = (28 + 78 * Math.sqrt(p.v / max)) * k;
-        const gr = g.createRadialGradient(cx - r * .3, cy - r * .3, 2, cx, cy, r); gr.addColorStop(0, '#cfe7ff'); gr.addColorStop(1, p.hot ? C.main : '#a9c9f5');
-        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, Math.max(r, 1), 0, 7); g.fill();
-        g.fillStyle = C.tx; g.font = '700 30px "Pretendard Variable", Pretendard, sans-serif'; g.textAlign = 'center';
-        g.fillText(p.name.length > 8 ? p.name.slice(0, 7) + '…' : p.name, cx, cy + r + 38); g.textAlign = 'left';
-      });
+    if (v.kind === 'line') {
+      title('추이 분석'); const s = (d.series || []).filter(p => p[1] != null); if (s.length < 2) return none();
+      const vals = s.map(p => p[1]), lo = Math.min(...vals), hi = Math.max(...vals), x0 = 70, x1 = W - 70, y0 = H - 80, y1 = 150;
+      const X = i => x0 + (x1 - x0) * i / (s.length - 1), Y = val => y0 - (y0 - y1) * (val - lo) / ((hi - lo) || 1);
+      const n = Math.max(1, Math.ceil((s.length - 1) * k));
+      g.beginPath(); g.moveTo(X(0), y0); for (let i = 0; i <= n; i++) g.lineTo(X(i), Y(vals[i])); g.lineTo(X(n), y0); g.closePath();
+      const ar = g.createLinearGradient(0, y1, 0, y0); ar.addColorStop(0, rgba(0.28)); ar.addColorStop(1, rgba(0)); g.fillStyle = ar; g.fill();
+      g.strokeStyle = accent; g.lineWidth = 9; g.lineJoin = 'round'; g.beginPath(); for (let i = 0; i <= n; i++) i ? g.lineTo(X(i), Y(vals[i])) : g.moveTo(X(i), Y(vals[i])); g.stroke();
+      g.fillStyle = accent; g.beginPath(); g.arc(X(n), Y(vals[n]), 13, 0, 7); g.fill();
+      g.fillStyle = C.tx; g.font = `700 32px ${FONT}`; g.fillText((d.label || '').slice(0, 18), 70, 124);
+      g.fillStyle = C.mu; g.font = `500 24px ${FONT}`; g.fillText(s[0][0], x0, H - 34); g.textAlign = 'right'; g.fillText(s[s.length - 1][0], x1, H - 34); g.textAlign = 'left';
+      return;
+    }
+    if (v.kind === 'donut') {
+      title('비율 분석'); const p = (d.parts || []).filter(x => x[1] > 0).slice(0, 5); if (!p.length) return none();
+      const tot = p.reduce((s, x) => s + x[1], 0), cx = W * 0.3, cy = H / 2 + 26, r = Math.min(W, H) * 0.25;
+      let a = -Math.PI / 2; const cols = [accent, rgba(0.75), rgba(0.55), rgba(0.38), rgba(0.22)];
+      p.forEach(([, val], i) => { const da = val / tot * Math.PI * 2 * k; g.strokeStyle = cols[i]; g.lineWidth = r * 0.45; g.beginPath(); g.arc(cx, cy, r, a, a + da); g.stroke(); a += val / tot * Math.PI * 2; });
+      g.font = `600 28px ${FONT}`;
+      p.forEach(([name, val], i) => { const y = 160 + i * 64; g.fillStyle = cols[i]; g.beginPath(); g.roundRect(W * 0.56, y - 24, 26, 26, 7); g.fill(); g.fillStyle = C.tx; g.fillText((name.length > 7 ? name.slice(0, 6) + '…' : name) + ' ' + Math.round(val / tot * 100) + '%', W * 0.56 + 40, y); });
+      return;
+    }
+    if (v.kind === 'doc') {
+      title('보고서 작성'); const L = (d.lines || []).slice(0, 5); if (!L.length) return none();
+      const chars = Math.floor(t * 40); let used = 0, lastY = 150;
+      L.forEach((s, i) => { const show = s.slice(0, Math.max(0, chars - used)); used += s.length; g.fillStyle = i === 0 ? accent : C.tx; g.font = i === 0 ? `700 38px ${FONT}` : `500 32px ${FONT}`; g.fillText(show, 60, 150 + i * 66); if (show) lastY = 150 + i * 66; });
+      if ((t * 2) % 1 < 0.5) { g.fillStyle = accent; g.fillRect(60, lastY + 16, 28, 5); }
+      return;
+    }
+    if (v.kind === 'done') {
+      title('작업 완료'); const cx = W / 2, cy = H / 2 + 14, r = 94 * (0.6 + 0.4 * k);
+      g.fillStyle = accent; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 18; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(cx - 40, cy + 2); g.lineTo(cx - 10, cy + 32); g.lineTo(cx + 44, cy - 30); g.stroke();
     }
   }
-  drawMonitor(); mtex.needsUpdate = true;
 
-  // ---------- 상태·작업 흐름 (비용 0: 저장된 데이터로 계산)
+  // ---------- PlatformRing: 바닥 평면 위 얇은 원형 라인 (사용자 색, 안은 투명, 두꺼운 원판 없음)
+  function PlatformRing(u) {
+    const col = new THREE.Color(u.hi || u.color).lerp(new THREE.Color('#ffffff'), 0.12);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.012, 8, 180), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.9, toneMapped: false }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = 0.012; ring.renderOrder = 3;
+    const halo = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.05, 128), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.rotation.x = -Math.PI / 2; halo.position.y = 0.01; halo.renderOrder = 3;
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: glowTex, color: u.color, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
+    pool.rotation.x = -Math.PI / 2; pool.position.y = 0.008; pool.renderOrder = 2;
+    return { ring, halo, pool };
+  }
+
+  // ---------- Workstation: 로봇 + 모니터 + 원형 플랫폼 + 닉네임 표시를 한 그룹으로
+  const MON = { x: 1.62, z: 1.05, y: 1.0, ry: -0.42 };   // 로봇 오른쪽 앞, 로봇 쪽으로 살짝 기울임
+  const workstations = [];
+  function Workstation(u, i) {
+    const ws = { u, group: new THREE.Group(), state: 'idle', phase: i * 1.7 + 0.4, speed: 1 + i * 0.07 };   // 로봇마다 타이밍 다르게
+    ws.R = Robot(u); if (u.accessory) wear(ws.R, u.accessory);
+    ws.group.add(ws.R.root); ws.R.bob.position.y = 1.15;
+    if (!mobile) {   // 흐린 바닥 반사: 사용자 색, 거꾸로, 반투명 바닥 아래 (모바일에선 생략)
+      ws.G = Robot(u); ws.G.root.scale.y = -1; ws.group.add(ws.G.root);
+      [ws.G.M.body, ws.G.M.face].forEach(m => { m.transparent = true; m.opacity = 0.3; m.roughness = 1; m.clearcoat = 0; m.envMapIntensity = 0.3; }); ws.G.M.glow.opacity = 0; ws.G.root.traverse(o => { if (o.isSprite) o.visible = false; });
+      if (u.accessory) wear(ws.G, u.accessory);
+    }
+    ws.mon = HologramMonitor(); ws.mon.g.position.set(MON.x, MON.y, MON.z); ws.mon.g.rotation.y = MON.ry; ws.group.add(ws.mon.g);
+    ws.mon.base.position.set(MON.x, 0.02, MON.z - 0.04); ws.mon.base.rotation.y = MON.ry; ws.group.add(ws.mon.base);
+    blob(ws.group, 1.1, 0.75, 0.26, MON.x, MON.z - 0.05);
+    ws.P = PlatformRing(u); ws.group.add(ws.P.ring, ws.P.halo, ws.P.pool);
+    ws.shadow = blob(ws.group, 1.5, 1.2, 0.55);
+    ws.badge = document.createElement('div'); ws.badge.className = 'mobadge'; ws.badge.dataset.s = 'idle';
+    ws.badge.innerHTML = `<span class="mobst" style="--c:${u.color}">${spin(u.color)}<i></i></span><b>${esc(u.nickname)}</b><span class="mobtx"></span>`;
+    $('mobadges').appendChild(ws.badge);
+    Object.assign(ws, { mode: 'monitor', tap: 0, wave: 0, present: 0, nod: 0, sleep: 0, ringPulse: 0, monOn: 0.5, monK: 0.5, look: new THREE.Vector3() });
+    scene.add(ws.group);
+    return ws;
+  }
+  const setStatus = (ws, s) => {
+    ws.state = s; ws.u.status = s;
+    ws.badge.dataset.s = s; ws.badge.querySelector('.mobtx').textContent = s === 'idle' || s === 'sleep' ? '' : STATUS[s];
+    ws.badge.setAttribute('aria-label', `${ws.u.nickname} ${STATUS[s]}`);
+  };
+
+  // ---------- 장면 구성
+  Lighting();
+  OfficeEnvironment();
+  const plants = [Plant(-9, 6, 1.8, '#6fae7c'), Plant(9, 6, 2.0, '#5f9f6e')];
+  USERS.forEach((u, i) => workstations.push(Workstation(u, i)));
+  let selected = workstations[0];
+  const applySelected = () => { inp.placeholder = `${selected.u.nickname}에게 요청하기`; inp.setAttribute('aria-label', `${selected.u.nickname}에게 요청하기`); pane.querySelectorAll('.monick').forEach(e => e.textContent = selected.u.nickname); };
+  applySelected(); workstations.forEach(ws => setStatus(ws, 'idle'));
+
+  // ---------- CameraController: 쿼터뷰 (하향 22°, 수평 17°, FOV 32). 사용자 수와 관계없이 고정, 미세 패럴랙스만
+  const CAM = { yaw: THREE.MathUtils.degToRad(17), pitch: THREE.MathUtils.degToRad(22), dist: 21, target: new THREE.Vector3(0, 0.4, -0.6) };
+  const camPos = (dx = 0, dy = 0) => {
+    const yaw = CAM.yaw + dx * 0.012, pitch = CAM.pitch + dy * 0.008;
+    return new THREE.Vector3(CAM.target.x + Math.sin(yaw) * Math.cos(pitch) * CAM.dist, CAM.target.y + Math.sin(pitch) * CAM.dist, CAM.target.z + Math.cos(yaw) * Math.cos(pitch) * CAM.dist);
+  };
+  let scaleR = 0.8;
+  function layout() {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return false;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.fov = w / h < 0.9 ? 44 : 32;
+    camera.position.copy(camPos()); camera.lookAt(CAM.target); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    // 작업 영역: 오른쪽 패널·상단 메뉴·하단 입력창을 뺀 부분
+    const pr = panel.getBoundingClientRect(), br = box.getBoundingClientRect(), fr = form.getBoundingClientRect();
+    const right = w >= 820 && !panel.classList.contains('folded') ? pr.left - br.left - 16 : w;
+    const area = { x: 0, y: 76, w: Math.max(200, right), h: Math.max(200, fr.top - br.top - 76 - 10) };
+    const toWorld = (fx, fy, planeY) => {
+      const ndc = new THREE.Vector3(((area.x + fx * area.w) / w) * 2 - 1, -((area.y + fy * area.h) / h) * 2 + 1, 0.5).unproject(camera);
+      const dir = ndc.sub(camera.position).normalize(), tt = (planeY - camera.position.y) / dir.y;
+      return camera.position.clone().addScaledVector(dir, tt);
+    };
+    // 로봇 본체 높이 ≈ 화면 높이의 14% (사용자 수와 무관, 자동 확대 없음)
+    const frac = w / h < 0.9 ? 0.13 : 0.16, center = 1.15 + 0.17;
+    for (let k = 0; k < 2; k++) {
+      const p = toWorld(...SLOTS.front_left, center * scaleR), d = camera.position.distanceTo(p);
+      scaleR = frac * 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / 1.72;
+    }
+    workstations.forEach(ws => {
+      const p = toWorld(...(SLOTS[ws.u.position] || SLOTS.front_left), center * scaleR);
+      ws.group.position.set(p.x, 0, p.z); ws.group.scale.setScalar(scaleR);
+      ws.group.rotation.y = Math.atan2(camera.position.x - p.x, camera.position.z - p.z) - 0.05;   // 작업대 정면이 카메라 쪽
+    });
+    // 식물은 화면 좌우 아래 가장자리에 걸치게 (작업 영역 밖)
+    const tall = w / h < 0.9, pl = toWorld(tall ? -0.32 : -0.04, 1.0, 0), prr = toWorld(tall ? 1.32 : (w + 20) / area.w, 1.0, 0);
+    plants[0].position.set(pl.x, 0, pl.z); plants[1].position.set(prr.x, 0, prr.z);
+    plants[0].scale.setScalar(tall ? 1.1 : 1.8); plants[1].scale.setScalar(tall ? 1.2 : 2.0);
+    return true;
+  }
+  new ResizeObserver(() => layout()).observe(box);
+
+  // ---------- 데이터·작업 흐름 (비용 0)
   let DATA = null;
   const loadData = async () => {
     if (DATA) return DATA;
-    try { const r = await fetch('steam_games.json?t=' + Date.now(), { cache: 'no-store' }); DATA = await r.json(); } catch { DATA = { games: [], groups: [], events: [] }; }
+    try { const r = await fetch('steam_games.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; DATA = await r.json(); } catch { DATA = null; }
     return DATA;
   };
-  const setStatus = s => {
-    me.state = s; me.u.status = s;
-    tagS.textContent = STATUS[s]; tagEl.dataset.s = s;
-  };
-  setStatus('idle');
-
   function plan(q, D) {
-    const games = (D.games || []).filter(g => g.status !== 'dropped');
-    const norm = s => String(s || '').toLowerCase().replace(/\s+/g, '');
-    const nq = norm(q);
+    const games = (D.games || []).filter(g => g.status !== 'dropped'), groups = [...(D.groups || [])];
+    const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ''), nq = norm(q);
+    const top = (arr, k = 5) => [...arr].sort((a, b) => (b.ccu_now || 0) - (a.ccu_now || 0)).slice(0, k);
+    const evToday = (D.events || []).filter(e => e.date === D.today);
     const hit = games.filter(g => [g.name, g.name_en].some(n => n && norm(n).length >= 3 && (nq.includes(norm(n)) || (nq.length >= 3 && norm(n).includes(nq))))).sort((a, b) => (b.ccu_now || 0) - (a.ccu_now || 0))[0];
-    const top = (arr, k = 6) => [...arr].sort((a, b) => (b.ccu_now || 0) - (a.ccu_now || 0)).slice(0, k);
-    const today = D.today || (D.events || [])[0]?.date;
+    const share = arr => arr.map(g => [g.name, g.ccu_now || 0]);
     if (hit) {
       const grp = games.filter(g => g.group === hit.group), rank = top(grp, 999).indexOf(hit) + 1;
-      return {
-        title: hit.name + ' 분석', steps: ['데이터 불러오기', '동접 흐름 분석', '리뷰·업적 확인', '장르 안 위치 비교', '요약 정리'],
-        chart: { title: hit.group + ' 동접 비교', unit: '지금 동접 (명)', bars: top(grp, 6).map(g => [g.name, g.ccu_now || 0]) },
-        doc: { title: hit.name, lines: ['핵심 지표', `지금 동접 ${kn(hit.ccu_now)}명 · 7일 평균 ${kn(hit.avg7)}명`, `리뷰 긍정 ${hit.reviews?.pos ?? '–'}% (${kn(hit.reviews?.total)}개)`, `업적 깊이 ${hit.ach?.depth != null ? Math.round(hit.ach.depth * 100) : '–'} · 중앙 달성률 ${hit.ach?.median ?? '–'}%`, `${hit.group} ${grp.length}개 중 동접 ${rank}위`] },
-        image: { title: '장르 안 위치', dots: top(grp, 8).map(g => ({ name: g.name.slice(0, 10), v: g.ccu_now || 0, hot: g === hit })) },
+      return { title: hit.name + ' 분석', steps: ['데이터 불러오기', '동접 비교', '동접 추이', '장르 안 비율', '요약 정리'],
+        bars: top(grp).map(g => [g.name, g.ccu_now || 0]), series: hit.series || [], label: hit.name, parts: share(top(grp)),
+        lines: [hit.name, `지금 동접 ${kn(hit.ccu_now)}명 · 7일 평균 ${kn(hit.avg7)}명`, `리뷰 긍정 ${hit.reviews?.pos ?? '–'}%`, `${hit.group} ${grp.length}개 중 ${rank}위`],
         summary: [`지금 동접 <b>${kn(hit.ccu_now)}</b>명, 7일 평균 ${kn(hit.avg7)}명`, `리뷰 긍정률 <b>${hit.reviews?.pos ?? '–'}%</b>`, `${esc(hit.group)} ${grp.length}개 중 동접 <b>${rank}위</b>`],
-        open: { tab: 'list', sel: hit.appid },
-      };
+        open: { tab: 'list', sel: hit.appid } };
     }
     if (/한국|국내|kr/i.test(q)) {
-      const kr = games.filter(g => (g.tiers || []).includes('kr'));
-      const t = top(kr, 6), soon = kr.filter(g => g.soon).length, nw = kr.filter(g => g.kr_new).length;
-      return {
-        title: '한국 회사 게임 현황', steps: ['데이터 불러오기', '한국 회사 게임 추리기', '동접 순위 정리', '신작·출시 예정 확인', '요약 정리'],
-        chart: { title: '한국 회사 게임 동접 상위', unit: '지금 동접 (명)', bars: t.map(g => [g.name, g.ccu_now || 0]) },
-        doc: { title: '한국 회사 게임', lines: ['요약', `추적 중 ${kr.length}개`, `동접 1위 ${t[0]?.name || '–'} (${kn(t[0]?.ccu_now)}명)`, `신작 ${nw}개 · 출시 예정 ${soon}개`] },
-        image: { title: '장르별 분포', dots: Object.entries(kr.reduce((m, g) => (m[g.group] = (m[g.group] || 0) + (g.ccu_now || 0), m), {})).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v], i) => ({ name: k, v, hot: i === 0 })) },
-        summary: [`한국 회사 게임 <b>${kr.length}</b>개 추적 중`, `동접 1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`, `신작 ${nw}개 · 출시 예정 ${soon}개`],
-        open: { tab: 'list', f: 'kr' },
-      };
+      const kr = games.filter(g => (g.tiers || []).includes('kr')), t = top(kr), byG = Object.entries(kr.reduce((m, g) => (m[g.group] = (m[g.group] || 0) + (g.ccu_now || 0), m), {})).sort((a, b) => b[1] - a[1]);
+      return { title: '한국 회사 게임 현황', steps: ['데이터 불러오기', '동접 순위', '1위 게임 추이', '장르별 비율', '요약 정리'],
+        bars: t.map(g => [g.name, g.ccu_now || 0]), series: t[0]?.series || [], label: t[0]?.name, parts: byG.slice(0, 5),
+        lines: ['한국 회사 게임', `추적 중 ${kr.length}개`, `동접 1위 ${t[0]?.name || '–'} (${kn(t[0]?.ccu_now)}명)`, `신작 ${kr.filter(g => g.kr_new).length}개 · 출시 예정 ${kr.filter(g => g.soon).length}개`],
+        summary: [`한국 회사 게임 <b>${kr.length}</b>개 추적 중`, `동접 1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`, `신작 ${kr.filter(g => g.kr_new).length}개 · 출시 예정 ${kr.filter(g => g.soon).length}개`],
+        open: { tab: 'list', f: 'kr' } };
     }
     if (/장르|genre/i.test(q)) {
-      const G = [...(D.groups || [])].sort((a, b) => (b.ccu_total || 0) - (a.ccu_total || 0));
-      return {
-        title: '장르 비교', steps: ['데이터 불러오기', '장르 묶음 계산', '동접·평가 비교', '요약 정리'],
-        chart: { title: '장르별 동접 합계', unit: '추적 게임 동접 합 (명)', bars: G.slice(0, 6).map(g => [g.group, g.ccu_total || 0]) },
-        doc: { title: '장르 비교', lines: ['요약', ...G.slice(0, 4).map(g => `${g.group}: 게임 ${g.games}개 · 긍정 중앙 ${g.pos_median ?? '–'}%`)] },
-        image: { title: '장르 지도', dots: G.slice(0, 8).map((g, i) => ({ name: g.group, v: g.ccu_total || 0, hot: i === 0 })) },
-        summary: [`동접이 가장 큰 장르 <b>${esc(G[0]?.group || '–')}</b>`, `리뷰 긍정 중앙값이 가장 높은 장르 <b>${esc([...G].sort((a, b) => (b.pos_median || 0) - (a.pos_median || 0))[0]?.group || '–')}</b>`, `장르 묶음 ${G.length}개 비교`],
-        open: { tab: 'genre' },
-      };
+      const G = groups.sort((a, b) => (b.ccu_total || 0) - (a.ccu_total || 0)), best = [...G].sort((a, b) => (b.pos_median || 0) - (a.pos_median || 0))[0];
+      const g1 = top(games.filter(g => g.group === G[0]?.group), 1)[0];
+      return { title: '장르 비교', steps: ['데이터 불러오기', '장르별 동접', '1위 장르 대표작 추이', '장르 비율', '요약 정리'],
+        bars: G.slice(0, 5).map(g => [g.group, g.ccu_total || 0]), series: g1?.series || [], label: g1?.name, parts: G.slice(0, 5).map(g => [g.group, g.ccu_total || 0]),
+        lines: ['장르 비교', ...G.slice(0, 3).map(g => `${g.group}: ${g.games}개 · 긍정 ${g.pos_median ?? '–'}%`)],
+        summary: [`동접이 가장 큰 장르 <b>${esc(G[0]?.group || '–')}</b>`, `리뷰 긍정 중앙값 1위 <b>${esc(best?.group || '–')}</b>`, `장르 묶음 ${G.length}개 비교`],
+        open: { tab: 'genre' } };
     }
     if (/신작|새로|new/i.test(q)) {
-      const nw = games.filter(g => (g.tiers || []).includes('new')), t = top(nw, 6);
-      return {
-        title: '인기 신작', steps: ['데이터 불러오기', '출시 90일 이내 추리기', '동접 순위 정리', '요약 정리'],
-        chart: { title: '인기 신작 동접', unit: '지금 동접 (명)', bars: t.map(g => [g.name, g.ccu_now || 0]) },
-        doc: { title: '인기 신작', lines: ['요약', `추적 중 ${nw.length}개`, ...t.slice(0, 3).map(g => `${g.name} · ${kn(g.ccu_now)}명 · 긍정 ${g.reviews?.pos ?? '–'}%`)] },
-        image: { title: '신작 지도', dots: t.map((g, i) => ({ name: g.name.slice(0, 10), v: g.ccu_now || 0, hot: i === 0 })) },
-        summary: [`인기 신작 <b>${nw.length}</b>개 추적 중`, `1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`],
-        open: { tab: 'list', f: 'new' },
-      };
+      const nw = games.filter(g => (g.tiers || []).includes('new')), t = top(nw);
+      return { title: '인기 신작', steps: ['데이터 불러오기', '신작 동접', '1위 신작 추이', '신작 비율', '요약 정리'],
+        bars: t.map(g => [g.name, g.ccu_now || 0]), series: t[0]?.series || [], label: t[0]?.name, parts: share(t),
+        lines: ['인기 신작', `추적 중 ${nw.length}개`, ...t.slice(0, 3).map(g => `${g.name} · ${kn(g.ccu_now)}명`)],
+        summary: [`인기 신작 <b>${nw.length}</b>개 추적 중`, `1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`], open: { tab: 'list', f: 'new' } };
     }
     if (/순위|변동|진입|이탈|바뀐/i.test(q)) {
-      const ev = (D.events || []).filter(e => e.date === today), by = ev.reduce((m, e) => (m[e.event] = (m[e.event] || 0) + 1, m), {});
-      return {
-        title: '오늘 순위 변동', steps: ['데이터 불러오기', '변동 기록 모으기', '종류별 정리', '요약 정리'],
-        chart: { title: '오늘 변동 종류', unit: '건', bars: Object.entries(by).slice(0, 6) },
-        doc: { title: '오늘 변동', lines: ['요약', `변동 ${ev.length}건`, ...ev.slice(0, 3).map(e => `${e.event} · ${e.name}`)] },
-        image: { title: '변동 지도', dots: Object.entries(by).map(([k, v], i) => ({ name: k, v, hot: i === 0 })) },
-        summary: [`오늘 변동 <b>${ev.length}</b>건`, ...Object.entries(by).slice(0, 2).map(([k, v]) => `${esc(k)} ${v}건`)],
-        open: { tab: 'rank' },
-      };
+      const by = Object.entries(evToday.reduce((m, e) => (m[e.event] = (m[e.event] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
+      return { title: '오늘 순위 변동', steps: ['데이터 불러오기', '변동 종류별 건수', '추이 (기록 없음)', '변동 비율', '요약 정리'],
+        bars: by.slice(0, 5), series: [], parts: by.slice(0, 5),
+        lines: ['오늘 변동', `변동 ${evToday.length}건`, ...evToday.slice(0, 3).map(e => `${e.event} · ${e.name}`)],
+        summary: [`오늘 변동 <b>${evToday.length}</b>건`, ...by.slice(0, 2).map(([k, v]) => `${esc(k)} ${v}건`)], open: { tab: 'rank' } };
     }
-    const t = top(games, 6);
-    return {
-      title: '오늘 Steam 동향', steps: ['데이터 불러오기', '동접 상위 정리', '장르 흐름 보기', '요약 정리'],
-      chart: { title: '지금 동접 상위', unit: '지금 동접 (명)', bars: t.map(g => [g.name, g.ccu_now || 0]) },
-      doc: { title: '오늘 Steam 동향', lines: ['요약', `추적 중 ${games.length}개`, `동접 1위 ${t[0]?.name || '–'} (${kn(t[0]?.ccu_now)}명)`, `오늘 변동 ${(D.events || []).filter(e => e.date === today).length}건`] },
-      image: { title: '장르 지도', dots: [...(D.groups || [])].sort((a, b) => (b.ccu_total || 0) - (a.ccu_total || 0)).slice(0, 8).map((g, i) => ({ name: g.group, v: g.ccu_total || 0, hot: i === 0 })) },
-      summary: [`추적 중 <b>${games.length}</b>개 게임`, `동접 1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`, `오늘 순위 변동 ${(D.events || []).filter(e => e.date === today).length}건`],
-      open: { tab: 'list' },
-    };
+    const t = top(games), G = groups.sort((a, b) => (b.ccu_total || 0) - (a.ccu_total || 0));
+    return { title: '오늘 Steam 동향', steps: ['데이터 불러오기', '동접 상위 정리', '1위 게임 추이', '장르 흐름 보기', '요약 정리'],
+      bars: t.map(g => [g.name, g.ccu_now || 0]), series: t[0]?.series || [], label: t[0]?.name, parts: G.slice(0, 5).map(g => [g.group, g.ccu_total || 0]),
+      lines: ['오늘 Steam 동향', `추적 중 ${games.length}개`, `동접 1위 ${t[0]?.name || '–'} (${kn(t[0]?.ccu_now)}명)`, `오늘 변동 ${evToday.length}건`],
+      summary: [`추적 중 <b>${games.length}</b>개 게임`, `동접 1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`, `오늘 순위 변동 ${evToday.length}건`], open: { tab: 'list' } };
   }
 
-  // 오른쪽 패널 그리기
+  // ---------- TaskGraph · Summary (선택한 로봇의 작업과 연동)
   const taskEl = $('motask'), sumEl = $('mosum'), btnD = $('modetail'), btnA = $('moapprove');
-  let job = null;
-  const ico = s => s === 'done' ? `<i class="ok">${svg('check', 14)}</i>` : s === 'run' ? '<i class="run"></i>' : '<i></i>';
-  function drawTask() {
-    if (!job) return;
-    const done = job.st.filter(s => s === 'done').length, p = Math.round(done / job.st.length * 100);
-    taskEl.innerHTML = `<div class="moth"><b>${esc(job.title)}</b><span>${p}%</span></div><div class="mobar"><i style="width:${p}%"></i></div>
-      <ol class="mosteps">${job.steps.map((s, i) => `<li class="${job.st[i]}">${ico(job.st[i])}<span>${esc(s)}</span></li>`).join('')}</ol>`;
-  }
-  const sleep = ms => new Promise(r => setTimeout(r, reduce ? ms * 0.4 : ms));
-  let running = false;
-  async function run(q) {
-    if (running) return; running = true;
-    const D = await loadData(), P = plan(q, D);
-    job = { ...P, st: P.steps.map(() => 'wait'), q }; drawTask();
-    sumEl.innerHTML = '<p class="moempty">분석하고 있어요…</p>'; btnD.disabled = btnA.disabled = true; btnA.textContent = '승인';
-    // 1) 요청을 들으며 사용자를 바라봄
-    setStatus('analyze'); me.mode = 'user'; await sleep(900);
-    // 2) 모니터 켜고 분석 (차트)
-    me.mode = 'monitor'; monOn = 1;
-    const step = async (i, ms) => { job.st[i] = 'run'; drawTask(); await sleep(ms); job.st[i] = 'done'; drawTask(); };
-    await step(0, 700);
-    mview = { kind: 'chart', data: P.chart, t: 0, at: performance.now() };
-    await step(1, 1500);
-    // 3) 작업 (문서 → 지도), 모니터 조작
-    setStatus('work'); me.tap = 1;
-    mview = { kind: 'doc', data: P.doc, t: 0, at: performance.now() };
-    for (let i = 2; i < P.steps.length - 1; i++) await step(i, 1300);
-    mview = { kind: 'image', data: P.image, t: 0, at: performance.now() };
-    await step(P.steps.length - 1, 1300);
-    me.tap = 0;
-    // 4) 완료: 사용자를 보며 인사, 결과를 패널에
-    setStatus('done'); me.mode = 'user'; me.wave = 1;
+  const ico = s => s === 'done' ? `<i class="ok">${svg('check', 13)}</i>` : s === 'run' ? '<i class="run"></i>' : '<i></i>';
+  const drawTask = ws => {
+    const j = ws.job; if (!j || ws !== selected) return;
+    const done = j.st.filter(s => s === 'done').length, p = Math.round(done / j.st.length * 100);
+    taskEl.innerHTML = `<div class="moth"><span class="moico sm" style="color:${ws.u.color}">${svg('trend', 18)}</span><b>${esc(j.title)}</b><span class="mopct" style="color:${ws.u.color}">${p}%</span></div><div class="mobar"><i style="width:${p}%;background:${ws.u.color}"></i></div>
+      <ol class="mosteps" style="--c:${ws.u.color}">${j.steps.map((s, i) => `<li class="${j.st[i]}">${ico(j.st[i])}<span>${esc(s)}</span></li>`).join('')}</ol>`;
+  };
+  const sleepMs = ms => new Promise(r => setTimeout(r, reduce ? ms * 0.4 : ms));
+  const show = (ws, kind, data) => { ws.mon.view = { kind, data, at: performance.now() }; };
+  async function run(ws, q) {
+    if (ws.busy) return; ws.busy = true; wake();
+    const D = await loadData();
+    if (!D) {   // 데이터가 없으면 숫자를 만들지 않고 '확인 필요'
+      setStatus(ws, 'check'); ws.mode = 'user'; sumEl.innerHTML = '<p class="moempty">데이터를 불러오지 못했어요. 잠시 뒤 다시 요청해 주세요.</p>';
+      await sleepMs(2500); ws.mode = 'monitor'; setStatus(ws, 'idle'); ws.busy = false; return;
+    }
+    const P = plan(q, D);
+    ws.job = { ...P, st: P.steps.map(() => 'wait') }; drawTask(ws);
+    sumEl.innerHTML = `<p class="moload">${spin(ws.u.color)}분석하고 있어요…</p>`; btnD.disabled = btnA.disabled = true; btnA.textContent = '승인';
+    const step = async (i, kind, data, ms) => { ws.job.st[i] = 'run'; drawTask(ws); if (kind) show(ws, kind, data); await sleepMs(ms); ws.job.st[i] = 'done'; drawTask(ws); };
+    setStatus(ws, 'analyze'); ws.mode = 'user'; await sleepMs(700);          // 요청을 들으며 사용자를 봄
+    ws.mode = 'monitor'; ws.monOn = 1; ws.tap = 1;                          // 작업 시작: 모니터 켜고 양팔로 조작
+    await step(0, 'load', null, 1300);
+    ws.tap = 0; ws.nod = 1;                                                   // 분석 중: 그래프를 보며 끄덕·기울임
+    await step(1, 'bars', { bars: P.bars }, 1900);
+    await step(2, 'line', { series: P.series, label: P.label }, 1900);
+    await step(3, 'donut', { parts: P.parts }, 1900);
+    ws.nod = 0; setStatus(ws, 'work'); ws.tap = 1;                            // 보고서 작성
+    await step(4, 'doc', { lines: P.lines }, 2300);
+    ws.tap = 0; show(ws, 'done', null);
+    setStatus(ws, 'done'); ws.mode = 'user'; ws.present = 1; ws.ringPulse = 1; // 완료: 사용자 쪽으로, 손을 들어 결과 소개, 링 은은하게
     sumEl.innerHTML = `<ul class="mosumul">${P.summary.map(s => `<li>${s}</li>`).join('')}</ul><p class="mosrc">출처: steam_games.json (${esc(D.built || D.today || '')})</p>`;
-    sumEl.classList.remove('in'); void sumEl.offsetWidth; sumEl.classList.add('in');
-    btnD.disabled = btnA.disabled = false;
-    await sleep(2600); me.wave = 0;
-    await sleep(1800); monOn = 0.35; me.mode = 'mouse'; setStatus('idle'); running = false;
+    sumEl.classList.remove('in'); void sumEl.offsetWidth; sumEl.classList.add('in'); btnD.disabled = btnA.disabled = false; ws.lastJob = P;
+    await sleepMs(2800); ws.present = 0;
+    await sleepMs(2200); ws.mode = 'monitor'; ws.monOn = 0.5; show(ws, 'idle', null); setStatus(ws, 'idle'); ws.busy = false;
   }
-  btnD.addEventListener('click', () => { if (job?.open) window.dispatchEvent(new CustomEvent('me:open', { detail: job.open })); });
+  btnD.addEventListener('click', () => { const o = selected.lastJob?.open; if (o) window.dispatchEvent(new CustomEvent('me:open', { detail: o })); });
   btnA.addEventListener('click', () => { btnA.textContent = '승인됨'; btnA.disabled = true; });
-  const form = $('mochat'), inp = $('moin');
-  form.addEventListener('submit', e => { e.preventDefault(); const q = inp.value.trim() || '오늘 Steam 동향'; inp.value = ''; run(q); });
-  const panel = $('mopanel'), fold = $('mofold');
-  const setFold = f => { panel.classList.toggle('folded', f); setTimeout(resize, 460); fold.setAttribute('aria-expanded', String(!f)); fold.setAttribute('aria-label', f ? '작업 패널 펼치기' : '작업 패널 접기'); };
+  form.addEventListener('submit', e => { e.preventDefault(); const q = inp.value.trim() || '오늘 Steam 동향'; inp.value = ''; run(selected, q); });
+  const fold = $('mofold');
+  const setFold = f => { panel.classList.toggle('folded', f); fold.setAttribute('aria-expanded', String(!f)); fold.setAttribute('aria-label', f ? '작업 패널 펼치기' : '작업 패널 접기'); setTimeout(layout, 420); };
   fold.addEventListener('click', () => setFold(!panel.classList.contains('folded')));
-  if (innerWidth < 820) setFold(true);
-  if (innerWidth < 560) inp.placeholder = '루다에게 요청하기';
+  if (mobile) setFold(true);
 
-  // ---------- 입력: 마우스 → 시선·카메라 패럴랙스
-  const mouse = new THREE.Vector2(0, 0), cam = { x: 0, y: 0 };
-  box.addEventListener('pointermove', e => {
-    const r = box.getBoundingClientRect();
-    mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1));
+  // ---------- 입력: 마우스 → 시선·패럴랙스, 로봇 클릭 → 선택, 오래 안 쓰면 졸기
+  const mouse = new THREE.Vector2(0, 0), par = { x: 0, y: 0 }; let lastInput = performance.now(), hovering = false;
+  const wake = () => { lastInput = performance.now(); workstations.forEach(ws => { if (ws.state === 'sleep') setStatus(ws, 'idle'); }); };
+  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); hovering = true; wake(); });
+  box.addEventListener('pointerleave', () => { mouse.set(0, 0); hovering = false; });
+  inp.addEventListener('focus', wake); inp.addEventListener('input', wake);
+  const ray = new THREE.Raycaster();
+  cv.addEventListener('click', e => {
+    const r = box.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)), camera);
+    const hit = workstations.find(ws => ray.intersectObject(ws.R.root, true).length);
+    if (hit && hit !== selected) { selected = hit; applySelected(); drawTask(hit); }
   });
-  box.addEventListener('pointerleave', () => mouse.set(0, 0));
-
-  // ---------- 크기·카메라 (사용자 수에 따라 거리 조절, 패널 폭만큼 화면 중심을 왼쪽으로)
-  const camBase = new THREE.Vector3(1.6, 4.1, 10.6 + (n - 1) * 2.2), camLook = new THREE.Vector3(-0.15, 1.15, 0.2);
-  const CAM = { wide: [camBase.clone(), camLook.clone()], tall: [new THREE.Vector3(0.6, 4.4, 15.5 + (n - 1) * 2.2), new THREE.Vector3(-0.05, 1.45, 0.4)] };
-  function resize() {
-    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    const pw = w >= 820 && !panel.classList.contains('folded') ? panel.offsetWidth + 22 : 0;  // 패널이 가리는 폭
-    const tall = w / h < 1; camBase.copy(CAM[tall ? 'tall' : 'wide'][0]); camLook.copy(CAM[tall ? 'tall' : 'wide'][1]);
-    camera.aspect = (w + pw) / h; camera.fov = tall ? 40 : 30;  // 세로 화면: 로봇과 모니터가 다 들어오게 멀리·넓게
-    camera.setViewOffset(w + pw, h, pw, 0, w, h);                       // 장면 중심을 패널 왼쪽 빈 공간의 가운데로
-    camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(box);
+  // 첫 접속: 사용자를 보며 한 손 인사 → 자기 모니터 쪽으로
+  let greeted = false; try { greeted = sessionStorage.getItem('me.office.hi') === '1'; } catch {}
+  const greet = () => {
+    if (greeted) return; greeted = true; try { sessionStorage.setItem('me.office.hi', '1'); } catch {}
+    const ws = selected; ws.mode = 'user'; ws.wave = 1; setTimeout(() => { ws.wave = 0; if (!ws.busy) ws.mode = 'monitor'; }, 2600);
+  };
 
   // ---------- 애니메이션
-  let monOn = 0.35, monK = 0, last = performance.now(), T = 0, raf = 0;
-  me.mode = 'mouse'; me.tap = 0; me.wave = 0;
-  const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), q0 = new THREE.Quaternion();
+  let last = performance.now(), T = 0, raf = 0;
+  const tmp = new THREE.Vector3(), headW = new THREE.Vector3(), dirV = new THREE.Vector3();
   const yawTo = (from, to) => Math.atan2(to.x - from.x, to.z - from.z);
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt; mview.t = (now - mview.at) / 1000;  // 화면 전환 애니메이션은 실제 시간 기준
-    // 카메라 패럴랙스
-    cam.x = damp(cam.x, mouse.x, 2.2, dt); cam.y = damp(cam.y, mouse.y, 2.2, dt);
-    camera.position.set(camBase.x + cam.x * 0.45, camBase.y + cam.y * 0.25, camBase.z);
-    camera.lookAt(camLook);
-    // 로봇: 부유 + 시선/몸 방향
-    bots.forEach(b => {
-      const R = b.R, amp = reduce ? 0.03 : 0.09;
-      R.bob.position.y = 1.32 + Math.sin(T * 1.3) * amp;
-      R.bob.rotation.z = Math.sin(T * 0.9) * 0.025;
-      // 바라볼 목표
-      const head = new THREE.Vector3(); R.head.getWorldPosition(head);
-      if (b.mode === 'user') b.look.copy(camera.position);
-      else if (b.mode === 'monitor') b.look.copy(monTarget);
-      else { tmp.set(mouse.x, mouse.y, 0.5).unproject(camera).sub(camera.position).normalize(); b.look.copy(camera.position).addScaledVector(tmp, camera.position.distanceTo(head)); }
-      const bodyYawT = b.mode === 'monitor' ? yawTo(R.root.position, monTarget) * 0.75 : b.mode === 'user' ? yawTo(R.root.position, camera.position) : yawTo(R.root.position, camera.position) * 0.6;
-      R.body.rotation.y = damp(R.body.rotation.y, bodyYawT, 3, dt);
-      // 머리는 몸 기준 남은 각도만큼, 위아래도 살짝
-      const hy = THREE.MathUtils.clamp(yawTo(head, b.look) - R.body.rotation.y, -0.6, 0.6);
-      const hp = THREE.MathUtils.clamp(-Math.atan2(b.look.y - head.y, Math.hypot(b.look.x - head.x, b.look.z - head.z)), -0.35, 0.3);
-      R.head.rotation.y = damp(R.head.rotation.y, hy, 5, dt);
-      R.head.rotation.x = damp(R.head.rotation.x, hp, 5, dt);
-      // 팔: 기본은 환영 자세로 살랑, 작업 중엔 모니터를 번갈아 두드림, 완료 땐 오른팔로 인사
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+    par.x = damp(par.x, mouse.x, 2, dt); par.y = damp(par.y, mouse.y, 2, dt);
+    camera.position.copy(camPos(par.x, par.y)); camera.lookAt(CAM.target);
+    const idleFor = (now - lastInput) / 1000;
+    workstations.forEach(ws => {
+      const R = ws.R, t = T * ws.speed + ws.phase;
+      if (!ws.busy && ws.state === 'idle' && idleFor > 45) setStatus(ws, 'sleep');          // 장시간 미사용
+      const sleeping = ws.state === 'sleep';
+      ws.sleep = damp(ws.sleep, sleeping ? 1 : 0, 1.2, dt);
+      R.bob.position.y = 1.15 + Math.sin(t * 1.25) * (reduce ? 0.02 : 0.07) * (1 - ws.sleep * 0.5);   // 부유
+      R.bob.rotation.z = Math.sin(t * 0.8) * 0.03;                                                    // 좌우 미세 흔들림
+      R.head.getWorldPosition(headW); ws.mon.g.getWorldPosition(tmp);
+      if (ws.mode === 'user') ws.look.copy(camera.position);
+      else if (hovering && !ws.busy && !sleeping) { dirV.set(mouse.x, mouse.y, 0.5).unproject(camera).sub(camera.position).normalize(); ws.look.copy(camera.position).addScaledVector(dirV, camera.position.distanceTo(headW)); }
+      else { ws.look.copy(tmp); if (!ws.busy && Math.sin(t * 0.23) > 0.93) ws.look.x += Math.sin(t) * 3 * ws.group.scale.x; if (ws.nod) ws.look.y += Math.sin(t * 2.2) * 0.25 * ws.group.scale.x; }
+      const inv = ws.group.rotation.y;
+      const toMon = yawTo(ws.group.position, tmp) - inv, toUser = yawTo(ws.group.position, camera.position) - inv;
+      const bodyT = ws.mode === 'user' ? toUser : ws.mode === 'monitor' ? toMon * (ws.busy ? 0.42 : 0.3) : toUser * 0.5;
+      R.body.rotation.y = damp(R.body.rotation.y, bodyT, 2.6, dt);
+      const hy = THREE.MathUtils.clamp(yawTo(headW, ws.look) - inv - R.body.rotation.y, -0.4, 0.4);
+      const hp = THREE.MathUtils.clamp(-Math.atan2(ws.look.y - headW.y, Math.hypot(ws.look.x - headW.x, ws.look.z - headW.z)), -0.18, 0.22);
+      R.head.rotation.y = damp(R.head.rotation.y, hy * (1 - ws.sleep), 4.5, dt);
+      R.head.rotation.x = damp(R.head.rotation.x, hp * (1 - ws.sleep) + ws.sleep * 0.28 + (ws.nod ? Math.max(0, Math.sin(t * 3.2)) * 0.12 : 0), 4.5, dt);
+      R.head.rotation.z = damp(R.head.rotation.z, ws.nod ? Math.sin(t * 1.6) * 0.08 : 0, 3, dt);
+      R.lean.rotation.x = damp(R.lean.rotation.x, hovering && !ws.busy && !sleeping ? 0.06 : 0, 2, dt);   // 사용자 접근 시 살짝 기울임
       [R.armL, R.armR].forEach((a, i) => {
-        const s = a.userData.s;
-        let rz = s * (0.42 + Math.sin(T * 1.3 + i) * 0.04), rx = 0;
-        if (b.tap) { rx = -0.9 - Math.max(0, Math.sin(T * 7 + i * Math.PI)) * 0.35; rz = s * 0.25; }
-        if (b.wave && s < 0) { rz = -2.3 + Math.sin(T * 8) * 0.35; rx = -0.2; }
-        a.rotation.z = damp(a.rotation.z, rz, 7, dt); a.rotation.x = damp(a.rotation.x, rx, 7, dt);
+        const s = a.userData.s; let rz = s * (0.38 + Math.sin(t * 1.25 + i) * 0.04), rx = 0, hx = 0;
+        if (ws.tap) { rx = -1.1 - Math.max(0, Math.sin(t * 7 + i * Math.PI)) * 0.3; rz = s * 0.2; hx = 0.4; }   // 양팔로 화면 조작
+        if (ws.wave && s < 0) { rz = -2.4 + Math.sin(t * 9) * 0.32; rx = -0.15; }                              // 한 손 인사
+        if (ws.present && s < 0) { rz = -1.15; rx = -0.75; hx = -0.6; }                                        // 손바닥 펴서 결과 소개
+        if (sleeping) { rz = s * 0.22; rx = 0.1; }
+        a.rotation.z = damp(a.rotation.z, rz, 6, dt); a.rotation.x = damp(a.rotation.x, rx, 6, dt);
+        a.userData.hand.rotation.x = damp(a.userData.hand.rotation.x, hx, 6, dt);
       });
-      // 눈 깜빡임
-      const blink = (T % 4.2) > 4.05 ? 0.25 : 1;
-      R.eyes.forEach(e => { e.scale.y = damp(e.scale.y, b.state === 'done' ? 1.15 : blink, 18, dt); });
-      // 반사용 거울 로봇: 같은 자세를 그대로 복사
-      [['bob', 'position'], ['bob', 'rotation'], ['body', 'rotation'], ['head', 'rotation'], ['armL', 'rotation'], ['armR', 'rotation']].forEach(([k, p]) => b.G[k][p].copy(R[k][p]));
-      b.G.eyes.forEach((e, i) => e.scale.copy(R.eyes[i].scale));
-      // 그림자·반사광은 높이에 따라
-      const hgt = R.bob.position.y; b.sh.material.opacity = 0.55 - (hgt - 1.32) * 1.4; b.sh.scale.setScalar(1 + (hgt - 1.32) * 0.8);
-      b.pool.material.opacity = 0.26 + monK * 0.12 + Math.sin(T * 1.3) * 0.03;
-      b.ring.material.opacity = 0.75 + Math.sin(T * 2) * 0.12;
+      const blink = ((t * 0.9) % 4.3) > 4.18 ? 0.15 : 1;
+      R.eyes.forEach(e => { e.scale.y = damp(e.scale.y, ws.state === 'done' ? 1.25 : sleeping ? 0.08 : blink, sleeping ? 2 : 16, dt); e.scale.x = damp(e.scale.x, ws.state === 'done' ? 1.12 : 1, 6, dt); });
+      R.M.glow.opacity = damp(R.M.glow.opacity, sleeping ? 0.04 : hovering || ws.busy ? 0.4 : 0.28, 3, dt);
+      if (ws.G) {   // 반사 로봇: 같은 자세
+        ['bob', 'lean', 'body', 'head', 'armL', 'armR'].forEach(k => { ws.G[k].position.copy(R[k].position); ws.G[k].rotation.copy(R[k].rotation); });
+        ws.G.eyes.forEach((e, i) => e.scale.copy(R.eyes[i].scale)); ws.G.handL.rotation.copy(R.handL.rotation); ws.G.handR.rotation.copy(R.handR.rotation);
+      }
+      const hgt = R.bob.position.y - 1.15; ws.shadow.material.opacity = 0.5 - hgt * 1.6; ws.shadow.scale.setScalar(1 + hgt * 0.9);   // 부유 높이 ↔ 그림자
+      ws.ringPulse = damp(ws.ringPulse, 0, 0.7, dt);
+      ws.P.ring.material.opacity = 0.8 + Math.sin(t * 1.8) * 0.08 + ws.ringPulse * 0.2;
+      ws.P.halo.material.opacity = 0.12 + ws.ringPulse * 0.45; ws.P.pool.material.opacity = 0.08 + ws.ringPulse * 0.18;
+      ws.monK = damp(ws.monK, ws.monOn, 3, dt);
+      ws.mon.screen.material.opacity = 0.5 + ws.monK * 0.5; ws.mon.halo.material.opacity = 0.12 + ws.monK * 0.2;
+      const mv = ws.mon.view, age = (now - mv.at) / 1000;
+      if (ws.mon.drawn !== mv.kind || (mv.kind !== 'idle' && (age < 2.4 || ['load', 'bars', 'doc'].includes(mv.kind)))) { drawMonitor(ws.mon, ws.u); ws.mon.tex.needsUpdate = true; ws.mon.drawn = mv.kind; }
     });
-    // 모니터 켜짐/꺼짐
-    monK = damp(monK, monOn, 3, dt);
-    mon.scale.setScalar(0.92 + monK * 0.08); mon.position.y = 1.5 + Math.sin(T * 1.1 + 1) * 0.025;
-    content.material.opacity = 0.35 + monK * 0.65; glass.material.opacity = 0.12 + monK * 0.12;
-    monGlow.material.opacity = monK * 0.22; monPool.material.opacity = monK * 0.2;
-    if (mview.kind !== 'idle' && mview.t < 1.6) { drawMonitor(); mtex.needsUpdate = true; }
-    else if (mview.kind !== mview._drawn) { drawMonitor(); mtex.needsUpdate = true; mview._drawn = mview.kind; }
     renderer.render(scene, camera);
-    // 이름표: 로봇 머리 위 화면 좌표
-    tmp2.set(0, 1.05, 0); me.R.head.localToWorld(tmp2); tmp2.project(camera);
+    // NicknameBadge: 헤드밴드 위, 항상 정면, 일정한 글자 크기
     const r = box.getBoundingClientRect();
-    tagEl.style.transform = `translate(${(tmp2.x * 0.5 + 0.5) * r.width}px, ${(-tmp2.y * 0.5 + 0.5) * r.height}px) translate(-50%, -100%)`;
+    workstations.forEach(ws => {
+      tmp.set(0, ws.u.accessory ? 1.08 : 0.78, 0); ws.R.head.localToWorld(tmp); tmp.project(camera);
+      ws.badge.style.transform = `translate(${(tmp.x * 0.5 + 0.5) * r.width}px, ${(-tmp.y * 0.5 + 0.5) * r.height}px) translate(-50%, -100%)`;
+      ws.badge.classList.toggle('sel', ws === selected && workstations.length > 1);
+    });
   }
 
-  // 보이는 동안만 그린다
+  // 보이는 동안만 그린다 (브라우저 비활성·다른 탭이면 멈춤)
   const visible = () => !view.hidden && !pane.hidden && document.visibilityState === 'visible';
   const sync = () => {
-    if (visible()) { if (!raf) { resize(); last = performance.now(); raf = requestAnimationFrame(frame); } }
+    if (visible()) { if (!raf) { layout(); last = performance.now(); raf = requestAnimationFrame(frame); setTimeout(greet, 600); } }
     else if (raf) { cancelAnimationFrame(raf); raf = 0; }
   };
   window.addEventListener('me:tab', sync);
   window.addEventListener('hashchange', () => setTimeout(sync, 60));
   document.addEventListener('visibilitychange', sync);
   setTimeout(sync, 80);
-  window.__meOffice = { run, users: USERS };  // 확인용
+  window.__meOffice = { run: q => run(selected, q), users: USERS, wear: name => wear(selected.R, name), show: (k, d) => { selected.monOn = 1; show(selected, k, d); } };   // 확인용 (헤드셋 착용·해제 포함)
 }
