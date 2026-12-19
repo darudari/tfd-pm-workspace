@@ -1,6 +1,6 @@
 {
- "built_at_utc": "2026-12-18 15:18",
- "today_utc": "2026-12-18",
+ "built_at_utc": "2026-12-19 03:50",
+ "today_utc": "2026-12-19",
  "how_to_read": "규모가 달라 변화율만 비교. change = 업데이트 직후 비추천 비율 - 직전 14일 비추천 비율(%p). volume = 직후 하루 평균 리뷰 수 / 직전 하루 평균. 스팀 어워드 기간이 끼면 계산하지 않음.",
  "games": [
   {
@@ -17,8 +17,8 @@
    "measured14": 9,
    "median_volume7_x": 1.0,
    "ccu_days": 8,
-   "ccu_last": 3959,
-   "ccu_change_pct": 36.1,
+   "ccu_last": 2792,
+   "ccu_change_pct": -4.0,
    "reactions": [
     {
      "date": "2026-02-05",
@@ -143,10 +143,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-01",
-     38.5
-    ],
     [
      "2025-12-02",
      37.0
@@ -1670,6 +1666,10 @@
     [
      "2026-12-17",
      32.3
+    ],
+    [
+     "2026-12-18",
+     31.6
     ]
    ],
    "ach_date": "2026-12-19",
@@ -1693,8 +1693,8 @@
    "measured14": 2,
    "median_volume7_x": 5.5,
    "ccu_days": 5,
-   "ccu_last": 13372,
-   "ccu_change_pct": 21.1,
+   "ccu_last": 19093,
+   "ccu_change_pct": 72.9,
    "reactions": [
     {
      "date": "2026-05-21",
@@ -1720,10 +1720,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-01",
-     44.4
-    ],
     [
      "2025-12-02",
      46.0
@@ -3247,6 +3243,10 @@
     [
      "2026-12-17",
      22.3
+    ],
+    [
+     "2026-12-18",
+     22.2
     ]
    ],
    "ach_date": "2026-12-19",
@@ -3270,8 +3270,8 @@
    "measured14": 1,
    "median_volume7_x": 0.7,
    "ccu_days": 5,
-   "ccu_last": 84531,
-   "ccu_change_pct": -5.8,
+   "ccu_last": 74980,
+   "ccu_change_pct": -16.5,
    "reactions": [
     {
      "date": "2026-10-07",
@@ -3297,10 +3297,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-01",
-     9.0
-    ],
     [
      "2025-12-02",
      9.9
@@ -4824,6 +4820,10 @@
     [
      "2026-12-17",
      12.5
+    ],
+    [
+     "2026-12-18",
+     12.5
     ]
    ],
    "ach_date": "2026-12-19",
@@ -4847,8 +4847,8 @@
    "measured14": 9,
    "median_volume7_x": 1.2,
    "ccu_days": 5,
-   "ccu_last": 7460,
-   "ccu_change_pct": 88.9,
+   "ccu_last": 6755,
+   "ccu_change_pct": 71.0,
    "reactions": [
     {
      "date": "2026-04-20",
@@ -4962,10 +4962,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-01",
-     9.2
-    ],
     [
      "2025-12-02",
      10.4
@@ -6489,6 +6485,10 @@
     [
      "2026-12-17",
      28.2
+    ],
+    [
+     "2026-12-18",
+     29.1
     ]
    ],
    "ach_date": "2026-12-19",
@@ -6502,30 +6502,19 @@
    "appid": "1285190",
    "short": "BL4",
    "name": "Borderlands 4",
-   "updates": 23,
-   "median_gap_days": 7.0,
+   "updates": 22,
+   "median_gap_days": 7,
    "hotfixes_year": 0,
    "news_from": "2025-11-06",
-   "median_change7_pp": 0.7,
-   "median_change14_pp": 0.6,
+   "median_change7_pp": 2.1,
+   "median_change14_pp": 1.2,
    "worse14": 13,
-   "measured14": 23,
+   "measured14": 22,
    "median_volume7_x": 1.0,
    "ccu_days": 5,
-   "ccu_last": 2675,
-   "ccu_change_pct": 48.7,
+   "ccu_last": 3136,
+   "ccu_change_pct": 74.3,
    "reactions": [
-    {
-     "date": "2025-12-18",
-     "title": "Minor Update Notes - December 18, 2025",
-     "before_pct": 50.8,
-     "after7_pct": 45.3,
-     "change7_pp": -5.6,
-     "volume7_x": 1.0,
-     "after14_pct": 45.9,
-     "change14_pp": -4.9,
-     "volume14_x": 1.07
-    },
     {
      "date": "2026-01-15",
      "title": "Minor Update Notes - January 15, 2026",
@@ -6770,10 +6759,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-01",
-     49.5
-    ],
     [
      "2025-12-02",
      48.4
@@ -8297,6 +8282,10 @@
     [
      "2026-12-17",
      52.4
+    ],
+    [
+     "2026-12-18",
+     53.0
     ]
    ],
    "ach_date": "2026-12-19",
@@ -8320,8 +8309,8 @@
    "measured14": 21,
    "median_volume7_x": 1.1,
    "ccu_days": 5,
-   "ccu_last": 14622,
-   "ccu_change_pct": 5.4,
+   "ccu_last": 10660,
+   "ccu_change_pct": -23.2,
    "reactions": [
     {
      "date": "2025-12-23",
@@ -8589,10 +8578,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-01",
-     14.1
-    ],
     [
      "2025-12-02",
      16.4
@@ -10116,6 +10101,10 @@
     [
      "2026-12-17",
      11.0
+    ],
+    [
+     "2026-12-18",
+     9.7
     ]
    ],
    "ach_date": "2026-12-19",
