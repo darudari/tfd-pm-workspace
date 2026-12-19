@@ -1,0 +1,33 @@
+name: Steam game tracker
+# 개인 화면(#me) Steam 게임 분석: 한국 게임 → 동접 100위 → 인기 신작 100 을 추적한다.
+# 3시간마다 동접, 하루 첫 실행에 순위·리뷰·업적·가격·판매 순위·유튜브. 공개 API · 비용 0원.
+# STEAM_API_KEY(업적 이름)·YOUTUBE_API_KEY(유튜브 반응)는 없으면 그 부분만 건너뛴다.
+on:
+  schedule:
+    - cron: "55 */3 * * *"   # UTC 0,3,…,21시 55분 = KST 9:55, 12:55, … 6:55
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: steam-games
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/steam_games.py
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/steam_games docs/pm-dashboard/steam_games.json
+          git diff --cached --quiet || git commit -m "steam games $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
