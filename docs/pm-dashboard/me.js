@@ -21,8 +21,7 @@
   <div class="mew">
    <header class="mehd">
     <a class="meback" href="#office" aria-label="업무 화면으로">‹ 업무</a>
-    <h2 class="metitle">🎮 Steam 게임 분석</h2>
-    <div class="metabs" role="tablist" aria-label="보기">
+    <div class="metabs" role="tablist" aria-label="Steam 게임 분석 보기">
      <button role="tab" data-t="office">오피스</button><button role="tab" data-t="list">게임</button><button role="tab" data-t="genre">장르 비교</button><button role="tab" data-t="rank">순위 변동</button>
     </div>
     <span class="medate" id="medate"></span>
