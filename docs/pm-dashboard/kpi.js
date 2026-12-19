@@ -8,7 +8,9 @@ const ym=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y+
 const fmt=n=>Math.round(n).toLocaleString('en-US'),sg=v=>(v>0?'+':'')+v;
 const M={};D.ccu.forEach(r=>M[r[0]]=r);const months=D.ccu.map(r=>r[0]),last=months[months.length-1];
 const avg=m=>M[m]?M[m][1]:null,pk=m=>M[m]?M[m][2]:null;
-const seasonKeep=s=>Math.round(avg(ym(s,2))/avg(ym(s,-1))*100),seasonBump=s=>Math.round((Math.max(avg(s),avg(ym(s,1)))/avg(ym(s,-1))-1)*100);
+// 시즌: [이름, 시작일, 시작월]. 기준 = 시작일이 든 달의 전월, 유지율 = 시작월 2개월 뒤 달 (월 후반 시작이면 시작월이 다음 달)
+const SZ={};(D.seasons||[]).forEach(r=>SZ[r[0]]=r);const sb=n=>avg(ym(SZ[n][1].slice(0,7),-1));
+const seasonKeep=n=>Math.round(avg(ym(SZ[n][2],2))/sb(n)*100),seasonBump=n=>{const s=SZ[n][1].slice(0,7);return Math.round((Math.max(avg(s),avg(ym(s,1)))/sb(n)-1)*100)};
 const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null};
 const byKind=k=>D.paid.filter(p=>p[1]>='2024-12'&&p[2]===k&&p[4]!=null).map(p=>p[4]);
 const lastPaid=[...D.paid].reverse().find(p=>p[4]!=null);
@@ -34,8 +36,8 @@ const K=[
  {g:'핵심',id:'ccu_m',name:'월 평균 동접',v:avg(last),f:v=>fmt(v)+'명',when:last,base:[['전월',avg(ym(last,-1))],['전년 동월',avg(ym(last,-12))]],pct:true,dir:1,spark:spark12,kind:'외부 집계',def:'Steam 동시접속자 월 평균 (콘솔 제외)'},
  {g:'핵심',id:'pcu_m',name:'월 최고 동접',v:pk(last),f:v=>fmt(v)+'명',when:last,base:[['전월',pk(ym(last,-1))],['전년 동월',pk(ym(last,-12))]],pct:true,dir:1,spark:months.slice(-12).map(m=>pk(m)),kind:'외부 집계',def:''},
  {g:'핵심',id:'ccu_d',name:'일별 동접 (최근 평균)',v:dAvg,f:v=>fmt(v)+'명',when:daily.length?daily[0].date.slice(5)+'~'+daily[daily.length-1].date.slice(5):'',base:[],dir:1,spark:daily.map(r=>r.players),kind:'자체 수집',def:'하루 1회 순간값 · 월 평균과 직접 비교 금지'},
- {g:'유입',id:'season_bump',name:'시즌 시작 동접 상승',v:seasonBump('2026-08'),f:v=>sg(v)+'%',when:'시즌 4',base:[['시즌 3',seasonBump('2025-08')]],pp:true,dir:1,kind:'외부 집계',def:'시즌 시작 달(또는 다음 달) ÷ 시즌 전월 − 1'},
- {g:'유지',id:'season_keep',name:'시즌 2개월 뒤 유지율',v:seasonKeep('2026-08'),f:v=>v+'%',when:'시즌 4',base:[['시즌 3',seasonKeep('2025-08')],['시즌 전월',100]],pp:true,dir:1,kind:'외부 집계',def:'시즌 시작 2개월 뒤 달 ÷ 시즌 전월 (100% = 시즌 전 수준)'},
+ {g:'유입',id:'season_bump',name:'시즌 시작 동접 상승',v:seasonBump('시즌 4'),f:v=>sg(v)+'%',when:'시즌 4',base:[['시즌 3',seasonBump('시즌 3')]],pp:true,dir:1,kind:'외부 집계',def:'시즌 시작 달(또는 다음 달) ÷ 시즌 전월 − 1'},
+ {g:'유지',id:'season_keep',name:'시즌 2개월 뒤 유지율',v:seasonKeep('시즌 4'),f:v=>v+'%',when:'시즌 4',base:[['시즌 3',seasonKeep('시즌 3')],['시즌 전월',100]],pp:true,dir:1,kind:'외부 집계',def:'시작월 2개월 뒤 달 ÷ 시즌 전월 (100% = 시즌 전 수준). 시작월 = 시즌인 날이 절반 이상인 첫 달(시즌 4는 8/20 시작이라 9월). 월 단위라 몇 %p 차이는 오차 범위'},
  {g:'수익화',id:'paid_pass',name:'패스 출시 달 동접 변화',v:med(byKind('패스')),f:v=>sg(v)+'%',when:'중앙값 '+byKind('패스').length+'회',base:[['번들',med(byKind('번들'))],['콜라보',med(byKind('콜라보'))]],pp:true,dir:1,kind:'대리 지표',def:'유료 상품 출시 달 동접 전월 대비 · 월 단위 상관'},
  {g:'수익화',id:'paid_last',name:'최근 유료 업데이트 동접 변화',v:lastPaid[4],f:v=>sg(v)+'%',when:lastPaid[0]+' '+lastPaid[2],base:[[lastPaid[2]+' 중앙값',med(byKind(lastPaid[2]))]],pp:true,dir:1,kind:'대리 지표',def:'출시 달 동접 전월 대비 · '+lastPaid[3]},
  {g:'수익화',id:'rev_est',name:'추정 월 매출 (Steam)',v:null,txt:RE&&RE.latest?usd(RE.latest.low.revenue)+' ~ '+usd(RE.latest.high.revenue):'—',when:RE&&RE.latest?RE.latest.month+' · 가정 기반 범위':'',base:[],dir:1,kind:'추정',def:'월 최고 동접 × 공개 벤치마크 가정 · 실제 매출 아님'},

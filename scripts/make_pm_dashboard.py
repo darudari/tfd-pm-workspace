@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from common import read_csv  # noqa: E402
+from pm_tools import SEASON_STARTS, season_anchor  # noqa: E402  (유지율 시작월 규칙을 챗봇과 같게)
 
 EXT = ROOT / "data" / "external"
 SEASONS = {"1.1.0", "1.3.0", "1.4.0"}
@@ -26,6 +27,8 @@ def build():
     return {
         "ccu": [[r["month"], int(r["avg"]), int(r["peak"]), r["source"]] for r in read_csv(EXT / "tfd_ccu_monthly.csv")],
         "rivals": [[r["game"], r["month"], int(r["avg"])] for r in read_csv(EXT / "rival_ccu_monthly.csv")],
+        # [이름, 시작일, 시작월] 시작월 = 시즌인 날이 절반 이상인 첫 달 (월 후반 시작이면 다음 달)
+        "seasons": [[n.split(" (")[0], d, season_anchor(d)] for n, d in SEASON_STARTS],
         "last30": {r["game"]: int(r["avg30"]) for r in read_csv(EXT / "rival_ccu_last30.csv")},
         "paid": [[r["version"], r["date"], r["kind"], r["items"], int(r["ccu_change_pct"]) if r["ccu_change_pct"] else None]
                  for r in read_csv(ROOT / "reports" / "paid_updates.csv")],

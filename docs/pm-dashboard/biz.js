@@ -5,8 +5,10 @@ const NS='http://www.w3.org/2000/svg',S=(t,a)=>{const e=document.createElementNS
 const fmt=n=>n.toLocaleString('en-US'),pct=v=>(v>0?'+':'')+Math.round(v*100)+'%';
 const ym=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return y+'-'+String(mo).padStart(2,'0')};
 const M={};D.ccu.forEach(r=>M[r[0]]=r[1]);const months=D.ccu.map(r=>r[0]);const last=months[months.length-1];
-const season=s=>{const b=M[ym(s,-1)];return{bump:Math.max(M[s],M[ym(s,1)])/b-1,keep:M[ym(s,2)]/b,idx:[0,1,2,3,4].map(i=>M[ym(s,i-1)]!=null?Math.round(M[ym(s,i-1)]/b*100):null)}};
-const s3=season('2025-08'),s4=season('2026-08');
+// 시즌: [이름, 시작일, 시작월]. 시작월 = 시즌인 날이 절반 이상인 첫 달 (8/20 시작 시즌 4는 9월). 지수는 전월·시작월·+1~+3개월
+const SZ={};(D.seasons||[]).forEach(r=>SZ[r[0]]=r);
+const season=n=>{const s=SZ[n][1].slice(0,7),a=SZ[n][2],b=M[ym(s,-1)],mo=[ym(s,-1),a,ym(a,1),ym(a,2),ym(a,3)];return{bump:Math.max(M[s],M[ym(s,1)])/b-1,keep:M[ym(a,2)]/b,idx:mo.map(m=>M[m]!=null?Math.round(M[m]/b*100):null)}};
+const s3=season('시즌 3'),s4=season('시즌 4');
 const yoy=M[last]/M[ym(last,-12)]-1;
 const G={};D.rivals.forEach(([g,m,a])=>{(G[g]??={})[m]=a});
 const riv=Object.entries(G).map(([g,m])=>({g,c:m['2026-11']/m['2026-02']-1,a:D.last30[g]})).sort((a,b)=>b.c-a.c);riv.forEach((r,i)=>r.rank=i+1);
@@ -73,7 +75,7 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
    execute:({since='2025-01'}={})=>src({rows:D.ccu.filter(r=>r[0]>=since).map(r=>({month:r[0],avg:r[1],peak:r[2]}))},'TFD 월 평균 동접')},
   {name:'ccu_daily',description:'TFD 일별 동접(하루 1회 순간값, 자체 수집). 월 평균과 직접 비교 금지.',inputSchema:{type:'object',properties:{start:{type:'string'},end:{type:'string'}}},
    execute:({start='',end=''}={})=>{const rows=(A.daily||[]).filter(r=>inRange(r.date,start,end));return src({rows,days:rows.length,avg:rows.length?Math.round(rows.reduce((s,r)=>s+r.players,0)/rows.length):null,note:'하루 1회 순간값'},'TFD 일별 동접')}},
-  {name:'season_effect',description:'시즌 시작 전월 동접=100 기준 시즌 3·4 지수(전월, 시작월, +1~+3개월).',inputSchema:{type:'object',properties:{}},
+  {name:'season_effect',description:'시즌 시작 전월 동접=100 기준 시즌 3·4 지수(전월, 시작월, +1~+3개월). 시작월은 시즌인 날이 절반 이상인 첫 달(시즌 4는 9월).',inputSchema:{type:'object',properties:{}},
    execute:()=>src({base:'시즌 시작 전월=100',labels:['전월','시작월','+1개월','+2개월','+3개월'],season3_2025_08:s3.idx,season4_2026_08:s4.idx},'시즌 효과 지수')},
   {name:'paid_item_impact',description:'유료 상품(패스·콜라보·번들·기타) 업데이트별 출시 달 동접 전월 대비 변화(%)와 종류별 중앙값(2024-12~). 월 단위 상관.',inputSchema:{type:'object',properties:{}},
    execute:()=>src({median_by_kind:kinds.map(k=>({kind:k.k,median_pct:k.m,n:k.n})),updates:D.paid.map(p=>({version:p[0],date:p[1],kind:p[2],items:p[3],ccu_change_pct:p[4]}))},'유료 상품 업데이트 표')},

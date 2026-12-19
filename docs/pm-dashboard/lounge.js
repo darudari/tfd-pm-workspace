@@ -8,7 +8,8 @@ const sg=v=>(v>0?'+':'')+v,fmt=n=>n.toLocaleString('en-US'),nm=k=>k==='기타'?'
 const ym=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return y+'-'+String(mo).padStart(2,'0')};
 const M={};(D.ccu||[]).forEach(r=>M[r[0]]=r);const ccu=D.ccu||[],last=ccu[ccu.length-1],L=last[0];
 const mom=M[ym(L,-1)]?Math.round((last[1]/M[ym(L,-1)][1]-1)*100):null;
-const s4b=M[ym('2026-08',-1)][1],bump=Math.round((Math.max(M['2026-08'][1],M['2026-09'][1])/s4b-1)*100),keep=Math.round(M['2026-10'][1]/s4b*100);
+// 시즌 4 [이름, 시작일, 시작월]. 유지율은 시작월(시즌인 날이 절반 이상인 첫 달) 2개월 뒤 달 기준
+const S4=(D.seasons||[]).find(r=>r[0]==='시즌 4'),s4m=S4[1].slice(0,7),s4b=M[ym(s4m,-1)][1],bump=Math.round((Math.max(M[s4m][1],M[ym(s4m,1)][1])/s4b-1)*100),keep=Math.round(M[ym(S4[2],2)][1]/s4b*100);
 const km=Object.entries(KM).sort((a,b)=>b[1].median-a[1].median),up=km.filter(x=>x[1].median>0),dn=km.filter(x=>x[1].median<0);
 const n1=(V.neg||[])[0],pay=(O.pay||[]).slice(-1)[0],ideas=((O.ideas||{}).ideas||[]);
 const rivals=Object.keys(D.last30||{}).filter(k=>k!=='TFD');

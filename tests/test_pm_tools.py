@@ -43,8 +43,12 @@ def test_bad_input_returns_readable_error(name, args, msg):
 
 
 def test_known_numbers():
-    s = T.season_effect()["index"]["시즌 4 (1.4.0)"]
-    assert s["2026-10"] == 83  # 시즌 4 두 달 뒤 유지율
+    se = T.season_effect()
+    assert se["index"]["시즌 4 (1.4.0)"]["2026-10"] == 83  # 달력 기준 지수
+    k = se["keep_2m"]  # 시작월 기준 2개월 뒤 유지율 (시즌 4는 8/20 시작 → 시작월 9월 → 11월)
+    assert (k["시즌 4 (1.4.0)"]["month"], k["시즌 4 (1.4.0)"]["pct"]) == ("2026-11", 80)
+    assert (k["시즌 3 (1.3.0)"]["month"], k["시즌 3 (1.3.0)"]["pct"]) == ("2025-10", 79)
+    assert T.season_anchor("2026-08-20") == "2026-09" and T.season_anchor("2025-08-07") == "2025-08"
     tfd = next(r for r in T.rival_compare()["rows"] if r["game"] == "TFD")
     assert tfd["change_pct"] == -49
     assert T.paid_item_impact()["median_change_pct_by_kind"]["패스"] == 29

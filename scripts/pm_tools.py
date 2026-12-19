@@ -77,14 +77,32 @@ def ccu_monthly(game="TFD", since="2025-01"):
             "source": src, "note": "외부 집계(steambase, tracker.gg) 월 평균"}
 
 
+SEASON_STARTS = [("시즌 3 (1.3.0)", "2025-08-07"), ("시즌 4 (1.4.0)", "2026-08-20")]  # Steam 패치노트 날짜
+
+
+def season_anchor(start):
+    """시즌의 '시작월'. 시작한 달에 시즌인 날이 절반이 안 되면(월 후반 시작) 다음 달을 시작월로 본다.
+    월 평균 동접만 있어서, 이렇게 맞추지 않으면 늦게 시작한 시즌의 '2개월 뒤'가 더 이른 시점을 재게 된다."""
+    import calendar
+    y, mo, d = (int(x) for x in start.split("-"))
+    dim = calendar.monthrange(y, mo)[1]
+    return _ym(start[:7], 1) if (dim - d + 1) * 2 < dim else start[:7]
+
+
 def season_effect():
     m = {r["month"]: int(r["avg"]) for r in _rows(EXT / "tfd_ccu_monthly.csv")}
-    out = {}
-    for name, s in [("시즌 3 (1.3.0)", "2025-08"), ("시즌 4 (1.4.0)", "2026-08")]:
+    out, keep = {}, {}
+    for name, start in SEASON_STARTS:
+        s, a = start[:7], season_anchor(start)
         base = m.get(_ym(s, -1))
         if base:
             out[name] = {_ym(s, i): round(m[_ym(s, i)] / base * 100) for i in range(0, 4) if _ym(s, i) in m}
-    return {"index": out, "base": "시즌 시작 전월 = 100", "source": "data/external/tfd_ccu_monthly.csv"}
+            if _ym(a, 2) in m:
+                keep[name] = {"start": start, "start_month": a, "month": _ym(a, 2), "pct": round(m[_ym(a, 2)] / base * 100)}
+    return {"index": out, "keep_2m": keep, "base": "시즌 시작 전월 = 100",
+            "note": "유지율 = 시작월 2개월 뒤 달 ÷ 시즌 전월. 시작월은 시즌인 날이 절반 이상인 첫 달 "
+                    "(시즌 4는 8/20 시작이라 9월). 월 단위라 몇 %p 차이는 오차 범위",
+            "source": "data/external/tfd_ccu_monthly.csv"}
 
 
 def paid_item_impact(since="2024-12"):
