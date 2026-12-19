@@ -91,7 +91,7 @@ python run.py --video URL1 --video URL2 --video URL3 --hours 2 --minutes 120
 
 PC 사양이 낮으면 `OLLAMA_MODEL`에 더 작은 모델을 넣으세요. 요약은 리포트를 만들 때 한 번만 실행되고, 실패하면 자동으로 규칙 기반 요약으로 돌아갑니다.
 
-**Claude (유료)**: `pip install anthropic` 후 `.env`에 `ANTHROPIC_API_KEY`를 넣고 `SUMMARIZER=claude`. 리포트 1회에 수십 원 수준입니다.
+**Claude (유료)**: `pip install anthropic` 후 `.env`에 `ANTHROPIC_API_KEY`를 넣고 `SUMMARIZER=claude`, `USE_CLAUDE=1`. 두 가지 중 하나라도 없으면 Claude를 부르지 않습니다. 리포트 1회에 수십 원 수준입니다.
 
 ## 6. 사전과 민감도 조정
 

@@ -15,7 +15,7 @@
   - 모든 행동은 기록한다 (누가·언제·무엇을, 되돌리기·추적용)                 -> Room.log
 
 엔진은 규칙 기반이라 비용이 들지 않는다 (표준 라이브러리만 사용).
-ANTHROPIC_API_KEY 가 있으면 polish()가 CS 안내문 문장만 Claude로 다듬는다 (구현 완료 · 대기).
+USE_CLAUDE=1 이고 ANTHROPIC_API_KEY 가 있으면 polish()가 CS 안내문 문장만 Claude로 다듬는다 (구현 완료 · 대기).
 
 사용법:
   python scripts/warroom.py plan "설 연휴 복귀 유저 패키지"      한 번에 되묻기·사례·점검·공유본
@@ -33,7 +33,7 @@ from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from common import read_csv  # noqa: E402
+from common import claude_enabled, read_csv  # noqa: E402
 
 OUT = ROOT / "reports" / "warroom"
 REGISTERED = ROOT / "data" / "warroom" / "cases"        # 사람이 등록한 회고 사례 (커밋)
@@ -408,8 +408,8 @@ def cs_notice(b):
 
 
 def polish(text, kind="CS 안내문"):
-    """ANTHROPIC_API_KEY 가 있으면 문장만 Claude로 다듬는다. 숫자는 바꾸지 못하게 검사한다. 없으면 그대로 (비용 0)."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    """USE_CLAUDE=1 + ANTHROPIC_API_KEY 면 문장만 Claude로 다듬는다. 숫자는 바꾸지 못하게 검사한다. 아니면 그대로 (비용 0)."""
+    if not claude_enabled():
         return text, "규칙 기반"
     try:
         import anthropic
@@ -1077,7 +1077,7 @@ def demo(today=dt.date(2026, 12, 16)):
             "rules": {"speak_triggers": sorted(TRIGGERS), "needs_approval": list(NEEDS_APPROVAL.values()),
                       "private_share_example": {"ok": ok, "why": why}},
             "breakdown_eval": eval_breakdowns(), "change": demo_change(today), "room": demo_room(today), "breakdown_kinds": [v[0] for v in BREAKDOWN.values()],
-            "log": room.log, "as_of": as_of(), "engine": "규칙 기반 (비용 0) · Claude 문장 다듬기는 키를 넣으면 켜짐",
+            "log": room.log, "as_of": as_of(), "engine": "규칙 기반 (비용 0) · Claude 문장 다듬기는 USE_CLAUDE=1 + 키일 때만 켜짐",
             "note": "엔진 출력은 실제 · 사람 대사와 날짜는 예시"}
 
 

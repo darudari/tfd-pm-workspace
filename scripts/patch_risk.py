@@ -1,6 +1,6 @@
 """패치 리스크 사전 점수: 새 패치노트를 출시 직후(리뷰·동접이 쌓이기 전)에 과거 패턴과 비교해 점수를 매긴다.
 
-사용법:  python scripts/patch_risk.py          (태그가 없는 최신 패치는 ANTHROPIC_API_KEY 가 있으면 Claude가 태깅)
+사용법:  python scripts/patch_risk.py          (태그가 없는 최신 패치는 USE_CLAUDE=1 이고 ANTHROPIC_API_KEY 가 있으면 Claude가 태깅)
 
 1) 태그: data/tfd_history/tags/<버전>.json (AI가 패치노트만 읽고 붙인 변경 유형, 반응 숫자는 모른 채 작성)
    없으면 Claude가 data/tfd_history/text/<버전>.txt 를 읽고 같은 형식으로 만든다. 인용문이 원문에 없으면 버린다.
@@ -21,7 +21,7 @@ from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from common import read_csv  # noqa: E402
+from common import claude_enabled, read_csv  # noqa: E402
 
 H = ROOT / "data" / "tfd_history"
 TYPES = ["보상 하향", "보상 상향", "과금 추가·변경", "성능 하향", "성능 상향", "난이도 상승", "난이도 하락",
@@ -37,9 +37,9 @@ def vkey(v):
 
 
 def tag_with_claude(version, text):
-    """태그가 없는 패치를 AI로 태깅한다. ANTHROPIC_API_KEY 가 있으면 Claude, 없고 GEMINI_API_KEY 가 있으면 제미나이(무료).
+    """태그가 없는 패치를 AI로 태깅한다. USE_CLAUDE=1 + ANTHROPIC_API_KEY 면 Claude(유료), 아니고 GEMINI_API_KEY 가 있으면 제미나이(무료).
     둘 다 없거나 실패하면 None."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if not claude_enabled():  # 키만 있고 USE_CLAUDE 를 안 켰으면 Claude 를 쓰지 않는다
         return tag_with_gemini(version, text)
     import anthropic
     system = ("당신은 게임 패치노트 분석가입니다. 패치노트만 읽고 변경 사항을 아래 유형으로 분류합니다. "

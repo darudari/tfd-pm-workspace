@@ -6,6 +6,7 @@
 import csv
 import datetime as dt
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -64,3 +65,11 @@ def daily_picks():
             out[f"{MODES.get(mode, mode)} {size}인"][path.stem] = {
                 "n": len(parties), "pick": {names.get(i, i): round(n * 100 / len(parties), 1) for i, n in c.items()}}
     return out
+
+
+def claude_enabled():
+    """Claude(유료 API)를 써도 되는지. USE_CLAUDE=1 로 직접 켜고 ANTHROPIC_API_KEY 도 있을 때만 True.
+    키만 등록돼 있으면 꺼진 그대로다. 다른 용도로 키를 넣었다가 실수로 과금되지 않게 하는 스위치.
+    GitHub Actions 에서는 저장소 Settings > Secrets and variables > Actions > Variables 의 USE_CLAUDE 로 켠다."""
+    on = os.environ.get("USE_CLAUDE", "").strip().lower() in {"1", "true", "on", "yes"}
+    return on and bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())

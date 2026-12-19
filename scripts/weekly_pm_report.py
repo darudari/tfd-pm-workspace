@@ -1,6 +1,6 @@
 """주간 사업 리포트 에이전트: 동접·매출 신호·유저 반응을 모아 사업PM용 주간 요약을 쓴다.
 
-사용법:  python scripts/weekly_pm_report.py            (ANTHROPIC_API_KEY 면 Claude, GEMINI_API_KEY 면 제미나이(무료)가 요약, 없으면 규칙 기반)
+사용법:  python scripts/weekly_pm_report.py            (USE_CLAUDE=1 + ANTHROPIC_API_KEY 면 Claude, 아니고 GEMINI_API_KEY 면 제미나이(무료)가 요약, 없으면 규칙 기반)
          python scripts/weekly_pm_report.py --dry-run  (지표만 계산해 출력, 저장·발송 안 함)
 
 1) 지표 계산 (코드): 최근 7일 vs 직전 7일 동접(TFD·경쟁 5종, 하루 한 번 수집한 순간값),
@@ -23,7 +23,7 @@ from statistics import mean
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from common import KST, read_csv  # noqa: E402
+from common import KST, claude_enabled, read_csv  # noqa: E402
 import discord  # noqa: E402
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
@@ -296,7 +296,7 @@ def main():
         print(json.dumps(m, ensure_ascii=False, indent=1))
         return
     engine, text = "규칙 기반", None
-    if os.environ.get("ANTHROPIC_API_KEY"):
+    if claude_enabled():  # USE_CLAUDE=1 로 직접 켰을 때만 (키만 있으면 꺼짐)
         try:
             text, engine = claude_summary(m), MODEL
         except Exception as e:

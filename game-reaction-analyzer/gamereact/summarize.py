@@ -88,6 +88,9 @@ def claude(streams, settings):
 def summarize(streams, settings):
     """(요약 문장, 사용한 엔진) 반환. 실패하면 규칙 기반으로 돌아간다."""
     engine = settings.summarizer.lower()
+    if engine == "claude" and not (settings.use_claude and settings.anthropic_api_key):
+        log.warning("Claude 요약은 USE_CLAUDE=1 과 ANTHROPIC_API_KEY 가 둘 다 있어야 켜져요. 규칙 기반으로 대신합니다.")
+        engine = "none"
     if engine in ("ollama", "claude") and any(st["summary"]["total_chats"] for st in streams):
         try:
             return (ollama if engine == "ollama" else claude)(streams, settings), engine

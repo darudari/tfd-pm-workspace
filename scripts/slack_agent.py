@@ -12,7 +12,8 @@
 
 실행 (PC에서, 공개 주소 필요 없음 · Socket Mode):
   pip install "anthropic>=2.20" "slack_bolt>=1.21"
-  set SLACK_BOT_TOKEN=xoxb-...  SLACK_APP_TOKEN=xapp-...  ANTHROPIC_API_KEY=...
+  set SLACK_BOT_TOKEN=xoxb-...  SLACK_APP_TOKEN=xapp-...  ANTHROPIC_API_KEY=...  USE_CLAUDE=1
+  (USE_CLAUDE=1 이 없으면 키가 있어도 질문봇은 Claude 를 부르지 않는다. 비용 0)
   python scripts/slack_agent.py
 Slack 없이 시험:  python scripts/slack_agent.py ask "이번 패치 위험해?"
 
@@ -45,6 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import pm_tools as T  # noqa: E402
+from common import claude_enabled  # noqa: E402
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 MAX_STEPS = 6
@@ -297,13 +299,13 @@ def run_slack():
             for ch, txt in wr[1]:
                 client.chat_postMessage(channel=ch, text=txt)
             return
-        if not os.environ.get("ANTHROPIC_API_KEY"):
+        if not claude_enabled():  # USE_CLAUDE=1 + 키일 때만 Claude (유료)
             import orchestrator as O
             plan = O.route(q)  # 키가 없어도 오케스트레이터·가드레일은 비용 0으로 돈다
             if plan["refuse"]:
                 say(text=plan["refuse"], thread_ts=ts)
             else:
-                say(text=plan_line(plan) + "\n질문봇 답변은 구현 완료 · 대기 중이에요 (Claude API 키 필요). "
+                say(text=plan_line(plan) + "\n질문봇 답변은 구현 완료 · 대기 중이에요 (USE_CLAUDE=1 + Claude API 키 필요). "
                     "`작전방 <이벤트 기획>`은 지금 쓸 수 있어요.", thread_ts=ts)
             return
         client.reactions_add(channel=event["channel"], timestamp=event["ts"], name="hourglass_flowing_sand")
@@ -363,7 +365,7 @@ def run_slack():
     threading.Thread(target=daily, daemon=True).start()
 
     print("TFD 사업PM 에이전트 대기 중 (Ctrl+C로 종료)"
-          + ("" if os.environ.get("ANTHROPIC_API_KEY") else " · 키 없음: 작전방만 켜짐 (비용 0)"))
+          + ("" if claude_enabled() else " · Claude 꺼짐(USE_CLAUDE=1 + 키 필요): 작전방만 켜짐 (비용 0)"))
     SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()
 
 

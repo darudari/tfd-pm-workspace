@@ -39,6 +39,8 @@ class Settings:
     ollama_model: str = _env("OLLAMA_MODEL", "qwen3:8b")
     anthropic_api_key: str = _env("ANTHROPIC_API_KEY", "")
     claude_model: str = _env("CLAUDE_MODEL", "claude-opus-5-5")
+    # Claude(유료) 스위치: SUMMARIZER=claude 라도 USE_CLAUDE=1 이 아니면 쓰지 않는다
+    use_claude: bool = _env("USE_CLAUDE", "0").strip().lower() in {"1", "true", "on", "yes"}
     # 순간 탐지 임계값
     spike_ratio: float = float(_env("SPIKE_RATIO", "2.0"))     # 분당 채팅이 최근 중앙값의 몇 배면 급증
     spike_min_chats: int = int(_env("SPIKE_MIN_CHATS", "10"))

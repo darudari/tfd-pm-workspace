@@ -30,11 +30,13 @@ jobs:
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          USE_CLAUDE: ${{ vars.USE_CLAUDE }}   # Claude(유료)는 저장소 변수 USE_CLAUDE=1 일 때만. 없으면 꺼짐
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/patch_risk.py
       - name: Weekly report agent
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          USE_CLAUDE: ${{ vars.USE_CLAUDE }}   # Claude(유료)는 저장소 변수 USE_CLAUDE=1 일 때만. 없으면 꺼짐
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
