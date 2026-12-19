@@ -13,8 +13,8 @@ import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
 // ---------- 에이전트 설정 (기존 닉네임 우선. 7번째는 기존 닉네임이 없어 가상 닉네임)
 const LUDA = { main: '#105BFF', deep: '#003BCB', hi: '#489BFF', face: '#061125', eye: '#00F5FF' };
-const PALETTE = { Blue: '#105BFF', Mint: '#13DDB1', Yellow: '#FFBC00', Purple: '#974DFF', Coral: '#FF6B8B', Orange: '#FF7A32', Turquoise: '#14C8D4' };
-const NICK_POOL = ['루다', '모찌', '민트', '포포', '푸딩', '코코', '소다'];
+const PALETTE = { Blue: '#105BFF', Mint: '#13DDB1', Yellow: '#FFBC00', Purple: '#974DFF', Coral: '#FF6B8B', Orange: '#FF7A32' };
+const NICK_POOL = ['루다', '모찌', '민트', '포포', '푸딩', '코코'];
 const randomNick = taken => NICK_POOL.find(n => !taken.includes(n)) || '로봇' + Math.floor(100 + Math.random() * 900);
 const AGENTS = [
   { id: 'luda', nickname: '루다', color: PALETTE.Blue, hi: LUDA.hi, accessory: 'silver_headset', role: '메인 · 결과 통합·보고', main: true },
@@ -23,7 +23,6 @@ const AGENTS = [
   { id: 'popo', nickname: '포포', color: PALETTE.Purple, role: '추세 분석', kind: 'line' },
   { id: 'mochi', nickname: '모찌', color: PALETTE.Coral, role: '비율 분석', kind: 'donut' },
   { id: 'coco', nickname: '코코', color: PALETTE.Orange, role: '비교 분석', kind: 'compare' },
-  { id: 'soda', nickname: '소다', color: PALETTE.Turquoise, role: '검증', kind: 'verify' },
 ].map((a, i, all) => ({ ...a, nickname: a.nickname || randomNick(all.map(x => x.nickname)) }));
 // 공간 배치 (작업 영역 기준 화면 좌표 = 로봇 몸 중심). 일렬·격자가 되지 않게 흩어 둔다.
 const ZONES = {
@@ -31,8 +30,8 @@ const ZONES = {
   hub: [0.5, 0.5],                                         // 중앙 공동 작업 (회의 홀로그램)
   pairL: { spots: [[0.12, 0.3], [0.3, 0.22]], members: ['mint', 'pudding'] },     // 좌측 후방 2인 협업
   pairR: { spots: [[0.68, 0.6], [0.85, 0.54]], members: ['popo', 'mochi'] },       // 우측 전방 2인 협업
-  solo: { coco: [0.66, 0.84], soda: [0.08, 0.5] },                                // 개별 작업 자리
-  charge: [[0.42, 0.18], [0.57, 0.15], [0.72, 0.19], [0.88, 0.3], [0.46, 0.4], [0.94, 0.74]],   // 충전·휴식 (주로 후방, 가장자리)
+  solo: { coco: [0.66, 0.84] },                                // 개별 작업 자리
+  charge: [[0.42, 0.18], [0.57, 0.15], [0.72, 0.19], [0.88, 0.3], [0.94, 0.74]],   // 충전·휴식 (주로 후방, 가장자리)
 };
 const STATES = ['SLEEPING', 'WAKING', 'IDLE', 'MOVING', 'THINKING', 'ANALYZING', 'WORKING', 'COLLABORATING', 'HANDOFF', 'HIGH_FIVE', 'MEETING', 'SUCCESS', 'ERROR', 'RETRYING', 'RETURNING', 'CHARGING', 'SOCIALIZING'];
 const LABEL = { MOVING: '이동 중', RETURNING: '복귀 중', THINKING: '고민 중', ANALYZING: '분석 중', WORKING: '작업 중', COLLABORATING: '공동 작업', HANDOFF: '업무 전달', MEETING: '회의 중', SUCCESS: '완료', ERROR: '확인 필요', RETRYING: '재시도', CHARGING: '충전 중' };
@@ -71,7 +70,7 @@ function AIWorkspace() {
     <div class="moblur mob-top" aria-hidden="true"></div><div class="moblur mob-l" aria-hidden="true"></div><div class="moblur mob-r" aria-hidden="true"></div>
     <div class="mobadges" id="mobadges"></div>
     <div class="moprog" id="moprog" aria-live="polite" hidden><b id="moprogt"></b><span class="moseg" id="moseg"></span><em id="moprogn"></em></div>
-    <button type="button" class="modemo" id="modemo" aria-pressed="false" title="실제 업무 없이 협업 흐름을 미리 보는 데모 모드">${svg('play', 14)}<span>데모</span></button>
+    <button type="button" class="modemo" id="modemo" aria-pressed="false" title="실제 업무 없이 업무 흐름을 미리 보는 데모 모드">${svg('play', 14)}<span>데모</span></button>
     <aside class="mopanel" id="mopanel" aria-label="작업 패널">
      <section class="mocard">
       <header class="mohd"><span class="moico">${svg('graph', 20)}</span><h3>Task Graph</h3><button class="mofold" id="mofold" type="button" aria-expanded="true" aria-label="작업 패널 접기">${svg('chev', 18)}</button></header>
@@ -556,7 +555,7 @@ function AIWorkspace() {
     luda.pos.copy(luda.desk.home); setAnchor(luda, { type: 'home' }); setState(luda, 'SLEEPING'); luda.yaw = frameAt(luda.pos).yaw;
     luda.mon.on = 0; placeMon(luda.mon, luda.desk);
     // 시작: 4명은 충전하며 잠, 2명은 대기 (서로 다른 자리)
-    const charging = ['popo', 'mochi', 'soda', 'pudding'];
+    const charging = ['popo', 'mochi', 'pudding'];
     agents.filter(a => !a.main).forEach((a, i) => {
       if (charging.includes(a.id)) { const st = stations[charging.indexOf(a.id)]; st.occupant = a; a.pos.copy(st.pos); setAnchor(a, { type: 'station', i: st.i }); setState(a, 'CHARGING'); a.sleepK = 1; }
       else { const p = freeSpot(a); a.pos.copy(p); setAnchor(a, { type: 'frac', f: fracOf(p) }); setState(a, 'IDLE'); a.sleepK = 0; }
@@ -992,6 +991,9 @@ function AIWorkspace() {
   });
 
   // ---------- TaskRunner: 실제 업무 (steam_games.json 불러오기 → 단계별 계산 → 통합 → 보고). 이벤트만 내보낸다
+  // 지금은 팀원 합류 전: 루다 혼자 모든 단계를 처리 (다른 로봇은 자리만 지킴). 팀원이 합류하면 false로 바꾸면 협업 흐름이 그대로 켜짐
+  const SOLO = !/[?&]team=1/.test(location.search);
+  const SOLO_STEPS = [['list', '데이터 수집'], ['bars', '데이터 분석'], ['line', '추세 분석'], ['donut', '비율 분석'], ['compare', '비교 분석'], ['verify', '검증']];
   let DATA = null, running = false, demoOn = false; const team = new Set();   // 지금 업무에 참여 중인 에이전트
   const pace = ms => new Promise(r => setTimeout(r, reduce ? ms * 0.6 : ms));
   const loadData = async (force) => {
@@ -1040,8 +1042,8 @@ function AIWorkspace() {
         lines: ['오늘 Steam 동향', `추적 중 ${games.length}개`, `동접 1위 ${t[0]?.name || '–'} (${kn(t[0]?.ccu_now)}명)`, `오늘 변동 ${evToday.length}건`],
         summary: [`추적 중 <b>${games.length}</b>개 게임`, `동접 1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`, `오늘 순위 변동 ${evToday.length}건`], open: { tab: 'list' } };
     }
-    const TEAM = { game: ['pudding', 'popo', 'soda'], rank: ['mint', 'mochi'] };
-    P.team = TEAM[P.intent] || ['mint', 'pudding', 'popo', 'mochi', 'coco', 'soda'];
+    const TEAM = { game: ['pudding', 'popo', 'coco'], rank: ['mint', 'mochi'] };
+    P.team = SOLO ? [] : (TEAM[P.intent] || ['mint', 'pudding', 'popo', 'mochi', 'coco']);
     return P;
   }
   const partData = (P, kind) => ({ list: { rows: P.rows }, bars: { bars: P.bars }, line: { series: P.series, label: P.label }, donut: { parts: P.parts }, compare: { bars: P.compare }, verify: { checks: P.checks } }[kind]);
@@ -1079,11 +1081,23 @@ function AIWorkspace() {
       emit('task_retrying', { taskId: key, agent: 'luda' }); stepSet('luda', 'run'); await pace(1200); D = await loadData(true);
       if (!D) { stepSet('luda', 'err'); emit('task_failed', { taskId: key, agent: 'luda', final: true, msg: '데이터를 불러오지 못했어요' }); sumEl.innerHTML = '<p class="moempty">데이터를 불러오지 못했어요. 잠시 뒤 다시 요청해 주세요.</p>'; running = false; return; }
     }
-    const P = demo ? { title: '협업 흐름 데모', team: ['mint', 'pudding', 'popo', 'mochi', 'coco', 'soda'], intent: 'demo' } : plan(q, D);
+    const P = demo ? { title: SOLO ? '루다 업무 흐름 데모' : '협업 흐름 데모', team: SOLO ? [] : ['mint', 'pudding', 'popo', 'mochi', 'coco'], intent: 'demo' } : plan(q, D);
     const team = P.team.map(id => byId[id]); teamSet(P.team);
+    const dd = kind => demo ? { demo: true } : partData(P, kind);
+    if (!team.length) {   // 혼자 처리: 루다가 자기 화면에서 단계를 차례로 진행
+      job = { title: P.title, demo, steps: [{ agent: 'luda', label: '요청 분석', st: 'done' }, ...SOLO_STEPS.map(([, label]) => ({ agent: 'luda', label, st: 'wait' })), { agent: 'luda', label: '결과 통합·보고', st: 'wait' }] }; drawTask();
+      await pace(900);
+      for (const [kind, label] of SOLO_STEPS) {
+        stepSet('luda', 'run', label); emit('task_started', { taskId: key, agent: 'luda', kind, data: dd(kind) }); await pace(2600);
+        if (demo && kind === 'verify') {   // 데모 전용: 오류 → 재시도 흐름 보여주기
+          stepSet('luda', 'err', label); emit('task_failed', { taskId: key, agent: 'luda', msg: '데모: 연결이 잠깐 끊겼어요' }); await pace(3200);
+          emit('task_retrying', { taskId: key, agent: 'luda' }); stepSet('luda', 'run', label); await pace(1400); emit('task_started', { taskId: key, agent: 'luda', kind, data: dd(kind) }); await pace(2200);
+        }
+        stepSet('luda', 'done', label);
+      }
+    } else {
     job = { title: P.title, demo, steps: [{ agent: 'luda', label: '요청 분석', st: 'done' }, ...team.map(a => ({ agent: a.id, label: a.role, st: 'wait' })), { agent: 'luda', label: '결과 통합·보고', st: 'wait' }] }; drawTask();
     await pace(1500);
-    const dd = kind => demo ? { demo: true } : partData(P, kind);
     // 담당 에이전트 호출: 4명 이상이면 팀 회의, 적으면 한 명씩 업무 전달 (전달 → 하이파이브)
     if (team.length >= 4) { emit('meeting_requested', { taskId: key, host: 'luda', members: P.team, key: key + '-m' }); await pace(9500); emit('meeting_done', { key: key + '-m' }); await pace(2200); }
     else for (const a of team) { const hk = key + '-h-' + a.id; emit('collaboration_requested', { taskId: key, from: 'luda', to: a.id, key: hk, kind: 'plan', data: { members: [{ nickname: a.nickname, role: a.role, color: a.color }] } }); await pace(4200); emit('handoff_confirmed', { taskId: key, from: 'luda', to: a.id, key: hk }); await pace(2200); }
@@ -1099,6 +1113,7 @@ function AIWorkspace() {
       }
       stepSet(a.id, 'done'); emit('task_completed', { taskId: key, agent: a.id });
     }));
+    }
     await pace(1800);
     // 결과 통합 · 보고서 (루다)
     stepSet('luda', 'run', '결과 통합·보고');
@@ -1107,7 +1122,7 @@ function AIWorkspace() {
     stepSet('luda', 'done', '결과 통합·보고');
     emit('task_completed', { taskId: key, agent: 'luda', main: { mate: team[team.length - 1]?.id } });
     // 결과는 실제 업무가 끝난 이 시점에 표시. 승인은 사용자가 직접
-    if (demo) sumEl.innerHTML = '<p class="moempty"><b>데모 모드</b>예요. 실제 업무 결과가 아니라 협업 흐름만 보여줘요.</p>';
+    if (demo) sumEl.innerHTML = '<p class="moempty"><b>데모 모드</b>예요. 실제 업무 결과가 아니라 업무 흐름만 보여줘요.</p>';
     else { sumEl.innerHTML = `<ul class="mosumul">${P.summary.map(s => `<li>${s}</li>`).join('')}</ul><p class="mosrc">출처: steam_games.json (${esc(D.built || D.today || '')})</p>`; btnD.disabled = btnA.disabled = false; lastJob = P; }
     sumEl.classList.remove('in'); void sumEl.offsetWidth; sumEl.classList.add('in');
     await pace(4500);
