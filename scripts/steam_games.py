@@ -5,7 +5,7 @@
          python scripts/steam_games.py --build    (수집 없이 화면 데이터만 다시 만들기)
 
 누구를 추적하나 (우선순위)
-  1) 한국 게임: config/steam_kr_games.csv (항상) + 배급·개발사가 config/steam_kr_companies.txt 에 있으면 자동
+  1) 한국 회사 게임: config/steam_kr_games.csv (항상) + 배급·개발사가 config/steam_kr_companies.txt 에 있으면 자동
   2) 인기 100: Steam 동접 순위 상위 100 (ISteamChartsService/GetMostPlayedGames)
   3) 신규 100: Steam '인기 신작' 상위 100 중 출시 90일 이내 (스토어 검색 popularnew)
 순위표는 매일 바뀌므로 규칙(RULES)으로 상태를 정한다: 진입 · 신작→인기 안착 · 관찰(유예 14일) · 이탈 · 재진입.

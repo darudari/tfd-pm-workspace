@@ -52,6 +52,10 @@
 #view-me .mesp path{fill:none;stroke:var(--mk);stroke-width:1.5;opacity:.85}
 #view-me .mew2,#view-me .mer,#view-me .med{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
 #view-me .up{color:var(--upc)}#view-me .dn{color:var(--dnc)}
+#view-me .meco{color:var(--kr)!important}
+#view-me .mefnow{color:var(--mu);font-size:12.5px;margin:-4px 0 8px}
+#view-me .mefnow:empty{display:none}
+#view-me .mereset{background:none;border:1px solid var(--mk);color:var(--mk)!important;border-radius:8px;padding:3px 10px;font-size:12.5px;margin-left:6px}
 #view-me .meempty{color:var(--mu);font-size:13px;padding:10px;display:block;cursor:default}
 #view-me .medetail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
 #view-me .medh{display:flex;gap:10px;align-items:flex-start}
