@@ -14,10 +14,10 @@ import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 // ---------- 에이전트 설정 (기존 닉네임 우선. 7번째는 기존 닉네임이 없어 가상 닉네임)
 const LUDA = { main: '#105BFF', deep: '#003BCB', hi: '#489BFF', face: '#061125', eye: '#00F5FF' };
 const PALETTE = { Blue: '#105BFF', Mint: '#13DDB1', Yellow: '#FFBC00', Purple: '#974DFF', Coral: '#FF6B8B', Orange: '#FF7A32' };
-const NICK_POOL = ['루다', '모찌', '민트', '포포', '푸딩', '코코'];
+const NICK_POOL = ['사업PM될래용', '모찌', '민트', '포포', '푸딩', '코코'];
 const randomNick = taken => NICK_POOL.find(n => !taken.includes(n)) || '로봇' + Math.floor(100 + Math.random() * 900);
 const AGENTS = [
-  { id: 'luda', nickname: '루다', color: PALETTE.Blue, hi: LUDA.hi, accessory: 'silver_headset', role: '메인 · 결과 통합·보고', main: true },
+  { id: 'luda', nickname: '사업PM될래용', color: PALETTE.Blue, hi: LUDA.hi, accessory: 'silver_headset', role: '메인 · 결과 통합·보고', main: true },
   { id: 'mint', nickname: '민트', color: PALETTE.Mint, role: '데이터 수집', kind: 'list' },
   { id: 'pudding', nickname: '푸딩', color: PALETTE.Yellow, role: '데이터 분석', kind: 'bars' },
   { id: 'popo', nickname: '포포', color: PALETTE.Purple, role: '추세 분석', kind: 'line' },
@@ -66,7 +66,7 @@ function AIWorkspace() {
   const spin = col => `<span class="mospin" style="--c:${col}" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span>`;
   pane.innerHTML = `
    <div class="mo">
-    <canvas class="mocv" aria-label="밝은 3D 가상 사무실에서 색이 다른 AI 에이전트 로봇들이 떠다니며 협업하는 장면. 실버 헤드셋을 쓴 파란색 로봇이 메인 에이전트 루다"></canvas>
+    <canvas class="mocv" aria-label="밝은 3D 가상 사무실에서 색이 다른 AI 에이전트 로봇들이 떠다니며 협업하는 장면. 실버 헤드셋을 쓴 파란색 로봇이 메인 에이전트 사업PM될래용"></canvas>
     <div class="moblur mob-top" aria-hidden="true"></div><div class="moblur mob-l" aria-hidden="true"></div><div class="moblur mob-r" aria-hidden="true"></div>
     <div class="mobadges" id="mobadges"></div>
     <div class="moprog" id="moprog" aria-live="polite" hidden><b id="moprogt"></b><span class="moseg" id="moseg"></span><em id="moprogn"></em></div>
@@ -74,7 +74,7 @@ function AIWorkspace() {
     <aside class="mopanel" id="mopanel" aria-label="작업 패널">
      <section class="mocard">
       <header class="mohd"><span class="moico">${svg('graph', 20)}</span><h3>Task Graph</h3><button class="mofold" id="mofold" type="button" aria-expanded="true" aria-label="작업 패널 접기">${svg('chev', 18)}</button></header>
-      <div class="mobody"><div class="moagent" id="moagent"></div><div class="motask" id="motask"><p class="moempty">아래 입력창에 요청을 적으면 <b>루다</b>가 필요한 에이전트를 불러 함께 일해요.</p></div></div>
+      <div class="mobody"><div class="moagent" id="moagent"></div><div class="motask" id="motask"><p class="moempty">아래 입력창에 요청을 적으면 <b>사업PM될래용</b>이 분석부터 보고까지 처리해요.</p></div></div>
      </section>
      <section class="mocard mosum mobody">
       <header class="mohd"><span class="moico">${svg('doc', 20)}</span><h3>Summary</h3></header>
@@ -84,7 +84,7 @@ function AIWorkspace() {
     </aside>
     <form class="mochat" id="mochat" autocomplete="off">
      <button type="button" class="moic" title="음성 입력 (준비 중)" aria-label="음성 입력 (준비 중)" disabled>${svg('mic')}</button>
-     <input id="moin" type="text" maxlength="120" placeholder="루다에게 요청하기" aria-label="루다에게 요청하기">
+     <input id="moin" type="text" maxlength="120" placeholder="사업PM될래용에게 요청하기" aria-label="사업PM될래용에게 요청하기">
      <button type="button" class="moic" title="파일 첨부 (준비 중)" aria-label="파일 첨부 (준비 중)" disabled>${svg('plus')}</button>
      <button type="submit" class="mosend" aria-label="보내기">${svg('send', 18)}</button>
     </form>
@@ -1081,7 +1081,7 @@ function AIWorkspace() {
       emit('task_retrying', { taskId: key, agent: 'luda' }); stepSet('luda', 'run'); await pace(1200); D = await loadData(true);
       if (!D) { stepSet('luda', 'err'); emit('task_failed', { taskId: key, agent: 'luda', final: true, msg: '데이터를 불러오지 못했어요' }); sumEl.innerHTML = '<p class="moempty">데이터를 불러오지 못했어요. 잠시 뒤 다시 요청해 주세요.</p>'; running = false; return; }
     }
-    const P = demo ? { title: SOLO ? '루다 업무 흐름 데모' : '협업 흐름 데모', team: SOLO ? [] : ['mint', 'pudding', 'popo', 'mochi', 'coco'], intent: 'demo' } : plan(q, D);
+    const P = demo ? { title: SOLO ? '사업PM될래용 업무 흐름 데모' : '협업 흐름 데모', team: SOLO ? [] : ['mint', 'pudding', 'popo', 'mochi', 'coco'], intent: 'demo' } : plan(q, D);
     const team = P.team.map(id => byId[id]); teamSet(P.team);
     const dd = kind => demo ? { demo: true } : partData(P, kind);
     if (!team.length) {   // 혼자 처리: 루다가 자기 화면에서 단계를 차례로 진행

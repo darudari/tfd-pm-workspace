@@ -149,8 +149,9 @@
 #view-me .modemo svg{fill:currentColor;stroke:none}
 /* 선택한 에이전트 정보 · Task Graph 담당자 표시 */
 #view-me .moagent{display:flex;align-items:center;gap:8px;margin:-2px 2px 10px;font-size:13.5px;color:var(--o-mu)}
-#view-me .moagent b{color:var(--o-tx)}
-#view-me .moagent .mostat{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--o-line);color:var(--o-tx);font-weight:600;font-size:12.5px}
+#view-me .moagent b{color:var(--o-tx);white-space:nowrap;flex:none}
+#view-me .moagent>span:not(.modot):not(.mostat){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-me .moagent .mostat{margin-left:auto;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--o-line);color:var(--o-tx);font-weight:600;font-size:12.5px;white-space:nowrap;flex:none}
 #view-me .modot{width:10px;height:10px;border-radius:50%;flex:none}
 #view-me .mosteps li span em{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
 #view-me .mosteps li i.err{border-color:#f0a23a;background:#f0a23a;color:#fff;font-style:normal;font-weight:800;font-size:12px}
