@@ -21,10 +21,13 @@
   <div class="mew">
    <header class="mehd">
     <a class="meback" href="#office" aria-label="업무 화면으로">‹ 업무</a>
+    <span class="melogo"><i aria-hidden="true"></i>Workspace</span>
     <div class="metabs" role="tablist" aria-label="Steam 게임 분석 보기">
      <button role="tab" data-t="office">오피스</button><button role="tab" data-t="list">게임</button><button role="tab" data-t="genre">장르 비교</button><button role="tab" data-t="rank">순위 변동</button>
     </div>
     <span class="medate" id="medate"></span>
+    <button type="button" class="meicon" id="mebell" title="오늘 순위 변동" aria-label="오늘 순위 변동 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><em id="mebelln"></em></button>
+    <span class="meicon" role="img" aria-label="프로필"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
    </header>
    <div class="mecounts" id="mecounts"></div>
    <div class="mebody">
@@ -78,13 +81,22 @@
     UI.tab = t; keep();
     view.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     view.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== t);
-    const mc = $('mecounts'); if (mc) mc.hidden = t === 'office';  // 오피스(홈)는 빈 화면: 게임 수 카드도 숨김
+    const mc = $('mecounts'); if (mc) mc.hidden = t === 'office';  // 오피스(홈): 게임 수 카드 숨김
+    view.classList.toggle('me-office', t === 'office');           // 밝은 3D 공간 (meoffice.js)
+    window.dispatchEvent(new CustomEvent('me:tab', { detail: t }));
   };
+  $('mebell').addEventListener('click', () => setTab('rank'));
+  // 오피스의 '상세 확인' → 해당 탭(필요하면 게임 선택·필터)으로
+  window.addEventListener('me:open', e => {
+    const o = e.detail || {}; if (o.sel) UI.sel = o.sel; if (o.f) { UI.f = o.f; UI.g = ''; UI.q = ''; }
+    keep(); setTab(o.tab || 'list'); if (DATA) { drawHead(); drawList(); }
+  });
   view.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
 
   function drawHead() {
     const c = DATA.counts || {};
     $('medate').textContent = DATA.built ? `갱신 ${DATA.built.slice(5).replace('-', '/')}` : '';
+    const nEv = (DATA.events || []).filter(e => e.date === DATA.today).length; $('mebelln').textContent = nEv ? String(Math.min(nEv, 99)) : '';
     $('mecounts').innerHTML = [['한국 회사 게임', c.kr, 'kr'], ['한국 신작·출시 예정', c.kr_new, 'kr_new'], ['동접 100위', c.top, 'top'], ['인기 신작 100', c.new, 'new'], ['관찰 (빠진 뒤 14일)', c.watch, 'watch']]
       .map(([k, v, f]) => `<button class="mecnt ${UI.f === f ? 'on' : ''}" data-f="${f}"><small>${k}</small><b>${v ?? 0}</b></button>`).join('');
     const s = DATA.sources || {};
@@ -296,7 +308,7 @@
     document.querySelector('.app')?.classList.add('nochat');
     const back = $('ofback'); if (back) back.hidden = true;
     view.classList.remove('slin'); void view.offsetWidth; view.classList.add('slin');
-    UI.tab = 'office';  // 들어올 때는 항상 홈(오피스)부터
+    UI.tab = 'office'; setTab('office');  // 들어올 때는 항상 홈(오피스)부터 (데이터 오기 전에도 밝은 공간)
     if (DATA) drawAll(); else load();
     window.scrollTo(0, 0);
   };
