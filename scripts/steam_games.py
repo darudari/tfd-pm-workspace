@@ -8,6 +8,8 @@
   1) 한국 회사 게임: config/steam_kr_games.csv (항상) + 배급·개발사가 config/steam_kr_companies.txt 에 있으면 자동
   2) 인기 100: Steam 동접 순위 상위 100 (ISteamChartsService/GetMostPlayedGames)
   3) 신규 100: Steam '인기 신작' 상위 100 중 출시 90일 이내 (스토어 검색 popularnew)
+  + 한국 회사 신작·출시 예정은 인기와 상관없이 꼭: 한국 회사 이름별 스토어 검색(출시순·출시 예정)과
+    매일 새로 나온 Steam 게임 전부(최신 출시순)를 훑어 배급·개발사로 판별한다 (discover_kr_new).
 순위표는 매일 바뀌므로 규칙(RULES)으로 상태를 정한다: 진입 · 신작→인기 안착 · 관찰(유예 14일) · 이탈 · 재진입.
 이탈해도 기록은 지우지 않고 수집만 멈춘다. 한국 게임은 이탈하지 않는다.
 
@@ -42,6 +44,7 @@ REVIEWS = D / "reviews.csv"
 ACH = D / "achievements.csv"
 ACH_LATEST = D / "achievements_latest.json"
 YT = D / "youtube.csv"
+SEEN = D / "seen.json"  # 한 번 판별한 게임 {appid: [출시일, 한국 회사 or ""]} → 다시 묻지 않는다
 DAILY = D / "daily_done.txt"
 OUT = ROOT / "docs" / "pm-dashboard" / "steam_games.json"
 KR_LIST = ROOT / "config" / "steam_kr_games.csv"
@@ -55,6 +58,8 @@ RULES = {
     "details_days": 7,     # 게임 정보(장르·출시일) 다시 받는 주기
     "yt_max": 25,          # 하루 유튜브 검색 최대 (검색 1번 = 100 단위, 무료 10,000 단위 중 2,500)
     "yt_days": 7,          # 유튜브는 최근 며칠 영상
+    "kr_scan_pages": 3,    # 최신 출시 훑기: 이미 본 게임이 나올 때까지 최대 몇 쪽(100개씩)
+    "kr_per_company": 15,  # 회사별 출시순 최근 몇 개
     "store_gap": 1.6,      # 스토어 appdetails 호출 간격(초). 5분에 약 200번 제한을 넘지 않게
 }
 API = "https://api.steampowered.com/"
@@ -71,6 +76,7 @@ PRICES = STORE + "api/appdetails?cc=KR&filters=price_overview&appids="
 # 2026-10-22부터 store 의 appreviews 는 막혀서 WebAPI 를 쓴다 (키 불필요, collect.py 와 같은 방식)
 REVIEW_SUM = API + "IUserReviewsService/GetAppReviews/v1/?input_json="
 YT_API = "https://www.googleapis.com/youtube/v3/"
+ROWS = STORE + "search/results/?infinite=1&category1=998&cc=KR&l=english"
 
 GENRE_KO = {"Action": "액션", "RPG": "RPG", "Strategy": "전략", "Simulation": "시뮬레이션", "Adventure": "어드벤처",
             "Casual": "캐주얼", "Sports": "스포츠", "Racing": "레이싱", "Massively Multiplayer": "MMO",
@@ -206,10 +212,13 @@ def update_status(roster, today, in_top, in_new, kr_ids):
             roster.pop(a)
             continue
         if not old_status:
-            label = {"kr": "한국 게임 추가", "top": "동접 100위 진입", "new": "인기 신작 진입"}
+            kr_label = "한국 회사 출시 예정 발견" if g.get("coming_soon") else "한국 회사 신작 발견" if g.get("kr_found") else "한국 게임 추가"
+            label = {"kr": kr_label, "top": "동접 100위 진입", "new": "인기 신작 진입"}
             first = "kr" if "kr" in tiers else "top" if "top" in tiers else "new"
             ev.append((a, name, "진입", label[first]))
         else:
+            if g.get("released_on") == today:
+                ev.append((a, name, "출시", "출시 예정 → 출시"))
             if "top" in tiers and "top" not in old_tiers and "new" in old_tiers:
                 ev.append((a, name, "안착", "신작 → 동접 100위"))
             elif "top" in tiers and "top" not in old_tiers:
@@ -283,7 +292,8 @@ def resolve_kr(roster, fetch=get_json):
 
 def fetch_details(g, today, fetch=get_json):
     """장르·출시일·회사·이름(영/한). details_days 마다 한 번."""
-    if g.get("details_at") and days_between(g["details_at"], today) < RULES["details_days"]:
+    every = 1 if g.get("coming_soon") else RULES["details_days"]  # 출시 예정은 매일 (출시 순간을 잡으려고)
+    if g.get("details_at") and days_between(g["details_at"], today) < every:
         return False
     a = g["appid"]
     en = {}
@@ -296,6 +306,8 @@ def fetch_details(g, today, fetch=get_json):
         g["details_at"] = today
         return False
     d = en["data"]
+    if g.get("coming_soon") and not (d.get("release_date") or {}).get("coming_soon"):
+        g["released_on"] = today  # 출시 예정 → 출시 (사건으로 남긴다)
     g.update({
         "name": d.get("name", a),
         "type": d.get("type", ""), "is_free": bool(d.get("is_free")),
@@ -303,6 +315,7 @@ def fetch_details(g, today, fetch=get_json):
         "genres": [x["description"] for x in d.get("genres") or []],
         "categories": [x["description"] for x in d.get("categories") or []],
         "release": parse_release((d.get("release_date") or {}).get("date", "")),
+        "release_text": (d.get("release_date") or {}).get("date", ""),
         "coming_soon": bool((d.get("release_date") or {}).get("coming_soon")),
         "header": d.get("header_image", ""), "details_at": today, "store_cc": cc,
     })
@@ -434,9 +447,100 @@ def tracked(roster):
     return [a for a, g in roster.items() if g.get("status") in ("active", "watch")]
 
 
+def search_rows(url, fetch=get_json):
+    """스토어 검색 결과 HTML → [(appid, 출시일 글자)]."""
+    pause()
+    html = fetch(url).get("results_html") or ""
+    out = []
+    for m in re.finditer(r'data-ds-appid="(\d+)"(.*?)</a>', html, re.S):
+        r = re.search(r'class="search_released[^"]*">\s*([^<]*?)\s*</div>', m.group(2))
+        out.append((m.group(1), r.group(1) if r else ""))
+    return out
+
+
+def is_recent_or_soon(text, today):
+    """출시 90일 이내이거나 아직 안 나왔으면(날짜 미정 포함) True."""
+    d = parse_release(text)
+    if not d:
+        return True  # 'Coming soon', 'Q2 2027', '2027' 등
+    return days_between(d, today) <= RULES["new_days"]
+
+
+def kr_names(roster, seen, comps):
+    """검색에 쓸 '정확한' Steam 회사 이름: 한국 회사 게임에서 본 이름 중 그 이름 자체가 한국 회사인 것."""
+    pubs, devs = set(), set()
+    for g in roster.values():
+        for x in g.get("publishers") or []:
+            if kr_reason([], [x.strip()], comps):
+                pubs.add(x.strip())
+        for x in g.get("developers") or []:
+            if kr_reason([x.strip()], [], comps):
+                devs.add(x.strip())
+    return sorted(pubs), sorted(devs - pubs)
+
+
+def discover_kr_new(roster, today, fetch=get_json):
+    """한국 회사 신작·출시 예정을 인기와 상관없이 찾아 roster 에 넣는다. 찾은 appid 집합을 돌려준다.
+
+    1) 회사별 스토어 검색 (출시순 최근 kr_per_company 개 + 출시 예정 전부)
+    2) Steam 전체 최신 출시 (이미 본 게임이 나올 때까지 최대 kr_scan_pages 쪽)
+    출시 90일 이내 · 출시 예정인 게임만 정보를 받아 배급·개발사로 판별한다.
+    """
+    seen = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else {}
+    comps = kr_companies()
+    pubs, devs = kr_names(roster, seen, comps)
+    cand = {}
+    for kind, names in (("publisher", pubs), ("developer", devs)):
+        for nm in names:
+            q = f"&{kind}=" + urllib.parse.quote(nm)
+            for extra in (f"&sort_by=Released_DESC&count={RULES['kr_per_company']}", "&filter=comingsoon&count=50"):
+                try:
+                    for a, t in search_rows(ROWS + extra + q, fetch):
+                        cand.setdefault(a, t)
+                except Exception as e:
+                    print(f"회사 검색 실패 {nm}: {e}")
+    for page in range(RULES["kr_scan_pages"]):
+        try:
+            rows = search_rows(ROWS + f"&sort_by=Released_DESC&count=100&start={page * 100}", fetch)
+        except Exception as e:
+            print(f"최신 출시 실패 {e}")
+            break
+        fresh = [(a, t) for a, t in rows if a not in seen]
+        for a, t in fresh:
+            cand.setdefault(a, t)
+        if len(fresh) < len(rows) or not rows:
+            break
+    found = set()
+    for a, t in cand.items():
+        if a in roster and "kr" in roster[a].get("tiers", []):
+            found.add(a)
+            continue
+        if a in seen or not is_recent_or_soon(t, today):
+            continue
+        g = roster.get(a) or {"appid": a, "first_seen": "", "status": "", "tiers": [], "last_top": "", "last_new": ""}
+        try:
+            fetch_details(g, today, fetch)
+        except Exception as e:
+            print(f"{a}: 정보 실패 {e}")
+            continue
+        why = kr_reason(g.get("developers"), g.get("publishers"), comps)
+        if why and g.get("type", "game") == "game" and (g.get("coming_soon") or is_recent_or_soon(g.get("release_text", ""), today)):
+            g["kr_auto"] = why
+            g["kr_found"] = "신작·예정 검색"
+            roster[a] = g
+            found.add(a)
+        elif not g.get("coming_soon"):
+            seen[a] = [g.get("release", ""), why]  # 다시 묻지 않는다 (출시 예정은 매일 다시)
+    save_json(SEEN, seen, compact=True)
+    print(f"한국 회사 신작 찾기: 후보 {len(cand)} · 한국 신작·예정 {len(found)} (회사 {len(pubs) + len(devs)}곳)")
+    return found
+
+
 def sample_ccu(roster, stamp, fetch=get_json):
     rows = []
     for a in tracked(roster):
+        if roster[a].get("coming_soon"):
+            continue  # 출시 전에는 동접이 없다
         try:
             n = fetch(PLAYERS + a)["response"].get("player_count")
         except Exception as e:  # 한 게임 실패가 나머지를 막지 않게
@@ -468,6 +572,10 @@ def daily(roster, today, fetch=get_json, env=os.environ):
             fetch_details(roster[a], today, fetch)
         except Exception as e:
             print(f"{a}: 정보 실패 {e}")
+    try:
+        kr_ids |= discover_kr_new(roster, today, fetch)
+    except Exception as e:
+        print(f"한국 회사 신작 찾기 실패 {e}")
     comps = kr_companies()
     for a, g in roster.items():
         why = kr_reason(g.get("developers"), g.get("publishers"), comps)
@@ -604,6 +712,8 @@ def build(roster, now):
             "tiers": g.get("tiers", []), "status": g.get("status"), "kr_why": g.get("kr_note") or g.get("kr_auto", ""),
             "group": genre_group(g.get("genres"), g.get("categories")) if g.get("genres") else "기타", "genres": [GENRE_KO.get(x, x) for x in g.get("genres", [])],
             "free": g.get("is_free", False), "release": g.get("release", ""), "first_seen": g.get("first_seen", ""),
+            "soon": bool(g.get("coming_soon")), "release_text": g.get("release_text", ""),
+            "kr_new": "kr" in g.get("tiers", []) and (bool(g.get("coming_soon")) or bool(g.get("release")) and 0 <= days_between(g["release"], today) <= RULES["new_days"]),
             "dev": (g.get("developers") or [""])[0], "pub": (g.get("publishers") or [""])[0],
             "top_rank": g.get("top_rank"), "last_week_rank": g.get("last_week_rank"), "new_rank": g.get("new_rank"),
             "sellers": g.get("sellers", {}), "price": price,
@@ -645,6 +755,7 @@ def build(roster, now):
     gsum.sort(key=lambda r: -r["ccu_total"])
     out = {"built": now.strftime("%Y-%m-%d %H:%M"), "today": today, "rules": RULES,
            "counts": {k: sum(1 for x in games if (k in x["tiers"]) and x["status"] != "dropped") for k in ("kr", "top", "new")} |
+                     {"kr_new": sum(1 for x in games if x["kr_new"]), "soon": sum(1 for x in games if x["kr_new"] and x["soon"])} |
                      {s: sum(1 for x in games if x["status"] == s) for s in ("active", "watch", "dropped")},
            "games": games, "groups": gsum, "events": events,
            "sources": {"ccu": "Steam 동접 3시간마다", "rank": "Steam 동접 순위·인기 신작 (하루 1번)",

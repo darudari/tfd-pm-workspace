@@ -84,7 +84,7 @@
   function drawHead() {
     const c = DATA.counts || {};
     $('medate').textContent = DATA.built ? `갱신 ${DATA.built.slice(5).replace('-', '/')}` : '';
-    $('mecounts').innerHTML = [['한국 회사 게임', c.kr, 'kr'], ['동접 100위', c.top, 'top'], ['인기 신작 100', c.new, 'new'], ['관찰 (빠진 뒤 14일)', c.watch, 'watch']]
+    $('mecounts').innerHTML = [['한국 회사 게임', c.kr, 'kr'], ['한국 신작·출시 예정', c.kr_new, 'kr_new'], ['동접 100위', c.top, 'top'], ['인기 신작 100', c.new, 'new'], ['관찰 (빠진 뒤 14일)', c.watch, 'watch']]
       .map(([k, v, f]) => `<button class="mecnt ${UI.f === f ? 'on' : ''}" data-f="${f}"><small>${k}</small><b>${v ?? 0}</b></button>`).join('');
     const s = DATA.sources || {};
     $('mefoot').innerHTML = `<span>출처: ${esc(Object.values(s).join(' · '))}</span>`;
@@ -95,6 +95,7 @@
     const q = UI.q.trim().toLowerCase();
     let L = live();
     if (UI.f === 'watch') L = L.filter(g => g.status === 'watch');
+    else if (UI.f === 'kr_new') L = L.filter(g => g.kr_new);
     else if (UI.f !== 'all') L = L.filter(g => g.tiers.includes(UI.f));
     if (UI.g) L = L.filter(g => g.group === UI.g);
     if (q) L = L.filter(g => (g.name + ' ' + g.name_en + ' ' + g.dev + ' ' + g.pub + ' ' + g.kr_why).toLowerCase().includes(q));
@@ -102,6 +103,8 @@
       ccu: g => -(g.avg7 ?? g.ccu_now ?? -1), wow: g => -(g.wow ?? -1e9), rank: g => g.top_rank ?? 999,
       pos: g => -(g.reviews.pos ?? -1), depth: g => -(g.ach?.depth ?? -1), yt: g => -(g.yt?.views ?? -1), new: g => -(Date.parse(g.release) || 0)
     }[UI.sort];
+    // 한국 신작은 출시 예정 → 최근 출시 순 (동접이 아직 없을 수 있어서)
+    if (UI.f === 'kr_new') return L.sort((a, b) => (b.soon - a.soon) || (Date.parse(b.release) || 0) - (Date.parse(a.release) || 0));
     return L.sort((a, b) => key(a) - key(b));
   }
   function spark(series, w = 84, h = 22) {
@@ -110,11 +113,11 @@
     const d = v.map((p, i) => `${i ? 'L' : 'M'}${(i * sx).toFixed(1)},${(h - 2 - (p - mn) * sy).toFixed(1)}`).join('');
     return `<svg class="mesp" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}"/></svg>`;
   }
-  const badges = g => g.tiers.map(t => `<i class="meb ${t}">${TIER[t]}${t === 'top' && g.top_rank ? ' ' + g.top_rank + '위' : t === 'new' && g.new_rank ? ' ' + g.new_rank + '위' : ''}</i>`).join('') + (g.status === 'watch' ? '<i class="meb watch">관찰</i>' : '');
+  const badges = g => g.tiers.map(t => `<i class="meb ${t}">${TIER[t]}${t === 'top' && g.top_rank ? ' ' + g.top_rank + '위' : t === 'new' && g.new_rank ? ' ' + g.new_rank + '위' : ''}</i>`).join('') + (g.soon ? `<i class="meb soon">출시 예정 ${esc(g.release_text || '')}</i>` : g.kr_new && g.release ? `<i class="meb fresh">출시 ${Math.max(0, Math.round((Date.now() - Date.parse(g.release)) / 864e5))}일</i>` : '') + (g.status === 'watch' ? '<i class="meb watch">관찰</i>' : '');
   const wowCls = v => v == null ? '' : v > 5 ? 'up' : v < -5 ? 'dn' : '';
-  const filterText = () => [UI.f !== 'all' && ({ kr: '한국 회사', top: '동접100', new: '신작100', watch: '관찰' })[UI.f], UI.g && `장르 '${UI.g}'`, UI.q.trim() && `검색 '${UI.q.trim()}'`].filter(Boolean).join(' + ');
+  const filterText = () => [UI.f !== 'all' && ({ kr: '한국 회사', kr_new: '한국 신작·예정', top: '동접100', new: '신작100', watch: '관찰' })[UI.f], UI.g && `장르 '${UI.g}'`, UI.q.trim() && `검색 '${UI.q.trim()}'`].filter(Boolean).join(' + ');
   function drawList() {
-    const chips = [['all', '전체'], ['kr', '한국 회사'], ['top', '동접100'], ['new', '신작100'], ['watch', '관찰']];
+    const chips = [['all', '전체'], ['kr', '한국 회사'], ['kr_new', '한국 신작·예정'], ['top', '동접100'], ['new', '신작100'], ['watch', '관찰']];
     $('mechips').innerHTML = chips.map(([k, t]) => `<button class="mechip ${UI.f === k ? 'on' : ''}" data-f="${k}">${t}</button>`).join('');
     const groups = [...new Set(live().map(g => g.group))].sort();
     $('megsel').innerHTML = '<option value="">모든 장르</option>' + groups.map(g => `<option ${UI.g === g ? 'selected' : ''}>${esc(g)}</option>`).join('');
@@ -124,7 +127,7 @@
     $('melist').innerHTML = L.length ? L.map(g => `
       <li class="${g.appid === UI.sel ? 'on' : ''}" data-id="${g.appid}" tabindex="0" role="button" aria-label="${esc(g.name)} 자세히">
        <div class="men"><b>${esc(g.name)}</b><span>${badges(g)}${g.kr_why ? `<em class="meco">${esc(g.kr_why)}</em>` : ''}<em>${esc(g.group)}</em></span></div>
-       <div class="mec"><b>${kn(g.ccu_now)}</b>${spark(g.series.slice(-56))}</div>
+       <div class="mec"><b>${g.soon ? '출시 전' : kn(g.ccu_now)}</b>${spark(g.series.slice(-56))}</div>
        <div class="mew2 ${wowCls(g.wow)}">${pct(g.wow)}</div>
        <div class="mer">${g.reviews.pos == null ? '–' : g.reviews.pos.toFixed(0) + '%'}</div>
        <div class="med">${g.ach?.depth == null ? '–' : Math.round(g.ach.depth * 100)}</div>
@@ -254,6 +257,7 @@
     $('merules').innerHTML = `
      <ol class="merl">
       <li><b>1순위 한국 회사 게임</b><span>목록 + 배급·개발사가 한국 회사면 자동 · 항상 추적 · 이탈 없음</span></li>
+      <li><b>한국 회사 신작·출시 예정은 꼭</b><span>인기와 상관없이 매일: 한국 회사별 Steam 검색(출시·출시 예정) + 새로 나온 Steam 게임 전부 훑기 → 출시 예정은 매일 확인해 출시 순간 기록</span></li>
       <li><b>2순위 동접 100위</b><span>Steam 동접 순위 · 매일</span></li>
       <li><b>3순위 인기 신작 100</b><span>출시 ${R.new_days ?? 90}일 이내만 · 매일</span></li>
      </ol>
@@ -267,7 +271,7 @@
       ${tile('추적 중', n0(DATA.counts?.active))}${tile('관찰', n0(DATA.counts?.watch))}${tile('이탈', n0(DATA.counts?.dropped))}
      </div>
      <p class="mehint">동접 3시간마다 · 순위·리뷰·업적·가격 하루 1번 · 유튜브 하루 ${R.yt_max ?? 25}개</p>`;
-    const types = ['전체', '진입', '안착', '재진입', '관찰', '이탈', '신작 졸업'];
+    const types = ['전체', '진입', '출시', '안착', '재진입', '관찰', '이탈', '신작 졸업'];
     UI.ef = UI.ef || '전체';
     $('meevf').innerHTML = types.map(t => `<button class="mechip ${UI.ef === t ? 'on' : ''}" data-ef="${t}">${t}</button>`).join('');
     const E = (DATA.events || []).filter(e => UI.ef === '전체' || e.event === UI.ef);
