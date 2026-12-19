@@ -7,7 +7,7 @@ m.RULES["store_gap"] = 0
 
 
 def _paths(tmp_path, monkeypatch):
-    for k in ("ROSTER", "CCU", "RANKS", "EVENTS", "REVIEWS", "ACH", "ACH_LATEST", "YT", "DAILY", "OUT"):
+    for k in ("ROSTER", "CCU", "RANKS", "EVENTS", "REVIEWS", "ACH", "ACH_LATEST", "YT", "DAILY", "OUT", "SEEN"):
         monkeypatch.setattr(m, k, tmp_path / getattr(m, k).name)
     kr = tmp_path / "kr.csv"
     kr.write_text("appid,search,note\n1627720,Lies of P,네오위즈\n,Blue Archive,넥슨게임즈\n", encoding="utf-8")
@@ -113,3 +113,56 @@ def test_daily_and_build(tmp_path, monkeypatch):
     assert g["999"]["yt"]["top"][0]["title"] == "<b>리뷰</b>"  # 화면에서 escape 한다
     assert out["counts"]["kr"] == 2 and out["counts"]["new"] == 1
     assert json.loads(m.OUT.read_text(encoding="utf-8"))["built"] == "2026-12-19 10:00"
+
+
+def _row(a, t):
+    return f'<a href="x" data-ds-appid="{a}" class="search_result_row"><div class="search_released responsive_secondrow">\n  {t}  </div></a>'
+
+
+def test_kr_new_releases(tmp_path, monkeypatch):
+    """한국 회사 신작·출시 예정은 인기 순위와 상관없이 잡는다."""
+    _paths(tmp_path, monkeypatch)
+    monkeypatch.setattr(m, "SEEN", tmp_path / "seen.json")
+    info = {
+        "501": ("Tiny KR Indie", ["NEOWIZ"], "10 Dec, 2026", False),     # 최신 출시 훑기에서 발견 (인기 없음)
+        "502": ("Foreign Indie", ["Someone"], "11 Dec, 2026", False),    # 한국 회사 아님
+        "503": ("KR Upcoming", ["NEOWIZ"], "Q2 2027", True),             # 회사 검색 · 출시 예정
+        "504": ("Old KR", ["NEOWIZ"], "1 Jan, 2020", False),             # 오래된 게임 → 안 넣음
+    }
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        if url.startswith(m.ROWS):
+            if "publisher=NEOWIZ" in url and "comingsoon" in url:
+                return {"results_html": _row("503", "Q2 2027")}
+            if "publisher=NEOWIZ" in url:
+                return {"results_html": _row("501", "10 Dec, 2026") + _row("504", "1 Jan, 2020")}
+            if "start=0" in url:
+                return {"results_html": _row("501", "10 Dec, 2026") + _row("502", "11 Dec, 2026")}
+            return {"results_html": ""}
+        if "appdetails" in url:
+            a = url.rsplit("=", 1)[1]
+            n, pubs, rel, soon = info[a]
+            return {a: {"success": True, "data": {"name": n, "type": "game", "publishers": pubs, "developers": pubs,
+                                                   "release_date": {"date": rel, "coming_soon": soon}}}}
+        raise AssertionError(url)
+
+    r = {"1627720": {"appid": "1627720", "tiers": ["kr"], "status": "active", "publishers": ["NEOWIZ"], "developers": ["ROUND8 Studio"]}}
+    found = m.discover_kr_new(r, "2026-12-19", fetch)
+    assert found == {"501", "503", "1627720"} or found == {"501", "503"}
+    assert "504" not in r and "502" not in r and r["503"]["coming_soon"] and r["501"]["kr_auto"] == "NEOWIZ"
+    seen = json.loads(m.SEEN.read_text(encoding="utf-8"))
+    assert "502" in seen and "503" not in seen  # 출시 예정은 매일 다시 본다
+    # 다음 날: 이미 본 게임은 정보를 다시 묻지 않는다
+    calls.clear()
+    m.discover_kr_new(r, "2026-12-20", fetch)
+    assert not any("appdetails" in u and u.endswith("=502") for u in calls)
+    # 상태: 출시 예정 발견 → 출시
+    ev = m.update_status(r, "2026-12-20", {}, {}, {"501", "503", "1627720"})
+    assert {e["appid"]: e["detail"] for e in ev}["503"] == "한국 회사 출시 예정 발견"
+    info["503"] = ("KR Upcoming", ["NEOWIZ"], "21 Dec, 2026", False)
+    r["503"]["details_at"] = "2026-12-20"
+    m.fetch_details(r["503"], "2026-12-21", fetch)
+    ev = m.update_status(r, "2026-12-21", {}, {}, {"501", "503", "1627720"})
+    assert [e["event"] for e in ev if e["appid"] == "503"] == ["출시"]
