@@ -1,0 +1,35 @@
+# Steam 배급사·개발사 이름이 이 목록과 같거나 이 이름 + 공백으로 시작하면 '한국 게임'으로 자동 분류한다.
+# 소문자. 회사 접미사(inc, co, ltd, corp, corporation)는 떼고 비교한다.
+nexon
+neople
+mintrocket
+krafton
+pubg corporation
+pubg studios
+bluehole
+ncsoft
+smilegate
+pearl abyss
+pearlabyss
+netmarble
+kakao games
+kakaogames
+shift up
+neowiz
+round8 studio
+com2us
+gravity
+wemade
+webzen
+line games
+devsisters
+nimble neuron
+ironmace
+nhn
+joycity
+hound13
+sonnori
+gamevil
+actoz soft
+nat games
+team horay
