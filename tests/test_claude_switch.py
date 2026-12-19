@@ -54,6 +54,10 @@ def test_key_only_never_calls_claude(monkeypatch, no_claude):
     wr = importlib.import_module("warroom")
     assert wr.polish("안내문 1,000원") == ("안내문 1,000원", "규칙 기반")  # 안내문 다듬기 → 그대로
 
+    try:  # CI 테스트 환경에는 분석기 의존성(httpx)이 없다. 요약 엔진 선택만 보므로 빈 모듈로 대신
+        import httpx  # noqa: F401
+    except ImportError:
+        monkeypatch.setitem(sys.modules, "httpx", types.ModuleType("httpx"))
     from gamereact import summarize
     s = types.SimpleNamespace(summarizer="claude", use_claude=False, anthropic_api_key="sk-test")
     streams = [{"summary": {"total_chats": 10}}]
