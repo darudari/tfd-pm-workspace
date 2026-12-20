@@ -48,8 +48,9 @@
 #view-me .msm p{grid-column:1/-1;margin:4px 0 0;font-size:13.5px;color:var(--o-tx)}
 #view-me .msm em{grid-column:1/-1;font-style:normal;font-size:12px}
 #view-me .msgantt{overflow-x:auto}
-#view-me .msgr{display:grid;grid-template-columns:76px 160px minmax(360px,1fr);align-items:center;gap:8px;min-height:30px;font-size:13px}
-#view-me .msgn{display:flex;align-items:center;gap:7px;white-space:nowrap;font-weight:600}
+#view-me .msgr{display:grid;grid-template-columns:104px 160px minmax(360px,1fr);align-items:center;gap:8px;min-height:30px;font-size:13px}
+#view-me .msgn{display:flex;align-items:center;gap:7px;white-space:nowrap;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#view-me .msgn i{flex:none}
 #view-me .msgn i{width:9px;height:9px;border-radius:50%}
 #view-me .msgt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--o-tx)}
 #view-me .msgl{position:relative;height:20px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid var(--o-line)}

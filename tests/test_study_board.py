@@ -93,3 +93,19 @@ def test_members_without_mail_hidden():
     assert [x["nick"] for x in out["members"]] == ["민트", "푸딩"]
     assert [t["id"] for t in out["tasks"]] == ["t2"] and out["absences"] == []
     assert "@" not in json.dumps(out)
+
+
+def test_meeting_todos_to_task_rows():
+    todos = [{"who": "가나", "what": "시장 조사", "due": "2026-12-27"}, {"who": "정이", "what": "노션 초안", "due": ""},
+             {"who": "모르는사람", "what": "기타", "due": "다음주"}, {"who": "", "what": "", "due": ""}]
+    rows = gs("g.studyTodoRows(%s,{'가나':'일지매'},['정이','일지매','사업PM될래용'],'2026-12-20')" % json.dumps(todos, ensure_ascii=False))
+    assert rows == [["", "일지매", "시장 조사", "2026-12-20", "2026-12-27", "할 일"],
+                    ["", "정이", "노션 초안", "2026-12-20", "", "할 일"],
+                    ["", "", "기타", "2026-12-20", "", "할 일"]]
+
+
+def test_admin_tasks_public():
+    raw = dict(D, tasks=[{"id": "t1", "who": "admin", "title": "모집", "status": "todo", "start": "", "due": "", "done_at": ""}])
+    out = json.loads(gs("g.studyJson(%s,'','','','')" % json.dumps(raw, ensure_ascii=False)))
+    assert out["tasks"][0]["who"] == "admin"
+    assert m.public_study(raw)["tasks"][0]["who"] == "admin"

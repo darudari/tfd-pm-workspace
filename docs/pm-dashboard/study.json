@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20 23:25",
- "form_url": "",
+ "updated": "2026-12-21 00:10",
+ "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdSEgi9L9YQYPmY6ecYQYMwDCcyNDOuA4jMbdrRfoKwpgRi4Q/viewform",
  "roadmap": [
   {
    "name": "게임 개발",
@@ -30,8 +30,78 @@
    "time": "22:00",
    "title": "프로젝트 방향성 단체 회의",
    "where": "디스코드"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "20:00",
+   "title": "정기 회의",
+   "where": "디스코드"
   }
  ],
- "tasks": [],
+ "tasks": [
+  {
+   "id": "t1",
+   "who": "m2",
+   "title": "노션 프로젝트 대시보드·템플릿 초안 작성 후 공유",
+   "start": "2026-12-21",
+   "due": "2026-12-22",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "t2",
+   "who": "m2",
+   "title": "디펜스 게임 시장 조사",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "t3",
+   "who": "m5",
+   "title": "디펜스 게임 시장 조사",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "t4",
+   "who": "admin",
+   "title": "디펜스 게임 시장 조사",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "t5",
+   "who": "admin",
+   "title": "신규 멤버 모집하기",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "t6",
+   "who": "m2",
+   "title": "디스코드 봇 폼에 잔여 일감 등록·제출",
+   "start": "2026-12-20",
+   "due": "2026-12-20",
+   "status": "done",
+   "done_at": "2026-12-20"
+  },
+  {
+   "id": "t7",
+   "who": "m5",
+   "title": "디스코드 봇 폼에 잔여 일감 등록·제출",
+   "start": "2026-12-20",
+   "due": "2026-12-20",
+   "status": "done",
+   "done_at": "2026-12-20"
+  }
+ ],
  "absences": []
 }

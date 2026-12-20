@@ -100,7 +100,7 @@
       </section>
       <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>완료 체크 · 불참 신고는 폼으로</small></div>
        ${me ? `<ul class="msnotes">${notes(me, S, today, next).map(n => `<li class="${n.k}">${esc(n.t)}</li>`).join('')}</ul>` : ''}
-       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 활동 기록 폼만 돼요. 일감·일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
+       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.filter(m => m.id !== 'admin').map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 활동 기록 폼만 돼요. 일감·일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
        ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">활동 기록하기</a>` : '<span class="msbtn off">활동 기록 폼 준비 중</span>'}
       </section>
      </div>
@@ -120,6 +120,8 @@
     const [S, sc] = await Promise.all([get('study.json'), get('study_schedule.json')]);
     if (!S) { window.__study = null; draw(null); return; }
     S.members = S.members || []; S.tasks = S.tasks || []; S.absences = S.absences || [];
+    // 사업PM될래용(관리자)이 맡은 일감이 있으면 멤버 목록·일감 일정표 맨 앞에 같이 보여 준다 (오피스 로봇 연결은 메인 로봇 그대로)
+    if (S.tasks.some(t => t.who === 'admin') && !S.members.some(m => m.id === 'admin')) S.members.unshift({ id: 'admin', nick: S.admin?.nick || '사업PM될래용', robot: 'luda' });
     const today = todayIso(), evs = events(S, sc?.items || [], today), next = evs[0];
     const isAdmin = ME === 'admin' || (ME && ME === String(S.admin?.nick || '').toLowerCase());
     const me = isAdmin || !ME ? null : S.members.find(m => m.nick.toLowerCase() === ME || m.id.toLowerCase() === ME) || null;

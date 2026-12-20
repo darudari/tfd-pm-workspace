@@ -23,7 +23,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 AGENT = "사업PM될래용"
 SUMMARY_HOOK = "DISCORD_PM_SUMMARY_WEBHOOK_URL"
 SCHEDULE_HOOK = "DISCORD_PM_SCHEDULE_WEBHOOK_URL"
-HOMEPAGE = "https://darudari.github.io/tfd-pm-workspace/schedule.html"
+HOMEPAGE = "https://darudari.github.io/tfd-pm-workspace/?tab=study#me"
 # 홈페이지는 공개라 한 번 더 거른다 (Apps Script도 거르지만 이중 안전장치)
 SENSITIVE = re.compile(r"면접|채용|합격|불합격|자소서|자기소개서|연봉|처우|오퍼|이직|퇴사|코테|코딩\s?테스트|인적성")
 PERSONAL = re.compile(r"@|\d{3,4}[- .]?\d{3,4}[- .]?\d{4}")   # 메일 주소·전화번호
@@ -118,7 +118,7 @@ def public_study(d):
              if t and t["title"] and dates_ok(t, ("start", "due", "done_at")) and not SENSITIVE.search(t["title"]) and not PERSONAL.search(t["title"])]
     for t in tasks:
         t["status"] = t["status"] if t["status"] in ("todo", "doing", "done") else "todo"
-        t["who"] = t["who"] if t["who"] in ids else ""
+        t["who"] = t["who"] if t["who"] in ids or t["who"] == "admin" else ""   # admin = 사업PM될래용
     events = [e for e in (pick(r, ("date", "time", "title", "where")) for r in d.get("events") or [])
               if e and e["title"] and DATE.fullmatch(e["date"]) and not SENSITIVE.search(e["title"])]
     absences = [a for a in (pick(r, ("who", "date", "title")) for r in d.get("absences") or [])

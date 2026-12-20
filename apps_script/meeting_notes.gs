@@ -104,6 +104,8 @@ function processFile_(file, mime, f) {
   // 2) GitHub (pm-meetings): 회의 정리, 일정
   var link = saveMeeting_(date, meetingMarkdown(date, p));
   var added = addSchedule_(p.schedule, date);
+  // 할 일 → 스터디 관리 시트 일감 탭 (study_board.gs, 담당은 닉네임으로)
+  try { if (typeof studyAddTodos_ === 'function') studyAddTodos_(p.todos, date); } catch (e) { Logger.log('일감 추가 실패: ' + e); }
 
   // 3) 디스코드
   notify_('summary', discordSummary(date, p, link));
@@ -577,7 +579,7 @@ function discordSummary(date, p, link) {
 
 function discordSchedule(date, items) {
   return ['📅 **' + date + ' 회의에서 잡힌 일정**', bullets(items.map(schedLine)),
-          '전체 일정: https://darudari.github.io/tfd-pm-workspace/schedule.html'].join('\n');
+          '전체 일정: https://darudari.github.io/tfd-pm-workspace/?tab=study#me'].join('\n');
 }
 
 function mergeSchedule(data, items, date, now) {

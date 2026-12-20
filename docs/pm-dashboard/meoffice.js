@@ -700,6 +700,7 @@ function AIWorkspace() {
     R.M.glow.opacity = damp(R.M.glow.opacity, a.sleepK > 0.5 ? 0.06 : working ? 0.4 : 0.28, 3, dt);
     // 루트 위치 + 반사 + 그림자 (높이가 올라갈수록 옅게)
     R.root.position.set(a.pos.x + a.off.x, 0, a.pos.z + a.off.z);
+    R.root.visible = a.shadow.visible = !a.gone; if (a.G) a.G.root.visible = !a.gone;
     if (a.G) {
       a.G.root.position.copy(R.root.position);
       ['bob', 'lean', 'body', 'head'].forEach(k => { a.G[k].position.copy(R[k].position); a.G[k].rotation.copy(R[k].rotation); });
@@ -1016,7 +1017,7 @@ function AIWorkspace() {
         summary: [`추적 중 <b>${games.length}</b>개 게임`, `동접 1위 <b>${esc(t[0]?.name || '–')}</b> ${kn(t[0]?.ccu_now)}명`, `오늘 순위 변동 ${evToday.length}건`], open: { tab: 'list' } };
     }
     const TEAM = { game: ['pudding', 'popo', 'coco'], rank: ['mint', 'mochi'] };
-    P.team = SOLO ? [] : (TEAM[P.intent] || ['mint', 'pudding', 'popo', 'mochi', 'coco']);
+    P.team = (SOLO ? [] : (TEAM[P.intent] || ['mint', 'pudding', 'popo', 'mochi', 'coco'])).filter(id => !byId[id].gone);
     return P;
   }
   const partData = (P, kind) => ({ list: { rows: P.rows }, bars: { bars: P.bars }, line: { series: P.series, label: P.label }, donut: { parts: P.parts }, compare: { bars: P.compare }, verify: { checks: P.checks } }[kind]);
@@ -1054,7 +1055,7 @@ function AIWorkspace() {
       emit('task_retrying', { taskId: key, agent: 'luda' }); stepSet('luda', 'run'); await pace(1200); D = await loadData(true);
       if (!D) { stepSet('luda', 'err'); emit('task_failed', { taskId: key, agent: 'luda', final: true, msg: '데이터를 불러오지 못했어요' }); sumEl.innerHTML = '<p class="moempty">데이터를 불러오지 못했어요. 잠시 뒤 다시 요청해 주세요.</p>'; running = false; return; }
     }
-    const P = demo ? { title: SOLO ? '사업PM될래용 업무 흐름 데모' : '협업 흐름 데모', team: SOLO ? [] : ['mint', 'pudding', 'popo', 'mochi', 'coco'], intent: 'demo' } : plan(q, D);
+    const P = demo ? { title: SOLO ? '사업PM될래용 업무 흐름 데모' : '협업 흐름 데모', team: SOLO ? [] : ['mint', 'pudding', 'popo', 'mochi', 'coco'].filter(id => !byId[id].gone), intent: 'demo' } : plan(q, D);
     const team = P.team.map(id => byId[id]); teamSet(P.team);
     const dd = kind => demo ? { demo: true } : partData(P, kind);
     if (!team.length) {   // 혼자 처리: 루다가 자기 화면에서 단계를 차례로 진행
@@ -1134,7 +1135,7 @@ function AIWorkspace() {
   const ray = new THREE.Raycaster();
   cv.addEventListener('click', e => {
     const r = box.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)), camera);
-    const hit = agents.find(a => ray.intersectObject(a.R.root, true).length); if (hit) select(hit);
+    const hit = agents.find(a => !a.gone && ray.intersectObject(a.R.root, true).length); if (hit) select(hit);
   });
 
   // ---------- 스터디 연결 (mestudy.js → 'study:data'). 실제 데이터 = 스터디 관리 시트 → study.json. 숫자·일감을 지어내지 않는다
@@ -1164,6 +1165,9 @@ function AIWorkspace() {
       const m = memberOf(a);
       if (a.main) a.studyRole = '일정 관리 · 일감 배정·알림';
       else { a.studyRole = m ? '멤버' : '빈 자리 (멤버가 늘면 여기)'; if (m && m.nick !== a.nickname) { a.nickname = m.nick; a.badge.querySelector('b').textContent = m.nick; a.badgeW = 0; } }
+      // 멤버가 없는 로봇(시트에 구글 메일이 아직 없는 사람)은 오피스에서 숨긴다. 메일이 등록되면 다시 나온다
+      a.gone = !a.main && !m; [a.badge, a.zzz, a.emo].forEach(el => { el.style.display = a.gone ? 'none' : ''; });
+      if (a.gone && selected === a) select(luda);
       settle(a);
     });
     if (st.me && robotOf(st.me) && !studyPicked) { studyPicked = true; select(robotOf(st.me)); }
@@ -1283,7 +1287,7 @@ function AIWorkspace() {
     badgeBox.length = 0;
     agents.forEach(a => {
       tmpA.set(0, a.accessory ? 1.08 : 0.82, 0); a.R.head.localToWorld(tmpA); tmpA.project(camera);
-      badgeBox.push({ a, x: (tmpA.x * 0.5 + 0.5) * W, y: (-tmpA.y * 0.5 + 0.5) * H, w: a.badge.classList.contains('dim') ? 0 : a.badgeW || (a.badgeW = a.badge.offsetWidth || 80) });
+      badgeBox.push({ a, x: (tmpA.x * 0.5 + 0.5) * W, y: (-tmpA.y * 0.5 + 0.5) * H, w: a.gone || a.badge.classList.contains('dim') ? 0 : a.badgeW || (a.badgeW = a.badge.offsetWidth || 80) });
     });
     badgeBox.sort((p, q) => q.y - p.y);
     for (let i = 0; i < badgeBox.length; i++) for (let j = 0; j < i; j++) { const p = badgeBox[i], q = badgeBox[j]; if (Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 4 && Math.abs(p.y - q.y) < 34) p.y = q.y - 34; }
