@@ -3,7 +3,7 @@ name: dashboard refresh
 # 대시보드 데이터를 다시 만들고 GitHub Pages 사이트에 올린다. 키 없음 · 비용 0원 (공개 저장소).
 on:
   workflow_run:
-    workflows: ["daily-collect", "YouTube live check", "YouTube stream chat analysis", "Steam CCU samples", "Steam game tracker", "weekly-pm-report"]
+    workflows: ["daily-collect", "YouTube live check", "YouTube stream chat analysis", "Steam CCU samples", "Steam game tracker", "weekly-pm-report", "meeting notes"]
     types: [completed]
   push:
     branches: [main]
