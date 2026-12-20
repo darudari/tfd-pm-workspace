@@ -2,9 +2,9 @@
  * 라운지 회의 녹음 자동 정리 (구글 Apps Script, 스터디 공유 드라이브 주인 계정에서 실행)
  *
  * 하는 일
- *  0. (10분마다) 디스코드 #회의-녹음 채널에 붙여넣은 Craig 링크를 찾아, Craig 다운로드 페이지와 같은 방식으로
+ *  0. (5분마다) 디스코드 #회의-녹음 채널에 붙여넣은 Craig 링크를 찾아, Craig 다운로드 페이지와 같은 방식으로
  *     사람별 녹음 파일(zip)을 만들어 받아 `회의 녹음` 폴더에 넣는다. 끝나면 그 메시지에 ✅ (무료 Craig로 충분)
- *  1. (1시간마다, 새 녹음이 있을 때만 Gemini 호출) `회의 녹음` 폴더의 새 녹음을 Gemini로 녹취·정리
+ *  1. (5분마다, 새 녹음이 있을 때만 Gemini 호출) `회의 녹음` 폴더의 새 녹음을 Gemini로 녹취·정리
  *  2. 일정            → 디스코드 #pm-일정알림 + pm-meetings 저장소 schedule.json (GitHub 홈페이지가 가져감)
  *  3. 요약·시간 점검   → 디스코드 #pm-주간정리 + pm-meetings 저장소 meetings/날짜.md
  *  4. 개인·채용 정보   → `기업 분석`, `질문 정보 히스토리` 시트에 새 줄 추가 (첫 줄 열 이름만 읽음)
@@ -47,8 +47,8 @@ function setup() {
     var h = t.getHandlerFunction();
     if (h === 'run' || h === 'craigPoll') ScriptApp.deleteTrigger(t);
   });
-  ScriptApp.newTrigger('run').timeBased().everyHours(1).create();
-  ScriptApp.newTrigger('craigPoll').timeBased().everyMinutes(10).create();
+  ScriptApp.newTrigger('run').timeBased().everyMinutes(5).create();
+  ScriptApp.newTrigger('craigPoll').timeBased().everyMinutes(5).create();
   var folder = recordingFolders_();
   sheet_('company');
   sheet_('question');
@@ -62,7 +62,7 @@ function setup() {
   }
 }
 
-// ---------- 매시간 실행 ----------
+// ---------- 5분마다 실행 ----------
 
 function run() {
   var lock = LockService.getScriptLock();
@@ -280,7 +280,7 @@ function transcribe_(tracks, date, headers) {
   }
 }
 
-// ---------- Craig 링크 → 드라이브 (10분마다) ----------
+// ---------- Craig 링크 → 드라이브 (5분마다) ----------
 
 function craigPoll() {
   var props = PropertiesService.getScriptProperties();
