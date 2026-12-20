@@ -556,9 +556,11 @@ function AIWorkspace() {
   function initialPlacement() {
     luda.pos.copy(luda.desk.home); setAnchor(luda, { type: 'home' }); setState(luda, 'SLEEPING'); luda.yaw = frameAt(luda.pos).yaw;
     luda.mon.on = 0; placeMon(luda.mon, luda.desk);
-    // 시작: 바닥 곳곳 빈자리에 흩어 둠 (뒤쪽에 몰리지 않게). 스터디 상태가 오면 작업·잠·충전으로 다시 자리 잡음
+    // 시작: 멤버 로봇은 앞·옆·뒤에 흩어진 각자의 충전대에서 잠 (로봇이니까 충전하며 쉼). 프로젝트 상태가 오면 다시 자리 잡음
     agents.filter(a => !a.main).forEach((a, i) => {
-      { const p = freeSpot(a); a.pos.copy(p); setAnchor(a, { type: 'frac', f: fracOf(p) }); setState(a, 'IDLE'); a.sleepK = 0; }
+      const st = stations.find(s => !s.occupant);
+      if (st) { st.occupant = a; a.pos.copy(st.pos); setAnchor(a, { type: 'station', i: st.i }); setState(a, 'CHARGING'); a.sleepK = 1; }
+      else { const p = freeSpot(a); a.pos.copy(p); setAnchor(a, { type: 'frac', f: fracOf(p) }); setState(a, 'IDLE'); a.sleepK = 0; }
       a.yaw = frameAt(a.pos).yaw + rand(-0.5, 0.5);
     });
   }
@@ -1182,11 +1184,7 @@ function AIWorkspace() {
       if (s.k === 'late') { feel(a, 'fail', 60000); emote(a, 'warn', 60000); }
     });
     else if (s.k === 'off') enqueue(a, async () => { await leaveDesk(a); if (a.state !== 'CHARGING') await goCharge(a); });
-    else if (s.k === 'sleep') enqueue(a, async () => {   // 할 일 없음: 충전대 말고 바닥 빈자리에서 잠
-      await leaveDesk(a);
-      if (a.state === 'CHARGING') { await wake(a); const p = freeSpot(a); await moveTo(a, p); setAnchor(a, { type: 'frac', f: fracOf(p) }); }
-      setState(a, 'SLEEPING');
-    });
+    else if (s.k === 'sleep') enqueue(a, async () => { await leaveDesk(a); if (a.state !== 'CHARGING') await goCharge(a); });   // 할 일 없음: 충전대에서 충전하며 잠
     else enqueue(a, async () => { await leaveDesk(a); await wake(a); if (s.k === 'done') { feel(a, 'joy', 1500); emote(a, 'check', 1800); a.jumpAt = now(); } setState(a, 'IDLE'); });
   }
   function applyStudy(st) {
