@@ -38,7 +38,7 @@ def test_message(now=None):
     now = now or dt.datetime.now(KST)
     return (f"👋 안녕하세요, {AGENT}이에요. 프로젝트 채널과 연결됐어요. ({now:%m/%d %H:%M})\n"
             "앞으로 여기에 프로젝트 일정, 마감 임박, 회의록 정리 완료 알림을 올릴게요.\n"
-            "오피스: https://darudari.github.io/tfd-pm-workspace/#me")
+            "오피스: <https://darudari.github.io/tfd-pm-workspace/#me>")
 
 
 def main(argv):

@@ -156,7 +156,7 @@ function studyOnChange() {
       p.setProperty('STUDY_TOLD', JSON.stringify(told));
       notify_('schedule', ['📌 **새 일감이 배정됐어요**'].concat(fresh.map(function (t) {
         return '- ' + studyMention_(d, t.who) + ' ' + t.title + (t.due ? ' (~' + t.due + ')' : '');
-      })).concat(['일정 관리: ' + STUDY_HOME]).join('\n'));
+      })).concat(['일정 관리: <' + STUDY_HOME + '>']).join('\n'));
     }
     studyPublish_(ss, studyForm_(ss));
   } finally { lock.releaseLock(); }
@@ -171,7 +171,7 @@ function studyHourly() {
   if (hour === 9 && !sent['due' + today]) {
     var tmr = Utilities.formatDate(new Date(now.getTime() + 864e5), 'Asia/Seoul', 'yyyy-MM-dd');
     var lines = studyDueLines(d, today, tmr);
-    if (lines.length) notify_('schedule', ['⏰ **오늘의 일감 체크**'].concat(lines).concat(['끝냈으면 활동 기록: ' + STUDY_HOME]).join('\n'));
+    if (lines.length) notify_('schedule', ['⏰ **오늘의 일감 체크**'].concat(lines).concat(['끝냈으면 활동 기록: <' + STUDY_HOME + '>']).join('\n'));
     sent['due' + today] = 1;
   }
   d.events.forEach(function (e) {
