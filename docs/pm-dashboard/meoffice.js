@@ -148,6 +148,21 @@ function AIWorkspace() {
     const lb = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.32, SPAN), baseM); lb.position.set(LX + 0.06, 0.16, BZ + SPAN / 2); scene.add(lb);
     const bg = new THREE.Mesh(new THREE.BoxGeometry(SPAN, 0.035, 0.02), glowM); bg.position.set(LX + SPAN / 2, 0.34, BZ + 0.13); scene.add(bg);
     const lg = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.035, SPAN), glowM); lg.position.set(LX + 0.13, 0.34, BZ + SPAN / 2); scene.add(lg);
+    // 미래형 디테일: 벽 속 반투명 유리 패널(코발트 빛 테두리) + 벽을 가로지르는 LED 라인
+    { const rr = (w, h, r) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2 + r, -h / 2); sh.lineTo(w / 2 - r, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); sh.lineTo(w / 2, h / 2 - r); sh.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); sh.lineTo(-w / 2 + r, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); sh.lineTo(-w / 2, -h / 2 + r); sh.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2); return sh; };
+      const paneM = new THREE.MeshBasicMaterial({ color: '#e6eeff', transparent: true, opacity: 0.85, fog: false });
+      const edgeM = new THREE.LineBasicMaterial({ color: '#489BFF', transparent: true, opacity: 0.9, fog: false });
+      const haloM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#7fb0ff', transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+      const panel = (w, h, place) => { const g = new THREE.Group(); const sh = rr(w, h, 0.5);
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.5, h * 1.35), haloM); halo.position.z = 0.01; g.add(halo);
+        const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 16), paneM); m.position.z = 0.03; g.add(m);
+        const e = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(sh.getPoints(16)), edgeM); e.position.z = 0.04; g.add(e);
+        place(g); scene.add(g); };
+      [-11, -4, 3, 10, 17].forEach(x => panel(4.2, 4.0, g => g.position.set(x, 3.3, BZ + 0.02)));
+      [-8, -1, 6, 13].forEach(z => panel(4.2, 4.0, g => { g.rotation.y = Math.PI / 2; g.position.set(LX + 0.02, 3.3, z); }));
+      const ledM = new THREE.MeshBasicMaterial({ color: '#00F5FF', transparent: true, opacity: 0.55, toneMapped: false, fog: false });
+      const lb2 = new THREE.Mesh(new THREE.BoxGeometry(SPAN, 0.05, 0.02), ledM); lb2.position.set(LX + SPAN / 2, 0.9, BZ + 0.05); scene.add(lb2);
+      const ll2 = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.05, SPAN), ledM); ll2.position.set(LX + 0.05, 0.9, BZ + SPAN / 2); scene.add(ll2); }
     // 벽 밑 그늘: 바닥에 옅은 보라 그림자를 깔아 깊이감
     const shadeM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#b9abd6', transparent: true, opacity: 0.35, depthWrite: false });
     const sb = new THREE.Mesh(new THREE.PlaneGeometry(SPAN * 1.2, 5), shadeM); sb.rotation.x = -Math.PI / 2; sb.position.set(LX + SPAN / 2, 0.01, BZ); sb.renderOrder = 2; scene.add(sb);
