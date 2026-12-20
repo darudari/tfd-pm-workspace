@@ -103,3 +103,13 @@ def test_weekly_helpers():
     assert w.last_week(["2026-12-20.md", "2026-12-22.md", "2026-12-27-2.md", "README.md"], today) == ["2026-12-22.md", "2026-12-27-2.md"]
     rows = [{"date": "2026-12-27", "title": "a"}, {"date": "2027-01-05", "title": "b"}, {"date": "2027-01-20", "title": "c"}]
     assert [r["title"] for r in w.upcoming(rows, today)] == ["b"]
+
+
+@needs_node
+def test_gs_craig_link_and_track_names():
+    out = run_gs("[g.parseCraigLink('녹음 https://craig.horse/rec/AbC12?key=Zz9&delete=qq'),"
+                 " g.parseCraigLink('https://evil.example/rec/a?key=b'), g.parseCraigLink('그냥 글'),"
+                 " g.trackLabel('1-jimin_0.opus'), g.trackLabel('2-pm.lee.flac')]")
+    assert out[0] == {"host": "craig.horse", "id": "AbC12", "key": "Zz9"}   # 삭제 키는 버림
+    assert out[1] is None and out[2] is None                                # Craig 주소만
+    assert out[3:] == ["jimin", "pm.lee"]
