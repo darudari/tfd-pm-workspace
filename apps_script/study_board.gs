@@ -296,6 +296,11 @@ function studyMemberOk(members, nick, mail) {
 
 
 function studyJson(d, formUrl, nameEntry, sheetUrl, now) {
+  // 멤버 탭에 구글 메일이 아직 없는 사람은 오피스에서 숨긴다 (메일을 넣으면 다음 반영 때 다시 나온다). 그 사람의 일감·불참도 같이 숨김
+  var shown = {}; d = Object.assign({}, d);
+  d.members = d.members.filter(function (m) { if (m.mail) shown[m.id] = 1; return !!m.mail; });
+  d.tasks = d.tasks.filter(function (t) { return !t.who || shown[t.who]; });
+  d.absences = d.absences.filter(function (a) { return shown[a.who]; });
   var out = {
     updated: now, form_url: formUrl, form_name_entry: nameEntry,   // 관리 시트 주소는 공개로 내보내지 않는다 (관리는 지민·사업PM될래용만)
     roadmap: d.roadmap, admin: { nick: AGENT, robot: 'luda' },

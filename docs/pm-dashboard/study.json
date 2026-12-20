@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 22:35",
+ "updated": "2026-12-20 23:25",
  "form_url": "",
  "roadmap": [
   {
@@ -14,24 +14,9 @@
  },
  "members": [
   {
-   "id": "m1",
-   "nick": "민트",
-   "robot": "mint"
-  },
-  {
    "id": "m2",
    "nick": "정이",
    "robot": "pudding"
-  },
-  {
-   "id": "m3",
-   "nick": "포포",
-   "robot": "popo"
-  },
-  {
-   "id": "m4",
-   "nick": "모찌",
-   "robot": "mochi"
   },
   {
    "id": "m5",
