@@ -1,8 +1,15 @@
+import base64
 import datetime as dt
 import importlib
 import json
+import pathlib
+import shutil
+import subprocess
+
+import pytest
 
 m = importlib.import_module("meeting_notes")
+GS = pathlib.Path(__file__).resolve().parent.parent / "apps_script" / "meeting_notes.gs"
 
 RESULT = {
     "title": "1월 스터디 계획",
@@ -16,70 +23,78 @@ RESULT = {
     "time_use": [{"start": "00:00", "end": "05:00", "kind": "대기·준비", "note": "사람 기다림"},
                  {"start": "05:00", "end": "40:00", "kind": "본론", "note": "주제 논의"},
                  {"start": "40:00", "end": "50:00", "kind": "잡담", "note": "연봉 이야기"},
-                 {"start": "50:00", "end": "50:30", "kind": "반복", "note": "짧음"},
                  {"start": "bad", "end": "51:00", "kind": "잡담", "note": ""}],
     "time_tips": ["시작 시간을 정확히 지키기"],
-    "private": [{"category": "면접 후기", "company": "넥슨", "content": "PM 직무 면접에서 지표 질문"},
-                {"category": "이상한 분류", "company": "", "content": "기타 내용"}],
+    "company": [{"회사": "넥슨", "분석": "라이브 서비스 강점", "비고": "..."}],
+    "question": [{"날짜": "2026-12-22", "회사": "넥슨", "질문": "지표 하나만 본다면?"}],
 }
+HEADERS = {"company": ["회사", "분석", "비고"], "question": ["날짜", "회사", "질문", "메모"]}
 
 
-def test_split_routes_sensitive_to_private():
-    p = m.split(RESULT)
-    pub = json.dumps({k: v for k, v in p.items() if k != "private"}, ensure_ascii=False)
+def run_gs(expr):
+    """apps_script/meeting_notes.gs 의 순수 함수를 node로 실행해 JSON 결과를 받는다."""
+    code = f"const g=require({json.dumps(str(GS))});const R={json.dumps(RESULT, ensure_ascii=False)};" \
+           f"const H={json.dumps(HEADERS, ensure_ascii=False)};process.stdout.write(JSON.stringify({expr}));"
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+needs_node = pytest.mark.skipif(not shutil.which("node"), reason="node 없음")
+
+
+@needs_node
+def test_gs_split_keeps_sensitive_out_of_public():
+    p = run_gs("g.splitResult(R,H)")
+    public = json.dumps({k: p[k] for k in ("title", "summary", "decisions", "todos", "schedule", "time_use", "time_tips")},
+                        ensure_ascii=False)
     for word in ("면접", "연봉", "경력"):
-        assert word not in pub
+        assert word not in public
     assert p["summary"] == ["케이스 스터디 주제를 퍼스트 디센던트 BM으로 정함"]
-    assert [t["what"] for t in p["todos"]] == ["BM 자료 조사"]
-    assert [s["title"] for s in p["schedule"]] == ["케이스 스터디 발표"]   # 면접 일정, 날짜 모름 일정 제외
-    cats = {x["category"] for x in p["private"]}
-    assert cats == {"면접 후기", "기타 비공개"}
-    assert any("넥슨 2차 면접" in x["content"] for x in p["private"])
+    assert [s["title"] for s in p["schedule"]] == ["케이스 스터디 발표"]
+    assert p["company"] == [{"회사": "넥슨", "분석": "라이브 서비스 강점"}]   # '...' 칸은 비움
+    moved = p["question"][-1]["메모"]
+    assert "넥슨 면접에서" in moved and "넥슨 2차 면접" in moved and "이력서 경력" in moved
 
 
-def test_time_report():
-    tr = m.time_report(m.split(RESULT))
-    assert tr["total_min"] == 50 and tr["focus_pct"] == 69   # 35분 / 50.5분
-    assert tr["by_min"]["잡담"] == 10
+@needs_node
+def test_gs_time_report_and_texts():
+    tr = run_gs("g.timeReport(g.splitResult(R,H))")
+    assert tr["totalMin"] == 50 and tr["focusPct"] == 70
     assert tr["waste"][0].startswith("00:00~05:00 대기·준비 5분")
-    assert any("(비공개 이야기)" in w for w in tr["waste"])   # 민감한 메모는 가린다
-    assert all("반복" not in w for w in tr["waste"])          # 1분 미만은 빼기
-
-
-def test_outputs_have_no_private_text():
-    p = m.split(RESULT)
-    md = m.meeting_markdown("2026-12-22", p, "test")
-    ds = m.discord_summary("2026-12-22", p, "https://x")
+    assert any("(비공개 이야기)" in w for w in tr["waste"])
+    md, ds = run_gs("[g.meetingMarkdown('2026-12-22', g.splitResult(R,H)), g.discordSummary('2026-12-22', g.splitResult(R,H), 'https://x')]")
     for text in (md, ds):
-        assert "면접" not in text.replace("채용·면접·경력", "") and "넥슨" not in text
-        assert "회의 시간 점검" in text
-    docs = m.private_docs("2026-12-22", p)
-    assert ("면접 후기", "2026-12-22 넥슨") in docs
-    assert "지표 질문" in docs[("면접 후기", "2026-12-22 넥슨")]
+        assert "넥슨" not in text and "회의 시간 점검" in text
 
 
-def test_add_schedule_dedupes(tmp_path):
+@needs_node
+def test_gs_merge_schedule_dedupes():
+    out = run_gs("g.mergeSchedule({items:[{date:'2026-12-29',title:'발표'}]}, "
+                 "[{date:'2026-12-29',time:'',title:'발표',who:''},{date:'2026-12-24',time:'',title:'모임',who:''}], '2026-12-22', 'now')")
+    assert [a["title"] for a in out["added"]] == ["모임"]
+    assert [i["title"] for i in out["data"]["items"]] == ["모임", "발표"]
+    assert all(len(c) <= 1900 for c in run_gs("g.chunks('가'.repeat(5000), 1900)"))
+
+
+def test_public_items_filters():
+    items = [{"date": "2026-12-29", "time": "21:00", "title": "발표", "who": "전원", "meeting": "x"},
+             {"date": "2026-12-30", "title": "넥슨 면접"}, {"date": "모름", "title": "a"}, "bad"]
+    assert m.public_items(items) == [{"date": "2026-12-29", "time": "21:00", "title": "발표", "who": "전원"}]
+
+
+def test_sync_schedule(monkeypatch, tmp_path):
     path = tmp_path / "s.json"
-    items = [{"date": "2026-12-29", "time": "21:00", "title": "발표", "who": ""}]
-    assert len(m.add_schedule(str(path), items, "2026-12-22")) == 1
-    assert m.add_schedule(str(path), items, "2026-12-23") == []
-    assert len(json.loads(path.read_text(encoding="utf-8"))["items"]) == 1
+    monkeypatch.setattr(m, "SCHEDULE_JSON", str(path))
+    monkeypatch.setenv("MEETINGS_REPO_TOKEN", "t")
+    data = {"updated": "2026-12-22 23:00", "items": [{"date": "2026-12-29", "time": "", "title": "발표", "who": ""}]}
+    monkeypatch.setattr(m, "_gh", lambda p, t, r: {"content": base64.b64encode(json.dumps(data).encode()).decode()})
+    assert m.sync_schedule() == 0
+    assert json.loads(path.read_text(encoding="utf-8"))["items"][0]["title"] == "발표"
 
 
-def test_meeting_date_from_name_or_created():
-    assert m.meeting_date({"name": "craig-2026-12-22-lounge.flac", "createdTime": "2026-12-25T01:00:00Z"}) == "2026-12-22"
-    assert m.meeting_date({"name": "a.mp3", "createdTime": "2026-12-22T16:00:00Z"}) == "2026-12-23"   # KST
-
-
-def test_main_skips_without_setup(monkeypatch, capsys):
-    for k in ("GEMINI_API_KEY", "GDRIVE_FOLDER_ID", "GDRIVE_CLIENT_ID"):
-        monkeypatch.delenv(k, raising=False)
-    assert m.main() == 0 and "건너뜀" in capsys.readouterr().out
-
-
-def test_save_meeting_skips_without_repo(monkeypatch):
-    monkeypatch.delenv("MEETINGS_REPO", raising=False)
-    assert m.save_meeting("2026-12-22", "x") == ""
+def test_sync_skips_without_token(monkeypatch, capsys):
+    monkeypatch.delenv("MEETINGS_REPO_TOKEN", raising=False)
+    assert m.sync_schedule() == 0 and "건너뜀" in capsys.readouterr().out
 
 
 def test_weekly_helpers():
