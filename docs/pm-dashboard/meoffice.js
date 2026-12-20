@@ -1191,8 +1191,8 @@ function AIWorkspace() {
     STUDY = st; if (!st) return;
     agents.forEach(a => {
       const m = memberOf(a);
-      if (a.main) a.studyRole = '스터디 관리 · 일감 배정·알림';
-      else { a.studyRole = m ? '스터디원' : '빈 자리 (멤버가 늘면 여기)'; if (m && m.nick !== a.nickname) { a.nickname = m.nick; a.badge.querySelector('b').textContent = m.nick; a.badgeW = 0; } }
+      if (a.main) a.studyRole = '일정 관리 · 일감 배정·알림';
+      else { a.studyRole = m ? '멤버' : '빈 자리 (멤버가 늘면 여기)'; if (m && m.nick !== a.nickname) { a.nickname = m.nick; a.badge.querySelector('b').textContent = m.nick; a.badgeW = 0; } }
       settle(a);
     });
     if (st.me && robotOf(st.me) && !studyPicked) { studyPicked = true; select(robotOf(st.me)); }
@@ -1210,7 +1210,7 @@ function AIWorkspace() {
     if (a.main) list = S.members.map(x => { const s = STUDY.status(x), r = robotOf(x);
       return `<li class="${SICO[s.k]}">${ico(SICO[s.k] === 'wait' ? '' : SICO[s.k])}<span><em style="background:${r ? r.color : '#999'}"></em>${esc(x.nick)} · ${esc(s.task ? `${s.label}: ${cutT(s.task.title, 14)}` : s.label)}</span></li>`; }).join('');
     else if (m) list = STUDY.notes(m).map(n => `<li class="${n.k === 'bad' ? 'err' : n.k === 'warn' ? 'run' : 'wait'}">${ico(n.k === 'bad' ? 'err' : n.k === 'warn' ? 'run' : '')}<span>${esc(n.t)}</span></li>`).join('');
-    else list = '<li class="wait"><i></i><span>빈 자리예요. 스터디원이 늘면 이 로봇이 맡아요.</span></li>';
+    else list = '<li class="wait"><i></i><span>빈 자리예요. 멤버가 늘면 이 로봇이 맡아요.</span></li>';
     taskEl.innerHTML = head + `<ol class="mosteps" style="--c:${LUDA.main}">${list}</ol>`;
   }
   window.addEventListener('study:data', e => applyStudy(e.detail));
@@ -1223,36 +1223,36 @@ function AIWorkspace() {
     const named = S.members.find(m => q.includes(m.nick)) || (/내|나의|제/.test(q) ? STUDY.me : null);
     if (/할\s*일|일감|뭐 해|해야/.test(q) && named) return { title: `${named.nick} 할 일`, who: named, sum: notes(named).map(n => esc(n.t)), lines: [`${named.nick} 할 일`, ...notes(named).map(n => n.t)] };
     if (/불참/.test(q)) { const up = S.absences.filter(a => a.date >= STUDY.today).sort((a, b) => a.date.localeCompare(b.date));
-      return { title: '불참 현황', sum: up.length ? up.slice(0, 5).map(a => `<b>${esc(nick(a.who))}</b> ${esc(md(a.date))} 불참`) : ['예정된 불참 신고가 없어요'], extra: '불참 신고는 스터디 탭의 활동 기록하기 버튼으로 해요', lines: ['불참 현황', `신고 ${up.length}건`] }; }
+      return { title: '불참 현황', sum: up.length ? up.slice(0, 5).map(a => `<b>${esc(nick(a.who))}</b> ${esc(md(a.date))} 불참`) : ['예정된 불참 신고가 없어요'], extra: '불참 신고는 일정 관리 탭의 활동 기록하기 버튼으로 해요', lines: ['불참 현황', `신고 ${up.length}건`] }; }
     if (/마감/.test(q)) { const open = S.tasks.filter(t => t.status !== 'done' && /^\d{4}-\d{2}-\d{2}$/.test(t.due || '')).sort((a, b) => a.due.localeCompare(b.due));
       const late = open.filter(t => t.due < STUDY.today), soon = open.filter(t => t.due >= STUDY.today).slice(0, 4);
       return { title: '마감 확인', sum: [...late.map(t => `<b>${esc(nick(t.who))}</b> '${esc(t.title)}' 마감 지남 (${esc(md(t.due))})`), ...soon.map(t => `<b>${esc(nick(t.who))}</b> '${esc(t.title)}' ${esc(md(t.due))}까지`)].slice(0, 5).concat(open.length ? [] : ['남은 일감이 없어요']), lines: ['마감 확인', `지남 ${late.length}건 · 다가오는 ${soon.length}건`] }; }
     if (/일정|회의/.test(q)) return { title: '다음 일정', sum: next ? [`<b>${esc(next.title)}</b> ${esc(md(next.date))}${next.time ? ' ' + esc(next.time) : ''} (${esc(STUDY.left())})`, ...evs.slice(1, 4).map(e => `${esc(md(e.date))}${e.time ? ' ' + esc(e.time) : ''} ${esc(e.title)}`)] : ['예정된 일정이 없어요'], lines: ['다음 일정', next ? next.title : '없음', next ? `${md(next.date)} ${next.time || ''}` : ''] };
     if (named) { const s = status(named); return { title: `${named.nick} 현황`, who: named, sum: [`<b>${esc(named.nick)}</b> ${esc(s.label)}${s.task ? `: ${esc(s.task.title)}` : ''}`, ...notes(named).slice(0, 3).map(n => esc(n.t))], lines: [named.nick, s.label] }; }
     const cnt = k => S.members.filter(m => status(m).k === k).length, road = (S.roadmap || []).find(r => r.status === 'now');
-    return { title: '스터디 진행 상황', sum: [`지금 단계 <b>${esc(road?.name || '–')}</b>`, `작업 중 <b>${cnt('work')}</b>명 · 마감 지남 ${cnt('late')}명 · 오늘 불참 ${cnt('off')}명`, `일감 ${S.tasks.length}개 중 완료 <b>${S.tasks.filter(t => t.status === 'done').length}</b>개`], lines: ['스터디 진행 상황', `단계 ${road?.name || '–'}`, `일감 ${S.tasks.length}개`] };
+    return { title: '진행 상황', sum: [`지금 단계 <b>${esc(road?.name || '–')}</b>`, `작업 중 <b>${cnt('work')}</b>명 · 마감 지남 ${cnt('late')}명 · 오늘 불참 ${cnt('off')}명`, `일감 ${S.tasks.length}개 중 완료 <b>${S.tasks.filter(t => t.status === 'done').length}</b>개`], lines: ['진행 상황', `단계 ${road?.name || '–'}`, `일감 ${S.tasks.length}개`] };
   }
   async function runStudy(q) {
     if (running) return; running = true; const key = 'S' + Date.now().toString(36);
     btnD.disabled = btnA.disabled = true; btnA.textContent = '승인';
-    sumEl.innerHTML = `<p class="moload">${spin(LUDA.main)}스터디 시트를 확인하고 있어요…</p>`;
+    sumEl.innerHTML = `<p class="moload">${spin(LUDA.main)}일정 관리 시트를 확인하고 있어요…</p>`;
     const A = studyAnswer(q), mate = robotOf(A.who);
-    job = { title: A.title, steps: [{ agent: 'luda', label: '요청 분석', st: 'run' }, { agent: 'luda', label: '스터디 시트 확인', st: 'wait' }, ...(mate ? [{ agent: mate.id, label: '본인에게 알림', st: 'wait' }] : []), { agent: 'luda', label: '결과 정리·보고', st: 'wait' }] }; drawTask();
+    job = { title: A.title, steps: [{ agent: 'luda', label: '요청 분석', st: 'run' }, { agent: 'luda', label: '일정 관리 시트 확인', st: 'wait' }, ...(mate ? [{ agent: mate.id, label: '본인에게 알림', st: 'wait' }] : []), { agent: 'luda', label: '결과 정리·보고', st: 'wait' }] }; drawTask();
     emit('task_assigned', { taskId: key, agent: 'luda', q }); await pace(1300); stepSet('luda', 'done', '요청 분석');
     emit('analysis_started', { taskId: key, agent: 'luda' });
-    stepSet('luda', 'run', '스터디 시트 확인');
+    stepSet('luda', 'run', '일정 관리 시트 확인');
     emit('task_started', { taskId: key, agent: 'luda', kind: 'list', data: { rows: STUDY.S.members.map(m => [m.nick, STUDY.S.tasks.filter(t => t.who === m.id && t.status !== 'done').length]) } });
-    await pace(2600); stepSet('luda', 'done', '스터디 시트 확인');
+    await pace(2600); stepSet('luda', 'done', '일정 관리 시트 확인');
     if (mate) {
       mate.studyHold = true; mate.studyTx = ''; stepSet(mate.id, 'run'); const hk = key + '-h';   // 전달받는 동안은 원래 상태 이름표(이동 중 등)
-      emit('collaboration_requested', { taskId: key, from: 'luda', to: mate.id, key: hk, kind: 'plan', data: { members: [{ nickname: mate.nickname, role: '스터디원', color: mate.color }] } });
+      emit('collaboration_requested', { taskId: key, from: 'luda', to: mate.id, key: hk, kind: 'plan', data: { members: [{ nickname: mate.nickname, role: '멤버', color: mate.color }] } });
       await pace(4200); emit('handoff_confirmed', { taskId: key, from: 'luda', to: mate.id, key: hk }); await pace(2400); stepSet(mate.id, 'done');
     }
     stepSet('luda', 'run', '결과 정리·보고');
-    emit('task_started', { taskId: key, agent: 'luda', kind: 'doc', data: { title: '스터디 보고', lines: A.lines.filter(Boolean) } }); await pace(3000);
+    emit('task_started', { taskId: key, agent: 'luda', kind: 'doc', data: { title: '일정 보고', lines: A.lines.filter(Boolean) } }); await pace(3000);
     stepSet('luda', 'done', '결과 정리·보고');
     emit('task_completed', { taskId: key, agent: 'luda', main: { mate: mate?.id } });
-    sumEl.innerHTML = `<ul class="mosumul">${A.sum.map(x => `<li>${x}</li>`).join('')}</ul>${A.extra ? `<p class="mosrc">${esc(A.extra)}</p>` : ''}<p class="mosrc">출처: 스터디 관리 시트 (${esc(STUDY.S.updated || '')})</p>`;
+    sumEl.innerHTML = `<ul class="mosumul">${A.sum.map(x => `<li>${x}</li>`).join('')}</ul>${A.extra ? `<p class="mosrc">${esc(A.extra)}</p>` : ''}<p class="mosrc">출처: 일정 관리 시트 (${esc(STUDY.S.updated || '')})</p>`;
     sumEl.classList.remove('in'); void sumEl.offsetWidth; sumEl.classList.add('in');
     btnD.disabled = btnA.disabled = false; lastJob = { open: { tab: 'study' } };
     await pace(4500);

@@ -1,4 +1,4 @@
-/* Workspace(#me) 스터디 탭 + 오피스 로봇이 쓰는 스터디 데이터.
+/* Workspace(#me) 일정 관리 탭 + 오피스 로봇이 쓰는 스터디 데이터 (탭 이름은 '일정 관리', 코드 이름은 study 그대로).
    데이터: study.json (구글 시트 → Apps Script → pm-meetings → meeting_notes.py가 공개용으로 복사)
           study_schedule.json (회의록에서 뽑은 일정). 둘 다 닉네임만 담는다. AI 호출 없음, 비용 0.
    오피스(meoffice.js)는 'study:data' 이벤트로 같은 데이터를 받아 로봇 상태(작업·잠·충전)와 패널을 바꾼다.
@@ -68,7 +68,7 @@
     return mins < 60 ? `${Math.max(mins, 0)}분 뒤` : mins < 1440 ? `${Math.floor(mins / 60)}시간 ${mins % 60}분 뒤` : `D-${days(today, e.date)}`;
   }
 
-  // ---------- 스터디 탭 그리기 (Workspace 카드 디자인)
+  // ---------- 일정 관리 탭 그리기 (Workspace 카드 디자인)
   function gantt(S, today) {
     const T = S.tasks.filter(t => okDate(t.due));
     if (!T.length) return '<p class="meempty">아직 배정된 일감이 없어요. 시트 \'일감\' 탭에 적으면 여기에 막대로 나타나요.</p>';
@@ -86,7 +86,7 @@
   }
   function draw(st) {
     const el = document.getElementById('mestudy'); if (!el) return;
-    if (!st) { el.innerHTML = '<p class="meempty">스터디 정보를 불러오지 못했어요.</p>'; return; }
+    if (!st) { el.innerHTML = '<p class="meempty">일정 관리 정보를 불러오지 못했어요.</p>'; return; }
     const { S, today, evs, next, me, isAdmin } = st;
     const who = id => S.members.find(m => m.id === id);
     const absNext = next ? S.absences.filter(a => a.date === next.date).map(a => who(a.who)?.nick).filter(Boolean) : [];
@@ -104,10 +104,7 @@
        ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">활동 기록하기</a>` : '<span class="msbtn off">활동 기록 폼 준비 중</span>'}
       </section>
      </div>
-     <section class="mecard"><div class="mech"><h3>로드맵</h3></div>
-      <ol class="msroad">${(S.roadmap || []).map((r, i) => `<li class="${esc(r.status)}"><i>${i + 1}</i><b>${esc(r.name)}</b><small>${esc(r.note || '')}</small></li>`).join('')}</ol>
-     </section>
-     <section class="mecard"><div class="mech"><h3>스터디원</h3><small>오피스의 같은 색 로봇이 이 상태대로 움직여요</small></div>
+     <section class="mecard"><div class="mech"><h3>멤버</h3><small>오피스의 같은 색 로봇이 이 상태대로 움직여요</small></div>
       <div class="msmems">${S.members.map(m => { const s = status(m, S, today), all = mine(S, m);
         return `<div class="msm ${s.k}${me && me.id === m.id ? ' me' : ''}"><span class="msdot" style="background:${ROBOT[m.robot] || '#888'}"></span><b>${esc(m.nick)}</b><span class="msst">${esc(s.label)}</span>
           <p>${esc(bubble(m, S, today))}</p><em>완료 ${all.filter(t => t.status === 'done').length}/${all.length} · 불참 ${S.absences.filter(a => a.who === m.id).length}회</em></div>`; }).join('')}</div>
@@ -115,7 +112,7 @@
      <section class="mecard"><div class="mech"><h3>일감 일정표</h3><small>막대 = 시작~마감 · 초록 완료 · 파랑 진행 · 빨강 마감 지남</small></div>
       <div class="msgantt scroll">${gantt(S, today)}</div>
      </section>
-     <p class="msupd">마지막 갱신 ${esc(S.updated || '-')} · 출처: 스터디 관리 시트</p>`;
+     <p class="msupd">마지막 갱신 ${esc(S.updated || '-')} · 출처: 일정 관리 시트</p>`;
   }
 
   const get = u => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);

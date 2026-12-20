@@ -2,19 +2,45 @@
  "updated": "2026-12-20 19:30",
  "form_url": "",
  "roadmap": [
-  {"name": "게임 개발", "note": "AI 활용해서 게임 하나 완성", "status": "now"},
-  {"name": "자소서 검토", "note": "서로 첨삭", "status": "next"},
-  {"name": "면접 스터디", "note": "오프라인 모의 면접", "status": "next"}
+  {
+   "name": "게임 개발",
+   "note": "AI 활용해서 게임 하나 완성",
+   "status": "now"
+  }
  ],
- "admin": {"nick": "사업PM될래용", "robot": "luda"},
+ "admin": {
+  "nick": "사업PM될래용",
+  "robot": "luda"
+ },
  "members": [
-  {"id": "m1", "nick": "민트", "robot": "mint"},
-  {"id": "m2", "nick": "푸딩", "robot": "pudding"},
-  {"id": "m3", "nick": "포포", "robot": "popo"},
-  {"id": "m4", "nick": "모찌", "robot": "mochi"}
+  {
+   "id": "m1",
+   "nick": "민트",
+   "robot": "mint"
+  },
+  {
+   "id": "m2",
+   "nick": "푸딩",
+   "robot": "pudding"
+  },
+  {
+   "id": "m3",
+   "nick": "포포",
+   "robot": "popo"
+  },
+  {
+   "id": "m4",
+   "nick": "모찌",
+   "robot": "mochi"
+  }
  ],
  "events": [
-  {"date": "2026-12-20", "time": "22:00", "title": "스터디 방향성 단체 회의", "where": "디스코드"}
+  {
+   "date": "2026-12-20",
+   "time": "22:00",
+   "title": "스터디 방향성 단체 회의",
+   "where": "디스코드"
+  }
  ],
  "tasks": [],
  "absences": []
