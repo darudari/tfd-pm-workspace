@@ -1,4 +1,4 @@
-/* 홈(오피스) 맨 위 스터디 관리: 다음 일정 · 로드맵 · 스터디원 로봇 카드 · 간트차트 · 활동 기록 버튼.
+/* 스터디 전용 페이지(study.html): 다음 일정 · 로드맵 · 스터디원 로봇 카드 · 간트차트 · 활동 기록 버튼.
    데이터: study.json (구글 시트 → Apps Script → pm-meetings → meeting_notes.py가 공개용으로 복사)
           study_schedule.json (회의록에서 뽑은 일정). 둘 다 닉네임만 담는다. */
 (function () {

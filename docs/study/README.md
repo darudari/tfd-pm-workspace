@@ -1,6 +1,6 @@
-# 스터디 관리 (홈 맨 위)
+# 스터디 관리 (study.html)
 
-홈(`#office`) 맨 위에 다음 일정, 로드맵, 스터디원 로봇 카드(말풍선), 일감 간트차트, "활동 기록하기" 버튼이 나온다.
+퍼스트 디센던트 홈과 분리된 스터디 전용 페이지 `https://darudari.github.io/tfd-pm-workspace/study.html` 에 다음 일정, 로드맵, 스터디원 로봇 카드(말풍선), 일감 간트차트, "활동 기록하기" 버튼이 나온다.
 AI를 쓰지 않는다. 로봇 말풍선과 알림은 전부 규칙으로 만든다 (운영 비용 0).
 
 ## 누가 무엇을 하나
@@ -8,13 +8,13 @@ AI를 쓰지 않는다. 로봇 말풍선과 알림은 전부 규칙으로 만든
 | 사람 | 하는 일 | 어디서 |
 | --- | --- | --- |
 | 관리자 (지민) | 일감 배정 · 일정 · 로드맵 단계 | `스터디 관리` 구글 시트 (또는 사업PM될래용에게 말하기) |
-| 스터디원 | 완료 · 시작 · 불참 신고 | 홈의 "활동 기록하기" 버튼 → 구글 폼 |
+| 스터디원 | 완료 · 시작 · 불참 신고 | 스터디 페이지의 "활동 기록하기" 버튼 → 구글 폼 |
 | 사업PM될래용 (Apps Script) | 시트·폼 반영, 폼 선택지 갱신, 디스코드 알림 | `apps_script/study_board.gs` |
-| GitHub Actions | 20분마다 pm-meetings의 study.json을 홈페이지로 복사 | `.github/workflows/meeting_notes.yml` |
+| GitHub Actions | 20분마다 pm-meetings의 study.json을 스터디 페이지로 복사 | `.github/workflows/meeting_notes.yml` |
 
 ## 개인 링크
 
-- 스터디원: `https://darudari.github.io/tfd-pm-workspace/?me=민트#office`
+- 스터디원: `https://darudari.github.io/tfd-pm-workspace/study.html?me=민트`
   한 번 열면 그 브라우저가 기억한다. 내 로봇이 마감·회의·불참 신고를 말풍선으로 알려 주고, 활동 기록 폼에 닉네임이 미리 골라져 있다.
 - 관리자: `?me=admin` → 개인 링크 목록과 일감 관리 시트 바로가기가 보인다. 시트 자체는 구글 권한으로 막혀 있다.
 - 기억 지우기: `?me=`

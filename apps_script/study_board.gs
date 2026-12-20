@@ -20,7 +20,7 @@ var STUDY = { file: '스터디 관리', form: '사업PM 스터디 활동 기록'
 var STUDY_STATUS = { '할 일': 'todo', '진행 중': 'doing', '완료': 'done' };
 var STUDY_ROAD = { '완료': 'done', '진행 중': 'now', '예정': 'next' };
 var STUDY_KIND = { done: '완료했어요', start: '시작했어요', absent: '불참 신고' };
-var STUDY_HOME = 'https://darudari.github.io/tfd-pm-workspace/#office';
+var STUDY_HOME = 'https://darudari.github.io/tfd-pm-workspace/study.html';
 
 // ---------- 처음 한 번 ----------
 
@@ -128,7 +128,7 @@ function studyOnChange() {
       p.setProperty('STUDY_TOLD', JSON.stringify(told));
       notify_('schedule', ['📌 **새 일감이 배정됐어요**'].concat(fresh.map(function (t) {
         return '- ' + studyMention_(d, t.who) + ' ' + t.title + (t.due ? ' (~' + t.due + ')' : '');
-      })).concat(['홈: ' + STUDY_HOME]).join('\n'));
+      })).concat(['스터디 페이지: ' + STUDY_HOME]).join('\n'));
     }
     studyPublish_(ss, studyForm_(ss));
   } finally { lock.releaseLock(); }
