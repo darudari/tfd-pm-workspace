@@ -90,7 +90,7 @@
     const { S, today, evs, next, me, isAdmin } = st;
     const who = id => S.members.find(m => m.id === id);
     const absNext = next ? S.absences.filter(a => a.date === next.date).map(a => who(a.who)?.nick).filter(Boolean) : [];
-    const form = st.form, sheet = isAdmin && /^https:\/\/docs\.google\.com\//.test(S.admin_sheet_url || '') ? S.admin_sheet_url : '';
+    const form = st.form;
     el.innerHTML = `
      <div class="megrid g2 mstop">
       <section class="mecard msnext"><div class="mech"><h3>다음 일정</h3><small>${esc(left(next, today))}</small></div>
@@ -100,7 +100,7 @@
       </section>
       <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>완료 체크 · 불참 신고는 폼으로</small></div>
        ${me ? `<ul class="msnotes">${notes(me, S, today, next).map(n => `<li class="${n.k}">${esc(n.t)}</li>`).join('')}</ul>` : ''}
-       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p>${sheet ? `<a class="mest" href="${esc(sheet)}" target="_blank" rel="noopener">일감 관리 시트 열기 ›</a>` : ''}` : ''}
+       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 활동 기록 폼만 돼요. 일감·일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
        ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">활동 기록하기</a>` : '<span class="msbtn off">활동 기록 폼 준비 중</span>'}
       </section>
      </div>

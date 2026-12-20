@@ -92,6 +92,9 @@ function studyOnForm(e) {
     var pick = function (k) { var x = v[k]; return s_(x && x[0]); };
     var nick = pick('닉네임'), kind = pick('무엇을 기록할까요?'), task = pick('일감 (완료·시작일 때)');
     var date = pick('불참 날짜 (불참일 때)'), memo = pick('사유·메모 (선택)');
+    // 멤버는 지민이 정한 칸만 기록할 수 있다: 멤버 탭에 없는 닉네임·모르는 기록 종류는 무시 (시트·구성은 못 바꿈)
+    if (!studyRead_(ss).members.some(function (m) { return m.nick === nick; })) return;
+    if (['완료했어요', '진행 시작', '불참 신고'].indexOf(kind) < 0) return;
     var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
     if (kind === '불참 신고') {
       date = studyIso_(date) || now;
@@ -245,7 +248,7 @@ function studyMention_(d, who) {
 
 function studyJson(d, formUrl, nameEntry, sheetUrl, now) {
   var out = {
-    updated: now, form_url: formUrl, form_name_entry: nameEntry, admin_sheet_url: sheetUrl,
+    updated: now, form_url: formUrl, form_name_entry: nameEntry,   // 관리 시트 주소는 공개로 내보내지 않는다 (관리는 지민·사업PM될래용만)
     roadmap: d.roadmap, admin: { nick: AGENT, robot: 'luda' },
     members: d.members.map(function (m) { return { id: m.id, nick: m.nick, robot: m.robot }; }),
     events: d.events,
