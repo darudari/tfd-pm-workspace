@@ -473,7 +473,7 @@ function AIWorkspace() {
   const feel = (a, emotion, ms = 1500) => { a.emotion = emotion; a.feelUntil = now() + ms; };
 
   // ---------- 카메라·배치 (쿼터뷰 고정, 해상도 변경 시 위치 다시 계산)
-  const CAM = { yaw: THREE.MathUtils.degToRad(17), pitch: THREE.MathUtils.degToRad(22), dist: 21, target: new THREE.Vector3(0, 0.4, -0.6) };
+  const CAM = { yaw: THREE.MathUtils.degToRad(17), pitch: THREE.MathUtils.degToRad(30), dist: 30, target: new THREE.Vector3(0, 0.4, -0.6) };   // 2026-12-20: 쿼터뷰를 조금 멀리·위로 (한눈에 보이게)
   const camPos = (dx = 0, dy = 0) => {
     const yaw = CAM.yaw + dx * 0.012, pitch = CAM.pitch + dy * 0.008;
     return new THREE.Vector3(CAM.target.x + Math.sin(yaw) * Math.cos(pitch) * CAM.dist, CAM.target.y + Math.sin(pitch) * CAM.dist, CAM.target.z + Math.cos(yaw) * Math.cos(pitch) * CAM.dist);
@@ -537,8 +537,8 @@ function AIWorkspace() {
     const pr = panel.getBoundingClientRect(), br = box.getBoundingClientRect(), fr = form.getBoundingClientRect();
     const right = w >= 820 && !panel.classList.contains('folded') ? pr.left - br.left - 16 : w;
     area = { x: 0, y: 76, w: Math.max(200, right), h: Math.max(200, fr.top - br.top - 76 - 10) };
-    // 로봇 본체 높이 ≈ 화면 높이의 16% (루다 자리 기준). 사람 수와 무관하게 고정
-    const frac = w / h < 0.9 ? 0.11 : 0.19;
+    // 로봇 본체 높이 ≈ 화면 높이의 12% (루다 자리 기준, 예전 19%). 사람 수와 무관하게 고정
+    const frac = w / h < 0.9 ? 0.085 : 0.125;
     for (let k = 0; k < 2; k++) { const p = toWorld(...ZONES.ludaHome, BODYC * S); p.y = BODYC * S; S = frac * 2 * camera.position.distanceTo(p) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / 1.72; }
     agents.forEach(a => { a.R.root.scale.setScalar(S); if (a.G) a.G.root.scale.set(S, -S, S); a.shadow.scale.setScalar(S); a.desk = deskFor(a); });
     stations.forEach(s => { s.pos.copy(spotW(s.frac)); s.g.position.copy(s.pos); s.g.scale.setScalar(S); });
