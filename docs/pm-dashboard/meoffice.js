@@ -132,7 +132,7 @@ function AIWorkspace() {
     const fill = new THREE.DirectionalLight('#efe8ff', 0.5); fill.position.set(8, 3, 6); scene.add(fill);
   }
 
-  // ---------- OfficeEnvironment (기존 유지: 곡면 벽·기둥·웜 간접조명·유광 바닥·바닥 곡선)
+  // ---------- OfficeEnvironment (2026-12-20: 기둥·뒤쪽 빛 점 없앰 → 밝은 스튜디오 벽 + 바닥 빛 길. 유광 바닥·바닥 곡선 유지)
   const R0 = 15.5, COVE = 1.8, PHI0 = Math.PI * 0.62, PHIL = Math.PI * 1.76;
   {
     const floor = new THREE.Mesh(new THREE.CircleGeometry(R0 + 0.02, 128), new THREE.MeshPhysicalMaterial({ color: '#e9e2f4', roughness: 0.35, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.25, transparent: true, opacity: 0.93 }));
@@ -140,7 +140,12 @@ function AIWorkspace() {
     const prof = [[R0 - 0.01, -0.01]];
     for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; prof.push([R0 + Math.sin(a) * COVE, COVE - Math.cos(a) * COVE]); }
     prof.push([R0 + COVE, 9]);
-    scene.add(new THREE.Mesh(new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 160, PHI0, PHIL), new THREE.MeshStandardMaterial({ color: '#f3eef9', roughness: 0.9, side: THREE.BackSide })));
+    scene.add(new THREE.Mesh(new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 160, PHI0, PHIL), new THREE.MeshStandardMaterial({ color: '#faf8fd', roughness: 0.9, side: THREE.BackSide, fog: false })));
+    // 스튜디오 벽: 세로 패널 이음선 + 위쪽 간접조명 줄 (참고 이미지처럼 밝은 벽, 보드 없음)
+    { const seamM = new THREE.MeshBasicMaterial({ color: '#ebe5f5', fog: false });
+      for (let k = 0; k <= 9; k++) { const a = PHI0 + 0.25 + k / 9 * (PHIL - 0.5), r = R0 + COVE - 0.03;
+        const sm = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 7.4), seamM); sm.position.set(Math.sin(a) * r, COVE + 3.7, Math.cos(a) * r); sm.lookAt(0, COVE + 3.7, 0); scene.add(sm); }
+    }
     const stripG = new THREE.Group(); stripG.rotation.y = PHI0 + PHIL - Math.PI / 2;
     const strip = new THREE.Mesh(new THREE.TorusGeometry(R0 + 0.12, 0.045, 8, 220, PHIL), new THREE.MeshBasicMaterial({ color: '#fff4e4', toneMapped: false }));
     strip.rotation.x = Math.PI / 2; strip.position.y = 0.09; stripG.add(strip); scene.add(stripG);
@@ -148,16 +153,15 @@ function AIWorkspace() {
     const lightM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#fff6ea', transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
     for (let i = -4; i <= 4; i++) {
       const a = Math.PI + i * 0.2, r = R0 + COVE - 0.25;
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 3.4), lightM); p.position.set(Math.sin(a) * r, 5.6, Math.cos(a) * r); p.lookAt(0, 5.6, 0); scene.add(p);
-      const w = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.0), warmM); w.position.set(Math.sin(a) * (r - 0.05), 0.55, Math.cos(a) * (r - 0.05)); w.lookAt(0, 0.55, 0); scene.add(w);
     }
-    const pillarM = new THREE.MeshStandardMaterial({ color: '#f7f4fb', roughness: 0.8 });
-    [-0.66, -0.32, 0.32, 0.66].forEach(k => {
-      const a = Math.PI + k, r = R0 - 1.4;
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 9, 48), pillarM); p.position.set(Math.sin(a) * r, 4.5, Math.cos(a) * r); scene.add(p);
-      const foot = new THREE.Mesh(lathe([[0, 0], [1.25, 0], [1.15, 0.12], [0.92, 0.32], [0, 0.32]], 48), pillarM); foot.position.set(p.position.x, 0, p.position.z); scene.add(foot);
-      blob(scene, 3.6, 3.6, 0.32, p.position.x, p.position.z);
-    });
+    // 기둥 없음 (2026-12-20)
+    // 바닥의 은은한 빛 길 (참고 이미지 느낌: 자리와 자리를 잇는 부드러운 발광선)
+    { const coreM = new THREE.MeshBasicMaterial({ color: '#cfe0ff', transparent: true, opacity: 0.95, toneMapped: false }), haloM = new THREE.MeshBasicMaterial({ color: '#8fb4ff', transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+      [[[-11, 6], [-6, 3.5], [-1, 3.2], [4, 1.5], [9, 2.5], [12.5, 5.5]], [[-12, -2], [-7, -4.5], [-2, -6.5], [3, -7.5], [8, -6], [11.5, -3]], [[-1, 3.2], [0.5, -1], [-1.5, -5], [-2, -6.5]], [[4, 1.5], [7.5, -1.5], [8, -6]]].forEach(pts => {
+        const c = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0.02, z)));
+        const core = new THREE.Mesh(new THREE.TubeGeometry(c, 120, 0.035, 6), coreM); core.scale.y = 0.4; core.renderOrder = 2; scene.add(core);
+        const halo = new THREE.Mesh(new THREE.TubeGeometry(c, 120, 0.16, 8), haloM); halo.scale.y = 0.15; halo.renderOrder = 2; scene.add(halo);
+      }); }
     const lineM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, toneMapped: false });
     [[10.5, 0.15, 0.32], [12.6, 1.05, 0.28], [8.2, 4.25, 0.3], [13.4, 3.6, 0.22]].forEach(([r, start, len]) => {
       const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 6, 160, Math.PI * len), lineM); t.rotation.set(-Math.PI / 2, 0, start); t.position.y = 0.012; t.renderOrder = 2; scene.add(t);
