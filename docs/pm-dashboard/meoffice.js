@@ -132,40 +132,26 @@ function AIWorkspace() {
     const fill = new THREE.DirectionalLight('#efe8ff', 0.5); fill.position.set(8, 3, 6); scene.add(fill);
   }
 
-  // ---------- OfficeEnvironment (2026-12-20: 기둥·뒤쪽 빛 점 없앰 → 밝은 스튜디오 벽 + 바닥 빛 길. 유광 바닥·바닥 곡선 유지)
-  const R0 = 15.5, COVE = 1.8, PHI0 = Math.PI * 0.62, PHIL = Math.PI * 1.76;
+  // ---------- OfficeEnvironment (2026-12-20: 둥근 방·기둥·바닥 선 없앰 → 반듯한 모서리 스튜디오. 뒤·왼쪽 벽 + 걸레받이 빛 + 벽 밑 그늘로 공간감)
+  const R0 = 15.5;                                  // 로봇이 다니는 범위 (자리 계산용, 그대로)
   {
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(R0 + 0.02, 128), new THREE.MeshPhysicalMaterial({ color: '#e9e2f4', roughness: 0.35, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.25, transparent: true, opacity: 0.93 }));
-    floor.rotation.x = -Math.PI / 2; floor.renderOrder = 1; scene.add(floor);
-    const prof = [[R0 - 0.01, -0.01]];
-    for (let i = 0; i <= 14; i++) { const a = i / 14 * Math.PI / 2; prof.push([R0 + Math.sin(a) * COVE, COVE - Math.cos(a) * COVE]); }
-    prof.push([R0 + COVE, 9]);
-    scene.add(new THREE.Mesh(new THREE.LatheGeometry(prof.map(([x, y]) => new THREE.Vector2(x, y)), 160, PHI0, PHIL), new THREE.MeshStandardMaterial({ color: '#faf8fd', roughness: 0.9, side: THREE.BackSide, fog: false })));
-    // 스튜디오 벽: 세로 패널 이음선 + 위쪽 간접조명 줄 (참고 이미지처럼 밝은 벽, 보드 없음)
-    { const seamM = new THREE.MeshBasicMaterial({ color: '#ebe5f5', fog: false });
-      for (let k = 0; k <= 9; k++) { const a = PHI0 + 0.25 + k / 9 * (PHIL - 0.5), r = R0 + COVE - 0.03;
-        const sm = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 7.4), seamM); sm.position.set(Math.sin(a) * r, COVE + 3.7, Math.cos(a) * r); sm.lookAt(0, COVE + 3.7, 0); scene.add(sm); }
-    }
-    const stripG = new THREE.Group(); stripG.rotation.y = PHI0 + PHIL - Math.PI / 2;
-    const strip = new THREE.Mesh(new THREE.TorusGeometry(R0 + 0.12, 0.045, 8, 220, PHIL), new THREE.MeshBasicMaterial({ color: '#fff4e4', toneMapped: false }));
-    strip.rotation.x = Math.PI / 2; strip.position.y = 0.09; stripG.add(strip); scene.add(stripG);
-    const warmM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#ffe9c9', transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending });
-    const lightM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#fff6ea', transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending });
-    for (let i = -4; i <= 4; i++) {
-      const a = Math.PI + i * 0.2, r = R0 + COVE - 0.25;
-    }
-    // 기둥 없음 (2026-12-20)
-    // 바닥의 은은한 빛 길 (참고 이미지 느낌: 자리와 자리를 잇는 부드러운 발광선)
-    { const coreM = new THREE.MeshBasicMaterial({ color: '#cfe0ff', transparent: true, opacity: 0.95, toneMapped: false }), haloM = new THREE.MeshBasicMaterial({ color: '#8fb4ff', transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-      [[[-11, 6], [-6, 3.5], [-1, 3.2], [4, 1.5], [9, 2.5], [12.5, 5.5]], [[-12, -2], [-7, -4.5], [-2, -6.5], [3, -7.5], [8, -6], [11.5, -3]], [[-1, 3.2], [0.5, -1], [-1.5, -5], [-2, -6.5]], [[4, 1.5], [7.5, -1.5], [8, -6]]].forEach(pts => {
-        const c = new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0.02, z)));
-        const core = new THREE.Mesh(new THREE.TubeGeometry(c, 120, 0.035, 6), coreM); core.scale.y = 0.4; core.renderOrder = 2; scene.add(core);
-        const halo = new THREE.Mesh(new THREE.TubeGeometry(c, 120, 0.16, 8), haloM); halo.scale.y = 0.15; halo.renderOrder = 2; scene.add(halo);
-      }); }
-    const lineM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.9, toneMapped: false });
-    [[10.5, 0.15, 0.32], [12.6, 1.05, 0.28], [8.2, 4.25, 0.3], [13.4, 3.6, 0.22]].forEach(([r, start, len]) => {
-      const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 6, 160, Math.PI * len), lineM); t.rotation.set(-Math.PI / 2, 0, start); t.position.y = 0.012; t.renderOrder = 2; scene.add(t);
-    });
+    const BZ = -15.5, LX = -18, H = 9, SPAN = 80;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, SPAN), new THREE.MeshPhysicalMaterial({ color: '#ebe5f5', roughness: 0.35, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.25 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.set(LX + SPAN / 2, 0, BZ + SPAN / 2); floor.renderOrder = 1; scene.add(floor);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, H), new THREE.MeshStandardMaterial({ color: '#fbf9fe', roughness: 0.9, fog: false }));
+    back.position.set(LX + SPAN / 2, H / 2, BZ); scene.add(back);
+    const left = new THREE.Mesh(new THREE.PlaneGeometry(SPAN, H), new THREE.MeshStandardMaterial({ color: '#efe9f8', roughness: 0.9, fog: false }));
+    left.rotation.y = Math.PI / 2; left.position.set(LX, H / 2, BZ + SPAN / 2); scene.add(left);
+    // 걸레받이: 벽 밑을 따라 얇은 흰 띠 + 은은한 빛 (바닥과 벽이 만나는 선이 또렷하게)
+    const baseM = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.6, fog: false }), glowM = new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false, fog: false });
+    const bb = new THREE.Mesh(new THREE.BoxGeometry(SPAN, 0.32, 0.12), baseM); bb.position.set(LX + SPAN / 2, 0.16, BZ + 0.06); scene.add(bb);
+    const lb = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.32, SPAN), baseM); lb.position.set(LX + 0.06, 0.16, BZ + SPAN / 2); scene.add(lb);
+    const bg = new THREE.Mesh(new THREE.BoxGeometry(SPAN, 0.035, 0.02), glowM); bg.position.set(LX + SPAN / 2, 0.34, BZ + 0.13); scene.add(bg);
+    const lg = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.035, SPAN), glowM); lg.position.set(LX + 0.13, 0.34, BZ + SPAN / 2); scene.add(lg);
+    // 벽 밑 그늘: 바닥에 옅은 보라 그림자를 깔아 깊이감
+    const shadeM = new THREE.MeshBasicMaterial({ map: glowTex, color: '#b9abd6', transparent: true, opacity: 0.35, depthWrite: false });
+    const sb = new THREE.Mesh(new THREE.PlaneGeometry(SPAN * 1.2, 5), shadeM); sb.rotation.x = -Math.PI / 2; sb.position.set(LX + SPAN / 2, 0.01, BZ); sb.renderOrder = 2; scene.add(sb);
+    const sl = new THREE.Mesh(new THREE.PlaneGeometry(5, SPAN * 1.2), shadeM); sl.rotation.x = -Math.PI / 2; sl.position.set(LX, 0.01, BZ + SPAN / 2); sl.renderOrder = 2; scene.add(sl);
   }
   function Plant(s, leaf) {
     const g = new THREE.Group(); g.scale.setScalar(s);
