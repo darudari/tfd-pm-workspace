@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사업PM 스터디 일정</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+ :root { color-scheme: dark; --bg:#0b1020; --card:#141b2e; --line:#26304a; --tx:#e8ecf5; --mut:#8a95b0; --acc:#e6b85c; }
+ * { box-sizing: border-box; }
+ body { margin:0; background:var(--bg); color:var(--tx); font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif; }
+ main { max-width:720px; margin:0 auto; padding:32px 20px 60px; }
+ a { color:var(--acc); }
+ h1 { font-size:24px; margin:0 0 4px; }
+ .sub { color:var(--mut); font-size:14px; margin:0 0 24px; }
+ h2 { font-size:15px; color:var(--mut); font-weight:600; margin:28px 0 10px; }
+ ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+ li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:96px 1fr; gap:4px 12px; }
+ .d { font-variant-numeric:tabular-nums; color:var(--acc); font-weight:600; }
+ .d small { display:block; color:var(--mut); font-weight:400; }
+ .t { font-weight:600; }
+ .w { color:var(--mut); font-size:13px; grid-column:2; }
+ li.past { opacity:.5; }
+ .empty { color:var(--mut); background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:16px; }
+</style></head>
+<body><main>
+ <a href="./">‹ 워크스페이스</a>
+ <h1>사업PM 스터디 일정</h1>
+ <p class="sub" id="sub">라운지 회의에서 정한 일정을 자동으로 모아요.</p>
+ <h2>다가오는 일정</h2><ul id="up"></ul>
+ <h2>지난 일정</h2><ul id="past"></ul>
+</main>
+<script>
+(async function () {
+  const DAY = ['일', '월', '화', '수', '목', '금', '토'];
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const item = (r, past) => {
+    const li = document.createElement('li'); if (past) li.className = 'past';
+    const d = document.createElement('div'); d.className = 'd';
+    const dd = new Date(r.date + 'T00:00:00Z');
+    d.textContent = `${r.date.slice(5).replace('-', '/')} (${DAY[dd.getUTCDay()]})`;
+    if (r.time) { const s = document.createElement('small'); s.textContent = r.time; d.appendChild(s); }
+    const t = document.createElement('div'); t.className = 't'; t.textContent = r.title;
+    li.append(d, t);
+    if (r.who) { const w = document.createElement('div'); w.className = 'w'; w.textContent = r.who; li.appendChild(w); }
+    return li;
+  };
+  const fill = (id, rows, past, msg) => {
+    const ul = document.getElementById(id);
+    if (!rows.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = msg; ul.replaceWith(p); return; }
+    rows.forEach(r => ul.appendChild(item(r, past)));
+  };
+  let data = { items: [] };
+  try { const r = await fetch('study_schedule.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch {}
+  const items = (data.items || []).filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
+  fill('up', items.filter(r => r.date >= today), false, '아직 잡힌 일정이 없어요.');
+  fill('past', items.filter(r => r.date < today).reverse().slice(0, 20), true, '지난 일정이 없어요.');
+  if (data.updated) document.getElementById('sub').textContent = `라운지 회의에서 정한 일정을 자동으로 모아요. 마지막 갱신 ${data.updated}`;
+})();
+</script>
+</body></html>
