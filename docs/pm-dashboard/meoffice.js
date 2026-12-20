@@ -30,10 +30,10 @@ const AGENTS = [
 const ZONES = {
   ludaHome: [0.27, 0.64],                                   // 중앙 전방 왼쪽: 루다
   hub: [0.5, 0.5],                                         // 중앙 공동 작업 (회의 홀로그램)
-  pairL: { spots: [[0.12, 0.3], [0.3, 0.22]], members: ['mint', 'pudding'] },     // 좌측 후방 2인 협업
+  pairL: { spots: [[0.1, 0.46], [0.27, 0.38]], members: ['mint', 'pudding'] },     // 좌측 가운데 2인 협업 (2026-12-20: 뒤쪽에 몰리지 않게 내림)
   pairR: { spots: [[0.68, 0.6], [0.85, 0.54]], members: ['popo', 'mochi'] },       // 우측 전방 2인 협업
   solo: { coco: [0.66, 0.84] },                                // 개별 작업 자리
-  charge: [[0.42, 0.18], [0.57, 0.15], [0.72, 0.19], [0.88, 0.3], [0.94, 0.74]],   // 충전·휴식 (주로 후방, 가장자리)
+  charge: [[0.45, 0.2], [0.76, 0.24], [0.58, 0.78], [0.15, 0.84], [0.93, 0.38]],   // 충전·휴식 (앞·옆·뒤로 고르게)
 };
 const STATES = ['SLEEPING', 'WAKING', 'IDLE', 'MOVING', 'THINKING', 'ANALYZING', 'WORKING', 'COLLABORATING', 'HANDOFF', 'HIGH_FIVE', 'MEETING', 'SUCCESS', 'ERROR', 'RETRYING', 'RETURNING', 'CHARGING', 'SOCIALIZING'];
 const LABEL = { MOVING: '이동 중', RETURNING: '복귀 중', THINKING: '고민 중', ANALYZING: '분석 중', WORKING: '작업 중', COLLABORATING: '공동 작업', HANDOFF: '업무 전달', MEETING: '회의 중', SUCCESS: '완료', ERROR: '확인 필요', RETRYING: '재시도', CHARGING: '충전 중' };
@@ -556,11 +556,9 @@ function AIWorkspace() {
   function initialPlacement() {
     luda.pos.copy(luda.desk.home); setAnchor(luda, { type: 'home' }); setState(luda, 'SLEEPING'); luda.yaw = frameAt(luda.pos).yaw;
     luda.mon.on = 0; placeMon(luda.mon, luda.desk);
-    // 시작: 4명은 충전하며 잠, 2명은 대기 (서로 다른 자리)
-    const charging = ['popo', 'mochi', 'pudding'];
+    // 시작: 바닥 곳곳 빈자리에 흩어 둠 (뒤쪽에 몰리지 않게). 스터디 상태가 오면 작업·잠·충전으로 다시 자리 잡음
     agents.filter(a => !a.main).forEach((a, i) => {
-      if (charging.includes(a.id)) { const st = stations[charging.indexOf(a.id)]; st.occupant = a; a.pos.copy(st.pos); setAnchor(a, { type: 'station', i: st.i }); setState(a, 'CHARGING'); a.sleepK = 1; }
-      else { const p = freeSpot(a); a.pos.copy(p); setAnchor(a, { type: 'frac', f: fracOf(p) }); setState(a, 'IDLE'); a.sleepK = 0; }
+      { const p = freeSpot(a); a.pos.copy(p); setAnchor(a, { type: 'frac', f: fracOf(p) }); setState(a, 'IDLE'); a.sleepK = 0; }
       a.yaw = frameAt(a.pos).yaw + rand(-0.5, 0.5);
     });
   }
@@ -1184,7 +1182,11 @@ function AIWorkspace() {
       if (s.k === 'late') { feel(a, 'fail', 60000); emote(a, 'warn', 60000); }
     });
     else if (s.k === 'off') enqueue(a, async () => { await leaveDesk(a); if (a.state !== 'CHARGING') await goCharge(a); });
-    else if (s.k === 'sleep') enqueue(a, async () => { await leaveDesk(a); if (a.state === 'CHARGING') return; setState(a, 'SLEEPING'); });
+    else if (s.k === 'sleep') enqueue(a, async () => {   // 할 일 없음: 충전대 말고 바닥 빈자리에서 잠
+      await leaveDesk(a);
+      if (a.state === 'CHARGING') { await wake(a); const p = freeSpot(a); await moveTo(a, p); setAnchor(a, { type: 'frac', f: fracOf(p) }); }
+      setState(a, 'SLEEPING');
+    });
     else enqueue(a, async () => { await leaveDesk(a); await wake(a); if (s.k === 'done') { feel(a, 'joy', 1500); emote(a, 'check', 1800); a.jumpAt = now(); } setState(a, 'IDLE'); });
   }
   function applyStudy(st) {
