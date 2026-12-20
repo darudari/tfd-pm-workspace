@@ -35,7 +35,7 @@ function studySetup() {
   ScriptApp.newTrigger('studyHourly').timeBased().everyHours(1).create();
   studyPublish_(ss, form);
   Logger.log('시트: ' + ss.getUrl());
-  Logger.log('폼(스터디원용): ' + form.getPublishedUrl());
+  Logger.log('폼(멤버용): ' + form.getPublishedUrl());
 }
 
 function studyBook_() {
@@ -46,7 +46,7 @@ function studyBook_() {
   var tabs = {
     '멤버': [['닉네임', '로봇', '디스코드 ID'], ['민트', 'mint', ''], ['푸딩', 'pudding', ''], ['포포', 'popo', ''], ['모찌', 'mochi', '']],
     '일감': [['ID', '담당', '일감', '시작', '마감', '상태', '완료일']],
-    '일정': [['날짜', '시간', '제목', '장소'], ['2026-12-20', '22:00', '스터디 방향성 단체 회의', '디스코드']],
+    '일정': [['날짜', '시간', '제목', '장소'], ['2026-12-20', '22:00', '프로젝트 방향성 단체 회의', '디스코드']],
     '로드맵': [['단계', '설명', '상태'], ['게임 개발', 'AI 활용해서 게임 하나 완성', '진행 중']],
     '불참': [['기록 시각', '닉네임', '날짜', '일정', '사유']]
   };
