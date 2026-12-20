@@ -237,6 +237,7 @@ function studyPublish_(ss, form) {
   if (nickItem && d.members.length) nickItem.asListItem().setChoiceValues(d.members.map(function (m) { return m.nick; }));
   var open = d.tasks.filter(function (t) { return t.status !== 'done'; }).map(function (t) { return t.nick + ' · ' + t.title + ' [' + t.id + ']'; });
   if (taskItem) taskItem.asListItem().setChoiceValues(open.length ? open : ['(남은 일감 없음)']);
+  studyWhoPicker_(ss, d);
   var json = studyJson(d, form.getPublishedUrl(), studyNameEntry_(form, nickItem), ss.getUrl(),
                        Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm'));
   var cur = gh_('get', 'study.json'), body = { message: '스터디 관리 갱신', content: b64_(json) };
@@ -247,6 +248,14 @@ function studyPublish_(ss, form) {
   }
   var r = gh_('put', 'study.json', body);
   if (r.code !== 200 && r.code !== 201) throw new Error('study.json 저장 실패: HTTP ' + r.code);
+}
+
+// 일감 탭 '담당' 칸을 멤버 닉네임 드롭다운으로 (지민이 클릭해서 배분. 비워 두면 미배정)
+function studyWhoPicker_(ss, d) {
+  var sh = ss.getSheetByName('일감'); if (!sh || !d.members.length) return;
+  var rule = SpreadsheetApp.newDataValidation().requireValueInList(d.members.map(function (m) { return m.nick; }), true)
+    .setAllowInvalid(false).setHelpText('담당자를 고르세요 (비워 두면 미배정)').build();
+  sh.getRange(2, 2, Math.max(sh.getMaxRows() - 1, 1), 1).setDataValidation(rule);
 }
 
 // 미리 채운 링크에서 닉네임 칸의 entry 번호를 알아낸다 (개인 링크로 열면 닉네임이 미리 골라져 있게)
