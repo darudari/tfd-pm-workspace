@@ -7,7 +7,9 @@
    - 애니메이션과 실제 업무를 분리한다. 실제 업무(TaskRunner)는 이벤트만 내보내고, 연출(Director)은 이벤트를 받아 움직인다.
      애니메이션이 끝났다고 업무를 성공 처리하거나 승인하지 않는다. 승인은 사용자가 버튼으로만.
    - 실제 업무 = 저장소의 steam_games.json 을 불러와 브라우저에서 계산 (외부 AI 호출 없음, 비용 0). 숫자를 지어내지 않는다.
-   - 개인정보 없음: 모든 에이전트는 닉네임으로만 표시한다. */
+   - 개인정보 없음: 모든 에이전트는 닉네임으로만 표시한다.
+   - 스터디 연결 (mestudy.js 의 'study:data'): 로봇 = 스터디원. 일감 진행 중 → 자리에서 작업(모니터에 일감), 할 일 없음 → 잠(zzz),
+     오늘 불참 → 충전대. 입력창의 스터디 요청(일정·할 일·불참·마감·진행 상황)도 같은 이벤트 흐름으로 처리 (규칙만, AI 없음). */
 import * as THREE from './vendor/three.module.min.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
@@ -352,7 +354,7 @@ function AIWorkspace() {
       return;
     }
     if (v.kind === 'doc') {
-      title('보고서 작성'); const L = demo ? ['', '', '', ''] : (d.lines || []).slice(0, 5); if (!L.length) return none();
+      title(d.title || '보고서 작성'); const L = demo ? ['', '', '', ''] : (d.lines || []).slice(0, 5); if (!L.length) return none();
       if (demo) { L.forEach((_, i) => { g.fillStyle = i ? 'rgba(36,36,46,.12)' : rgba(0.5); g.beginPath(); g.roundRect(60, 120 + i * 66, (W - 160) * Math.min(1, t * 0.8 - i * 0.2 + 0.2) * (i ? 0.8 : 0.5), 24, 12); g.fill(); }); return; }
       const chars = Math.floor(t * 40); let used = 0, lastY = 150;
       L.forEach((s, i) => { const show = s.slice(0, Math.max(0, chars - used)); used += s.length; g.fillStyle = i === 0 ? accent : C.tx; g.font = i === 0 ? `700 38px ${FONT}` : `500 32px ${FONT}`; g.fillText(show, 60, 150 + i * 66); if (show) lastY = 150 + i * 66; });
@@ -453,7 +455,7 @@ function AIWorkspace() {
     if (!STATES.includes(s)) return;
     if (a.state !== s) { a.prevState = a.state; a.state = s; a.stateAt = now(); trans.push([a.id, s]); if (trans.length > 400) trans.shift(); }
     a.duration = duration; a.anim = 0;
-    a.badge.dataset.s = s; const tx = (a.main || a.busy) ? LABEL[s] || '' : ''; a.badge.querySelector('.mobtx').textContent = tx;
+    a.badge.dataset.s = s; const tx = a.studyTx || ((a.main || a.busy) ? LABEL[s] || '' : ''); a.badge.querySelector('.mobtx').textContent = tx;
     a.badge.setAttribute('aria-label', `${a.nickname} ${tx || (s === 'SLEEPING' ? '자는 중' : '대기 중')}`);
     if (a === selected) drawAgentInfo();
   };
@@ -1128,11 +1130,12 @@ function AIWorkspace() {
     await pace(4500);
     team.forEach(a => emit('agent_idle', { agent: a.id })); emit('agent_idle', { agent: 'luda' });
     teamSet([]); running = false; drawProg();
+    if (STUDY) setTimeout(() => applyStudy(STUDY), 5000);
   }
   let lastJob = null;
   btnD.addEventListener('click', () => { const o = lastJob?.open; if (o) window.dispatchEvent(new CustomEvent('me:open', { detail: o })); });
   btnA.addEventListener('click', () => { btnA.textContent = '승인됨'; btnA.disabled = true; });
-  form.addEventListener('submit', e => { e.preventDefault(); if (demoOn) setDemo(false); const q = inp.value.trim() || '오늘 Steam 동향'; inp.value = ''; runTask(q); });
+  form.addEventListener('submit', e => { e.preventDefault(); if (demoOn) setDemo(false); const q = inp.value.trim() || '오늘 Steam 동향'; inp.value = ''; if (isStudyQ(q)) runStudy(q); else runTask(q); });
   // 데모 모드: 실제 업무 이벤트 없이 협업 흐름(회의·작업·오류·재시도·성공·하이파이브)을 반복
   const demoBtn = $('modemo');
   const setDemo = v => { demoOn = v; demoBtn.setAttribute('aria-pressed', String(v)); demoBtn.classList.toggle('on', v); if (v) demoLoop(); };
@@ -1147,8 +1150,8 @@ function AIWorkspace() {
   // ---------- 선택한 로봇 정보 (닉네임·역할·상태)
   let selected = luda;
   const agentEl = $('moagent');
-  function drawAgentInfo() { const a = selected; agentEl.innerHTML = `<span class="modot" style="background:${a.color}"></span><b>${esc(a.nickname)}</b><span>${esc(a.role)}</span><span class="mostat">${esc(LABEL[a.state] || (a.state === 'SLEEPING' ? '자는 중' : a.state === 'MOVING' || a.state === 'RETURNING' ? '이동 중' : a.state === 'SOCIALIZING' ? '수다 중' : '대기 중'))}</span>`; }
-  function select(a) { selected = a; agents.forEach(x => x.badge.classList.toggle('sel', x === a)); drawAgentInfo(); }
+  function drawAgentInfo() { const a = selected; agentEl.innerHTML = `<span class="modot" style="background:${a.color}"></span><b>${esc(a.nickname)}</b><span>${esc(a.studyRole || a.role)}</span><span class="mostat">${esc(LABEL[a.state] || (a.state === 'SLEEPING' ? '자는 중' : a.state === 'MOVING' || a.state === 'RETURNING' ? '이동 중' : a.state === 'SOCIALIZING' ? '수다 중' : '대기 중'))}</span>`; }
+  function select(a) { selected = a; agents.forEach(x => x.badge.classList.toggle('sel', x === a)); drawAgentInfo(); if (typeof drawStudy === 'function' && !running) drawStudy(); }
   select(luda);
   // 루다: 쉴 때는 잠, 입력창을 누르면 깨어나 사용자를 봄, 벗어나면 다시 잠
   let dozeT = 0;
@@ -1163,6 +1166,100 @@ function AIWorkspace() {
     const hit = agents.find(a => ray.intersectObject(a.R.root, true).length); if (hit) select(hit);
   });
 
+  // ---------- 스터디 연결 (mestudy.js → 'study:data'). 실제 데이터 = 스터디 관리 시트 → study.json. 숫자·일감을 지어내지 않는다
+  var STUDY = null;   // var: select(luda)가 이 줄보다 먼저 drawStudy를 부름
+  const cutT = (t, n = 10) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+  const memberOf = a => STUDY && !a.main ? STUDY.S.members.find(m => m.robot === a.id) || null : null;
+  const robotOf = m => m && byId[m.robot] && !byId[m.robot].main ? byId[m.robot] : null;
+  const STX = { work: t => `${cutT(t)} 하는 중`, late: () => '마감 지남', off: () => '오늘 불참', done: t => `${cutT(t)} 완료`, todo: () => '할 일 대기', sleep: () => '' };
+  // 스터디 상태대로 자리 잡기: 작업 / 잠 / 충전(불참) / 깨어 있음(할 일 대기·방금 완료)
+  function settle(a) {
+    if (a.main || running || a.busy) return;
+    const m = memberOf(a), s = m ? STUDY.status(m) : { k: 'sleep' };
+    a.studyK = s.k; a.studyTx = m ? STX[s.k](s.task?.title) : ''; a.studyHold = ['work', 'late', 'off', 'sleep'].includes(s.k);
+    a.badge.querySelector('.mobtx').textContent = a.studyTx;
+    if (s.k === 'work' || s.k === 'late') enqueue(a, async () => {
+      if (!a.desk) return;
+      await goWork(a, 'doc', { title: s.k === 'late' ? '마감 지남' : '작업 중', lines: [m.nick, s.task.title, s.task.due ? `마감 ${STUDY.md(s.task.due)}` : ''].filter(Boolean) });
+      if (s.k === 'late') { feel(a, 'fail', 60000); emote(a, 'warn', 60000); }
+    });
+    else if (s.k === 'off') enqueue(a, async () => { await leaveDesk(a); if (a.state !== 'CHARGING') await goCharge(a); });
+    else if (s.k === 'sleep') enqueue(a, async () => { await leaveDesk(a); if (a.state === 'CHARGING') return; setState(a, 'SLEEPING'); });
+    else enqueue(a, async () => { await leaveDesk(a); await wake(a); if (s.k === 'done') { feel(a, 'joy', 1500); emote(a, 'check', 1800); a.jumpAt = now(); } setState(a, 'IDLE'); });
+  }
+  function applyStudy(st) {
+    STUDY = st; if (!st) return;
+    agents.forEach(a => {
+      const m = memberOf(a);
+      if (a.main) a.studyRole = '스터디 관리 · 일감 배정·알림';
+      else { a.studyRole = m ? '스터디원' : '빈 자리 (멤버가 늘면 여기)'; if (m && m.nick !== a.nickname) { a.nickname = m.nick; a.badge.querySelector('b').textContent = m.nick; a.badgeW = 0; } }
+      settle(a);
+    });
+    if (st.me && robotOf(st.me) && !studyPicked) { studyPicked = true; select(robotOf(st.me)); }
+    else if (!running) drawStudy();
+  }
+  var studyPicked = false;
+  const SICO = { work: 'run', late: 'err', done: 'done', todo: 'wait', off: 'wait', sleep: 'wait' };
+  // Task Graph (업무가 없을 때): 다음 일정 + 선택한 로봇 기준 스터디 현황
+  function drawStudy() {
+    if (!STUDY || running) return;
+    const { S, next } = STUDY, a = selected, m = memberOf(a);
+    const head = `<div class="moth"><span class="moico sm" style="color:${LUDA.main}">${svg('graph', 18)}</span><b>${next ? esc(next.title) : '예정된 일정 없음'}</b>${next ? `<span class="mopct" style="color:${LUDA.main}">${esc(STUDY.left())}</span>` : ''}</div>
+      ${next ? `<p class="mosnext">${esc(STUDY.md(next.date))}${next.time ? ' ' + esc(next.time) : ''}${next.where ? ' · ' + esc(next.where) : ''}</p>` : ''}`;
+    let list;
+    if (a.main) list = S.members.map(x => { const s = STUDY.status(x), r = robotOf(x);
+      return `<li class="${SICO[s.k]}">${ico(SICO[s.k] === 'wait' ? '' : SICO[s.k])}<span><em style="background:${r ? r.color : '#999'}"></em>${esc(x.nick)} · ${esc(s.task ? `${s.label}: ${cutT(s.task.title, 14)}` : s.label)}</span></li>`; }).join('');
+    else if (m) list = STUDY.notes(m).map(n => `<li class="${n.k === 'bad' ? 'err' : n.k === 'warn' ? 'run' : 'wait'}">${ico(n.k === 'bad' ? 'err' : n.k === 'warn' ? 'run' : '')}<span>${esc(n.t)}</span></li>`).join('');
+    else list = '<li class="wait"><i></i><span>빈 자리예요. 스터디원이 늘면 이 로봇이 맡아요.</span></li>';
+    taskEl.innerHTML = head + `<ol class="mosteps" style="--c:${LUDA.main}">${list}</ol>`;
+  }
+  window.addEventListener('study:data', e => applyStudy(e.detail));
+  if (window.__study) applyStudy(window.__study);
+
+  // 입력창의 스터디 요청: 사업PM될래용이 시트 데이터로 답하고, 관련 멤버 로봇에게 전달 (TaskRunner와 같은 이벤트)
+  const isStudyQ = q => !!STUDY && (/스터디|일정|회의|할\s*일|일감|불참|마감|진행|현황|로드맵|간트|멤버|누가/.test(q) || STUDY.S.members.some(m => q.includes(m.nick)));
+  function studyAnswer(q) {
+    const { S, next, evs, md, status, notes } = STUDY, nick = id => S.members.find(m => m.id === id)?.nick || '';
+    const named = S.members.find(m => q.includes(m.nick)) || (/내|나의|제/.test(q) ? STUDY.me : null);
+    if (/할\s*일|일감|뭐 해|해야/.test(q) && named) return { title: `${named.nick} 할 일`, who: named, sum: notes(named).map(n => esc(n.t)), lines: [`${named.nick} 할 일`, ...notes(named).map(n => n.t)] };
+    if (/불참/.test(q)) { const up = S.absences.filter(a => a.date >= STUDY.today).sort((a, b) => a.date.localeCompare(b.date));
+      return { title: '불참 현황', sum: up.length ? up.slice(0, 5).map(a => `<b>${esc(nick(a.who))}</b> ${esc(md(a.date))} 불참`) : ['예정된 불참 신고가 없어요'], extra: '불참 신고는 스터디 탭의 활동 기록하기 버튼으로 해요', lines: ['불참 현황', `신고 ${up.length}건`] }; }
+    if (/마감/.test(q)) { const open = S.tasks.filter(t => t.status !== 'done' && /^\d{4}-\d{2}-\d{2}$/.test(t.due || '')).sort((a, b) => a.due.localeCompare(b.due));
+      const late = open.filter(t => t.due < STUDY.today), soon = open.filter(t => t.due >= STUDY.today).slice(0, 4);
+      return { title: '마감 확인', sum: [...late.map(t => `<b>${esc(nick(t.who))}</b> '${esc(t.title)}' 마감 지남 (${esc(md(t.due))})`), ...soon.map(t => `<b>${esc(nick(t.who))}</b> '${esc(t.title)}' ${esc(md(t.due))}까지`)].slice(0, 5).concat(open.length ? [] : ['남은 일감이 없어요']), lines: ['마감 확인', `지남 ${late.length}건 · 다가오는 ${soon.length}건`] }; }
+    if (/일정|회의/.test(q)) return { title: '다음 일정', sum: next ? [`<b>${esc(next.title)}</b> ${esc(md(next.date))}${next.time ? ' ' + esc(next.time) : ''} (${esc(STUDY.left())})`, ...evs.slice(1, 4).map(e => `${esc(md(e.date))}${e.time ? ' ' + esc(e.time) : ''} ${esc(e.title)}`)] : ['예정된 일정이 없어요'], lines: ['다음 일정', next ? next.title : '없음', next ? `${md(next.date)} ${next.time || ''}` : ''] };
+    if (named) { const s = status(named); return { title: `${named.nick} 현황`, who: named, sum: [`<b>${esc(named.nick)}</b> ${esc(s.label)}${s.task ? `: ${esc(s.task.title)}` : ''}`, ...notes(named).slice(0, 3).map(n => esc(n.t))], lines: [named.nick, s.label] }; }
+    const cnt = k => S.members.filter(m => status(m).k === k).length, road = (S.roadmap || []).find(r => r.status === 'now');
+    return { title: '스터디 진행 상황', sum: [`지금 단계 <b>${esc(road?.name || '–')}</b>`, `작업 중 <b>${cnt('work')}</b>명 · 마감 지남 ${cnt('late')}명 · 오늘 불참 ${cnt('off')}명`, `일감 ${S.tasks.length}개 중 완료 <b>${S.tasks.filter(t => t.status === 'done').length}</b>개`], lines: ['스터디 진행 상황', `단계 ${road?.name || '–'}`, `일감 ${S.tasks.length}개`] };
+  }
+  async function runStudy(q) {
+    if (running) return; running = true; const key = 'S' + Date.now().toString(36);
+    btnD.disabled = btnA.disabled = true; btnA.textContent = '승인';
+    sumEl.innerHTML = `<p class="moload">${spin(LUDA.main)}스터디 시트를 확인하고 있어요…</p>`;
+    const A = studyAnswer(q), mate = robotOf(A.who);
+    job = { title: A.title, steps: [{ agent: 'luda', label: '요청 분석', st: 'run' }, { agent: 'luda', label: '스터디 시트 확인', st: 'wait' }, ...(mate ? [{ agent: mate.id, label: '본인에게 알림', st: 'wait' }] : []), { agent: 'luda', label: '결과 정리·보고', st: 'wait' }] }; drawTask();
+    emit('task_assigned', { taskId: key, agent: 'luda', q }); await pace(1300); stepSet('luda', 'done', '요청 분석');
+    emit('analysis_started', { taskId: key, agent: 'luda' });
+    stepSet('luda', 'run', '스터디 시트 확인');
+    emit('task_started', { taskId: key, agent: 'luda', kind: 'list', data: { rows: STUDY.S.members.map(m => [m.nick, STUDY.S.tasks.filter(t => t.who === m.id && t.status !== 'done').length]) } });
+    await pace(2600); stepSet('luda', 'done', '스터디 시트 확인');
+    if (mate) {
+      mate.studyHold = true; mate.studyTx = ''; stepSet(mate.id, 'run'); const hk = key + '-h';   // 전달받는 동안은 원래 상태 이름표(이동 중 등)
+      emit('collaboration_requested', { taskId: key, from: 'luda', to: mate.id, key: hk, kind: 'plan', data: { members: [{ nickname: mate.nickname, role: '스터디원', color: mate.color }] } });
+      await pace(4200); emit('handoff_confirmed', { taskId: key, from: 'luda', to: mate.id, key: hk }); await pace(2400); stepSet(mate.id, 'done');
+    }
+    stepSet('luda', 'run', '결과 정리·보고');
+    emit('task_started', { taskId: key, agent: 'luda', kind: 'doc', data: { title: '스터디 보고', lines: A.lines.filter(Boolean) } }); await pace(3000);
+    stepSet('luda', 'done', '결과 정리·보고');
+    emit('task_completed', { taskId: key, agent: 'luda', main: { mate: mate?.id } });
+    sumEl.innerHTML = `<ul class="mosumul">${A.sum.map(x => `<li>${x}</li>`).join('')}</ul>${A.extra ? `<p class="mosrc">${esc(A.extra)}</p>` : ''}<p class="mosrc">출처: 스터디 관리 시트 (${esc(STUDY.S.updated || '')})</p>`;
+    sumEl.classList.remove('in'); void sumEl.offsetWidth; sumEl.classList.add('in');
+    btnD.disabled = btnA.disabled = false; lastJob = { open: { tab: 'study' } };
+    await pace(4500);
+    emit('agent_idle', { agent: 'luda' }); if (mate) emit('agent_idle', { agent: mate.id });
+    running = false; drawProg(); setTimeout(() => applyStudy(STUDY), 5000);
+  }
+
   // ---------- 프레임 (경과 시간 기반)
   let last = now(), raf = 0, frames = 0;
   const badgeBox = [];
@@ -1173,7 +1270,7 @@ function AIWorkspace() {
     camera.position.copy(camPos(par.x, par.y)); camera.lookAt(CAM.target);
     agents.forEach(a => {
       updateMove(a, t, dt);
-      if (!a.main && !a.busy && !(running && team.has(a.id)) && t > a.nextIdle && !a.move && ['IDLE', 'CHARGING'].includes(a.state) && !a.chatWith) { a.nextIdle = t + rand(8000, 25000); idleAct(a); }
+      if (!a.main && !a.busy && !a.studyHold && !(running && team.has(a.id)) && t > a.nextIdle && !a.move && ['IDLE', 'CHARGING'].includes(a.state) && !a.chatWith) { a.nextIdle = t + rand(8000, 25000); idleAct(a); }
       pose(a, t, dt);
     });
     // 협업 중이 아닌 로봇끼리 너무 가까우면 살짝 밀어냄 (충돌 방지)
@@ -1221,7 +1318,7 @@ function AIWorkspace() {
     for (let i = 0; i < badgeBox.length; i++) for (let j = 0; j < i; j++) { const p = badgeBox[i], q = badgeBox[j]; if (Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 4 && Math.abs(p.y - q.y) < 34) p.y = q.y - 34; }
     badgeBox.forEach(({ a, x, y }) => {
       a.badge.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
-      a.badge.classList.toggle('dim', !(a.main || a === selected || (a.busy && !['SLEEPING', 'CHARGING', 'IDLE'].includes(a.state)) || a.emoType));
+      a.badge.classList.toggle('dim', !(a.main || a === selected || (a.busy && !['SLEEPING', 'CHARGING', 'IDLE'].includes(a.state)) || a.emoType || a.studyTx));
       tmpA.set(0.62, 0.62, 0); a.R.head.localToWorld(tmpA); tmpA.project(camera);
       const zx = (tmpA.x * 0.5 + 0.5) * W, zy = (-tmpA.y * 0.5 + 0.5) * H;
       a.zzz.style.transform = `translate(${zx}px, ${zy}px)`; a.zzz.style.opacity = Math.max(0, Math.min(1, a.sleepK * 1.6 - 0.6)).toFixed(2);
@@ -1242,6 +1339,6 @@ function AIWorkspace() {
   window.__meOffice = {
     run: q => runTask(q), demo: v => setDemo(v !== false), emit, wear: name => wear(luda.R, name),
     state: () => agents.map(a => ({ id: a.id, nickname: a.nickname, state: a.state, emotion: a.emotion, busy: a.busy, pos: [+(a.pos.x / S).toFixed(2), +(a.pos.z / S).toFixed(2)], frac: fracOf(a.pos).map(v => +v.toFixed(2)), walkable: walkable(a.pos, 0) })),
-    log: () => log.slice(), trans: () => trans.slice(), highFive: () => lastHF, frames: () => frames, S: () => S,
+    log: () => log.slice(), trans: () => trans.slice(), study: q => runStudy(q), highFive: () => lastHF, frames: () => frames, S: () => S,
   };
 }
