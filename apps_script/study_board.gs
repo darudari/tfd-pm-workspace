@@ -20,6 +20,9 @@ var STUDY = { file: '스터디 관리', form: '사업PM 스터디 활동 기록'
 var STUDY_STATUS = { '할 일': 'todo', '진행 중': 'doing', '완료': 'done' };
 var STUDY_ROAD = { '완료': 'done', '진행 중': 'now', '예정': 'next' };
 var STUDY_KIND = { done: '완료했어요', start: '시작했어요', absent: '불참 신고' };
+var STUDY_MAIL_HEADER = '구글 메일 (폼 로그인 확인용, 공개 안 됨)';
+// 로봇 칸에는 색 이름을 써도 된다
+var STUDY_COLOR = { '민트': 'mint', '옐로우': 'pudding', '노랑': 'pudding', '퍼플': 'popo', '보라': 'popo', '코랄': 'mochi', '분홍': 'mochi', '오렌지': 'coco', '주황': 'coco' };
 var STUDY_HOME = 'https://darudari.github.io/tfd-pm-workspace/?tab=study#me';   // Workspace 일정 관리 탭
 
 // ---------- 처음 한 번 ----------
@@ -40,11 +43,11 @@ function studySetup() {
 
 function studyBook_() {
   var p = PropertiesService.getScriptProperties(), id = p.getProperty('STUDY_SHEET_ID');
-  if (id) return SpreadsheetApp.openById(id);
+  if (id) { var old = SpreadsheetApp.openById(id); studyMemberHeader_(old); return old; }
   var ss = SpreadsheetApp.create(STUDY.file);
   DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(ROOT_FOLDER_ID));
   var tabs = {
-    '멤버': [['닉네임', '로봇', '디스코드 ID'], ['민트', 'mint', ''], ['푸딩', 'pudding', ''], ['포포', 'popo', ''], ['모찌', 'mochi', '']],
+    '멤버': [['닉네임', '로봇', '디스코드 ID', STUDY_MAIL_HEADER], ['민트', 'mint', '', ''], ['푸딩', 'pudding', '', ''], ['포포', 'popo', '', ''], ['모찌', 'mochi', '', '']],
     '일감': [['ID', '담당', '일감', '시작', '마감', '상태', '완료일']],
     '일정': [['날짜', '시간', '제목', '장소'], ['2026-12-20', '22:00', '프로젝트 방향성 단체 회의', '디스코드']],
     '로드맵': [['단계', '설명', '상태'], ['게임 개발', 'AI 활용해서 게임 하나 완성', '진행 중']],
@@ -68,10 +71,11 @@ function studyBook_() {
 
 function studyForm_(ss) {
   var p = PropertiesService.getScriptProperties(), id = p.getProperty('STUDY_FORM_ID');
-  if (id) return FormApp.openById(id);
+  if (id) { var old = FormApp.openById(id); studyFormLogin_(old); return old; }
   var f = FormApp.create(STUDY.form)
     .setDescription('끝낸 일감, 시작한 일감, 못 오는 일정을 알려 주세요. 사업PM될래용이 홈페이지와 디스코드에 반영해요.')
-    .setCollectEmail(false).setLimitOneResponsePerUser(false);
+    .setLimitOneResponsePerUser(false);
+  studyFormLogin_(f);
   DriveApp.getFileById(f.getId()).moveTo(DriveApp.getFolderById(ROOT_FOLDER_ID));
   f.addListItem().setTitle('닉네임').setRequired(true);
   f.addMultipleChoiceItem().setTitle('무엇을 기록할까요?').setChoiceValues(['완료했어요', '시작했어요', '불참 신고']).setRequired(true);
@@ -93,7 +97,8 @@ function studyOnForm(e) {
     var nick = pick('닉네임'), kind = pick('무엇을 기록할까요?'), task = pick('일감 (완료·시작일 때)');
     var date = pick('불참 날짜 (불참일 때)'), memo = pick('사유·메모 (선택)');
     // 멤버는 지민이 정한 칸만 기록할 수 있다: 멤버 탭에 없는 닉네임·모르는 기록 종류는 무시 (시트·구성은 못 바꿈)
-    if (!studyRead_(ss).members.some(function (m) { return m.nick === nick; })) return;
+    var mail = s_(e.response && e.response.getRespondentEmail ? e.response.getRespondentEmail() : pick('이메일 주소') || pick('Email Address'));
+    if (!studyMemberOk(studyRead_(ss).members, nick, mail)) return;   // 로그인한 구글 메일이 멤버 탭의 그 닉네임 메일과 같을 때만
     if ([STUDY_KIND.done, STUDY_KIND.start, STUDY_KIND.absent].indexOf(kind) < 0) return;
     var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
     if (kind === '불참 신고') {
@@ -184,7 +189,7 @@ function studyHm_(x) {
 }
 
 function studyRead_(ss) {
-  var members = studyRows_(ss, '멤버').map(function (r, i) { return { id: 'm' + (i + 1), nick: s_(r[0]), robot: s_(r[1]) || 'coco', discord: s_(r[2]) }; })
+  var members = studyRows_(ss, '멤버').map(function (r, i) { return { id: 'm' + (i + 1), nick: s_(r[0]), robot: studyRobot(r[1]), discord: s_(r[2]), mail: s_(r[3]).toLowerCase() }; })
     .filter(function (m) { return m.nick; });
   var byNick = {}; members.forEach(function (m) { byNick[m.nick] = m.id; });
   var sh = ss.getSheetByName('일감'), rows = studyRows_(ss, '일감'), tasks = [];
@@ -244,7 +249,31 @@ function studyMention_(d, who) {
   return m ? '**' + m.nick + '**' : '**(담당 없음)**';
 }
 
+// 폼: 구글 로그인 필수 + 로그인한 메일 자동 기록 (멤버가 따로 적지 않음)
+function studyFormLogin_(f) {
+  try { f.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED); } catch (err) { f.setCollectEmail(true); }
+}
+
+// 예전에 만든 시트에도 메일 칸 제목을 넣어 둔다
+function studyMemberHeader_(ss) {
+  var sh = ss.getSheetByName('멤버'); if (!sh) return;
+  if (!s_(sh.getRange(1, 4).getValue())) sh.getRange(1, 4).setValue(STUDY_MAIL_HEADER).setFontWeight('bold');
+}
+
 // ========== 순수 함수 ==========
+
+function studyRobot(x) {
+  var v = String(x == null ? '' : x).trim();
+  if (STUDY_COLOR[v]) return STUDY_COLOR[v];
+  return ['mint', 'pudding', 'popo', 'mochi', 'coco'].indexOf(v.toLowerCase()) >= 0 ? v.toLowerCase() : 'coco';
+}
+
+// 폼 기록을 받아 줄지: 멤버 탭에 있는 닉네임이고, 그 줄의 메일과 로그인 메일이 같아야 한다 (메일 칸이 비면 받지 않음)
+function studyMemberOk(members, nick, mail) {
+  mail = String(mail || '').trim().toLowerCase();
+  return !!mail && members.some(function (m) { return m.nick === nick && m.mail && m.mail === mail; });
+}
+
 
 function studyJson(d, formUrl, nameEntry, sheetUrl, now) {
   var out = {
@@ -271,5 +300,5 @@ function studyDueLines(d, today, tmr) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { studyJson: studyJson, studyDueLines: studyDueLines };
+  module.exports = { studyJson: studyJson, studyDueLines: studyDueLines, studyMemberOk: studyMemberOk, studyRobot: studyRobot };
 }

@@ -54,3 +54,18 @@ def test_public_study_no_personal_info():
     out = m.public_study(raw)
     assert all("@" not in x["nick"] for x in out["members"])
     assert [t["id"] for t in out["tasks"]] == ["t1", "t2", "t3"]
+
+
+def test_form_only_from_member_mail():
+    M = [{"nick": "민트", "mail": "a@gmail.com"}, {"nick": "푸딩", "mail": ""}]
+    assert gs("g.studyMemberOk(%s,'민트','A@gmail.com ')" % json.dumps(M, ensure_ascii=False)) is True
+    assert gs("g.studyMemberOk(%s,'민트','b@gmail.com')" % json.dumps(M, ensure_ascii=False)) is False
+    assert gs("g.studyMemberOk(%s,'푸딩','')" % json.dumps(M, ensure_ascii=False)) is False
+    assert gs("[g.studyRobot('코랄'),g.studyRobot('MINT'),g.studyRobot('xx')]") == ["mochi", "mint", "coco"]
+
+
+def test_member_mail_never_public():
+    raw = dict(D, members=[dict(x, mail="a@gmail.com") for x in D["members"]])
+    out = json.loads(gs("g.studyJson(%s,'','','','')" % json.dumps(raw, ensure_ascii=False)))
+    assert "mail" not in json.dumps(out) and "@" not in json.dumps(out["members"])
+    assert all("mail" not in x for x in m.public_study(raw)["members"])
