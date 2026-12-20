@@ -1,0 +1,47 @@
+import json
+import pathlib
+import subprocess
+
+import meeting_notes as m
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+GS = ROOT / "apps_script" / "study_board.gs"
+D = {
+    "members": [{"id": "m1", "nick": "민트", "robot": "mint", "discord": "123"}, {"id": "m2", "nick": "푸딩", "robot": "pudding", "discord": ""}],
+    "tasks": [{"id": "t1", "who": "m1", "nick": "민트", "title": "기획서 초안", "start": "2026-12-21", "due": "2026-12-27", "status": "doing", "done_at": ""},
+              {"id": "t2", "who": "m2", "nick": "푸딩", "title": "레퍼런스 조사", "start": "", "due": "2026-12-19", "status": "todo", "done_at": ""},
+              {"id": "t3", "who": "m2", "nick": "푸딩", "title": "툴 비교", "start": "", "due": "2026-12-21", "status": "todo", "done_at": ""}],
+    "events": [{"date": "2026-12-20", "time": "22:00", "title": "스터디 방향성 단체 회의", "where": "디스코드"}],
+    "roadmap": [{"name": "게임 개발", "note": "", "status": "now"}],
+    "absences": [{"who": "m2", "nick": "푸딩", "date": "2026-12-20", "title": "스터디 방향성 단체 회의", "reason": "야근"}],
+}
+
+
+def gs(expr):
+    code = f"global.AGENT='사업PM될래용';const g=require({json.dumps(str(GS))});const D={json.dumps(D, ensure_ascii=False)};" \
+           f"process.stdout.write(JSON.stringify({expr}));"
+    return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+
+
+def test_study_json_drops_private_fields():
+    out = json.loads(gs("g.studyJson(D,'https://docs.google.com/forms/d/x/viewform','entry.1','https://docs.google.com/spreadsheets/d/y','2026-12-20 20:00')"))
+    assert "discord" not in out["members"][0]
+    assert out["absences"] == [{"who": "m2", "date": "2026-12-20", "title": "스터디 방향성 단체 회의"}]
+    assert out["tasks"][0]["status"] == "doing" and "nick" not in out["tasks"][0]
+
+
+def test_due_lines():
+    lines = gs("g.studyDueLines(D,'2026-12-20','2026-12-21')")
+    assert len(lines) == 2 and "마감(2026-12-19)이 지났어요" in lines[0] and "내일 마감" in lines[1]
+
+
+def test_public_study_filters():
+    raw = dict(D, form_url="https://evil.example/x", form_name_entry="entry.5; x", admin_sheet_url="https://docs.google.com/spreadsheets/d/y",
+               tasks=D["tasks"] + [{"id": "t9", "who": "zz", "title": "이상한 날짜", "due": "내일"}],
+               events=D["events"] + [{"date": "2026-12-30", "title": "넥슨 면접"}])
+    out = m.public_study(raw)
+    assert out["form_url"] == "" and out["form_name_entry"] == ""
+    assert out["admin_sheet_url"].startswith("https://docs.google.com/spreadsheets/")
+    assert all("reason" not in a for a in out["absences"]) and "discord" not in out["members"][0]
+    assert [t["id"] for t in out["tasks"]] == ["t1", "t2", "t3"]
+    assert [e["title"] for e in out["events"]] == ["스터디 방향성 단체 회의"]

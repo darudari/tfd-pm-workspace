@@ -18,6 +18,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEDULE_JSON = os.path.join(ROOT, "docs", "pm-dashboard", "study_schedule.json")
+STUDY_JSON = os.path.join(ROOT, "docs", "pm-dashboard", "study.json")
 KST = dt.timezone(dt.timedelta(hours=9))
 AGENT = "사업PM될래용"
 SUMMARY_HOOK = "DISCORD_PM_SUMMARY_WEBHOOK_URL"
@@ -99,5 +100,60 @@ def sync_schedule():
     return 0
 
 
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def public_study(d):
+    """스터디 관리(study.json)에서 홈페이지에 올릴 칸만 남긴다. 불참 사유·디스코드 ID 같은 건 여기서 한 번 더 뺀다."""
+    def pick(r, keys):
+        return {k: str(r.get(k) or "").strip() for k in keys} if isinstance(r, dict) else None
+    def dates_ok(r, keys):
+        return all(not r[k] or DATE.fullmatch(r[k]) for k in keys)
+    members = [m for m in (pick(r, ("id", "nick", "robot")) for r in d.get("members") or []) if m and m["id"] and m["nick"]]
+    ids = {m["id"] for m in members}
+    tasks = [t for t in (pick(r, ("id", "who", "title", "start", "due", "status", "done_at")) for r in d.get("tasks") or [])
+             if t and t["title"] and dates_ok(t, ("start", "due", "done_at"))]
+    for t in tasks:
+        t["status"] = t["status"] if t["status"] in ("todo", "doing", "done") else "todo"
+        t["who"] = t["who"] if t["who"] in ids else ""
+    events = [e for e in (pick(r, ("date", "time", "title", "where")) for r in d.get("events") or [])
+              if e and e["title"] and DATE.fullmatch(e["date"]) and not SENSITIVE.search(e["title"])]
+    absences = [a for a in (pick(r, ("who", "date", "title")) for r in d.get("absences") or [])
+                if a and a["who"] in ids and DATE.fullmatch(a["date"])]
+    roadmap = [r for r in (pick(r, ("name", "note", "status")) for r in d.get("roadmap") or []) if r and r["name"]]
+    form = str(d.get("form_url") or "")
+    sheet = str(d.get("admin_sheet_url") or "")
+    return {"updated": str(d.get("updated") or ""),
+            "form_url": form if form.startswith("https://docs.google.com/forms/") else "",
+            "form_name_entry": str(d.get("form_name_entry") or "") if re.fullmatch(r"entry\.\d+", str(d.get("form_name_entry") or "")) else "",
+            "admin_sheet_url": sheet if sheet.startswith("https://docs.google.com/spreadsheets/") else "",
+            "roadmap": roadmap, "admin": {"nick": AGENT, "robot": "luda"},
+            "members": members, "events": events, "tasks": tasks, "absences": absences}
+
+
+def sync_study():
+    repo, tok = meetings_repo()
+    if not repo:
+        return 0
+    try:
+        j = _gh("study.json", tok, repo)
+    except urllib.error.HTTPError as e:
+        print("아직 스터디 관리 없음" if e.code == 404 else f"스터디 관리 읽기 실패: HTTP {e.code}")
+        return 0 if e.code == 404 else 1
+    new = public_study(json.loads(base64.b64decode(j["content"]).decode("utf-8")))
+    old = {}
+    if os.path.exists(STUDY_JSON):
+        with open(STUDY_JSON, encoding="utf-8") as f:
+            old = json.load(f)
+    if {k: v for k, v in old.items() if k != "updated"} == {k: v for k, v in new.items() if k != "updated"}:
+        print("스터디 관리 변화 없음")
+        return 0
+    with open(STUDY_JSON, "w", encoding="utf-8") as f:
+        json.dump(new, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"홈페이지 스터디 관리 갱신: 일감 {len(new['tasks'])}개")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(sync_schedule())
+    sys.exit(sync_schedule() or sync_study())
