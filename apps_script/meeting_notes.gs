@@ -1,8 +1,10 @@
 /**
  * 라운지 회의 녹음 자동 정리 (구글 Apps Script, 스터디 공유 드라이브 주인 계정에서 실행)
  *
- * 하는 일 (1시간마다, 새 녹음이 있을 때만 Gemini 호출)
- *  1. 공유 폴더 안 `회의 녹음` 폴더의 새 MP3를 Gemini로 녹취·정리
+ * 하는 일
+ *  0. (10분마다) 디스코드 #회의-녹음 채널에 붙여넣은 Craig 링크를 찾아, Craig 다운로드 페이지와 같은 방식으로
+ *     사람별 녹음 파일(zip)을 만들어 받아 `회의 녹음` 폴더에 넣는다. 끝나면 그 메시지에 ✅ (무료 Craig로 충분)
+ *  1. (1시간마다, 새 녹음이 있을 때만 Gemini 호출) `회의 녹음` 폴더의 새 녹음을 Gemini로 녹취·정리
  *  2. 일정            → 디스코드 #pm-일정알림 + pm-meetings 저장소 schedule.json (GitHub 홈페이지가 가져감)
  *  3. 요약·시간 점검   → 디스코드 #pm-주간정리 + pm-meetings 저장소 meetings/날짜.md
  *  4. 개인·채용 정보   → `기업 분석`, `질문 정보 히스토리` 시트에 새 줄 추가 (첫 줄 열 이름만 읽음)
@@ -16,6 +18,7 @@
  *  DISCORD_SUMMARY_WEBHOOK   #pm-주간정리 웹훅 주소
  *  DISCORD_SCHEDULE_WEBHOOK  #pm-일정알림 웹훅 주소 (없으면 위 주소로)
  *  GITHUB_TOKEN              pm-meetings 저장소에만 쓰기 권한이 있는 토큰
+ *  DISCORD_BOT_TOKEN         #회의-녹음 채널을 읽는 우리 봇 토큰 (Message Content Intent 켜기)
  *  (선택) GITHUB_REPO        기본 darudari/pm-meetings
  *  (선택) COMPANY_SHEET_URL, QUESTION_SHEET_URL  시트를 이름으로 못 찾을 때 주소
  * 처음 한 번: 함수 목록에서 setup 선택 → 실행 → 허용
@@ -28,7 +31,9 @@ var GEMINI = 'https://generativelanguage.googleapis.com';
 var MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
 var AGENT = '사업PM될래용';
 var KINDS = ['본론', '잡담', '반복', '대기·준비', '기술 문제'];
-var MIME = { mp3: 'audio/mp3', m4a: 'audio/aac', aac: 'audio/aac', ogg: 'audio/ogg', flac: 'audio/flac', wav: 'audio/wav' };
+var MIME = { mp3: 'audio/mp3', m4a: 'audio/aac', aac: 'audio/aac', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', wav: 'audio/wav', zip: 'zip' };
+var CRAIG_CHANNEL = '회의-녹음';
+var CRAIG_FORMAT = 'opus'; // 무료로 받을 수 있는 가장 작은 형식 (사람별 파일 zip)
 var MAX_BYTES = 48 * 1024 * 1024;
 // 공개로 나가는 글에 이런 말이 있으면 빼고 시트로만 보낸다 (Gemini 분류를 한 번 더 거르는 안전장치)
 var SENSITIVE = /면접|채용|합격|불합격|서류\s?전형|자소서|자기소개서|포트폴리오|연봉|처우|오퍼|이직|퇴사|경력|레퍼런스\s?체크|코테|코딩\s?테스트|인적성|헤드헌|리크루터|지원서|지원했|지원하|공고|입사/;
@@ -39,14 +44,22 @@ function setup() {
   var p = PropertiesService.getScriptProperties();
   var missing = ['GEMINI_API_KEY', 'DISCORD_SUMMARY_WEBHOOK', 'GITHUB_TOKEN'].filter(function (k) { return !p.getProperty(k); });
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'run') ScriptApp.deleteTrigger(t);
+    var h = t.getHandlerFunction();
+    if (h === 'run' || h === 'craigPoll') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('run').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('craigPoll').timeBased().everyMinutes(10).create();
   var folder = recordingFolders_();
   sheet_('company');
   sheet_('question');
   Logger.log('준비 완료. 녹음 폴더: ' + folder.inbox.getUrl());
   if (missing.length) Logger.log('아직 없는 스크립트 속성: ' + missing.join(', '));
+  if (p.getProperty('DISCORD_BOT_TOKEN')) {
+    try { Logger.log('Craig 링크 채널: #' + CRAIG_CHANNEL + ' (' + craigChannel_() + ')'); }
+    catch (e) { Logger.log('디스코드 봇 확인 실패: ' + e.message); }
+  } else {
+    Logger.log('DISCORD_BOT_TOKEN 이 없어서 Craig 링크 자동 받기는 꺼져 있어요.');
+  }
 }
 
 // ---------- 매시간 실행 ----------
@@ -62,7 +75,7 @@ function run() {
       var ext = (file.getName().split('.').pop() || '').toLowerCase();
       if (!MIME[ext]) continue; // 녹취록 문서 등은 건너뜀
       if (file.getSize() > MAX_BYTES) {
-        notify_('summary', '⚠️ 녹음 파일이 48MB를 넘어서 정리하지 못했어요. Craig에서 MP3로 다시 받아 `회의 녹음` 폴더에 넣어주세요.');
+        notify_('summary', '⚠️ 녹음 파일이 48MB를 넘어서 정리하지 못했어요. 회의를 짧게 나눠 녹음해 주세요.');
         file.moveTo(f.done);
         continue;
       }
@@ -77,7 +90,7 @@ function run() {
 function processFile_(file, mime, f) {
   var date = meetingDate_(file);
   var headers = { company: headers_(sheet_('company')), question: headers_(sheet_('question')) };
-  var result = transcribe_(file.getBlob(), mime, date, headers);
+  var result = transcribe_(audioTracks_(file.getBlob(), mime), date, headers);
   var p = splitResult(result, headers);
 
   // 1) 드라이브: 녹취록 문서, 시트 줄 추가
@@ -192,20 +205,30 @@ function rowTemplate_(headers) {
   return o;
 }
 
-function transcribe_(blob, mime, date, headers) {
-  var key = prop_('GEMINI_API_KEY');
-  var bytes = blob.getBytes();
+/** zip(Craig 사람별 파일)이면 풀어서 트랙 목록으로, 아니면 파일 하나를 트랙 하나로. */
+function audioTracks_(blob, mime) {
+  if (mime !== 'zip') return [{ blob: blob, mime: mime, label: '' }];
+  return Utilities.unzip(blob).map(function (b) {
+    var name = b.getName().split('/').pop();
+    var ext = (name.split('.').pop() || '').toLowerCase();
+    if (!MIME[ext] || ext === 'zip') return null;
+    return { blob: b, mime: MIME[ext], label: trackLabel(name) };
+  }).filter(Boolean);
+}
+
+function geminiUpload_(key, t) {
+  var bytes = t.blob.getBytes();
   var start = UrlFetchApp.fetch(GEMINI + '/upload/v1beta/files', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { 'x-goog-api-key': key, 'X-Goog-Upload-Protocol': 'resumable', 'X-Goog-Upload-Command': 'start',
-               'X-Goog-Upload-Header-Content-Length': String(bytes.length), 'X-Goog-Upload-Header-Content-Type': mime },
+               'X-Goog-Upload-Header-Content-Length': String(bytes.length), 'X-Goog-Upload-Header-Content-Type': t.mime },
     payload: JSON.stringify({ file: { display_name: 'meeting' } })
   });
   var h = start.getAllHeaders();
   var uploadUrl = h['x-goog-upload-url'] || h['X-Goog-Upload-URL'];
   if (!uploadUrl) throw new Error('Gemini 업로드 시작 실패: HTTP ' + start.getResponseCode());
   var file = JSON.parse(UrlFetchApp.fetch(uploadUrl, {
-    method: 'post', payload: bytes, contentType: mime,
+    method: 'post', payload: bytes, contentType: t.mime,
     headers: { 'x-goog-api-key': key, 'X-Goog-Upload-Command': 'upload, finalize', 'X-Goog-Upload-Offset': '0' }
   }).getContentText()).file;
   for (var i = 0; i < 30 && file.state === 'PROCESSING'; i++) {
@@ -213,9 +236,27 @@ function transcribe_(blob, mime, date, headers) {
     file = JSON.parse(UrlFetchApp.fetch(GEMINI + '/v1beta/' + file.name, { headers: { 'x-goog-api-key': key } }).getContentText());
   }
   if (file.state !== 'ACTIVE') throw new Error('Gemini 녹음 처리 실패: ' + file.state);
+  return file;
+}
+
+function transcribe_(tracks, date, headers) {
+  if (!tracks.length) throw new Error('녹음 안에 소리 파일이 없어요');
+  var key = prop_('GEMINI_API_KEY');
+  var files = [];
   try {
+    var parts = [];
+    tracks.forEach(function (t) {
+      var f = geminiUpload_(key, t);
+      files.push(f);
+      if (t.label) parts.push({ text: '다음 트랙의 화자: ' + t.label });
+      parts.push({ file_data: { mime_type: t.mime, file_uri: f.uri } });
+    });
+    var intro = tracks.length > 1
+      ? '아래는 한 회의를 사람별로 따로 녹음한 트랙들이다. 모든 트랙은 같은 시각에 시작하니 시간을 맞춰 합쳐 듣고, 녹취록 화자는 트랙의 화자 이름을 쓴다.\n'
+      : '';
+    parts.push({ text: intro + prompt_(date, headers) });
     var body = JSON.stringify({
-      contents: [{ role: 'user', parts: [{ file_data: { mime_type: mime, file_uri: file.uri } }, { text: prompt_(date, headers) }] }],
+      contents: [{ role: 'user', parts: parts }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2, maxOutputTokens: 65536 }
     });
     var last = '';
@@ -226,15 +267,132 @@ function transcribe_(blob, mime, date, headers) {
       });
       if (r.getResponseCode() !== 200) { last = MODELS[m] + ': HTTP ' + r.getResponseCode(); continue; }
       var j = JSON.parse(r.getContentText());
-      var parts = (((j.candidates || [{}])[0].content) || {}).parts || [];
-      var text = parts.filter(function (x) { return !x.thought; }).map(function (x) { return x.text || ''; }).join('').trim();
+      var out = (((j.candidates || [{}])[0].content) || {}).parts || [];
+      var text = out.filter(function (x) { return !x.thought; }).map(function (x) { return x.text || ''; }).join('').trim();
       text = text.replace(/^```(?:json)?\s*|\s*```$/g, '');
       try { return JSON.parse(text); } catch (e) { last = MODELS[m] + ': JSON 아님'; }
     }
     throw new Error('Gemini 정리 실패 (' + last + ')');
   } finally {
-    UrlFetchApp.fetch(GEMINI + '/v1beta/' + file.name, { method: 'delete', muteHttpExceptions: true, headers: { 'x-goog-api-key': key } });
+    files.forEach(function (f) {
+      UrlFetchApp.fetch(GEMINI + '/v1beta/' + f.name, { method: 'delete', muteHttpExceptions: true, headers: { 'x-goog-api-key': key } });
+    });
   }
+}
+
+// ---------- Craig 링크 → 드라이브 (10분마다) ----------
+
+function craigPoll() {
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('DISCORD_BOT_TOKEN')) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return;
+  try {
+    var channel = craigChannel_();
+    var state = JSON.parse(props.getProperty('CRAIG_STATE') || '{}');
+    var msgs = discord_('get', '/channels/' + channel + '/messages?limit=30') || [];
+    msgs.forEach(function (m) {
+      var link = parseCraigLink(m.content);
+      if (link && !state[m.id]) state[m.id] = { host: link.host, id: link.id, key: link.key, stage: 'new', tries: 0, at: Date.now() };
+    });
+    var f = null;
+    Object.keys(state).forEach(function (mid) {
+      var s = state[mid];
+      if (s.stage === 'done' || s.stage === 'failed') return;
+      try {
+        f = f || recordingFolders_();
+        craigStep_(s, f);
+      } catch (e) {
+        s.tries++;
+        s.err = String(e.message || e).slice(0, 200);
+        if (s.tries >= 6) s.stage = 'failed';
+      }
+      if (s.stage === 'cooking' && !s.reacted) { craigReact_(channel, mid, '⏳'); s.reacted = true; }
+      if (s.stage === 'done') { craigReact_(channel, mid, '✅'); }
+      if (s.stage === 'failed') {
+        craigReact_(channel, mid, '❌');
+        discord_('post', '/channels/' + channel + '/messages', {
+          content: '이 녹음 링크를 받지 못했어요 (' + (s.err || '알 수 없는 이유') + '). 링크가 7일이 지났거나 잘못됐는지 확인해 주세요.',
+          message_reference: { message_id: mid }, allowed_mentions: { parse: [] }
+        });
+      }
+    });
+    // 30일 지난 기록은 지운다
+    Object.keys(state).forEach(function (mid) { if (Date.now() - state[mid].at > 30 * 864e5) delete state[mid]; });
+    props.setProperty('CRAIG_STATE', JSON.stringify(state));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function craigStep_(s, f) {
+  var base = 'https://' + s.host + '/api/v1/recordings/' + s.id;
+  var q = '?key=' + encodeURIComponent(s.key);
+  if (s.stage === 'new') {
+    var info = craigApi_('get', base + q);
+    s.date = info && info.recording && info.recording.startTime
+      ? Utilities.formatDate(new Date(info.recording.startTime), 'Asia/Seoul', 'yyyy-MM-dd') : '';
+    var r = UrlFetchApp.fetch(base + '/job' + q, {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      payload: JSON.stringify({ type: 'recording', options: { container: 'zip', format: CRAIG_FORMAT } })
+    });
+    if (r.getResponseCode() !== 200 && r.getContentText().indexOf('JOB_ALREADY_EXISTS') < 0) {
+      throw new Error('Craig 파일 만들기 요청 실패: HTTP ' + r.getResponseCode());
+    }
+    s.stage = 'cooking';
+    return;
+  }
+  if (s.stage === 'cooking') {
+    var job = (craigApi_('get', base + '/job' + q) || {}).job;
+    if (!job) { s.stage = 'new'; return; }
+    if (job.status === 'error' || job.status === 'cancelled') { s.stage = 'new'; throw new Error('Craig 파일 만들기 실패'); }
+    if (job.status !== 'complete' || !job.outputFileName) return; // 아직 만드는 중
+    if (job.outputSize && job.outputSize > MAX_BYTES) { s.stage = 'failed'; s.err = '녹음이 너무 커요 (48MB 초과)'; return; }
+    var dl = UrlFetchApp.fetch('https://' + s.host + '/dl/' + encodeURIComponent(job.outputFileName), { muteHttpExceptions: true });
+    if (dl.getResponseCode() !== 200) throw new Error('Craig 다운로드 실패: HTTP ' + dl.getResponseCode());
+    var name = (s.date || Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd')) + ' craig-' + s.id + '.zip';
+    f.inbox.createFile(dl.getBlob().setName(name));
+    s.stage = 'done';
+  }
+}
+
+function craigApi_(method, url) {
+  var r = UrlFetchApp.fetch(url, { method: method, muteHttpExceptions: true });
+  if (r.getResponseCode() === 404) throw new Error('녹음이 없어요 (7일 지남?)');
+  if (r.getResponseCode() === 401) throw new Error('링크의 key가 맞지 않아요');
+  if (r.getResponseCode() !== 200) throw new Error('Craig 응답 HTTP ' + r.getResponseCode());
+  return JSON.parse(r.getContentText());
+}
+
+function discord_(method, path, body) {
+  var r = UrlFetchApp.fetch('https://discord.com/api/v10' + path, {
+    method: method, muteHttpExceptions: true, contentType: 'application/json',
+    headers: { Authorization: 'Bot ' + prop_('DISCORD_BOT_TOKEN'), 'User-Agent': 'DiscordBot (https://github.com/darudari/tfd-pm-workspace, 1.0)' },
+    payload: body ? JSON.stringify(body) : undefined
+  });
+  var code = r.getResponseCode();
+  if (code === 401) throw new Error('디스코드 봇 토큰이 맞지 않아요');
+  if (code === 403) throw new Error('봇에게 채널 권한이 없어요');
+  if (code >= 300) throw new Error('디스코드 API HTTP ' + code);
+  return r.getContentText() ? JSON.parse(r.getContentText()) : null;
+}
+
+function craigReact_(channel, mid, emoji) {
+  try { discord_('put', '/channels/' + channel + '/messages/' + mid + '/reactions/' + encodeURIComponent(emoji) + '/@me'); } catch (e) {}
+}
+
+/** 봇이 들어가 있는 서버에서 #회의-녹음 채널을 찾고, 없으면 만든다. */
+function craigChannel_() {
+  var props = PropertiesService.getScriptProperties();
+  var cached = props.getProperty('CRAIG_CHANNEL_ID');
+  if (cached) return cached;
+  var guilds = discord_('get', '/users/@me/guilds') || [];
+  if (!guilds.length) throw new Error('봇이 아직 서버에 초대되지 않았어요');
+  var g = guilds[0].id;
+  var ch = (discord_('get', '/guilds/' + g + '/channels') || []).filter(function (c) { return c.type === 0 && c.name === CRAIG_CHANNEL; })[0];
+  if (!ch) ch = discord_('post', '/guilds/' + g + '/channels', { name: CRAIG_CHANNEL, type: 0, topic: 'Craig 녹음이 끝나면 DM으로 온 링크를 여기에 붙여넣어 주세요. 자동으로 회의록을 만들어요.' });
+  props.setProperty('CRAIG_CHANNEL_ID', ch.id);
+  return ch.id;
 }
 
 // ---------- GitHub (pm-meetings) ----------
@@ -300,6 +458,18 @@ function prop_(k) {
 // ========== 아래는 순수 함수 (node 테스트 대상: tests/test_meeting_apps_script.py) ==========
 
 function s_(x) { return x == null ? '' : String(x).trim(); }
+
+/** 'https://craig.horse/rec/ABC?key=XYZ&delete=...' → {host, id, key}. 삭제 키는 버린다. */
+function parseCraigLink(text) {
+  var m = String(text || '').match(/https?:\/\/([\w.-]+)\/rec\/([A-Za-z0-9_-]+)\?(?:[^\s>]*&)?key=([A-Za-z0-9_-]+)/);
+  if (!m || !/(^|\.)craig\.(horse|chat)$/.test(m[1])) return null; // Craig 주소만
+  return { host: m[1], id: m[2], key: m[3] };
+}
+
+/** Craig zip 안의 '1-jimin_0.opus' 같은 파일 이름 → 화자 이름 'jimin' */
+function trackLabel(name) {
+  return String(name).replace(/\.[^.]+$/, '').replace(/^\d+-/, '').replace(/_\d+$/, '');
+}
 
 function secs(v) {
   var parts = s_(v).split(':');
@@ -435,5 +605,6 @@ function chunks(text, limit) {
 
 if (typeof module !== 'undefined') {
   module.exports = { splitResult: splitResult, timeReport: timeReport, meetingMarkdown: meetingMarkdown,
-                     discordSummary: discordSummary, mergeSchedule: mergeSchedule, chunks: chunks, secs: secs };
+                     discordSummary: discordSummary, mergeSchedule: mergeSchedule, chunks: chunks, secs: secs,
+                     parseCraigLink: parseCraigLink, trackLabel: trackLabel };
 }
