@@ -1,6 +1,7 @@
 {
- "updated": "2026-12-21 00:10",
+ "updated": "2026-12-21 00:09",
  "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdSEgi9L9YQYPmY6ecYQYMwDCcyNDOuA4jMbdrRfoKwpgRi4Q/viewform",
+ "form_name_entry": "entry.2136427090",
  "roadmap": [
   {
    "name": "게임 개발",
@@ -28,7 +29,7 @@
   {
    "date": "2026-12-20",
    "time": "22:00",
-   "title": "프로젝트 방향성 단체 회의",
+   "title": "스터디 방향성 단체 회의",
    "where": "디스코드"
   },
   {
