@@ -115,19 +115,30 @@ function childFolder_(parent, name) {
 }
 
 function sheet_(key) {
-  var url = PropertiesService.getScriptProperties().getProperty(key === 'company' ? 'COMPANY_SHEET_URL' : 'QUESTION_SHEET_URL');
-  var ss;
+  var prop = key === 'company' ? 'COMPANY_SHEET_URL' : 'QUESTION_SHEET_URL';
+  var url = PropertiesService.getScriptProperties().getProperty(prop);
   if (url) {
-    ss = SpreadsheetApp.openByUrl(url);
-  } else {
-    // 이름이 정확히 같은 스프레드시트 파일만 찾는다 (다른 파일은 열지 않음)
-    var q = 'title = "' + SHEETS[key] + '" and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false';
-    var it = DriveApp.searchFiles(q);
-    if (!it.hasNext()) throw new Error('`' + SHEETS[key] + '` 시트를 못 찾았어요. 스크립트 속성 ' +
-                                       (key === 'company' ? 'COMPANY_SHEET_URL' : 'QUESTION_SHEET_URL') + '에 시트 주소를 넣어주세요.');
-    ss = SpreadsheetApp.openById(it.next().getId());
+    var byUrl = SpreadsheetApp.openByUrl(url);
+    return byUrl.getSheetByName(SHEETS[key]) || byUrl.getSheets()[0];
   }
-  return ss.getSheetByName(SHEETS[key]) || ss.getSheets()[0];
+  // 1) 이름이 정확히 같은 스프레드시트 파일, 2) 이름에 그 말이 들어간 파일 순서로 찾는다
+  var type = ' and mimeType = "application/vnd.google-apps.spreadsheet" and trashed = false';
+  var queries = ['title = "' + SHEETS[key] + '"' + type, 'title contains "' + SHEETS[key] + '"' + type];
+  for (var i = 0; i < queries.length; i++) {
+    var it = DriveApp.searchFiles(queries[i]);
+    if (it.hasNext()) {
+      var ss = SpreadsheetApp.openById(it.next().getId());
+      return ss.getSheetByName(SHEETS[key]) || ss.getSheets()[0];
+    }
+  }
+  // 3) 다른 시트 파일 안의 같은 이름 탭 (두 시트가 한 파일의 탭일 때)
+  var other = key === 'company' ? 'question' : 'company';
+  var it2 = DriveApp.searchFiles('title contains "' + SHEETS[other] + '"' + type);
+  if (it2.hasNext()) {
+    var tab = SpreadsheetApp.openById(it2.next().getId()).getSheetByName(SHEETS[key]);
+    if (tab) return tab;
+  }
+  throw new Error('`' + SHEETS[key] + '` 시트를 못 찾았어요. 스크립트 속성 ' + prop + '에 시트 주소를 넣어주세요.');
 }
 
 function headers_(sheet) {
