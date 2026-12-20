@@ -24,4 +24,6 @@ jobs:
       - name: Send
         env:
           DISCORD_STUDY_WEBHOOK_URL: ${{ secrets.DISCORD_STUDY_WEBHOOK_URL }}
+          DISCORD_STUDY_SUMMARY_WEBHOOK_URL: ${{ secrets.DISCORD_STUDY_SUMMARY_WEBHOOK_URL }}
+          DISCORD_STUDY_SCHEDULE_WEBHOOK_URL: ${{ secrets.DISCORD_STUDY_SCHEDULE_WEBHOOK_URL }}
         run: python scripts/study_notify.py "${{ inputs.kind }}"

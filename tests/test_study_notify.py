@@ -27,5 +27,16 @@ def test_test_message_public_only():
 
 def test_main_unknown_kind(monkeypatch):
     m = importlib.import_module("study_notify")
-    monkeypatch.setattr(m, "send", lambda t: "보냄(200)")
+    monkeypatch.setattr(m, "send", lambda t, ch=None: "보냄(200)")
     assert m.main(["x", "test"]) == 0 and m.main(["x", "모름"]) == 1
+
+
+def test_channel_routing(monkeypatch):
+    m = importlib.import_module("study_notify")
+    for e in m.CHANNEL_ENV.values():
+        monkeypatch.delenv(e, raising=False)
+    assert m.url_env_for("summary") == m.URL_ENV          # 채널 주소 없으면 기본 주소
+    monkeypatch.setenv("DISCORD_STUDY_SUMMARY_WEBHOOK_URL", "https://example.invalid/s")
+    assert m.url_env_for("summary") == "DISCORD_STUDY_SUMMARY_WEBHOOK_URL"
+    assert m.url_env_for("schedule") == m.URL_ENV
+    assert m.url_env_for(None) == m.URL_ENV

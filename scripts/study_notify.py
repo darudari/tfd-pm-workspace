@@ -15,12 +15,23 @@ import discord  # noqa: E402
 
 AGENT = "사업PM될래용"
 AVATAR = "https://darudari.github.io/tfd-pm-workspace/agent_avatar.png"
-URL_ENV = "DISCORD_STUDY_WEBHOOK_URL"
+URL_ENV = "DISCORD_STUDY_WEBHOOK_URL"   # 채널별 주소가 없을 때 쓰는 기본 주소
+# 채널별 웹후크: summary=#pm-주간정리 (회의·주간 요약), schedule=#pm-일정알림 (새 일정·마감 임박)
+CHANNEL_ENV = {
+    "summary": "DISCORD_STUDY_SUMMARY_WEBHOOK_URL",
+    "schedule": "DISCORD_STUDY_SCHEDULE_WEBHOOK_URL",
+}
 KST = dt.timezone(dt.timedelta(hours=9))
 
 
-def send(text):
-    return discord.send(text, url_env=URL_ENV, username=AGENT, avatar_url=AVATAR)
+def url_env_for(channel=None):
+    """채널별 주소가 있으면 그걸, 없으면 기본 주소(DISCORD_STUDY_WEBHOOK_URL)를 쓴다."""
+    env = CHANNEL_ENV.get(channel)
+    return env if env and os.environ.get(env) else URL_ENV
+
+
+def send(text, channel=None):
+    return discord.send(text, url_env=url_env_for(channel), username=AGENT, avatar_url=AVATAR)
 
 
 def test_message(now=None):
@@ -33,7 +44,8 @@ def test_message(now=None):
 def main(argv):
     kind = (argv[1] if len(argv) > 1 else "test").strip()
     if kind == "test":
-        print("스터디 디스코드:", send(test_message()))
+        for ch in CHANNEL_ENV:
+            print(f"스터디 디스코드({ch}):", send(test_message(), ch))
         return 0
     print(f"모르는 알림 종류: {kind}")
     return 1
