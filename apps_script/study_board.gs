@@ -94,7 +94,7 @@ function studyOnForm(e) {
     var date = pick('불참 날짜 (불참일 때)'), memo = pick('사유·메모 (선택)');
     // 멤버는 지민이 정한 칸만 기록할 수 있다: 멤버 탭에 없는 닉네임·모르는 기록 종류는 무시 (시트·구성은 못 바꿈)
     if (!studyRead_(ss).members.some(function (m) { return m.nick === nick; })) return;
-    if (['완료했어요', '진행 시작', '불참 신고'].indexOf(kind) < 0) return;
+    if ([STUDY_KIND.done, STUDY_KIND.start, STUDY_KIND.absent].indexOf(kind) < 0) return;
     var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
     if (kind === '불참 신고') {
       date = studyIso_(date) || now;
