@@ -26,6 +26,7 @@ SCHEDULE_HOOK = "DISCORD_PM_SCHEDULE_WEBHOOK_URL"
 HOMEPAGE = "https://darudari.github.io/tfd-pm-workspace/schedule.html"
 # 홈페이지는 공개라 한 번 더 거른다 (Apps Script도 거르지만 이중 안전장치)
 SENSITIVE = re.compile(r"면접|채용|합격|불합격|자소서|자기소개서|연봉|처우|오퍼|이직|퇴사|코테|코딩\s?테스트|인적성")
+PERSONAL = re.compile(r"@|\d{3,4}[- .]?\d{3,4}[- .]?\d{4}")   # 메일 주소·전화번호
 
 
 def meetings_repo():
@@ -109,10 +110,12 @@ def public_study(d):
         return {k: str(r.get(k) or "").strip() for k in keys} if isinstance(r, dict) else None
     def dates_ok(r, keys):
         return all(not r[k] or DATE.fullmatch(r[k]) for k in keys)
-    members = [m for m in (pick(r, ("id", "nick", "robot")) for r in d.get("members") or []) if m and m["id"] and m["nick"]]
+    # 개인정보 금지: 닉네임만 (메일·전화번호처럼 보이면 뺀다). 일감·일정 제목도 민감한 말이 있으면 뺀다
+    members = [m for m in (pick(r, ("id", "nick", "robot")) for r in d.get("members") or [])
+               if m and m["id"] and m["nick"] and not PERSONAL.search(m["nick"])]
     ids = {m["id"] for m in members}
     tasks = [t for t in (pick(r, ("id", "who", "title", "start", "due", "status", "done_at")) for r in d.get("tasks") or [])
-             if t and t["title"] and dates_ok(t, ("start", "due", "done_at"))]
+             if t and t["title"] and dates_ok(t, ("start", "due", "done_at")) and not SENSITIVE.search(t["title"]) and not PERSONAL.search(t["title"])]
     for t in tasks:
         t["status"] = t["status"] if t["status"] in ("todo", "doing", "done") else "todo"
         t["who"] = t["who"] if t["who"] in ids else ""
@@ -120,13 +123,13 @@ def public_study(d):
               if e and e["title"] and DATE.fullmatch(e["date"]) and not SENSITIVE.search(e["title"])]
     absences = [a for a in (pick(r, ("who", "date", "title")) for r in d.get("absences") or [])
                 if a and a["who"] in ids and DATE.fullmatch(a["date"])]
+    for a in absences:
+        a["title"] = "" if SENSITIVE.search(a["title"]) else a["title"]
     roadmap = [r for r in (pick(r, ("name", "note", "status")) for r in d.get("roadmap") or []) if r and r["name"]]
     form = str(d.get("form_url") or "")
-    sheet = str(d.get("admin_sheet_url") or "")
     return {"updated": str(d.get("updated") or ""),
             "form_url": form if form.startswith("https://docs.google.com/forms/") else "",
             "form_name_entry": str(d.get("form_name_entry") or "") if re.fullmatch(r"entry\.\d+", str(d.get("form_name_entry") or "")) else "",
-            "admin_sheet_url": sheet if sheet.startswith("https://docs.google.com/spreadsheets/") else "",
             "roadmap": roadmap, "admin": {"nick": AGENT, "robot": "luda"},
             "members": members, "events": events, "tasks": tasks, "absences": absences}
 

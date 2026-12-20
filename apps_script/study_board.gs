@@ -20,7 +20,7 @@ var STUDY = { file: '스터디 관리', form: '사업PM 스터디 활동 기록'
 var STUDY_STATUS = { '할 일': 'todo', '진행 중': 'doing', '완료': 'done' };
 var STUDY_ROAD = { '완료': 'done', '진행 중': 'now', '예정': 'next' };
 var STUDY_KIND = { done: '완료했어요', start: '시작했어요', absent: '불참 신고' };
-var STUDY_HOME = 'https://darudari.github.io/tfd-pm-workspace/study.html';
+var STUDY_HOME = 'https://darudari.github.io/tfd-pm-workspace/?tab=study#me';   // Workspace 일정 관리 탭
 
 // ---------- 처음 한 번 ----------
 
@@ -35,7 +35,7 @@ function studySetup() {
   ScriptApp.newTrigger('studyHourly').timeBased().everyHours(1).create();
   studyPublish_(ss, form);
   Logger.log('시트: ' + ss.getUrl());
-  Logger.log('폼(스터디원용): ' + form.getPublishedUrl());
+  Logger.log('폼(멤버용): ' + form.getPublishedUrl());
 }
 
 function studyBook_() {
@@ -46,8 +46,8 @@ function studyBook_() {
   var tabs = {
     '멤버': [['닉네임', '로봇', '디스코드 ID'], ['민트', 'mint', ''], ['푸딩', 'pudding', ''], ['포포', 'popo', ''], ['모찌', 'mochi', '']],
     '일감': [['ID', '담당', '일감', '시작', '마감', '상태', '완료일']],
-    '일정': [['날짜', '시간', '제목', '장소'], ['2026-12-20', '22:00', '스터디 방향성 단체 회의', '디스코드']],
-    '로드맵': [['단계', '설명', '상태'], ['게임 개발', 'AI 활용해서 게임 하나 완성', '진행 중'], ['자소서 검토', '서로 첨삭', '예정'], ['면접 스터디', '오프라인 모의 면접', '예정']],
+    '일정': [['날짜', '시간', '제목', '장소'], ['2026-12-20', '22:00', '프로젝트 방향성 단체 회의', '디스코드']],
+    '로드맵': [['단계', '설명', '상태'], ['게임 개발', 'AI 활용해서 게임 하나 완성', '진행 중']],
     '불참': [['기록 시각', '닉네임', '날짜', '일정', '사유']]
   };
   var first = ss.getSheets()[0];
@@ -92,6 +92,9 @@ function studyOnForm(e) {
     var pick = function (k) { var x = v[k]; return s_(x && x[0]); };
     var nick = pick('닉네임'), kind = pick('무엇을 기록할까요?'), task = pick('일감 (완료·시작일 때)');
     var date = pick('불참 날짜 (불참일 때)'), memo = pick('사유·메모 (선택)');
+    // 멤버는 지민이 정한 칸만 기록할 수 있다: 멤버 탭에 없는 닉네임·모르는 기록 종류는 무시 (시트·구성은 못 바꿈)
+    if (!studyRead_(ss).members.some(function (m) { return m.nick === nick; })) return;
+    if (['완료했어요', '진행 시작', '불참 신고'].indexOf(kind) < 0) return;
     var now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
     if (kind === '불참 신고') {
       date = studyIso_(date) || now;
@@ -128,7 +131,7 @@ function studyOnChange() {
       p.setProperty('STUDY_TOLD', JSON.stringify(told));
       notify_('schedule', ['📌 **새 일감이 배정됐어요**'].concat(fresh.map(function (t) {
         return '- ' + studyMention_(d, t.who) + ' ' + t.title + (t.due ? ' (~' + t.due + ')' : '');
-      })).concat(['스터디 페이지: ' + STUDY_HOME]).join('\n'));
+      })).concat(['일정 관리: ' + STUDY_HOME]).join('\n'));
     }
     studyPublish_(ss, studyForm_(ss));
   } finally { lock.releaseLock(); }
@@ -245,7 +248,7 @@ function studyMention_(d, who) {
 
 function studyJson(d, formUrl, nameEntry, sheetUrl, now) {
   var out = {
-    updated: now, form_url: formUrl, form_name_entry: nameEntry, admin_sheet_url: sheetUrl,
+    updated: now, form_url: formUrl, form_name_entry: nameEntry,   // 관리 시트 주소는 공개로 내보내지 않는다 (관리는 지민·사업PM될래용만)
     roadmap: d.roadmap, admin: { nick: AGENT, robot: 'luda' },
     members: d.members.map(function (m) { return { id: m.id, nick: m.nick, robot: m.robot }; }),
     events: d.events,

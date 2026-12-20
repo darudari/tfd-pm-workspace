@@ -41,7 +41,16 @@ def test_public_study_filters():
                events=D["events"] + [{"date": "2026-12-30", "title": "넥슨 면접"}])
     out = m.public_study(raw)
     assert out["form_url"] == "" and out["form_name_entry"] == ""
-    assert out["admin_sheet_url"].startswith("https://docs.google.com/spreadsheets/")
+    assert "admin_sheet_url" not in out   # 관리 시트 주소는 공개하지 않는다
     assert all("reason" not in a for a in out["absences"]) and "discord" not in out["members"][0]
     assert [t["id"] for t in out["tasks"]] == ["t1", "t2", "t3"]
     assert [e["title"] for e in out["events"]] == ["스터디 방향성 단체 회의"]
+
+
+def test_public_study_no_personal_info():
+    raw = dict(D, members=D["members"] + [{"id": "m9", "nick": "kim@gmail.com", "robot": "coco"}],
+               tasks=D["tasks"] + [{"id": "t8", "who": "m1", "title": "자소서 첨삭", "due": "2026-12-25"},
+                                   {"id": "t7", "who": "m1", "title": "010-1234-5678 연락", "due": "2026-12-25"}])
+    out = m.public_study(raw)
+    assert all("@" not in x["nick"] for x in out["members"])
+    assert [t["id"] for t in out["tasks"]] == ["t1", "t2", "t3"]

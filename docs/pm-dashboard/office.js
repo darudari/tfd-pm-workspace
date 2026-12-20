@@ -124,10 +124,9 @@ if (view) {
     { h: 'overview', ic: SV('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'), name: '업데이트 분석' },
     { h: 'stream', ic: SV('<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>'), name: '유튜브 반응' },
     { h: 'games', ic: SV('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>'), name: '경쟁작 분석' },
-    { url: 'study.html', ic: SV('<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/>'), name: '스터디' },  // 스터디 관리는 별도 페이지
   ];
   const mbox = $('ofmenu');
-  if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofrl-i${m.on ? ' on' : ''}" href="${m.url || '#' + m.h}"${m.on ? ' aria-current="page"' : ''}><span class="ofi">${m.ic}</span><b>${m.name}</b></a>`).join('');
+  if (mbox) mbox.innerHTML = MENU.map(m => `<a class="ofrl-i${m.on ? ' on' : ''}" href="#${m.h}"${m.on ? ' aria-current="page"' : ''}><span class="ofi">${m.ic}</span><b>${m.name}</b></a>`).join('');
   const rbox = $('ofrooms');
   if (rbox) rbox.innerHTML = HOME.map(h => `<div class="ofroom big"><span class="ofemo">${h.logo ? LOGO[h.logo] : h.emo}</span><div><b>${h.name}</b><small>${esc(h.sum)}</small></div></div>`).join('');
 

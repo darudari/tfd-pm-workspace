@@ -36,8 +36,8 @@ def send(text, channel=None):
 
 def test_message(now=None):
     now = now or dt.datetime.now(KST)
-    return (f"👋 안녕하세요, {AGENT}이에요. 스터디 채널과 연결됐어요. ({now:%m/%d %H:%M})\n"
-            "앞으로 여기에 스터디 일정, 마감 임박, 회의록 정리 완료 알림을 올릴게요.\n"
+    return (f"👋 안녕하세요, {AGENT}이에요. 프로젝트 채널과 연결됐어요. ({now:%m/%d %H:%M})\n"
+            "앞으로 여기에 프로젝트 일정, 마감 임박, 회의록 정리 완료 알림을 올릴게요.\n"
             "오피스: https://darudari.github.io/tfd-pm-workspace/#me")
 
 
@@ -45,7 +45,7 @@ def main(argv):
     kind = (argv[1] if len(argv) > 1 else "test").strip()
     if kind == "test":
         for ch in CHANNEL_ENV:
-            print(f"스터디 디스코드({ch}):", send(test_message(), ch))
+            print(f"프로젝트 디스코드({ch}):", send(test_message(), ch))
         return 0
     print(f"모르는 알림 종류: {kind}")
     return 1

@@ -1,6 +1,11 @@
-# 스터디 관리 (study.html)
+# 스터디 관리 (Workspace 오피스)
 
-퍼스트 디센던트 홈과 분리된 스터디 전용 페이지 `https://darudari.github.io/tfd-pm-workspace/study.html` 에 다음 일정, 로드맵, 스터디원 로봇 카드(말풍선), 일감 간트차트, "활동 기록하기" 버튼이 나온다.
+Workspace(`#me`) 안에서만 돌아간다. 업무(퍼스트 디센던트) 화면은 건드리지 않는다.
+
+- **오피스 탭**: 로봇 = 스터디원 (`study.json`의 `members[].robot`). 일감 진행 중 → 자리에서 작업(모니터에 일감 이름), 마감 지남 → 작업 + 경고, 오늘 불참 → 충전대, 할 일 없음 → 잠(zzz). 사업PM될래용 = 관리자.
+  Task Graph는 다음 일정과 선택한 로봇 기준 현황을 보여 주고, 입력창에 "일정", "민트 할 일", "불참", "마감", "진행 상황"을 적으면 사업PM될래용이 시트 데이터로 답한다 (기존 이벤트 흐름 그대로, 이름이 나온 멤버 로봇에게 전달 연출).
+- **일정 관리 탭**: 다음 일정, 활동 기록 버튼, 멤버 상태, 일감 간트차트. (로드맵 단계는 게임 개발 하나만 둔다. 자소서·면접 단계는 뺐다)
+- 코드: `docs/pm-dashboard/mestudy.js`(데이터·탭), `meoffice.js`의 '스터디 연결' 부분, `mestudy.css`. me.js가 Workspace 안에서만 불러온다.
 AI를 쓰지 않는다. 로봇 말풍선과 알림은 전부 규칙으로 만든다 (운영 비용 0).
 
 ## 누가 무엇을 하나
@@ -8,16 +13,17 @@ AI를 쓰지 않는다. 로봇 말풍선과 알림은 전부 규칙으로 만든
 | 사람 | 하는 일 | 어디서 |
 | --- | --- | --- |
 | 관리자 (지민) | 일감 배정 · 일정 · 로드맵 단계 | `스터디 관리` 구글 시트 (또는 사업PM될래용에게 말하기) |
-| 스터디원 | 완료 · 시작 · 불참 신고 | 스터디 페이지의 "활동 기록하기" 버튼 → 구글 폼 |
+| 스터디원 | 완료 · 시작 · 불참 신고 | Workspace 일정 관리 탭의 "활동 기록하기" 버튼 → 구글 폼 |
 | 사업PM될래용 (Apps Script) | 시트·폼 반영, 폼 선택지 갱신, 디스코드 알림 | `apps_script/study_board.gs` |
-| GitHub Actions | 20분마다 pm-meetings의 study.json을 스터디 페이지로 복사 | `.github/workflows/meeting_notes.yml` |
+| GitHub Actions | 20분마다 pm-meetings의 study.json을 Workspace로 복사 | `.github/workflows/meeting_notes.yml` |
 
 ## 개인 링크
 
-- 스터디원: `https://darudari.github.io/tfd-pm-workspace/study.html?me=민트`
-  한 번 열면 그 브라우저가 기억한다. 내 로봇이 마감·회의·불참 신고를 말풍선으로 알려 주고, 활동 기록 폼에 닉네임이 미리 골라져 있다.
-- 관리자: `?me=admin` → 개인 링크 목록과 일감 관리 시트 바로가기가 보인다. 시트 자체는 구글 권한으로 막혀 있다.
-- 기억 지우기: `?me=`
+- 스터디원: `https://darudari.github.io/tfd-pm-workspace/?study=민트#me`
+  한 번 열면 그 브라우저가 기억한다. 오피스에서 내 로봇이 선택되고 Task Graph에 마감·회의·불참 안내가 뜨며, 활동 기록 폼에 닉네임이 미리 골라져 있다.
+- 관리자: `?study=admin#me` → 일정 관리 탭에 개인 링크 목록과 일감 관리 시트 바로가기가 보인다. 시트 자체는 구글 권한으로 막혀 있다.
+- 일정 관리 탭 바로 열기 (디스코드 알림 링크): `?tab=study#me`
+- 기억 지우기: `?study=#me`
 
 ## 공개 범위
 
@@ -29,7 +35,7 @@ AI를 쓰지 않는다. 로봇 말풍선과 알림은 전부 규칙으로 만든
 1. 회의록 정리에 쓰는 Apps Script 프로젝트를 열고, 파일 추가(+) → 스크립트 → 이름 `study_board` → `apps_script/study_board.gs` 내용을 붙여 넣고 저장.
 2. 함수 목록에서 `studySetup` 선택 → 실행 → 권한 허용.
 3. 실행 로그에 나온 시트 주소(관리자용)와 폼 주소를 확인. 시트의 `멤버` 탭에 실제 닉네임을 적는다.
-4. 20분 안에 홈페이지에 반영된다. 바로 보려면 GitHub Actions → meeting notes → Run workflow (notes).
+4. 20분 안에 Workspace에 반영된다. 바로 보려면 GitHub Actions → meeting notes → Run workflow (notes).
 
 디스코드 알림은 회의록과 같은 `DISCORD_SCHEDULE_WEBHOOK` (#pm-일정알림) 으로 간다:
 새 일감 배정, 완료, 시작, 불참 신고, 매일 오전 9시 마감 체크, 일정 1시간 전.
