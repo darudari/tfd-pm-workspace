@@ -87,7 +87,8 @@
     view.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
     view.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p !== t);
     const mc = $('mecounts'); if (mc) mc.hidden = t === 'office' || t === 'study'; const mf = $('mefoot'); if (mf) mf.hidden = t === 'study';  // 일정 관리 탭: Steam 출처 줄 숨김  // 오피스(홈): 게임 수 카드 숨김
-    view.classList.toggle('me-office', t === 'office');           // 밝은 3D 공간 (meoffice.js)
+    view.classList.toggle('me-office', t === 'office');
+    view.classList.toggle('me-study', t === 'study');             // 일정 관리: 오피스와 같은 라벤더 글래스 (mestudy.css)           // 밝은 3D 공간 (meoffice.js)
     window.dispatchEvent(new CustomEvent('me:tab', { detail: t }));
   };
   $('mebell').addEventListener('click', () => setTab('rank'));

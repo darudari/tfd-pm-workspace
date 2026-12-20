@@ -109,7 +109,7 @@
         return `<div class="msm ${s.k}${me && me.id === m.id ? ' me' : ''}"><span class="msdot" style="background:${ROBOT[m.robot] || '#888'}"></span><b>${esc(m.nick)}</b><span class="msst">${esc(s.label)}</span>
           <p>${esc(bubble(m, S, today))}</p><em>완료 ${all.filter(t => t.status === 'done').length}/${all.length} · 불참 ${S.absences.filter(a => a.who === m.id).length}회</em></div>`; }).join('')}</div>
      </section>
-     <section class="mecard"><div class="mech"><h3>일감 일정표</h3><small>막대 = 시작~마감 · 초록 완료 · 파랑 진행 · 빨강 마감 지남</small></div>
+     <section class="mecard"><div class="mech"><h3>일감 일정표</h3><small>막대 = 시작~마감 · 민트 완료 · 파랑 진행 · 분홍 마감 지남</small></div>
       <div class="msgantt scroll">${gantt(S, today)}</div>
      </section>
      <p class="msupd">마지막 갱신 ${esc(S.updated || '-')} · 출처: 일정 관리 시트</p>`;
