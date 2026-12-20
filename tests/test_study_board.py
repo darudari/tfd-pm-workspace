@@ -7,7 +7,7 @@ import meeting_notes as m
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GS = ROOT / "apps_script" / "study_board.gs"
 D = {
-    "members": [{"id": "m1", "nick": "민트", "robot": "mint", "discord": "123"}, {"id": "m2", "nick": "푸딩", "robot": "pudding", "discord": ""}],
+    "members": [{"id": "m1", "nick": "민트", "robot": "mint", "discord": "123", "mail": "a@example.com"}, {"id": "m2", "nick": "푸딩", "robot": "pudding", "discord": "", "mail": "b@example.com"}],
     "tasks": [{"id": "t1", "who": "m1", "nick": "민트", "title": "기획서 초안", "start": "2026-12-21", "due": "2026-12-27", "status": "doing", "done_at": ""},
               {"id": "t2", "who": "m2", "nick": "푸딩", "title": "레퍼런스 조사", "start": "", "due": "2026-12-19", "status": "todo", "done_at": ""},
               {"id": "t3", "who": "m2", "nick": "푸딩", "title": "툴 비교", "start": "", "due": "2026-12-21", "status": "todo", "done_at": ""}],
@@ -83,3 +83,13 @@ def test_member_mail_never_public():
     out = json.loads(gs("g.studyJson(%s,'','','','')" % json.dumps(raw, ensure_ascii=False)))
     assert "mail" not in json.dumps(out) and "@" not in json.dumps(out["members"])
     assert all("mail" not in x for x in m.public_study(raw)["members"])
+
+
+def test_members_without_mail_hidden():
+    raw = dict(D, members=D["members"] + [{"id": "m3", "nick": "포포", "robot": "popo", "mail": ""}],
+               tasks=[{"id": "t1", "who": "m3", "title": "a", "status": "todo"}, {"id": "t2", "who": "m1", "title": "b", "status": "todo"}],
+               absences=[{"who": "m3", "date": "2026-12-21", "title": ""}])
+    out = json.loads(gs("g.studyJson(%s,'','','','')" % json.dumps(raw, ensure_ascii=False)))
+    assert [x["nick"] for x in out["members"]] == ["민트", "푸딩"]
+    assert [t["id"] for t in out["tasks"]] == ["t2"] and out["absences"] == []
+    assert "@" not in json.dumps(out)
