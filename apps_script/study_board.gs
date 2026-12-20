@@ -4,7 +4,8 @@
  *
  * 관리자(지민) 쪽: `스터디 관리` 시트
  *   멤버  : 닉네임 | 로봇(mint·pudding·popo·mochi·coco) | 디스코드 ID(선택, 알림 멘션용)
- *   일감  : ID | 담당 | 일감 | 시작 | 마감 | 상태(할 일·진행 중·완료) | 완료일
+ *   일감  : ID | 담당 | 일감 | 시작 | 마감 | 상태(할 일·진행 중·완료) | 완료일 | 실제 시작 | 걸린 기간
+ *           (실제 시작·걸린 기간은 폼 기록으로 자동 채움. 관리자 시트에만 있고 홈페이지에는 안 나감)
  *   일정  : 날짜 | 시간 | 제목 | 장소
  *   로드맵: 단계 | 설명 | 상태(완료·진행 중·예정)
  *   불참  : 기록 시각 | 닉네임 | 날짜 | 일정 | 사유   ← 폼이 채움. 사유는 시트에만 (홈페이지로 안 나감)
@@ -45,7 +46,7 @@ function studyBook_() {
   DriveApp.getFileById(ss.getId()).moveTo(DriveApp.getFolderById(ROOT_FOLDER_ID));
   var tabs = {
     '멤버': [['닉네임', '로봇', '디스코드 ID'], ['민트', 'mint', ''], ['푸딩', 'pudding', ''], ['포포', 'popo', ''], ['모찌', 'mochi', '']],
-    '일감': [['ID', '담당', '일감', '시작', '마감', '상태', '완료일']],
+    '일감': [STUDY_TASK_HEADER],
     '일정': [['날짜', '시간', '제목', '장소'], ['2026-12-20', '22:00', '프로젝트 방향성 단체 회의', '디스코드']],
     '로드맵': [['단계', '설명', '상태'], ['게임 개발', 'AI 활용해서 게임 하나 완성', '진행 중']],
     '불참': [['기록 시각', '닉네임', '날짜', '일정', '사유']]
@@ -85,6 +86,22 @@ function studyForm_(ss) {
 
 // ---------- 트리거 ----------
 
+var STUDY_TASK_HEADER = ['ID', '담당', '일감', '시작', '마감', '상태', '완료일', '실제 시작', '걸린 기간'];
+
+// 걸린 기간: 시작한 날부터 완료한 날까지 (같은 날 시작·완료 = 1일). 대략적인 값 (중간에 쉰 날도 포함)
+function studyTook(started, done) {
+  var a = Date.parse(started), b = Date.parse(done);
+  if (isNaN(a) || isNaN(b) || b < a) return '';
+  return (Math.round((b - a) / 864e5) + 1) + '일';
+}
+
+// 예전에 만든 시트에도 '실제 시작'·'걸린 기간' 머리글을 붙인다 (있으면 그대로)
+function studyTaskHeader_(sh) {
+  var n = STUDY_TASK_HEADER.length, head = sh.getRange(1, 1, 1, n).getValues()[0];
+  if (s_(head[7]) && s_(head[8])) return;
+  sh.getRange(1, 8, 1, 2).setValues([STUDY_TASK_HEADER.slice(7)]).setFontWeight('bold');
+}
+
 function studyOnForm(e) {
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
   try {
@@ -103,14 +120,17 @@ function studyOnForm(e) {
       notify_('schedule', '🙋 **' + nick + '**님이 ' + date + (title ? ' \'' + title + '\'' : '') + ' 불참을 알렸어요.');
     } else {
       var id = (task.match(/\[(\w+)\]\s*$/) || [])[1];
-      var sh = ss.getSheetByName('일감'), rows = sh.getDataRange().getValues();
+      var sh = ss.getSheetByName('일감'); studyTaskHeader_(sh);
+      var rows = sh.getDataRange().getValues();
       for (var i = 1; i < rows.length; i++) {
         if (s_(rows[i][0]) !== id || s_(rows[i][1]) !== nick) continue;
         if (kind === '완료했어요') {
-          sh.getRange(i + 1, 6, 1, 2).setValues([['완료', now]]);
+          var began = studyIso_(rows[i][7]) || studyIso_(rows[i][3]) || now;   // 실제 시작 → 없으면 계획 시작 → 없으면 오늘
+          sh.getRange(i + 1, 6, 1, 4).setValues([['완료', now, began, studyTook(began, now)]]);
           notify_('schedule', '✅ **' + nick + '**님이 \'' + s_(rows[i][2]) + '\' 일감을 완료했어요! 🎉');
         } else {
           sh.getRange(i + 1, 6).setValue('진행 중');
+          if (!studyIso_(rows[i][7])) sh.getRange(i + 1, 8).setValue(now);   // 처음 시작한 날만 남김
           notify_('schedule', '🛠️ **' + nick + '**님이 \'' + s_(rows[i][2]) + '\' 일감을 시작했어요.');
         }
         break;
@@ -271,5 +291,5 @@ function studyDueLines(d, today, tmr) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { studyJson: studyJson, studyDueLines: studyDueLines };
+  module.exports = { studyJson: studyJson, studyDueLines: studyDueLines, studyTook: studyTook };
 }

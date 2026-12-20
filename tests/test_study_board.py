@@ -54,3 +54,17 @@ def test_public_study_no_personal_info():
     out = m.public_study(raw)
     assert all("@" not in x["nick"] for x in out["members"])
     assert [t["id"] for t in out["tasks"]] == ["t1", "t2", "t3"]
+
+
+def test_task_took_days():
+    assert gs("g.studyTook('2026-12-20','2026-12-20')") == "1일"
+    assert gs("g.studyTook('2026-12-18','2026-12-24')") == "7일"
+    assert gs("g.studyTook('','2026-12-24')") == "" and gs("g.studyTook('2026-12-25','2026-12-24')") == ""
+
+
+def test_task_took_never_public():
+    t = dict(D["tasks"][0], took="3일", began="2026-12-21")
+    out = json.loads(gs(f"g.studyJson(Object.assign({{}},D,{{tasks:[{json.dumps(t, ensure_ascii=False)}]}}),'https://docs.google.com/forms/d/x/viewform','entry.1','','2026-12-20 20:00')"))
+    assert "took" not in out["tasks"][0] and "began" not in out["tasks"][0]
+    pub = m.public_study(dict(D, tasks=[t]))
+    assert "took" not in pub["tasks"][0] and "began" not in pub["tasks"][0]
