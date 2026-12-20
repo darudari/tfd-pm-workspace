@@ -2,8 +2,9 @@
  * 라운지 회의 녹음 자동 정리 (구글 Apps Script, 스터디 공유 드라이브 주인 계정에서 실행)
  *
  * 하는 일
- *  0. (5분마다) 디스코드 #회의-녹음 채널에 붙여넣은 Craig 링크를 찾아, Craig 다운로드 페이지와 같은 방식으로
- *     사람별 녹음 파일(zip)을 만들어 받아 `회의 녹음` 폴더에 넣는다. 끝나면 그 메시지에 ✅ (무료 Craig로 충분)
+ *  0. `회의 녹음 링크` 폼(지민 계정 로그인)에 붙여넣은 Craig 링크를 바로 받아, Craig 다운로드 페이지와 같은 방식으로
+ *     사람별 녹음 파일(zip)을 만들어 받아 `회의 녹음` 폴더에 넣는다 (무료 Craig로 충분).
+ *     (디스코드 채널을 봇으로 읽는 방식은 디스코드가 구글 서버 요청을 막아서 쓰지 않는다.)
  *  1. (5분마다, 새 녹음이 있을 때만 Gemini 호출) `회의 녹음` 폴더의 새 녹음을 Gemini로 녹취·정리
  *  2. 일정            → 디스코드 #pm-일정알림 + pm-meetings 저장소 schedule.json (GitHub 홈페이지가 가져감)
  *  3. 요약·시간 점검   → 디스코드 #pm-주간정리 + pm-meetings 저장소 meetings/날짜.md
@@ -18,7 +19,7 @@
  *  DISCORD_SUMMARY_WEBHOOK   #pm-주간정리 웹훅 주소
  *  DISCORD_SCHEDULE_WEBHOOK  #pm-일정알림 웹훅 주소 (없으면 위 주소로)
  *  GITHUB_TOKEN              pm-meetings 저장소에만 쓰기 권한이 있는 토큰
- *  DISCORD_BOT_TOKEN         #회의-녹음 채널을 읽는 우리 봇 토큰 (Message Content Intent 켜기)
+ *  (선택) CRAIG_FORM_EMAILS  폼에 링크를 낼 수 있는 메일 추가 (쉼표로, 기본은 스크립트 주인만)
  *  (선택) GITHUB_REPO        기본 darudari/pm-meetings
  *  (선택) COMPANY_SHEET_URL, QUESTION_SHEET_URL  시트를 이름으로 못 찾을 때 주소
  * 처음 한 번: 함수 목록에서 setup 선택 → 실행 → 허용
@@ -32,7 +33,8 @@ var MODELS = ['gemini-3.8-flash', 'gemini-flash-latest'];
 var AGENT = '사업PM될래용';
 var KINDS = ['본론', '잡담', '반복', '대기·준비', '기술 문제'];
 var MIME = { mp3: 'audio/mp3', m4a: 'audio/aac', aac: 'audio/aac', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', wav: 'audio/wav', zip: 'zip' };
-var CRAIG_CHANNEL = '회의-녹음';
+var CRAIG_FORM = '회의 녹음 링크';
+var CRAIG_FORM_ITEM = 'Craig 링크';
 var CRAIG_FORMAT = 'opus'; // 무료로 받을 수 있는 가장 작은 형식 (사람별 파일 zip)
 var MAX_BYTES = 48 * 1024 * 1024;
 // 공개로 나가는 글에 이런 말이 있으면 빼고 시트로만 보낸다 (Gemini 분류를 한 번 더 거르는 안전장치)
@@ -45,7 +47,7 @@ function setup() {
   var missing = ['GEMINI_API_KEY', 'DISCORD_SUMMARY_WEBHOOK', 'GITHUB_TOKEN'].filter(function (k) { return !p.getProperty(k); });
   ScriptApp.getProjectTriggers().forEach(function (t) {
     var h = t.getHandlerFunction();
-    if (h === 'run' || h === 'craigPoll') ScriptApp.deleteTrigger(t);
+    if (h === 'run' || h === 'craigPoll' || h === 'craigOnForm') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('run').timeBased().everyMinutes(5).create();
   ScriptApp.newTrigger('craigPoll').timeBased().everyMinutes(5).create();
@@ -54,11 +56,57 @@ function setup() {
   sheet_('question');
   Logger.log('준비 완료. 녹음 폴더: ' + folder.inbox.getUrl());
   if (missing.length) Logger.log('아직 없는 스크립트 속성: ' + missing.join(', '));
-  if (p.getProperty('DISCORD_BOT_TOKEN')) {
-    try { Logger.log('Craig 링크 채널: #' + CRAIG_CHANNEL + ' (' + craigChannel_() + ')'); }
-    catch (e) { Logger.log('디스코드 봇 확인 실패: ' + e.message); }
-  } else {
-    Logger.log('DISCORD_BOT_TOKEN 이 없어서 Craig 링크 자동 받기는 꺼져 있어요.');
+  var form = craigForm_();
+  ScriptApp.newTrigger('craigOnForm').forForm(form).onFormSubmit().create();
+  Logger.log('Craig 링크 폼: ' + form.getPublishedUrl());
+}
+
+// ---------- Craig 링크 폼 ----------
+// 디스코드는 구글 서버에서 오는 봇 요청(채널 읽기·반응)을 막는다 (internal network error 40333).
+// 그래서 링크는 구글 폼으로 받는다. 폼에 내면 바로 실행된다.
+
+function craigForm_() {
+  var p = PropertiesService.getScriptProperties();
+  var id = p.getProperty('CRAIG_FORM_ID');
+  if (id) { try { return FormApp.openById(id); } catch (e) {} }
+  var f = FormApp.create(CRAIG_FORM);
+  f.setDescription('회의가 끝나고 Craig가 DM으로 보낸 링크를 붙여넣으면 회의록 정리가 바로 시작돼요.');
+  try { f.setEmailCollectionType(FormApp.EmailCollectionType.VERIFIED); } catch (err) { f.setCollectEmail(true); }
+  f.setLimitOneResponsePerUser(false);
+  f.setConfirmationMessage('받았어요. 녹음 파일이 준비되면 정리해서 디스코드에 올릴게요 (보통 10~20분).');
+  f.addParagraphTextItem().setTitle(CRAIG_FORM_ITEM).setRequired(true);
+  try { DriveApp.getFileById(f.getId()).moveTo(recordingFolders_().inbox.getParents().next()); } catch (e) {}
+  p.setProperty('CRAIG_FORM_ID', f.getId());
+  return f;
+}
+
+// 폼 제출 → 링크를 기록하고 Craig 파일 만들기를 바로 시작
+function craigOnForm(e) {
+  var r = e && e.response;
+  if (!r) return;
+  var mail = String(r.getRespondentEmail ? r.getRespondentEmail() : '').toLowerCase();
+  var allowed = [Session.getEffectiveUser().getEmail()].concat(
+    String(PropertiesService.getScriptProperties().getProperty('CRAIG_FORM_EMAILS') || '').split(','))
+    .map(function (x) { return String(x).trim().toLowerCase(); }).filter(String);
+  if (allowed.indexOf(mail) < 0) return; // 지민(관리자) 계정만
+  var text = r.getItemResponses().map(function (x) { return String(x.getResponse()); }).join(' ');
+  var link = parseCraigLink(text);
+  if (!link) { notify_('schedule', '회의 녹음 링크 폼에 Craig 링크가 아닌 값이 들어왔어요. 링크를 다시 붙여넣어 주세요.'); return; }
+  craigAdd_('form-' + r.getId(), link);
+  craigPoll();
+}
+
+function craigAdd_(sid, link) {
+  var props = PropertiesService.getScriptProperties();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var state = JSON.parse(props.getProperty('CRAIG_STATE') || '{}');
+    var dup = Object.keys(state).some(function (k) { return state[k].id === link.id; });
+    if (!dup) state[sid] = { host: link.host, id: link.id, key: link.key, stage: 'new', tries: 0, at: Date.now() };
+    props.setProperty('CRAIG_STATE', JSON.stringify(state));
+  } finally {
+    lock.releaseLock();
   }
 }
 
@@ -282,24 +330,17 @@ function transcribe_(tracks, date, headers) {
   }
 }
 
-// ---------- Craig 링크 → 드라이브 (5분마다) ----------
+// ---------- Craig 링크 → 드라이브 (5분마다 + 폼 제출 즉시) ----------
 
 function craigPoll() {
   var props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('DISCORD_BOT_TOKEN')) return;
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;
   try {
-    var channel = craigChannel_();
     var state = JSON.parse(props.getProperty('CRAIG_STATE') || '{}');
-    var msgs = discord_('get', '/channels/' + channel + '/messages?limit=30') || [];
-    msgs.forEach(function (m) {
-      var link = parseCraigLink(m.content);
-      if (link && !state[m.id]) state[m.id] = { host: link.host, id: link.id, key: link.key, stage: 'new', tries: 0, at: Date.now() };
-    });
     var f = null;
-    Object.keys(state).forEach(function (mid) {
-      var s = state[mid];
+    Object.keys(state).forEach(function (sid) {
+      var s = state[sid];
       if (s.stage === 'done' || s.stage === 'failed') return;
       try {
         f = f || recordingFolders_();
@@ -309,18 +350,11 @@ function craigPoll() {
         s.err = String(e.message || e).slice(0, 200);
         if (s.tries >= 6) s.stage = 'failed';
       }
-      if (s.stage === 'cooking' && !s.reacted) { craigReact_(channel, mid, '⏳'); s.reacted = true; }
-      if (s.stage === 'done') { craigReact_(channel, mid, '✅'); }
-      if (s.stage === 'failed') {
-        craigReact_(channel, mid, '❌');
-        discord_('post', '/channels/' + channel + '/messages', {
-          content: '이 녹음 링크를 받지 못했어요 (' + (s.err || '알 수 없는 이유') + '). 링크가 7일이 지났거나 잘못됐는지 확인해 주세요.',
-          message_reference: { message_id: mid }, allowed_mentions: { parse: [] }
-        });
-      }
+      if (s.stage === 'done') notify_('schedule', '회의 녹음 파일을 받았어요. 정리해서 곧 올릴게요.');
+      if (s.stage === 'failed') notify_('schedule', '회의 녹음 링크를 받지 못했어요 (' + (s.err || '알 수 없는 이유') + '). 링크가 7일이 지났거나 잘못됐는지 확인해 주세요.');
     });
     // 30일 지난 기록은 지운다
-    Object.keys(state).forEach(function (mid) { if (Date.now() - state[mid].at > 30 * 864e5) delete state[mid]; });
+    Object.keys(state).forEach(function (sid) { if (Date.now() - state[sid].at > 30 * 864e5) delete state[sid]; });
     props.setProperty('CRAIG_STATE', JSON.stringify(state));
   } finally {
     lock.releaseLock();
@@ -366,36 +400,6 @@ function craigApi_(method, url) {
   return JSON.parse(r.getContentText());
 }
 
-function discord_(method, path, body) {
-  var r = UrlFetchApp.fetch('https://discord.com/api/v10' + path, {
-    method: method, muteHttpExceptions: true, contentType: 'application/json',
-    headers: { Authorization: 'Bot ' + prop_('DISCORD_BOT_TOKEN'), 'User-Agent': 'DiscordBot (https://github.com/darudari/tfd-pm-workspace, 1.0)' },
-    payload: body ? JSON.stringify(body) : undefined
-  });
-  var code = r.getResponseCode();
-  if (code === 401) throw new Error('디스코드 봇 토큰이 맞지 않아요');
-  if (code === 403) throw new Error('봇에게 채널 권한이 없어요');
-  if (code >= 300) throw new Error('디스코드 API HTTP ' + code);
-  return r.getContentText() ? JSON.parse(r.getContentText()) : null;
-}
-
-function craigReact_(channel, mid, emoji) {
-  try { discord_('put', '/channels/' + channel + '/messages/' + mid + '/reactions/' + encodeURIComponent(emoji) + '/@me'); } catch (e) {}
-}
-
-/** 봇이 들어가 있는 서버에서 #회의-녹음 채널을 찾고, 없으면 만든다. */
-function craigChannel_() {
-  var props = PropertiesService.getScriptProperties();
-  var cached = props.getProperty('CRAIG_CHANNEL_ID');
-  if (cached) return cached;
-  var guilds = discord_('get', '/users/@me/guilds') || [];
-  if (!guilds.length) throw new Error('봇이 아직 서버에 초대되지 않았어요');
-  var g = guilds[0].id;
-  var ch = (discord_('get', '/guilds/' + g + '/channels') || []).filter(function (c) { return c.type === 0 && c.name === CRAIG_CHANNEL; })[0];
-  if (!ch) ch = discord_('post', '/guilds/' + g + '/channels', { name: CRAIG_CHANNEL, type: 0, topic: 'Craig 녹음이 끝나면 DM으로 온 링크를 여기에 붙여넣어 주세요. 자동으로 회의록을 만들어요.' });
-  props.setProperty('CRAIG_CHANNEL_ID', ch.id);
-  return ch.id;
-}
 
 // ---------- GitHub (pm-meetings) ----------
 
