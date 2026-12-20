@@ -56,6 +56,20 @@ def test_public_study_no_personal_info():
     assert [t["id"] for t in out["tasks"]] == ["t1", "t2", "t3"]
 
 
+def test_task_took_days():
+    assert gs("g.studyTook('2026-12-20','2026-12-20')") == "1일"
+    assert gs("g.studyTook('2026-12-18','2026-12-24')") == "7일"
+    assert gs("g.studyTook('','2026-12-24')") == "" and gs("g.studyTook('2026-12-25','2026-12-24')") == ""
+
+
+def test_task_took_never_public():
+    t = dict(D["tasks"][0], took="3일", began="2026-12-21")
+    out = json.loads(gs(f"g.studyJson(Object.assign({{}},D,{{tasks:[{json.dumps(t, ensure_ascii=False)}]}}),'https://docs.google.com/forms/d/x/viewform','entry.1','','2026-12-20 20:00')"))
+    assert "took" not in out["tasks"][0] and "began" not in out["tasks"][0]
+    pub = m.public_study(dict(D, tasks=[t]))
+    assert "took" not in pub["tasks"][0] and "began" not in pub["tasks"][0]
+
+
 def test_form_only_from_member_mail():
     M = [{"nick": "민트", "mail": "a@gmail.com"}, {"nick": "푸딩", "mail": ""}]
     assert gs("g.studyMemberOk(%s,'민트','A@gmail.com ')" % json.dumps(M, ensure_ascii=False)) is True
