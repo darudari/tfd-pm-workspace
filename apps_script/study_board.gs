@@ -212,6 +212,7 @@ function studyRead_(ss) {
   var members = studyRows_(ss, '멤버').map(function (r, i) { return { id: 'm' + (i + 1), nick: s_(r[0]), robot: studyRobot(r[1]), discord: s_(r[2]), mail: s_(r[3]).toLowerCase() }; })
     .filter(function (m) { return m.nick; });
   var byNick = {}; members.forEach(function (m) { byNick[m.nick] = m.id; });
+  byNick[AGENT] = 'admin';   // 사업PM될래용(관리자)도 일감을 맡을 수 있다
   var sh = ss.getSheetByName('일감'), rows = studyRows_(ss, '일감'), tasks = [];
   rows.forEach(function (r, i) {
     var id = s_(r[0]);
@@ -250,10 +251,23 @@ function studyPublish_(ss, form) {
   if (r.code !== 200 && r.code !== 201) throw new Error('study.json 저장 실패: HTTP ' + r.code);
 }
 
+// 회의록에서 나온 할 일을 일감 탭에 넣는다. 담당은 회의록 속 이름 → 닉네임 (스크립트 속성 STUDY_NAME_MAP, 실명은 저장소에 두지 않음).
+// 모르는 이름이면 담당을 비워 두고 지민이 드롭다운으로 고른다. 같은 일감·마감이 이미 있으면 다시 넣지 않는다
+function studyAddTodos_(todos, date) {
+  if (!todos || !todos.length) return 0;
+  var ss = studyBook_(), sh = ss.getSheetByName('일감'); studyTaskHeader_(sh);
+  var map = JSON.parse(PropertiesService.getScriptProperties().getProperty('STUDY_NAME_MAP') || '{}');
+  var have = {}; studyRows_(ss, '일감').forEach(function (r) { have[s_(r[2]) + '|' + studyIso_(r[4])] = 1; });
+  var nicks = studyRead_(ss).members.map(function (m) { return m.nick; }).concat([AGENT]);
+  var rows = studyTodoRows(todos, map, nicks, date).filter(function (r) { return !have[r[2] + '|' + r[4]]; });
+  if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, 6).setValues(rows);
+  return rows.length;
+}
+
 // 일감 탭 '담당' 칸을 멤버 닉네임 드롭다운으로 (지민이 클릭해서 배분. 비워 두면 미배정)
 function studyWhoPicker_(ss, d) {
   var sh = ss.getSheetByName('일감'); if (!sh || !d.members.length) return;
-  var rule = SpreadsheetApp.newDataValidation().requireValueInList(d.members.map(function (m) { return m.nick; }), true)
+  var rule = SpreadsheetApp.newDataValidation().requireValueInList(d.members.map(function (m) { return m.nick; }).concat([AGENT]), true)
     .setAllowInvalid(false).setHelpText('담당자를 고르세요 (비워 두면 미배정)').build();
   sh.getRange(2, 2, Math.max(sh.getMaxRows() - 1, 1), 1).setDataValidation(rule);
 }
@@ -291,6 +305,17 @@ function studyMemberHeader_(ss) {
 
 // ========== 순수 함수 ==========
 
+// 회의록 할 일 → 일감 탭 줄 [ID, 담당, 일감, 시작(회의 날), 마감, 상태]. 담당은 닉네임만 (모르면 빈칸)
+function studyTodoRows(todos, map, nicks, date) {
+  var s_ = function (x) { return x == null ? '' : String(x).trim(); };   // 순수 함수: meeting_notes.gs 없이도 돈다
+  var nick = function (w) { w = s_(w); return nicks.indexOf(w) >= 0 ? w : (map[w] && nicks.indexOf(map[w]) >= 0 ? map[w] : ''); };
+  var start = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
+  return todos.filter(function (t) { return t && s_(t.what); }).map(function (t) {
+    var due = /^\d{4}-\d{2}-\d{2}$/.test(s_(t.due)) ? s_(t.due) : '';
+    return ['', nick(t.who), s_(t.what), start, due, '할 일'];
+  });
+}
+
 function studyRobot(x) {
   var v = String(x == null ? '' : x).trim();
   if (STUDY_COLOR[v]) return STUDY_COLOR[v];
@@ -306,7 +331,7 @@ function studyMemberOk(members, nick, mail) {
 
 function studyJson(d, formUrl, nameEntry, sheetUrl, now) {
   // 멤버 탭에 구글 메일이 아직 없는 사람은 오피스에서 숨긴다 (메일을 넣으면 다음 반영 때 다시 나온다). 그 사람의 일감·불참도 같이 숨김
-  var shown = {}; d = Object.assign({}, d);
+  var shown = { admin: 1 }; d = Object.assign({}, d);
   d.members = d.members.filter(function (m) { if (m.mail) shown[m.id] = 1; return !!m.mail; });
   d.tasks = d.tasks.filter(function (t) { return !t.who || shown[t.who]; });
   d.absences = d.absences.filter(function (a) { return shown[a.who]; });
@@ -334,5 +359,5 @@ function studyDueLines(d, today, tmr) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { studyJson: studyJson, studyDueLines: studyDueLines, studyTook: studyTook, studyMemberOk: studyMemberOk, studyRobot: studyRobot };
+  module.exports = { studyTodoRows: studyTodoRows, studyJson: studyJson, studyDueLines: studyDueLines, studyTook: studyTook, studyMemberOk: studyMemberOk, studyRobot: studyRobot };
 }
