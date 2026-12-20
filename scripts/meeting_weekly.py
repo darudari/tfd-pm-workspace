@@ -46,7 +46,7 @@ def main(today=None):
             items = json.load(f).get("items", [])
     rows = upcoming(items, today)
     text = "\n".join([f"📅 **앞으로 2주 일정 ({today:%m/%d} 기준)**"] +
-                     ([f"- {sched_line(r)}" for r in rows] or ["- 잡힌 일정 없음"]) + [f"전체 일정: {HOMEPAGE}"])
+                     ([f"- {sched_line(r)}" for r in rows] or ["- 잡힌 일정 없음"]) + [f"전체 일정: <{HOMEPAGE}>"])
     print("일정알림:", discord.send(text, url_env=SCHEDULE_HOOK, username=AGENT))
     return 0
 
