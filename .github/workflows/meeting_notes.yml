@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 10
     env:
       MEETINGS_REPO: ${{ vars.MEETINGS_REPO || 'darudari/pm-meetings' }}
-      MEETINGS_REPO_TOKEN: ${{ secrets.MEETINGS_REPO_TOKEN }}
+      MEETINGS_REPO_TOKEN: ${{ secrets.MEETINGS_REPO_TOKEN || secrets.MEETINGS_REPO_TOKE }}  # 시크릿 이름이 MEETINGS_REPO_TOKE 로 저장돼 있어 둘 다 받음
       DISCORD_PM_SUMMARY_WEBHOOK_URL: ${{ secrets.DISCORD_STUDY_SUMMARY_WEBHOOK_URL || secrets.DISCORD_STUDY_WEBHOOK_URL }}   # 스터디 알림과 같은 웹훅
       DISCORD_PM_SCHEDULE_WEBHOOK_URL: ${{ secrets.DISCORD_STUDY_SCHEDULE_WEBHOOK_URL || secrets.DISCORD_STUDY_WEBHOOK_URL }}
     steps:
