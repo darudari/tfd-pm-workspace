@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import discord  # noqa: E402
 
 AGENT = "사업PM될래용"
-AVATAR = "https://darudari.github.io/tfd-pm-workspace/agent_avatar.png"
+AVATAR = "https://darudari.github.io/pm-workspace/agent_avatar.png"
 URL_ENV = "DISCORD_STUDY_WEBHOOK_URL"   # 채널별 주소가 없을 때 쓰는 기본 주소
 # 채널별 웹후크: summary=#pm-주간정리 (회의·주간 요약), schedule=#pm-일정알림 (새 일정·마감 임박)
 CHANNEL_ENV = {
@@ -38,7 +38,7 @@ def test_message(now=None):
     now = now or dt.datetime.now(KST)
     return (f"👋 안녕하세요, {AGENT}이에요. 프로젝트 채널과 연결됐어요. ({now:%m/%d %H:%M})\n"
             "앞으로 여기에 프로젝트 일정, 마감 임박, 회의록 정리 완료 알림을 올릴게요.\n"
-            "오피스: <https://darudari.github.io/tfd-pm-workspace/#me>")
+            "오피스: <https://darudari.github.io/pm-workspace/#me>")
 
 
 def main(argv):

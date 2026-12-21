@@ -2,11 +2,16 @@
 
 이 저장소는 공개다. 여기에는 메일, 실명, 비밀값(토큰·웹훅 주소)을 절대 쓰지 않는다.
 
+## 0. 사이트가 둘로 나뉘었다 (2026-12-21)
+- **Workspace 화면은 별도 사이트로 옮겼다**: https://darudari.github.io/pm-workspace/ (저장소 `darudari/pm-workspace`). 오피스·일정 관리·게임·장르 비교·순위 변동 화면은 **그 저장소에서** 고친다.
+- 이 사이트(`tfd-pm-workspace`)는 업데이트 판단 AI 에이전트(포트폴리오)다. 여기 `docs/pm-dashboard/me.js`는 예전 `#me` 링크를 새 주소로 넘겨주기만 하고, 같은 폴더의 `meoffice.js`·`mestudy.js`·`me*.css`는 옮기기 전 사본이라 고치지 않는다.
+- 이 저장소에 남은 Workspace 몫: 데이터 자동 수집(`steam_games.json`, `study.json`, `study_schedule.json` — 새 사이트가 읽어 감), 디스코드·회의록 스크립트, Apps Script.
+
 ## 1. 작업 범위
 - 일하는 곳은 **Workspace(`#me`)의 오피스 쪽뿐**이다: 로봇 3D 장면, 상단 탭(오피스 · 일정 관리 · 게임 · 장르 비교 · 순위 변동), 그리고 여기에 연결된 디스코드·구글 드라이브·Apps Script.
   - 파일: `docs/pm-dashboard/me.js`, `meoffice.js`, `mestudy.js`, `me.css`, `meoffice.css`, `mestudy.css`, `study.json`, `apps_script/study_board.gs`, `apps_script/notion_tasks.gs`, `scripts/study_notify.py`, `scripts/meeting_notes.py`(일정·프로젝트 부분)
 - **업무 화면(`#office`, 퍼스트 디센던트)은 포트폴리오 제출용이다. 절대 건드리지 않는다.** 그 화면이 쓰는 파일(`index.html`의 업무 부분, `office.js`, `app.js`, `biz.js` 등)도 고치지 않는다. 열어 보는 것도 필요할 때만.
-- 새 페이지를 따로 만들지 않는다. 필요한 건 Workspace 안의 탭·패널로 넣는다.
+- 새 페이지를 따로 만들지 않는다. 필요한 건 Workspace 안의 탭·패널로 넣는다. (Workspace 사이트 자체를 나눈 건 2026-12-21 지민 결정)
 
 ## 2. 일하는 순서
 1. 고치기 전에 기존 코드와 커밋 이력(`git log`), README를 먼저 읽고, **이미 있는 것 위에 이어서** 만든다.
@@ -42,7 +47,7 @@
 - 운영 비용은 0에 가깝게: GitHub Pages, GitHub Actions, Apps Script, 디스코드 웹훅만 쓴다. Gemini는 회의 녹음 정리에만, 새 녹음이 있을 때만 쓴다.
 
 ## 8. 어디에 무엇이 있나 (비밀값 없이 이름만)
-- 사이트: GitHub Pages `docs/pm-dashboard`. 오피스는 `#me`, 일정 관리 탭은 `?tab=study#me`.
+- 사이트: Workspace는 https://darudari.github.io/pm-workspace/ (오피스 `#me`, 일정 관리 탭 `?tab=study#me`). 데이터 파일은 여전히 이 저장소 GitHub Pages `docs/pm-dashboard`에서 나간다.
 - 로봇 = 멤버: `study.json`의 `members[].robot`(mint·pudding·popo·mochi·coco). 사업PM될래용 = 관리자(luda).
 - 디스코드 (보내는 이름: 사업PM될래용): `#pm-일정알림`(일정·일감·마감·불참), `#pm-주간정리`(회의 요약·주간 정리). 웹훅 주소는 GitHub Secrets·Apps Script 속성에만 있다.
 - 구글 드라이브 공유 폴더 안:

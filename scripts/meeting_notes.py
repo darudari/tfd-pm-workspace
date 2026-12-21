@@ -23,7 +23,7 @@ KST = dt.timezone(dt.timedelta(hours=9))
 AGENT = "사업PM될래용"
 SUMMARY_HOOK = "DISCORD_PM_SUMMARY_WEBHOOK_URL"
 SCHEDULE_HOOK = "DISCORD_PM_SCHEDULE_WEBHOOK_URL"
-HOMEPAGE = "https://darudari.github.io/tfd-pm-workspace/?tab=study#me"
+HOMEPAGE = "https://darudari.github.io/pm-workspace/?tab=study#me"
 # 홈페이지는 공개라 한 번 더 거른다 (Apps Script도 거르지만 이중 안전장치)
 SENSITIVE = re.compile(r"면접|채용|합격|불합격|자소서|자기소개서|연봉|처우|오퍼|이직|퇴사|코테|코딩\s?테스트|인적성")
 PERSONAL = re.compile(r"@|\d{3,4}[- .]?\d{3,4}[- .]?\d{4}")   # 메일 주소·전화번호
