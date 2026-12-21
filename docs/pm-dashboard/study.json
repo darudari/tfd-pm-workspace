@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 00:09",
+ "updated": "2026-12-21 23:00",
  "form_url": "https://docs.google.com/forms/d/e/1FAIpQLSdSEgi9L9YQYPmY6ecYQYMwDCcyNDOuA4jMbdrRfoKwpgRi4Q/viewform",
  "form_name_entry": "entry.2136427090",
  "roadmap": [
@@ -102,6 +102,420 @@
    "due": "2026-12-20",
    "status": "done",
    "done_at": "2026-12-20"
+  },
+  {
+   "id": "n745522bb",
+   "who": "",
+   "title": "핵심 루프 및 MVP 범위 설계",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n177f9e34",
+   "who": "",
+   "title": "출시 플랫폼·비용·라이선스 검토",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n99a6ef27",
+   "who": "",
+   "title": "무료 AI 주간 보고 테스트",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n8620fc8d",
+   "who": "",
+   "title": "타겟·USP·사업 목표 확정",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nd8bd59f1",
+   "who": "",
+   "title": "릴리즈 및 유저 피드백 수집",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nc2636410",
+   "who": "",
+   "title": "QA 테스트 기준 및 출시 판정 설정",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n11bb7d66",
+   "who": "",
+   "title": "스토어·홍보 자료 제작",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "ndfd7b733",
+   "who": "",
+   "title": "경쟁작 3~5종 선정 및 시장 조사",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n77898ac9",
+   "who": "",
+   "title": "킥오프 및 팀 역할 합의",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nde8a7352",
+   "who": "",
+   "title": "핵심 KPI 및 이벤트 설계 합의",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n3de45b74",
+   "who": "",
+   "title": "GitHub → Notion 동기화 검증",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n64c2d0f0",
+   "who": "",
+   "title": "프로토타입 제작 및 내부 테스트",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n4a05f6cc",
+   "who": "",
+   "title": "첫 개선 업데이트 및 성과 회고",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n8dd5654f",
+   "who": "",
+   "title": "디스코드 봇 폼에 잔여 일감 등록·제출",
+   "start": "",
+   "due": "2026-12-20",
+   "status": "done",
+   "done_at": ""
+  },
+  {
+   "id": "nc0af007a",
+   "who": "m2",
+   "title": "디스코드 봇 폼에 잔여 일감 등록·제출",
+   "start": "",
+   "due": "2026-12-20",
+   "status": "done",
+   "done_at": ""
+  },
+  {
+   "id": "n8b31c932",
+   "who": "admin",
+   "title": "신규 멤버 모집하기",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n7b419a56",
+   "who": "admin",
+   "title": "디펜스 게임 시장 조사",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n1fe80178",
+   "who": "",
+   "title": "디펜스 게임 시장 조사",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "na34e2931",
+   "who": "m2",
+   "title": "디펜스 게임 시장 조사",
+   "start": "2026-12-21",
+   "due": "2026-12-27",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n8ad31dae",
+   "who": "m2",
+   "title": "노션 프로젝트 대시보드·템플릿 초안 작성 후 공유",
+   "start": "2026-12-21",
+   "due": "2026-12-22",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n745522bb",
+   "who": "",
+   "title": "핵심 루프 및 MVP 범위 설계",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n177f9e34",
+   "who": "",
+   "title": "출시 플랫폼·비용·라이선스 검토",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n99a6ef27",
+   "who": "",
+   "title": "무료 AI 주간 보고 테스트",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n8620fc8d",
+   "who": "",
+   "title": "타겟·USP·사업 목표 확정",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nd8bd59f1",
+   "who": "",
+   "title": "릴리즈 및 유저 피드백 수집",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nc2636410",
+   "who": "",
+   "title": "QA 테스트 기준 및 출시 판정 설정",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n11bb7d66",
+   "who": "",
+   "title": "스토어·홍보 자료 제작",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "ndfd7b733",
+   "who": "",
+   "title": "경쟁작 3~5종 선정 및 시장 조사",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n77898ac9",
+   "who": "",
+   "title": "킥오프 및 팀 역할 합의",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nde8a7352",
+   "who": "",
+   "title": "핵심 KPI 및 이벤트 설계 합의",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n3de45b74",
+   "who": "",
+   "title": "GitHub → Notion 동기화 검증",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n64c2d0f0",
+   "who": "",
+   "title": "프로토타입 제작 및 내부 테스트",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n4a05f6cc",
+   "who": "",
+   "title": "첫 개선 업데이트 및 성과 회고",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nfe5bd3ec",
+   "who": "",
+   "title": "첫 개선 업데이트 및 성과 회고",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n0746c9c3",
+   "who": "",
+   "title": "프로토타입 제작 및 내부 테스트",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n17c2f1cf",
+   "who": "",
+   "title": "GitHub → Notion 동기화 검증",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n4ed3fcbf",
+   "who": "",
+   "title": "핵심 KPI 및 이벤트 설계 합의",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nbfd3002d",
+   "who": "",
+   "title": "킥오프 및 팀 역할 합의",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nbe44726d",
+   "who": "",
+   "title": "경쟁작 3~5종 선정 및 시장 조사",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nb54c2b6d",
+   "who": "",
+   "title": "스토어·홍보 자료 제작",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n73d03abe",
+   "who": "",
+   "title": "QA 테스트 기준 및 출시 판정 설정",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "nd05209f9",
+   "who": "",
+   "title": "릴리즈 및 유저 피드백 수집",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n0f87736b",
+   "who": "",
+   "title": "타겟·USP·사업 목표 확정",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n2e64d631",
+   "who": "",
+   "title": "무료 AI 주간 보고 테스트",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "n48977394",
+   "who": "",
+   "title": "출시 플랫폼·비용·라이선스 검토",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
+  },
+  {
+   "id": "ne23fcc49",
+   "who": "",
+   "title": "핵심 루프 및 MVP 범위 설계",
+   "start": "",
+   "due": "",
+   "status": "todo",
+   "done_at": ""
   }
  ],
  "absences": []
