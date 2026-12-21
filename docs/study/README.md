@@ -19,7 +19,7 @@ AI를 쓰지 않는다. 로봇 말풍선과 알림은 전부 규칙으로 만든
 
 ## 개인 링크
 
-- 스터디원: `https://darudari.github.io/tfd-pm-workspace/?study=민트#me`
+- 멤버: `https://darudari.github.io/pm-workspace/?study=민트#me` (예전 tfd-pm-workspace 링크도 새 주소로 넘어간다)
   한 번 열면 그 브라우저가 기억한다. 오피스에서 내 로봇이 선택되고 Task Graph에 마감·회의·불참 안내가 뜨며, 활동 기록 폼에 닉네임이 미리 골라져 있다.
 - 관리자: `?study=admin#me` → 일정 관리 탭에 개인 링크 목록과 일감 관리 시트 바로가기가 보인다. 시트 자체는 구글 권한으로 막혀 있다.
 - 일정 관리 탭 바로 열기 (디스코드 알림 링크): `?tab=study#me`
