@@ -202,6 +202,7 @@ function notionPlan(tasks, pages, state, people) {
     var n = read(pg), merged = {}, pulled = {}, push = {}, any = false, dirty = false;
     NOTION_FIELDS.forEach(function (f) {
       var lv = last[f] == null ? v[f] : last[f], nv = n[f] === null ? lv : n[f];
+      if (f === 'nick' && nv === '' && lv && !userOf[lv]) nv = lv;   // 노션에 이을 사용자가 없는 닉네임 → 노션의 빈 담당은 '모름'
       if (nv !== lv && v[f] === lv) { merged[f] = nv; pulled[f] = nv; any = true; }   // 노션에서만 바뀜 → 시트로
       else merged[f] = v[f];
       if (merged[f] !== nv) { push[f] = 1; dirty = true; }

@@ -97,3 +97,9 @@ def test_meeting_blocks_skip_private_columns():
     s = json.dumps(blocks, ensure_ascii=False)
     assert "방향 합의" in s and "시장 조사 (~2026-12-27)" in s
     assert "넥슨" not in s and "자소서" not in s
+
+
+def test_nick_without_notion_user_is_not_cleared():
+    pg = page("p1", "모집 공고", "제안", [])
+    out = plan([task("t1", "모집 공고", "사업PM될래용")], [pg], {"t1": snap("p1", "모집 공고", "사업PM될래용")})
+    assert out["pulls"] == [] and out["patches"] == []
