@@ -151,7 +151,7 @@ function studyOnChange() {
   try {
     var ss = studyBook_(), d = studyRead_(ss), p = PropertiesService.getScriptProperties();
     var told = JSON.parse(p.getProperty('STUDY_TOLD') || '{}'), fresh = [];
-    d.tasks.forEach(function (t) { if (!told[t.id] && t.status !== 'done') { told[t.id] = 1; fresh.push(t); } });
+    d.tasks.forEach(function (t) { if (!told[t.id] && t.status !== 'done' && t.who) { told[t.id] = 1; fresh.push(t); } });   // 담당이 정해졌을 때 한 번 알림
     if (fresh.length) {
       p.setProperty('STUDY_TOLD', JSON.stringify(told));
       notify_('schedule', ['📌 **새 일감이 배정됐어요**'].concat(fresh.map(function (t) {
@@ -171,7 +171,7 @@ function studyHourly() {
   if (hour === 9 && !sent['due' + today]) {
     var tmr = Utilities.formatDate(new Date(now.getTime() + 864e5), 'Asia/Seoul', 'yyyy-MM-dd');
     var lines = studyDueLines(d, today, tmr);
-    if (lines.length) notify_('schedule', ['⏰ **오늘의 일감 체크**'].concat(lines).concat(['끝냈으면 활동 기록: <' + STUDY_HOME + '>']).join('\n'));
+    if (lines.length) notify_('schedule', ['⏰ **오늘의 일감 체크**'].concat(lines).concat(['끝냈으면 노션에서 완료로 바꿔 주세요. 현황: <' + STUDY_HOME + '>']).join('\n'));
     sent['due' + today] = 1;
   }
   d.events.forEach(function (e) {
@@ -236,7 +236,7 @@ function studyPublish_(ss, form) {
   var nickItem = items.filter(function (x) { return x.getTitle() === '닉네임'; })[0];
   var taskItem = items.filter(function (x) { return x.getTitle() === '일감 (완료·시작일 때)'; })[0];
   if (nickItem && d.members.length) nickItem.asListItem().setChoiceValues(d.members.map(function (m) { return m.nick; }));
-  var open = d.tasks.filter(function (t) { return t.status !== 'done'; }).map(function (t) { return t.nick + ' · ' + t.title + ' [' + t.id + ']'; });
+  var open = d.tasks.filter(function (t) { return t.status !== 'done' && t.nick; }).map(function (t) { return t.nick + ' · ' + t.title + ' [' + t.id + ']'; });
   if (taskItem) taskItem.asListItem().setChoiceValues(open.length ? open : ['(남은 일감 없음)']);
   studyWhoPicker_(ss, d);
   var json = studyJson(d, form.getPublishedUrl(), studyNameEntry_(form, nickItem), ss.getUrl(),

@@ -4,7 +4,7 @@
 
 ## 1. 작업 범위
 - 일하는 곳은 **Workspace(`#me`)의 오피스 쪽뿐**이다: 로봇 3D 장면, 상단 탭(오피스 · 일정 관리 · 게임 · 장르 비교 · 순위 변동), 그리고 여기에 연결된 디스코드·구글 드라이브·Apps Script.
-  - 파일: `docs/pm-dashboard/me.js`, `meoffice.js`, `mestudy.js`, `me.css`, `meoffice.css`, `mestudy.css`, `study.json`, `apps_script/study_board.gs`, `scripts/study_notify.py`, `scripts/meeting_notes.py`(일정·프로젝트 부분)
+  - 파일: `docs/pm-dashboard/me.js`, `meoffice.js`, `mestudy.js`, `me.css`, `meoffice.css`, `mestudy.css`, `study.json`, `apps_script/study_board.gs`, `apps_script/notion_tasks.gs`, `scripts/study_notify.py`, `scripts/meeting_notes.py`(일정·프로젝트 부분)
 - **업무 화면(`#office`, 퍼스트 디센던트)은 포트폴리오 제출용이다. 절대 건드리지 않는다.** 그 화면이 쓰는 파일(`index.html`의 업무 부분, `office.js`, `app.js`, `biz.js` 등)도 고치지 않는다. 열어 보는 것도 필요할 때만.
 - 새 페이지를 따로 만들지 않는다. 필요한 건 Workspace 안의 탭·패널로 넣는다.
 
@@ -49,7 +49,8 @@
   - `스터디 관리` 시트: 멤버 · 일감 · 일정 · 로드맵 · 불참 탭 (파일 이름은 바꾸지 않는다)
   - `사업PM 스터디 활동 기록` 폼 (구글 로그인 필수)
   - `회의 녹음` 폴더
-- Apps Script 프로젝트 `회의록 정리`: `Code.gs`(= `apps_script/meeting_notes.gs`), `study_board.gs`. 저장소 파일을 고치면 Apps Script에도 같은 내용으로 저장한다.
+- Apps Script 프로젝트 `회의록 정리`: `Code.gs`(= `apps_script/meeting_notes.gs`), `study_board.gs`, `notion_tasks.gs`. 저장소 파일을 고치면 Apps Script에도 같은 내용으로 저장한다.
+- 노션: 팀프로젝트 워크스페이스 `Game Business Workspace`. 팀원은 노션에서 일하고(업무 DB 상태·담당·마감), 오피스는 노션이 못 하는 자동화(회의록→일감→노션, 노션 변경→디스코드, 마감 알림, 로봇 현황)를 맡는다. 같은 칸을 둘 다 바꾸면 오피스(시트)가 이긴다. 회의록 DB에는 요약만, 채용·면접 내용은 안 보낸다. 연동 키·DB ID·사람→닉네임 표는 Apps Script 속성에만 있다.
 - 비공개 저장소 `darudari/pm-meetings`: 회의록, `schedule.json`, `study.json` 원본. GitHub Actions(`meeting_notes.yml`, 20분마다)가 공개용 칸만 이 저장소로 복사한다. 필요 Secret: `MEETINGS_REPO_TOKEN`(읽기 전용).
 - 회의록 흐름: 디스코드 녹음(Craig) → 드라이브 `회의 녹음` → Apps Script + Gemini 요약 → 일정은 `#pm-일정알림`과 사이트, 요약은 `#pm-주간정리`와 비공개 저장소, 채용·면접 이야기는 드라이브 비공개 폴더에만.
 - 자세한 설명: `docs/study/README.md`, `docs/pm-dashboard/README.md`
