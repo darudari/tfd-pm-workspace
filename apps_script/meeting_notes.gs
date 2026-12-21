@@ -585,7 +585,7 @@ function discordSummary(date, p, link) {
 
 function discordSchedule(date, items) {
   return ['📅 **' + date + ' 회의에서 잡힌 일정**', bullets(items.map(schedLine)),
-          '전체 일정: <https://darudari.github.io/tfd-pm-workspace/?tab=study#me>'].join('\n');
+          '전체 일정: <https://darudari.github.io/pm-workspace/?tab=study#me>'].join('\n');
 }
 
 function mergeSchedule(data, items, date, now) {

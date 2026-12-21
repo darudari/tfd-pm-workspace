@@ -24,7 +24,7 @@ var STUDY_KIND = { done: '완료했어요', start: '시작했어요', absent: '�
 var STUDY_MAIL_HEADER = '구글 메일 (폼 로그인 확인용, 공개 안 됨)';
 // 로봇 칸에는 색 이름을 써도 된다
 var STUDY_COLOR = { '민트': 'mint', '옐로우': 'pudding', '노랑': 'pudding', '퍼플': 'popo', '보라': 'popo', '코랄': 'mochi', '분홍': 'mochi', '오렌지': 'coco', '주황': 'coco' };
-var STUDY_HOME = 'https://darudari.github.io/tfd-pm-workspace/?tab=study#me';   // Workspace 일정 관리 탭
+var STUDY_HOME = 'https://darudari.github.io/pm-workspace/?tab=study#me';   // Workspace 일정 관리 탭
 
 // ---------- 처음 한 번 ----------
 
