@@ -125,6 +125,7 @@ function studyOnForm(e) {
       notify_('schedule', '🙋 **' + nick + '**님이 ' + date + (title ? ' \'' + title + '\'' : '') + ' 불참을 알렸어요.');
     } else {
       var id = (task.match(/\[(\w+)\]\s*$/) || [])[1];
+      if (typeof notionMark_ === 'function' && notionMark_(id, nick, kind === '완료했어요' ? 'done' : 'doing')) { studyPublish_(ss, studyForm_(ss)); return; }
       var sh = ss.getSheetByName('일감'); studyTaskHeader_(sh);
       var rows = sh.getDataRange().getValues();
       for (var i = 1; i < rows.length; i++) {
@@ -221,6 +222,8 @@ function studyRead_(ss) {
     tasks.push({ id: id, who: byNick[s_(r[1])] || '', nick: s_(r[1]), title: s_(r[2]), start: studyIso_(r[3]), due: studyIso_(r[4]),
                  status: STUDY_STATUS[s_(r[5])] || 'todo', done_at: studyIso_(r[6]) });
   });
+  var nt = typeof notionTasks_ === 'function' ? notionTasks_(byNick) : null;   // 노션 업무 DB가 켜져 있으면 일감 원본은 노션 (notion_tasks.gs)
+  if (nt) tasks = nt;
   var events = studyRows_(ss, '일정').map(function (r) { return { date: studyIso_(r[0]), time: studyHm_(r[1]), title: s_(r[2]), where: s_(r[3]) }; })
     .filter(function (e) { return e.date && e.title; });
   var roadmap = studyRows_(ss, '로드맵').map(function (r) { return { name: s_(r[0]), note: s_(r[1]), status: STUDY_ROAD[s_(r[2])] || 'next' }; });
@@ -236,7 +239,7 @@ function studyPublish_(ss, form) {
   var nickItem = items.filter(function (x) { return x.getTitle() === '닉네임'; })[0];
   var taskItem = items.filter(function (x) { return x.getTitle() === '일감 (완료·시작일 때)'; })[0];
   if (nickItem && d.members.length) nickItem.asListItem().setChoiceValues(d.members.map(function (m) { return m.nick; }));
-  var open = d.tasks.filter(function (t) { return t.status !== 'done'; }).map(function (t) { return t.nick + ' · ' + t.title + ' [' + t.id + ']'; });
+  var open = d.tasks.filter(function (t) { return t.status !== 'done' && t.nick; }).map(function (t) { return t.nick + ' · ' + t.title + ' [' + t.id + ']'; });
   if (taskItem) taskItem.asListItem().setChoiceValues(open.length ? open : ['(남은 일감 없음)']);
   studyWhoPicker_(ss, d);
   var json = studyJson(d, form.getPublishedUrl(), studyNameEntry_(form, nickItem), ss.getUrl(),
