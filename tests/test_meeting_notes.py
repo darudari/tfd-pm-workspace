@@ -82,6 +82,14 @@ def test_public_items_filters():
     assert m.public_items(items) == [{"date": "2026-12-29", "time": "21:00", "title": "발표", "who": "전원"}]
 
 
+def test_public_items_hides_names_not_in_members():
+    items = [{"date": "2026-12-27", "time": "20:00", "title": "정기 회의", "who": "홍길동, 정이, 김철수"},
+             {"date": "2026-12-28", "title": "정리", "who": "홍길동"}]
+    out = m.public_items(items, nicks={"정이", "일지매"})
+    assert [i["who"] for i in out] == ["정이", ""]
+    assert "홍길동" not in json.dumps(out, ensure_ascii=False)
+
+
 def test_sync_schedule(monkeypatch, tmp_path):
     path = tmp_path / "s.json"
     monkeypatch.setattr(m, "SCHEDULE_JSON", str(path))

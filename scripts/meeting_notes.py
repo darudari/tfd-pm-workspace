@@ -59,13 +59,35 @@ def sched_line(s):
     return f"{s['date']}{' ' + s['time'] if s.get('time') else ''} {s['title']}{' · ' + s['who'] if s.get('who') else ''}"
 
 
-def public_items(items):
+GROUP_WHO = {"전원", "모두", "다같이", "다 같이", "멤버 전원"}
+
+
+def known_nicks():
+    """공개해도 되는 이름 = study.json에 올라간 닉네임 + 사업PM될래용."""
+    nicks = {AGENT}
+    try:
+        with open(STUDY_JSON, encoding="utf-8") as f:
+            nicks |= {str(x.get("nick") or "").strip() for x in json.load(f).get("members") or [] if isinstance(x, dict)}
+    except (OSError, ValueError):
+        pass
+    return nicks - {""}
+
+
+def public_who(who, nicks):
+    """담당자 칸은 닉네임과 '전원' 같은 말만 남긴다. 회의록에서 뽑힌 실명은 홈페이지에 내보내지 않는다."""
+    keep = [w for w in (x.strip() for x in re.split(r"[,·/、]", who or "")) if w in nicks or w in GROUP_WHO]
+    return ", ".join(dict.fromkeys(keep))
+
+
+def public_items(items, nicks=None):
     """홈페이지에 올릴 일정만: 날짜 형식이 맞고 민감한 말이 없는 것, 필요한 칸만."""
+    nicks = known_nicks() if nicks is None else set(nicks)
     out = []
     for r in items or []:
         if not isinstance(r, dict):
             continue
         r = {k: str(r.get(k) or "").strip() for k in ("date", "time", "title", "who")}
+        r["who"] = public_who(r["who"], nicks)
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) and r["title"] and not SENSITIVE.search(" ".join(r.values())):
             out.append(r)
     return sorted(out, key=lambda r: (r["date"], r["time"]))
