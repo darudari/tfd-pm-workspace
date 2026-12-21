@@ -71,7 +71,7 @@
   // ---------- 일정 관리 탭 그리기 (Workspace 카드 디자인)
   function gantt(S, today) {
     const T = S.tasks.filter(t => okDate(t.due));
-    if (!T.length) return '<p class="meempty">아직 배정된 일감이 없어요. 노션 업무 DB에서 담당자와 마감일을 정하면 여기에 막대로 나타나요.</p>';
+    if (!T.length) return '<p class="meempty">아직 배정된 일감이 없어요. 시트 \'일감\' 탭에 적으면 여기에 막대로 나타나요.</p>';
     let a = addD(today, -3), b = addD(today, 14);
     T.forEach(t => { const s = okDate(t.start) ? t.start : t.due; if (s < a) a = s; if (t.due > b) b = t.due; });
     const span = days(a, b) + 1, pct = iso => (days(a, iso) / span) * 100;

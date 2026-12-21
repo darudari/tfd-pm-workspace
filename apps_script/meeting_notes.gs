@@ -154,6 +154,8 @@ function processFile_(file, mime, f) {
   var added = addSchedule_(p.schedule, date);
   // 할 일 → 스터디 관리 시트 일감 탭 (study_board.gs, 담당은 닉네임으로)
   try { if (typeof studyAddTodos_ === 'function') studyAddTodos_(p.todos, date); } catch (e) { Logger.log('일감 추가 실패: ' + e); }
+  // 회의 정리 → 노션 회의록 DB (notion_tasks.gs. 요약·정한 것·할 일만, 채용·면접 칸은 안 보냄)
+  try { if (typeof notionMeeting_ === 'function') notionMeeting_(date, p, link); } catch (e) { Logger.log('노션 회의록 실패: ' + e); }
 
   // 3) 디스코드
   notify_('summary', discordSummary(date, p, link));

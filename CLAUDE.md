@@ -49,8 +49,8 @@
   - `스터디 관리` 시트: 멤버 · 일감 · 일정 · 로드맵 · 불참 탭 (파일 이름은 바꾸지 않는다)
   - `사업PM 스터디 활동 기록` 폼 (구글 로그인 필수)
   - `회의 녹음` 폴더
-- Apps Script 프로젝트 `회의록 정리`: `Code.gs`(= `apps_script/meeting_notes.gs`), `study_board.gs`, `notion_tasks.gs`.
-- 노션: 팀프로젝트 워크스페이스 `Game Business Workspace` 업무 DB가 일감 원본. 연동 키·DB ID·사람→닉네임 표는 Apps Script 속성에만 있다. 저장소 파일을 고치면 Apps Script에도 같은 내용으로 저장한다.
+- Apps Script 프로젝트 `회의록 정리`: `Code.gs`(= `apps_script/meeting_notes.gs`), `study_board.gs`, `notion_tasks.gs`. 저장소 파일을 고치면 Apps Script에도 같은 내용으로 저장한다.
+- 노션: 팀프로젝트 워크스페이스 `Game Business Workspace`. **컨트롤 타워는 오피스(시트)** 이고 노션 업무 DB·회의록 DB는 받아서 보여 주는 쪽 (노션에서 바뀐 상태만 오피스로 돌아옴). 연동 키·DB ID·사람→닉네임 표는 Apps Script 속성에만 있다.
 - 비공개 저장소 `darudari/pm-meetings`: 회의록, `schedule.json`, `study.json` 원본. GitHub Actions(`meeting_notes.yml`, 20분마다)가 공개용 칸만 이 저장소로 복사한다. 필요 Secret: `MEETINGS_REPO_TOKEN`(읽기 전용).
 - 회의록 흐름: 디스코드 녹음(Craig) → 드라이브 `회의 녹음` → Apps Script + Gemini 요약 → 일정은 `#pm-일정알림`과 사이트, 요약은 `#pm-주간정리`와 비공개 저장소, 채용·면접 이야기는 드라이브 비공개 폴더에만.
 - 자세한 설명: `docs/study/README.md`, `docs/pm-dashboard/README.md`
