@@ -1,47 +1,53 @@
 {
- "date": "2026-12-16",
- "engine": "규칙 기반",
- "text": "**한 줄 요약**: 🔴 주의 · 동접이 2달 연속 줄고 있어요 (11월 평균 3,260명, 전월 대비 -3.7%)\n**지금 상황**\n- 월 평균 동접: 11월 3,260명 (전월 3,385명) · 9월 6,121명 이후 계속 하락\n- 경쟁작 대비: The Division 2와 비슷한 규모 (위로는 Warframe 74,894명, Destiny 2 11,462명, Once Human 11,158명)\n- Steam 주간 판매 순위(12/8 주): TFD 미국 100위 밖 · 한국 100위 밖 (참고: Warframe 4위)\n**이번 주 있었던 일**\n- 12/10 1.4.11 업데이트\n- 12/11 1.4.11b 핫픽스\n- 12/11 신규 콘텐츠 'Colosseum-A' 공개\n**유저 반응 (선행지표)**\n- 가장 최근 측정한 1.4.5 업데이트 후 7일간 Steam 비추천 비율이 8.3%p 늘었어요 · 역대 업데이트 중 나쁜 쪽 상위 8%\n- 최근 패치 1.4.11 위험도 예측: 낮음 (위험 신호 없음)\n**다음 주 확인할 것**\n- 1.4.12 패치 이후 동접·비추천 변화\n- 동접 데이터가 1주일 넘게 쌓이면 지난주 대비 증감이 자동으로 들어가요",
- "sent_at": "2026-12-16 16:33",
+ "date": "2026-12-21",
+ "engine": "gemini-3.8-flash",
+ "text": "**한 줄 요약**: 동시 접속자가 3213명으로 17.7% 감소하고 주요국 매출도 100위 밖으로 밀려나 전반적인 지표가 부진합니다.\n**지금 상황**\n- 평균 동시 접속자는 3213명으로 이전(3903명) 대비 17.7% 줄어 하락세입니다(현재 6일, 이전 4일 집계로 데이터 부족).\n- 경쟁작인 워프레임(80055명), 데스티니 2(13865명), 디비전 2(5973명) 대비 유저 규모가 크게 뒤처집니다.\n- 스팀 판매 순위에서 한국과 미국 모두 100위 밖으로 떨어져 매출 성과가 나쁩니다.\n**이번 주 있었던 일**\n- 1.4.12 패치 적용 후 오류 수정을 위한 1.4.12b 및 1.4.12c 핫픽스가 연이어 배포되었습니다.\n- 겨울 한정 스킨 번들이 포함된 1.4.11 업데이트 이후 11일이 지나 유료화 효과가 약화되었습니다.\n**유저 반응 (선행지표)**\n- 이전 1.4.5 업데이트 당시 비추천 비율이 8.3%p 증가(통상 대비 92위)하여 유저 반응이 악화된 상태입니다.\n**다음 주 확인할 것**\n- 비추천 3.0%p 상승 예측 및 위험도 '낮음' 평가를 받은 1.4.12 패치 이후 동시 접속자 반등 여부를 확인해야 합니다.",
+ "sent_at": "2026-12-21 15:29",
  "slack": "보냄(200)",
  "metrics": {
-  "date": "2026-12-16",
+  "date": "2026-12-21",
   "tfd_ccu_7d": {
-   "days_now": 5,
-   "days_prev": 0,
-   "avg_now": 3590,
-   "avg_prev": null
+   "days_now": 6,
+   "days_prev": 4,
+   "avg_now": 3213,
+   "avg_prev": 3903,
+   "change_pct": -17.7
   },
   "rival_ccu_7d": {
    "Destiny 2": {
-    "days_now": 2,
-    "days_prev": 0,
-    "avg_now": 11462,
-    "avg_prev": null
+    "days_now": 6,
+    "days_prev": 1,
+    "avg_now": 13865,
+    "avg_prev": 11040,
+    "change_pct": 25.6
    },
    "Warframe": {
-    "days_now": 2,
-    "days_prev": 0,
-    "avg_now": 74894,
-    "avg_prev": null
+    "days_now": 6,
+    "days_prev": 1,
+    "avg_now": 80055,
+    "avg_prev": 89749,
+    "change_pct": -10.8
    },
    "The Division 2": {
-    "days_now": 2,
-    "days_prev": 0,
-    "avg_now": 3344,
-    "avg_prev": null
+    "days_now": 6,
+    "days_prev": 1,
+    "avg_now": 5973,
+    "avg_prev": 3950,
+    "change_pct": 51.2
    },
    "Borderlands 4": {
-    "days_now": 2,
-    "days_prev": 0,
-    "avg_now": 1563,
-    "avg_prev": null
+    "days_now": 6,
+    "days_prev": 1,
+    "avg_now": 2928,
+    "avg_prev": 1799,
+    "change_pct": 62.7
    },
    "Once Human": {
-    "days_now": 2,
-    "days_prev": 0,
-    "avg_now": 11158,
-    "avg_prev": null
+    "days_now": 6,
+    "days_prev": 1,
+    "avg_now": 13035,
+    "avg_prev": 13879,
+    "change_pct": -6.1
    }
   },
   "tfd_ccu_monthly_recent": [
@@ -65,7 +71,7 @@
   "latest_update": {
    "version": "1.4.11",
    "date": "2026-12-10",
-   "days_since": 6
+   "days_since": 11
   },
   "latest_measured_reaction": {
    "version": "1.4.5",
@@ -115,43 +121,33 @@
   },
   "news_last_7d": [
    {
-    "date": "2026-12-10",
-    "title": "The First Descendant Update 1.4.11",
-    "paid_or_event": false
-   },
-   {
-    "date": "2026-12-10",
-    "title": "(In-game) 12.10 (Thu) Event Info",
-    "paid_or_event": false
-   },
-   {
-    "date": "2026-12-11",
-    "title": "Summary of the December 7th (Mon) Developer Live Stream",
-    "paid_or_event": false
-   },
-   {
-    "date": "2026-12-11",
-    "title": "4/12 (Fri) – 10/12 (Thu) Results of the Crackdown on Abusive Users",
-    "paid_or_event": false
-   },
-   {
-    "date": "2026-12-11",
-    "title": "The First Descendant Hotfix 1.4.11b",
-    "paid_or_event": false
-   },
-   {
-    "date": "2026-12-11",
-    "title": "Colosseum-A Out Now! Become the Colossus and Face the Descendants",
-    "paid_or_event": false
-   },
-   {
     "date": "2026-12-15",
     "title": "Patch 1.4.12 Schedule for December 16 (Wed)",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-17",
+    "title": "The First Descendant Patch 1.4.12",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-17",
+    "title": "The First Descendant Hotfix 1.4.12b",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-18",
+    "title": "The First Descendant Hotfix 1.4.12c",
+    "paid_or_event": false
+   },
+   {
+    "date": "2026-12-18",
+    "title": "11/12 (Fri) – 17/12 (Thu) Results of the Crackdown on Abusive Users",
     "paid_or_event": false
    }
   ],
   "next_patch_risk": {
-   "version": "1.4.11",
+   "version": "1.4.12",
    "level": "낮음",
    "predicted_neg7_pp": 3.0,
    "risk_signals": []
