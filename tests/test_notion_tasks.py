@@ -97,3 +97,35 @@ def test_meeting_blocks_skip_private_columns():
     s = json.dumps(blocks, ensure_ascii=False)
     assert "방향 합의" in s and "시장 조사 (~2026-12-27)" in s
     assert "넥슨" not in s and "자소서" not in s
+
+
+def test_nick_without_notion_user_is_not_cleared():
+    pg = page("p1", "모집 공고", "제안", [])
+    out = plan([task("t1", "모집 공고", "사업PM될래용")], [pg], {"t1": snap("p1", "모집 공고", "사업PM될래용")})
+    assert out["pulls"] == [] and out["patches"] == []
+
+
+TEAM_SCHEMA = {
+    "이름": {"type": "title"}, "상태": {"type": "status", "status": {"options": [{"name": n} for n in ["진행 예정", "진행 중", "검토 중", "완료"]]}},
+    "담당자": {"type": "people"}, "시작일": {"type": "date"}, "종료일": {"type": "date"}, "우선순위": {"type": "select", "select": {"options": []}},
+}
+
+
+def test_cfg_detects_team_board_columns():
+    cfg = js("g.notionCfg(S)", S=TEAM_SCHEMA)
+    assert cfg["prop"] == {"title": "이름", "status": "상태", "who": "담당자", "due": "종료일", "start": "시작일"}
+    assert cfg["names"] == {"todo": "진행 예정", "doing": "진행 중", "done": "완료"}
+
+
+def test_plan_with_separate_start_and_end_columns():
+    cfg = js("g.notionCfg(S)", S=TEAM_SCHEMA)
+    out = js("g.notionPlan(T,P,S,M,C)", T=[task("t1", "시장 조사", "정이", "doing", "2026-12-21", "2026-12-27")], P=[], S={}, M=PEOPLE, C=cfg)
+    props = out["creates"][0]["props"]
+    assert props["시작일"]["date"] == {"start": "2026-12-21"} and props["종료일"]["date"] == {"start": "2026-12-27"}
+    assert props["상태"]["status"]["name"] == "진행 중" and props["이름"]["title"][0]["text"]["content"] == "시장 조사"
+    pg = {"id": "p1", "properties": {"이름": {"type": "title", "title": [{"plain_text": "시장 조사"}]},
+                                     "상태": {"type": "status", "status": {"name": "검토 중"}}, "담당자": {"type": "people", "people": [{"id": "u-1"}]},
+                                     "시작일": {"type": "date", "date": {"start": "2026-12-21"}}, "종료일": {"type": "date", "date": {"start": "2026-12-28"}}}}
+    snap_ = {"page": "p1", "title": "시장 조사", "nick": "정이", "start": "2026-12-21", "due": "2026-12-27", "st": "doing"}
+    out = js("g.notionPlan(T,P,S,M,C)", T=[task("t1", "시장 조사", "정이", "doing", "2026-12-21", "2026-12-27")], P=[pg], S={"t1": snap_}, M=PEOPLE, C=cfg)
+    assert out["pulls"] == [{"id": "t1", "fields": {"due": "2026-12-28"}}] and out["patches"] == []
