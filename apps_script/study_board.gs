@@ -125,7 +125,6 @@ function studyOnForm(e) {
       notify_('schedule', '🙋 **' + nick + '**님이 ' + date + (title ? ' \'' + title + '\'' : '') + ' 불참을 알렸어요.');
     } else {
       var id = (task.match(/\[(\w+)\]\s*$/) || [])[1];
-      if (typeof notionMark_ === 'function' && notionMark_(id, nick, kind === '완료했어요' ? 'done' : 'doing')) { studyPublish_(ss, studyForm_(ss)); return; }
       var sh = ss.getSheetByName('일감'); studyTaskHeader_(sh);
       var rows = sh.getDataRange().getValues();
       for (var i = 1; i < rows.length; i++) {
@@ -152,7 +151,7 @@ function studyOnChange() {
   try {
     var ss = studyBook_(), d = studyRead_(ss), p = PropertiesService.getScriptProperties();
     var told = JSON.parse(p.getProperty('STUDY_TOLD') || '{}'), fresh = [];
-    d.tasks.forEach(function (t) { if (!told[t.id] && t.status !== 'done') { told[t.id] = 1; fresh.push(t); } });
+    d.tasks.forEach(function (t) { if (!told[t.id] && t.status !== 'done' && t.who) { told[t.id] = 1; fresh.push(t); } });   // 담당이 정해졌을 때 한 번 알림
     if (fresh.length) {
       p.setProperty('STUDY_TOLD', JSON.stringify(told));
       notify_('schedule', ['📌 **새 일감이 배정됐어요**'].concat(fresh.map(function (t) {
@@ -222,8 +221,6 @@ function studyRead_(ss) {
     tasks.push({ id: id, who: byNick[s_(r[1])] || '', nick: s_(r[1]), title: s_(r[2]), start: studyIso_(r[3]), due: studyIso_(r[4]),
                  status: STUDY_STATUS[s_(r[5])] || 'todo', done_at: studyIso_(r[6]) });
   });
-  var nt = typeof notionTasks_ === 'function' ? notionTasks_(byNick) : null;   // 노션 업무 DB가 켜져 있으면 일감 원본은 노션 (notion_tasks.gs)
-  if (nt) tasks = nt;
   var events = studyRows_(ss, '일정').map(function (r) { return { date: studyIso_(r[0]), time: studyHm_(r[1]), title: s_(r[2]), where: s_(r[3]) }; })
     .filter(function (e) { return e.date && e.title; });
   var roadmap = studyRows_(ss, '로드맵').map(function (r) { return { name: s_(r[0]), note: s_(r[1]), status: STUDY_ROAD[s_(r[2])] || 'next' }; });
