@@ -1,5 +1,5 @@
 {
- "checked_at_kst": "2026-12-22 02:56",
+ "checked_at_kst": "2026-12-22 03:16",
  "columns": [
   "수집원",
   "실행·검사",
@@ -12,9 +12,9 @@
    "label": "Steam 리뷰",
    "col": 0,
    "status": "ok",
-   "last": "2026-12-21",
-   "age_days": 1,
-   "count": 1490,
+   "last": "2026-12-22",
+   "age_days": 0,
+   "count": 1491,
    "unit": "건",
    "from": [],
    "note": "",
@@ -25,9 +25,9 @@
    "id": "steam_news",
    "label": "Steam 공지",
    "col": 0,
-   "status": "failed",
-   "last": "2026-12-18",
-   "age_days": 4,
+   "status": "ok",
+   "last": "2026-12-22",
+   "age_days": 0,
    "count": 59,
    "unit": "건",
    "from": [],
@@ -40,9 +40,9 @@
    "label": "Steam 동접",
    "col": 0,
    "status": "ok",
-   "last": "2026-12-21",
-   "age_days": 1,
-   "count": 10,
+   "last": "2026-12-22",
+   "age_days": 0,
+   "count": 11,
    "unit": "일",
    "from": [],
    "note": "",
@@ -68,8 +68,8 @@
    "label": "넥슨 메타",
    "col": 0,
    "status": "ok",
-   "last": "2026-12-21T23:58:36+09:00",
-   "age_days": 1,
+   "last": "2026-12-22T03:09:23+09:00",
+   "age_days": 0,
    "count": 56,
    "unit": "파일",
    "from": [],
@@ -82,12 +82,12 @@
    "label": "넥슨 리더보드",
    "col": 0,
    "status": "ok",
-   "last": "2026-12-21",
-   "age_days": 1,
-   "count": 0,
+   "last": "2026-12-22",
+   "age_days": 0,
+   "count": 80,
    "unit": "개 표/일",
    "from": [],
-   "note": "쌓인 날 10일",
+   "note": "쌓인 날 11일",
    "fix": "NEXON_API_KEY 시크릿 확인 (만료·한도)",
    "upstream_issue": []
   },
@@ -123,10 +123,10 @@
    "id": "actions",
    "label": "GitHub Actions 매일 수집",
    "col": 1,
-   "status": "failed",
-   "last": "2026-12-21T23:58:36+09:00",
-   "age_days": 1,
-   "count": 59,
+   "status": "ok",
+   "last": "2026-12-22T03:09:23+09:00",
+   "age_days": 0,
+   "count": 60,
    "unit": "번 실행",
    "from": [
     "steam_reviews",
@@ -140,17 +140,15 @@
    ],
    "note": "매일 09:17 KST",
    "fix": "저장소 Actions 탭에서 실패 로그 확인",
-   "upstream_issue": [
-    "Steam 공지"
-   ]
+   "upstream_issue": []
   },
   {
    "id": "validate",
    "label": "검증 (빠진 값·오류)",
    "col": 1,
    "status": "ok",
-   "last": "2026-12-21T23:58:36+09:00",
-   "age_days": 1,
+   "last": "2026-12-22T03:09:23+09:00",
+   "age_days": 0,
    "count": 0,
    "unit": "건 문제",
    "from": [
@@ -158,9 +156,7 @@
    ],
    "note": "validate.py",
    "fix": "data/last_run.json 의 errors 확인",
-   "upstream_issue": [
-    "GitHub Actions 매일 수집"
-   ]
+   "upstream_issue": []
   },
   {
    "id": "summary",
@@ -237,7 +233,7 @@
    "status": "ok",
    "last": "2026-12-22",
    "age_days": 0,
-   "count": 1490,
+   "count": 1491,
    "unit": "건 리뷰 검색",
    "from": [
     "dashboard",
