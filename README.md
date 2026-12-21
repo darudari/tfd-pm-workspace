@@ -1,6 +1,5 @@
 # 퍼스트 디센던트 시즌 업데이트 사후 검증 — 데이터 수집기
 
-> 전체 구조·현재 상태·이어서 하는 법은 **[HANDOFF.md](HANDOFF.md)**.
 > 사업PM 대시보드 `docs/pm-dashboard/` · Slack 에이전트 `docs/slack/` · MCP 서버 `docs/mcp/` · 테스트 `python -m pytest tests -q`
 
 매일 09:17(KST) GitHub Actions가 `scripts/collect.py`를 실행해 `data/`에 쌓고 커밋합니다.
