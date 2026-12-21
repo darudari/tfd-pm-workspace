@@ -40,26 +40,40 @@ def test_new_sheet_task_is_created_in_notion():
     assert c["props"]["상태"]["status"]["name"] == "제안"
 
 
-def test_notion_status_change_comes_back_to_office():
-    pg = page("p1", "시장 조사", "완료", ["u-1"], {"start": "2026-12-21", "end": "2026-12-27"})
-    out = plan([task("t1", "시장 조사", "정이", "todo", "2026-12-21", "2026-12-27")], [pg], {"t1": {"page": "p1", "st": "todo"}})
-    assert out["pulls"] == [{"id": "t1", "st": "done"}]
-    assert out["patches"] == [] and out["state"]["t1"]["st"] == "done"
+def snap(page, title, nick="", start="", due="", st="todo"):
+    return {"page": page, "title": title, "nick": nick, "start": start, "due": due, "st": st}
 
 
-def test_office_wins_on_title_assignee_and_both_changed():
-    pg = page("p1", "노션에서 바꾼 제목", "진행", ["u-5"])
-    out = plan([task("t1", "시장 조사", "정이", "done", "", "2026-12-27")], [pg], {"t1": {"page": "p1", "st": "todo"}})
-    assert out["pulls"] == []
+def test_notion_changes_come_back_to_office():
+    pg = page("p1", "시장 조사 (3종)", "완료", ["u-5"], {"start": "2026-12-28"})
+    out = plan([task("t1", "시장 조사", "정이", "todo", "", "2026-12-27")], [pg], {"t1": snap("p1", "시장 조사", "정이", "", "2026-12-27")})
+    assert out["pulls"] == [{"id": "t1", "fields": {"title": "시장 조사 (3종)", "nick": "일지매", "due": "2026-12-28", "st": "done"}}]
+    assert out["patches"] == [] and out["state"]["t1"]["st"] == "done" and out["state"]["t1"]["nick"] == "일지매"
+
+
+def test_office_wins_when_both_changed_and_pushes_its_changes():
+    pg = page("p1", "노션 제목", "진행", ["u-5"], {"start": "2026-12-27"})
+    out = plan([task("t1", "오피스 제목", "정이", "done", "", "2026-12-30")], [pg], {"t1": snap("p1", "원래 제목", "정이", "", "2026-12-27")})
+    # 제목·상태는 둘 다 바뀜 → 오피스, 담당은 노션에서만 바뀜 → 가져옴, 마감은 오피스에서만 바뀜 → 노션에 씀
+    assert out["pulls"] == [{"id": "t1", "fields": {"nick": "일지매"}}]
     props = out["patches"][0]["props"]
-    assert props["업무명"]["title"][0]["text"]["content"] == "시장 조사"
-    assert props["담당자"]["people"] == [{"id": "u-1"}] and props["상태"]["status"]["name"] == "완료"
+    assert props["업무명"]["title"][0]["text"]["content"] == "오피스 제목"
+    assert props["상태"]["status"]["name"] == "완료" and props["마감일"]["date"] == {"start": "2026-12-30"}
+    assert "담당자" not in props
+
+
+def test_unknown_notion_person_is_left_alone():
+    pg = page("p1", "킥오프", "제안", ["u-9"])
+    out = plan([task("t1", "킥오프", "정이")], [pg], {"t1": snap("p1", "킥오프", "정이")})
+    assert out["pulls"] == [] and out["patches"] == []
 
 
 def test_no_patch_when_same_and_select_status():
     pg = page("p1", "킥오프", "진행", ["u-5"], {"start": "2026-12-24"}, stype="select")
-    out = plan([task("t1", "킥오프", "일지매", "doing", "", "2026-12-24")], [pg], {"t1": {"page": "p1", "st": "doing"}})
+    out = plan([task("t1", "킥오프", "일지매", "doing", "", "2026-12-24")], [pg], {"t1": snap("p1", "킥오프", "일지매", "", "2026-12-24", "doing")})
     assert out["patches"] == [] and out["pulls"] == [] and out["creates"] == []
+    out = plan([task("t1", "킥오프", "일지매", "done", "", "2026-12-24")], [pg], {"t1": snap("p1", "킥오프", "일지매", "", "2026-12-24", "doing")})
+    assert out["patches"][0]["props"] == {"상태": {"select": {"name": "완료"}}}
 
 
 def test_notion_only_task_is_imported_without_real_name():
@@ -72,7 +86,7 @@ def test_notion_only_task_is_imported_without_real_name():
 
 
 def test_deleted_notion_page_is_not_recreated():
-    out = plan([task("t1", "시장 조사")], [], {"t1": {"page": "gone", "st": "todo"}})
+    out = plan([task("t1", "시장 조사")], [], {"t1": snap("gone", "시장 조사")})
     assert out["creates"] == [] and out["patches"] == []
 
 

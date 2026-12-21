@@ -171,7 +171,7 @@ function studyHourly() {
   if (hour === 9 && !sent['due' + today]) {
     var tmr = Utilities.formatDate(new Date(now.getTime() + 864e5), 'Asia/Seoul', 'yyyy-MM-dd');
     var lines = studyDueLines(d, today, tmr);
-    if (lines.length) notify_('schedule', ['⏰ **오늘의 일감 체크**'].concat(lines).concat(['끝냈으면 활동 기록: <' + STUDY_HOME + '>']).join('\n'));
+    if (lines.length) notify_('schedule', ['⏰ **오늘의 일감 체크**'].concat(lines).concat(['끝냈으면 노션에서 완료로 바꿔 주세요. 현황: <' + STUDY_HOME + '>']).join('\n'));
     sent['due' + today] = 1;
   }
   d.events.forEach(function (e) {

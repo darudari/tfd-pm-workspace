@@ -45,7 +45,7 @@
   // 그 멤버 로봇이 본인에게 하는 말
   function notes(m, S, today, next) {
     const out = [], open = mine(S, m).filter(t => t.status !== 'done');
-    open.filter(t => okDate(t.due) && t.due < today).forEach(t => out.push({ k: 'bad', t: `'${t.title}' 마감(${md(t.due)})이 지났어요. 끝냈으면 활동 기록에서 완료를 눌러 주세요.` }));
+    open.filter(t => okDate(t.due) && t.due < today).forEach(t => out.push({ k: 'bad', t: `'${t.title}' 마감(${md(t.due)})이 지났어요. 끝냈으면 노션에서 완료로 바꿔 주세요.` }));
     open.filter(t => okDate(t.due) && t.due >= today).sort((a, b) => a.due.localeCompare(b.due)).forEach(t => {
       const d = days(today, t.due);
       out.push({ k: d <= 1 ? 'warn' : '', t: `'${t.title}' ${d === 0 ? '오늘 마감이에요!' : d === 1 ? '내일 마감이에요.' : `마감까지 ${d}일 남았어요 (${md(t.due)}).`}` });
@@ -98,10 +98,10 @@
          ${absNext.length ? `<p class="msabs">불참 신고: ${absNext.map(esc).join(', ')}</p>` : ''}` : '<p class="meempty">예정된 일정이 없어요.</p>'}
        ${evs.length > 1 ? `<ul class="msweek">${evs.slice(1, 5).map(e => `<li><time>${md(e.date)}${e.time ? ' ' + esc(e.time) : ''}</time>${esc(e.title)}</li>`).join('')}</ul>` : ''}
       </section>
-      <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>완료 체크 · 불참 신고는 폼으로</small></div>
+      <section class="mecard"><div class="mech"><h3>${me ? esc(me.nick) + '님 할 일' : isAdmin ? '관리자' : '활동 기록'}</h3><small>일감 상태는 노션에서 · 불참 신고는 폼으로</small></div>
        ${me ? `<ul class="msnotes">${notes(me, S, today, next).map(n => `<li class="${n.k}">${esc(n.t)}</li>`).join('')}</ul>` : ''}
-       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.filter(m => m.id !== 'admin').map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 활동 기록 폼만 돼요. 일감·일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
-       ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">활동 기록하기</a>` : '<span class="msbtn off">활동 기록 폼 준비 중</span>'}
+       ${isAdmin ? `<p class="msadm">개인 링크: ${S.members.filter(m => m.id !== 'admin').map(m => `<code>?study=${esc(m.nick)}#me</code>`).join(' ')}</p><p class="msadm">개인 링크는 보기와 불참 신고 폼만 돼요. 일감은 노션에서 바뀌면 15분 안에 여기로 들어와요. 일정·구성은 관리 시트에서만 바꿔요.</p>` : ''}
+       ${form ? `<a class="msbtn" href="${esc(form)}" target="_blank" rel="noopener">불참 신고 · 활동 기록</a>` : '<span class="msbtn off">활동 기록 폼 준비 중</span>'}
       </section>
      </div>
      <section class="mecard"><div class="mech"><h3>멤버</h3><small>오피스의 같은 색 로봇이 이 상태대로 움직여요</small></div>

@@ -1,12 +1,14 @@
 /**
  * 오피스 → 노션 내보내기 (study_board.gs 와 같은 Apps Script 프로젝트에 새 파일 `notion_tasks` 로 붙여 넣기)
- * 컨트롤 타워는 오피스(`스터디 관리` 시트 + 사이트)다. 노션은 받아서 보여 주는 쪽. AI 호출 없음, 노션 API 무료 (비용 0).
+ * 팀원은 노션에서 일하고 (상태·담당·마감 변경), 디스코드에서 회의한다. 오피스는 노션이 혼자 못 하는 것을 자동으로 한다:
+ * 회의 녹음 → 회의록 → 일감 → 노션 등록, 노션 변경 → 디스코드 알림, 마감·일정 알림, 로봇·간트 현황.
+ * 나중에 개발용 깃허브가 생기면 커밋·PR → 노션 일감 · 디스코드 알림도 여기에 붙인다. AI 호출 없음, 노션 API 무료 (비용 0).
  *
  * 흐름: 디스코드 회의 → 회의록(meeting_notes.gs) → 할 일은 시트 '일감' 탭 → 지민이 담당·마감 배분
  *       → 15분마다 notionSync:
- *         1) 시트 일감을 노션 업무 DB로 내보낸다 (없으면 만들고, 업무명·담당자·마감일·상태는 시트 기준으로 맞춤)
- *         2) 노션에서 팀원이 상태만 바꿨으면 (진행·완료) 시트로 가져온다 → 사이트 로봇·간트·디스코드에 반영
- *            시트와 노션이 둘 다 바뀌었으면 시트(오피스)가 이긴다
+ *         1) 시트 일감을 노션 업무 DB로 내보낸다 (없으면 만들고, 시트에서 바꾼 칸은 노션에 쓴다)
+ *         2) 노션에서 팀원이 바꾼 칸 (업무명 · 담당자 · 마감일 · 상태) 은 시트로 가져온다 → 사이트 로봇·간트·디스코드에 반영
+ *            같은 칸을 시트와 노션에서 둘 다 바꿨으면 시트(오피스)가 이긴다
  *         3) 노션에서 새로 만든 일감은 시트로 가져온다 → 지민이 오피스에서 배분
  *       회의록이 정리되면 노션 회의록 DB에도 한 장 올린다 (요약 · 정한 것 · 할 일. 채용·면접 내용은 보내지 않음)
  *
@@ -15,7 +17,7 @@
  *   NOTION_TASKS_DB     업무 DB ID
  *   NOTION_MEETINGS_DB  회의록 DB ID (선택. 비우면 회의록은 안 보냄)
  *   NOTION_PEOPLE_MAP   {"노션 사용자 ID": "닉네임"}  ← notionSetup 로그에 사용자 ID가 나온다. 실명은 저장소·사이트로 안 나감
- *   NOTION_SYNC         (자동) 일감 ID ↔ 노션 페이지 · 마지막으로 맞춘 상태
+ *   NOTION_SYNC         (자동) 일감 ID ↔ 노션 페이지 · 마지막으로 맞춘 값
  *
  * 처음 한 번: NOTION_TOKEN 넣고 notionSetup 실행 → 로그의 DB ID · 사용자 ID로 나머지 속성을 채우고 한 번 더 실행.
  * 끄려면 NOTION_TASKS_DB 속성을 지운다.
@@ -77,7 +79,7 @@ function notionSync() {
       if (first) told[x.id] = 1;   // 처음 맞출 때 이미 있던 노션 일감은 한꺼번에 알리지 않는다
     });
     // 3) 시트 → 노션 (만들기 · 맞추기)
-    plan.creates.forEach(function (x) { state[x.id] = { page: notionFetch_('post', 'pages', { parent: { database_id: p.getProperty('NOTION_TASKS_DB') }, properties: x.props }).id, st: x.st }; });
+    plan.creates.forEach(function (x) { x.snap.page = notionFetch_('post', 'pages', { parent: { database_id: p.getProperty('NOTION_TASKS_DB') }, properties: x.props }).id; state[x.id] = x.snap; });
     plan.patches.forEach(function (x) { notionFetch_('patch', 'pages/' + x.page, { properties: x.props }); });
     Object.keys(plan.state).forEach(function (k) { state[k] = plan.state[k]; });
     p.setProperty('NOTION_SYNC', JSON.stringify(state));
@@ -98,23 +100,29 @@ function notionPages_() {
   return pages;
 }
 
-// 노션에서 팀원이 바꾼 상태를 시트 줄에 적는다 (폼으로 기록했을 때와 같은 칸 · 같은 알림)
+// 노션에서 바뀐 칸을 시트 줄에 적는다. 상태는 폼으로 기록했을 때와 같은 칸 · 같은 디스코드 알림
 function notionPullRow_(sh, x, today) {
-  var rows = sh.getDataRange().getValues();
+  var rows = sh.getDataRange().getValues(), f = x.fields;
   for (var i = 1; i < rows.length; i++) {
     if (s_(rows[i][0]) !== x.id) continue;
-    var nick = s_(rows[i][1]) || '(담당 없음)', title = s_(rows[i][2]);
-    if (x.st === 'done') {
+    var row = i + 1;
+    if ('nick' in f) sh.getRange(row, 2).setValue(f.nick);
+    if ('title' in f) sh.getRange(row, 3).setValue(f.title);
+    if ('start' in f) sh.getRange(row, 4).setValue(f.start);
+    if ('due' in f) sh.getRange(row, 5).setValue(f.due);
+    var nick = ('nick' in f ? f.nick : s_(rows[i][1])) || '(담당 없음)', title = 'title' in f ? f.title : s_(rows[i][2]);
+    if (f.st === 'done') {
       var began = studyIso_(rows[i][7]) || studyIso_(rows[i][3]) || today;
-      sh.getRange(i + 1, 6, 1, 4).setValues([['완료', today, began, studyTook(began, today)]]);
-      notify_('schedule', '✅ **' + nick + '**님이 \'' + title + '\' 일감을 완료했어요! 🎉 (노션)');
-    } else if (x.st === 'doing') {
-      sh.getRange(i + 1, 6).setValue('진행 중');
-      if (!studyIso_(rows[i][7])) sh.getRange(i + 1, 8).setValue(today);
-      notify_('schedule', '🛠️ **' + nick + '**님이 \'' + title + '\' 일감을 시작했어요. (노션)');
-    } else {
-      sh.getRange(i + 1, 6).setValue('할 일');
+      sh.getRange(row, 6, 1, 4).setValues([['완료', today, began, studyTook(began, today)]]);
+      notify_('schedule', '✅ **' + nick + '**님이 \'' + title + '\' 일감을 완료했어요! 🎉');
+    } else if (f.st === 'doing') {
+      sh.getRange(row, 6).setValue('진행 중');
+      if (!studyIso_(rows[i][7])) sh.getRange(row, 8).setValue(today);
+      notify_('schedule', '🛠️ **' + nick + '**님이 \'' + title + '\' 일감을 시작했어요.');
+    } else if (f.st === 'todo') {
+      sh.getRange(row, 6).setValue('할 일');
     }
+    if ('due' in f && f.due && !f.st) notify_('schedule', '📆 \'' + title + '\' 마감이 ' + f.due + '(으)로 바뀌었어요. (' + nick + ')');
     return;
   }
 }
@@ -145,59 +153,71 @@ function notionFetch_(method, path, body) {
 
 // ========== 순수 함수 ==========
 
-// 시트 일감 · 노션 페이지 · 지난번 맞춘 상태 → 할 일 목록
-//   creates: 노션에 새로 만들 일감  patches: 노션에서 고칠 칸  pulls: 노션에서 바뀐 상태를 시트로
-//   imports: 노션에서만 있는 일감을 시트로  state: 새로 기억할 {일감 ID: {page, st}}
+// 시트 일감 · 노션 페이지 · 지난번 맞춘 값 → 할 일 목록
+//   칸마다 (업무명 · 담당 · 시작 · 마감 · 상태) 지난번 맞춘 값과 비교해서, 노션에서만 바뀌었으면 시트로 가져오고
+//   시트에서 바뀌었으면 (또는 둘 다 바뀌었으면) 시트 값을 노션에 쓴다 → 오피스가 최종 판단
+//   creates: 노션에 새로 만들 일감  patches: 노션에서 고칠 칸  pulls: 노션에서 바뀐 칸을 시트로
+//   imports: 노션에서만 있는 일감을 시트로  state: 새로 기억할 {일감 ID: {page, title, nick, start, due, st}}
+var NOTION_FIELDS = ['title', 'nick', 'start', 'due', 'st'];
 function notionPlan(tasks, pages, state, people) {
   var s = function (x) { return x == null ? '' : String(x).trim(); };
   var iso = function (x) { x = s(x).slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : ''; };
   var text = function (p) { return p ? (p[p.type] || []).map(function (x) { return x.plain_text; }).join('') : ''; };
-  var userOf = {}; Object.keys(people || {}).forEach(function (id) { userOf[people[id]] = id; });   // 닉네임 → 노션 사용자 ID
+  people = people || {}; state = state || {};
+  var userOf = {}; Object.keys(people).forEach(function (id) { userOf[people[id]] = id; });   // 닉네임 → 노션 사용자 ID
   var byPage = {}, mine = {}, out = { creates: [], patches: [], pulls: [], imports: [], state: {} };
   (pages || []).forEach(function (pg) { if (pg && !pg.archived && !pg.in_trash) byPage[pg.id] = pg; });
-  Object.keys(state || {}).forEach(function (k) { mine[state[k].page] = 1; });
+  Object.keys(state).forEach(function (k) { mine[state[k].page] = 1; });
 
+  // 노션 한 줄 읽기. 담당자가 있는데 표에 없는 사람이면 nick = null (모름: 시트 값을 건드리지 않고, 노션 담당자도 지우지 않음)
   var read = function (pg) {
     var P = pg.properties || {}, st = P[NOTION_PROP.status] || {}, dt = (P[NOTION_PROP.due] || {}).date || {};
-    var who = ((P[NOTION_PROP.who] || {}).people || []).map(function (u) { return u.id; });
-    return { title: s(text(P[NOTION_PROP.title])), stType: st.type || 'status', st: NOTION_STATUS[s((st.status || st.select || {}).name)] || 'todo',
-             who: who, start: dt.end ? iso(dt.start) : '', due: iso(dt.end) || iso(dt.start) };
+    var ids = ((P[NOTION_PROP.who] || {}).people || []).map(function (u) { return u.id; });
+    var nick = ''; ids.some(function (u) { if (people[u]) { nick = people[u]; return true; } return false; });
+    if (!nick && ids.length) nick = null;
+    return { title: s(text(P[NOTION_PROP.title])), nick: nick, start: dt.end ? iso(dt.start) : '', due: iso(dt.end) || iso(dt.start),
+             st: NOTION_STATUS[s((st.status || st.select || {}).name)] || 'todo', stType: st.type || 'status' };
   };
-  var want = function (t, stType, withStatus) {
-    var P = {}, who = userOf[t.nick];
-    P[NOTION_PROP.title] = { title: [{ text: { content: t.title } }] };
-    P[NOTION_PROP.who] = { people: who ? [{ id: who }] : [] };
-    P[NOTION_PROP.due] = { date: t.due ? (t.start && t.start < t.due ? { start: t.start, end: t.due } : { start: t.due }) : null };
-    if (withStatus) { var n = { name: NOTION_NAME[t.status] }; P[NOTION_PROP.status] = stType === 'select' ? { select: n } : { status: n }; }
+  // 시트 한 줄을 노션과 같은 모양으로 (시작은 마감보다 앞일 때만 기간으로)
+  var sheet = function (t) {
+    var due = iso(t.due), start = iso(t.start);
+    return { title: s(t.title), nick: s(t.nick), start: start && due && start < due ? start : '', due: due, st: t.status || 'todo' };
+  };
+  var props = function (v, stType, keys) {
+    var P = {};
+    if (keys.title) P[NOTION_PROP.title] = { title: [{ text: { content: v.title } }] };
+    if (keys.nick) P[NOTION_PROP.who] = { people: userOf[v.nick] ? [{ id: userOf[v.nick] }] : [] };
+    if (keys.due || keys.start) P[NOTION_PROP.due] = { date: v.due ? (v.start ? { start: v.start, end: v.due } : { start: v.due }) : null };
+    if (keys.st) { var n = { name: NOTION_NAME[v.st] }; P[NOTION_PROP.status] = stType === 'select' ? { select: n } : { status: n }; }
     return P;
   };
+  var snap = function (page, v) { return { page: page, title: v.title, nick: v.nick, start: v.start, due: v.due, st: v.st }; };
+  var all = { title: 1, nick: 1, start: 1, due: 1, st: 1 };
 
   (tasks || []).forEach(function (t) {
-    var last = (state || {})[t.id], pg = last && byPage[last.page];
-    if (!last) { out.creates.push({ id: t.id, st: t.status, props: want(t, 'status', true) }); return; }
+    var last = state[t.id], v = sheet(t);
+    if (!last) { out.creates.push({ id: t.id, snap: snap('', v), props: props(v, 'status', all) }); return; }
+    var pg = byPage[last.page];
     if (!pg) return;   // 노션에서 지웠으면 다시 만들지 않는다
-    var n = read(pg), sheetMoved = t.status !== last.st, notionMoved = n.st !== last.st;
-    if (notionMoved && !sheetMoved) {   // 팀원이 노션에서 상태만 바꿈 → 시트로
-      out.pulls.push({ id: t.id, st: n.st });
-      out.state[t.id] = { page: last.page, st: n.st };
-      t = Object.assign({}, t, { status: n.st });
-    } else {
-      out.state[t.id] = { page: last.page, st: t.status };
-    }
-    var whoId = userOf[t.nick] || '';
-    var same = n.title === t.title && n.due === (t.due || '') && n.start === (t.start && t.due && t.start < t.due ? t.start : '') &&
-               n.who.join(',') === whoId && n.st === t.status;
-    if (!same) out.patches.push({ page: last.page, props: want(t, n.stType, n.st !== t.status) });
+    var n = read(pg), merged = {}, pulled = {}, push = {}, any = false, dirty = false;
+    NOTION_FIELDS.forEach(function (f) {
+      var lv = last[f] == null ? v[f] : last[f], nv = n[f] === null ? lv : n[f];
+      if (nv !== lv && v[f] === lv) { merged[f] = nv; pulled[f] = nv; any = true; }   // 노션에서만 바뀜 → 시트로
+      else merged[f] = v[f];
+      if (merged[f] !== nv) { push[f] = 1; dirty = true; }
+    });
+    if (any) out.pulls.push({ id: t.id, fields: pulled });
+    if (dirty) out.patches.push({ page: last.page, props: props(merged, n.stType, push) });
+    out.state[t.id] = snap(last.page, merged);
   });
 
-  // 노션에만 있는 일감 → 시트로 (지민이 오피스에서 배분)
+  // 노션에만 있는 일감 → 시트로 (담당이 비었으면 지민이 오피스에서 배분)
   Object.keys(byPage).forEach(function (id) {
     if (mine[id]) return;
     var n = read(byPage[id]); if (!n.title) return;
-    var nick = ''; n.who.some(function (u) { if (people[u]) { nick = people[u]; return true; } return false; });
-    var tid = 'n' + id.replace(/-/g, '').slice(-8);
-    out.imports.push({ id: tid, page: id, nick: nick, title: n.title, start: n.start, due: n.due, status: n.st });
-    out.state[tid] = { page: id, st: n.st };
+    var tid = 'n' + id.replace(/-/g, '').slice(-8), v = { title: n.title, nick: n.nick || '', start: n.start, due: n.due, st: n.st };
+    out.imports.push({ id: tid, title: v.title, nick: v.nick, start: v.start, due: v.due, status: v.st });
+    out.state[tid] = snap(id, v);
   });
   return out;
 }
