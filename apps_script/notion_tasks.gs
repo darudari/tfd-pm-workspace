@@ -138,6 +138,12 @@ function notionMeeting_(date, p, link) {
   var page = { parent: { database_id: db }, properties: {}, children: notionMeetingBlocks(p, link) };
   page.properties[titleKey] = { title: [{ text: { content: date + ' ' + (p.title || '회의') } }] };
   if (dateKey) page.properties[dateKey] = { date: { start: date } };
+  // 문서 DB에 '종류' 같은 선택 칸이 있으면 회의록 옵션을 고른다 (예: 회의록 · Meeting)
+  Object.keys(schema).some(function (k) {
+    var sel = schema[k].type === 'select' && (schema[k].select.options || []).filter(function (o) { return /회의|meeting/i.test(o.name); })[0];
+    if (sel) page.properties[k] = { select: { name: sel.name } };
+    return !!sel;
+  });
   notionFetch_('post', 'pages', page);
 }
 
