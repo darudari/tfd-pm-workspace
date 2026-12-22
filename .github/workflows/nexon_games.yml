@@ -31,6 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add docs/pm-dashboard/nexon_games.json
+          mkdir -p data/nexon_market
+          git add docs/pm-dashboard/nexon_games.json data/nexon_market   # 시세는 나중에 다시 못 받아서 날짜별로 쌓는다
           git diff --cached --quiet || git commit -m "nexon games $(TZ=Asia/Seoul date '+%F %H:%M')"
           for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도

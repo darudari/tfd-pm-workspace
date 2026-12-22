@@ -70,3 +70,38 @@ def test_test_server_posts_are_not_updates():
     rows = [{"title": "12/17(목) 정식 서버 변경점 안내", "date": "2026-12-17T03:00:00Z"}, {"title": "12/4(금) 테스트 서버 업데이트 변경점 안내", "date": "2026-12-04T03:00:00Z"}]
     game = {"id": "heroes", "paths": {"update": ("notice-patch", "patch_notice")}}
     assert len(m.notices(game, lambda p: {"patch_notice": rows})["update"]) == 1
+
+
+def market(url, headers=None):
+    row = lambda d, p: {"date_update": d, "item_name": "인챈트 스크롤", "average_price": p, "min_price": p - 1, "max_price": p + 1, "item_option": {"suffix_enchant_preset_1": "집념"}}
+    if m.urllib.parse.quote("인챈트 스크롤") not in url:
+        return {"item": [], "next_cursor": None}
+    if "cursor=" in url:
+        return {"item": [row("2026-12-16T02:00:00Z", 30)], "next_cursor": None}
+    return {"item": [row("2026-12-15T14:00:00Z", 10), row("2026-12-15T16:00:00Z", 20)], "next_cursor": "다음"}
+
+
+def test_heroes_market_is_one_row_per_day_and_first_day_is_not_overwritten(tmp_path):
+    rows = m.market_rows(market, pause=0)
+    assert rows[1:] == [["2026-12-15", "인챈트 스크롤", "", "집념", 1, 10, 9, 11], ["2026-12-16", "인챈트 스크롤", "", "집념", 2, 25, 19, 31]]   # 한국 날짜 기준
+    old = [rows[0], ["2026-12-15", "인챈트 스크롤", "", "집념", 24, 99, 9, 99], ["2026-12-16", "인챈트 스크롤", "", "집념", 1, 1, 1, 1]]
+    m.save(tmp_path, old, lambda d: True)
+    m.save_market(rows, tmp_path)
+    assert (tmp_path / "2026-12.csv").read_text(encoding="utf-8").splitlines()[1:] == ["2026-12-15,인챈트 스크롤,,집념,24,99,9,99", "2026-12-16,인챈트 스크롤,,집념,2,25,19,31"]
+
+
+def test_auction_is_kept_by_month_without_raw_rows(tmp_path):
+    m.save(tmp_path / "mabinogi", [["date"], ["2026-11-30"]], lambda d: True)
+    out, errors = m.build({}, {"NEXON_KEY_MABINOGI": "k"}, NOW, fake, pause=0, market=tmp_path)
+    text = (tmp_path / "mabinogi" / "2026-12.csv").read_text(encoding="utf-8")
+    assert not errors and text.splitlines()[1:] == ["2026-12-22,21:43,종류,보석,2,4,400,100"]   # 5건이 안 되는 아이템은 빠진다
+    assert "거래번호" not in text and "비밀 이름" not in text and (tmp_path / "mabinogi" / "2026-11.csv").exists()
+
+
+def test_market_failure_does_not_lose_notices(tmp_path):
+    def half(url, headers):
+        if "marketplace" in url:
+            raise RuntimeError("HTTP 500")
+        return fake(url, headers)
+    out, errors = m.build({}, {"NEXON_KEY_HEROES": "k"}, NOW, half, pause=0, market=tmp_path)
+    assert out["games"][0]["at"] == "2026-12-22 21:43" and len(errors) == 1
