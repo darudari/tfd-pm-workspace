@@ -108,16 +108,26 @@ def update_compare(rows, updates, today):
 
 
 
+STREAM_KEEP = 20  # 유튜브 반응 화면에 남길 방송 수
+
+
 def stream_reactions():
-    """game-reaction-analyzer 리포트(최신 data.json)를 대시보드용으로 줄인다. 없으면 None."""
+    """game-reaction-analyzer 리포트를 최신순으로 모아 대시보드용으로 줄인다. 없으면 None.
+    데모 방송은 빼고, 같은 방송을 여러 번 봤으면 최신 기록만 남긴다."""
     files = sorted((ROOT / "game-reaction-analyzer" / "reports").glob("*/data.json"))
     if not files:
         return None
     d = read_json(files[-1])
-    out = []
-    for st in d.get("streams", [])[:5]:
+    out, seen = [], set()
+    for day, st in ((f.parent.name[:8], st) for f in reversed(files) for st in read_json(f).get("streams", [])):
         s = st["summary"]
+        if s["video_id"] in seen or s["title"].startswith("[데모]"):
+            continue
+        if len(out) >= STREAM_KEEP:
+            break
+        seen.add(s["video_id"])
         out.append({
+            "date": f"{day[:4]}-{day[4:6]}-{day[6:]}",
             "video_id": s["video_id"], "title": s["title"], "channel": s["channel"],
             "minutes": s["minutes_observed"], "chats": s["total_chats"], "chatters": s["unique_chatters"],
             "avg_viewers": s["avg_viewers"], "peak_viewers": s["peak_viewers"],
@@ -128,7 +138,7 @@ def stream_reactions():
                          "keywords": m["keywords"][:5], "samples": m["samples"][:3]} for m in st["moments"]],
         })
     return {"generated": d.get("generated"), "engine": d.get("summary_engine"), "summary": d.get("summary", ""),
-            "demo": all(x["title"].startswith("[데모]") for x in out) if out else False,
+            "demo": False,
             "source": str(files[-1].relative_to(ROOT)).replace("\\", "/"), "streams": out}
 
 def faq(payload, rows, summary, rivals):

@@ -47,7 +47,7 @@
     // 배그 주술회전 협업(2026-09-10): data/competitors/daily_578080.csv 하루 리뷰 수·비추천 (평소 = 9/1~9/9)
     odd: { title: '배그 주술회전 협업', steps: [['9/10', '#6fb0ff', '출시일 리뷰 897건, 평소의 약 2.5배'], ['9/11~12', '#ff7a59', '비추천 37~38%, 평소 30% 안팎'], ['9/18~', '#5d6475', '대회 논란으로 비추천 90%대 · <b>7일 범위 밖</b>이라 이 숫자엔 안 들어감']],
       check: '확인할 것: 9/11~12 비추천 리뷰에 판매 방식(뽑기·가격) 이야기가 있었나. 같은 배그 IVE 협업은 {ive}였다.' },
-    limit: '게임마다 출시 2~5건이라 경향으로만 · 스팀 리뷰만 봄 · 상품이 원인이라고 단정하지 않음 · 매출은 알 수 없음',
+    limit: '스팀 리뷰 기준 · 게임별 출시 2~5건의 경향 비교 · 매출 데이터 미포함',
   };
   const BMCAT = { '협업 스킨': '협업 스킨', '한정 번들': '한정 번들·상점', '한정 상점': '한정 번들·상점', '이벤트 패스': '이벤트 패스', '시즌 시작': '시즌 시작' };
   const BMCOL = { '퍼스트 디센던트': '#f5b544', PUBG: '#6fb0ff', 'Apex Legends': '#ff7a59', Warframe: '#b48cff', 'THE FINALS': '#34c38f' };
@@ -220,7 +220,7 @@
      <div class="ds-note">${fill(BM.odd.check)}</div>
      <div class="ds-src">배틀그라운드 하루 리뷰 수 · 스팀</div></section>
    </div>
-   <section class="ds-g ds-lim"><b>이 분석의 한계</b><span>${BM.limit}</span></section>`;
+   <section class="ds-g ds-lim"><b>분석 기준</b><span>${BM.limit}</span></section>`;
   }
 
   function render() {
