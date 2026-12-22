@@ -1,4 +1,4 @@
-/* 대시보드 탭(#dash)과 그 안의 Steam 탭(#steam): "AI가 본 것 → 내 기준 → 내 판단"이 먼저 보이는 홈 시안 (2026-12-22, 지민 요청으로 기존 홈과 따로 둔다).
+/* 대시보드 탭(#dash)과 그 안의 Steam 탭(#steam) · 넥슨 탭(#nexon): "AI가 본 것 → 내 기준 → 내 판단"이 먼저 보이는 홈 시안 (2026-12-22, 지민 요청으로 기존 홈과 따로 둔다).
    숫자는 매일 쌓이는 데이터(dash-data · biz-data · summary.json · reviews.json)에서 계산하고,
    판단 문장·기준·할 일은 사람이 직접 쓰는 칸(JUDGE)에 둔다. 기존 화면 코드는 건드리지 않는다. */
 (function () {
@@ -48,11 +48,12 @@
   const pct = (a, b) => Math.round((a / b - 1) * 100);
   const today = D.today || new Date().toISOString().slice(0, 10);
 
-  let S = null, R = null, done = false;
+  let S = null, R = null, NX = [], done = false;
   const load = () => Promise.all([
     fetch('summary.json').then(r => r.json()).catch(() => ({})),
     fetch('reviews.json').then(r => r.json()).catch(() => []),
-  ]).then(([s, r]) => { S = s; R = r; });
+    fetch('nexon_games.json').then(r => r.json()).catch(() => ({})),
+  ]).then(([s, r, x]) => { S = s; R = r; NX = x.games || []; });
 
   function calc() {
     const ccu = (B.ccu || []).filter(r => r[0] >= '2026-05');
@@ -109,7 +110,7 @@
     const afterNeg = c.after.filter(v => !v.up), vet = afterNeg.filter(v => v.h >= 100).length;
     const conf = (lv, txt) => `<div class="ds-conf">근거 강도<span class="ds-bars${lv < 3 ? ' ds-m' : ''}">${[1, 2, 3].map(i => `<i${i <= lv ? ' class="ds-on"' : ''}></i>`).join('')}</span>${txt}</div>`;
     const chip = (t, cls = '') => `<span class="ds-chip${cls ? ' ' + cls : ''}">${t}</span>`;
-    const tabs = [['office', '홈'], ['dash', '대시보드'], ['overview', '업데이트 분석'], ['games', '경쟁작 분석'], ['steam', 'Steam']];
+    const tabs = [['office', '홈'], ['dash', '대시보드'], ['overview', '업데이트 분석'], ['games', '경쟁작 분석'], ['steam', 'Steam'], ...(NX.length ? [['nexon', '넥슨']] : [])];
     const bar = (a, b, k) => { const mx = Math.max(...c.kw.map(q => Math.max(q.a, q.b)), 1); return `<div class="ds-trk"><i style="width:${Math.min(100, a / mx * 100)}%;background:linear-gradient(90deg,${k === 'dn' ? '#ff7a5955,#ff7a59' : '#e0a10655,#e0a106'})"></i><u style="left:${Math.min(99, b / mx * 100)}%"></u></div>`; };
     const spark = () => { const v = c.ccu.map(r => r[1]), mx = Math.max(...v), mn = Math.min(...v); return `<svg width="150" height="46" viewBox="0 0 150 46"><polyline fill="none" stroke="#ff7a59" stroke-width="2.5" points="${v.map((q, i) => `${4 + i * 142 / (v.length - 1)},${42 - (q - mn) / (mx - mn || 1) * 36}`).join(' ')}"/></svg>`; };
     const pair = (a, b, col, fa, fb) => { const mx = Math.max(a, b, 1); return `<svg width="150" height="58" viewBox="0 -12 150 58"><rect x="30" y="${44 - b / mx * 38}" width="34" height="${b / mx * 38}" rx="4" fill="#ffffff22"/><rect x="86" y="${44 - a / mx * 38}" width="34" height="${a / mx * 38}" rx="4" fill="${col}"/><text x="47" y="${40 - b / mx * 38}" font-size="10" fill="#8a93a5" text-anchor="middle">${fb}</text><text x="103" y="${40 - a / mx * 38}" font-size="10" fill="${col}" text-anchor="middle">${fa}</text></svg>`; };
@@ -172,7 +173,8 @@
   </div>
   <section class="ds-g ds-loot" id="dsloot" aria-label="루터 슈터 경쟁작 비교" hidden></section>
  </div>
- <div class="ds-dwrap" id="dsst" hidden><section class="ds-g ds-st" aria-label="Steam 순위"><p class="ds-src">불러오는 중…</p></section></div></div>`;
+ <div class="ds-dwrap" id="dsst" hidden><section class="ds-g ds-st" aria-label="Steam 순위"><p class="ds-src">불러오는 중…</p></section></div>
+ <div class="ds-dwrap" id="dsnx" hidden></div></div>`;
   }
 
   // ---------- 주간 리포트를 코파일럿(워드 파일 저장) · 노션(글 복사) · 지라(다음 주 할 일 복사)로 가져가기
@@ -308,16 +310,66 @@
     draw();
   }
 
-  // ---------- 대시보드 ↔ Steam: 위쪽 메뉴는 그대로 두고 아래 내용만 바꾼다
+  // ---------- 넥슨 탭(#nexon): 다른 넥슨 게임의 업데이트·이벤트·캐시샵 운영과 마비노기 경매장
+  // 데이터: nexon_games.json (scripts/nexon_games.py가 하루 한 번, 넥슨 오픈 API). 열쇠가 등록된 게임만 나오고, 하나도 없으면 탭도 없다
+  function nexon(games) {
+    const box = $('dsnx'), KIND = [['update', '업데이트'], ['event', '이벤트'], ['shop', '캐시샵']], FULL = 20;
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const live = games.filter(g => g.update), mabi = games.find(g => g.cats);
+    // 최근 1년 동안 업데이트 글이 올라온 날 사이의 간격(가운데 값)
+    const pace = dates => {
+      const d = [...new Set(dates)].filter(x => x > addD(today, -365)).sort(), g = d.slice(1).map((x, i) => (day(x) - day(d[i])) / 864e5).sort((a, b) => a - b), m = g.length >> 1;
+      return g.length < 2 ? '–' : `${Math.round(g.length % 2 ? g[m] : (g[m - 1] + g[m]) / 2)}일`;
+    };
+    const last = dates => { const d = dates.filter(Boolean).sort().pop(); return d ? `${md(d)}<small>${Math.max(0, Math.round((day(today) - day(d)) / 864e5))}일 전</small>` : '–'; };
+    const on = x => x.always || ((!x.start || x.start <= today) && (!x.end || x.end >= today));
+    // API가 최근 20개까지만 주므로, 20개가 모두 진행 중이면 '20개 이상'이다
+    const count = L => { if (!L) return '–'; const k = L.filter(on).length; return k >= FULL ? `${FULL}개 이상` : `${k}개`; };
+    const term = x => x.always ? '상시' : x.end ? `${x.start ? md(x.start) : ''} ~ ${md(x.end)}` : x.date ? md(x.date) : '–';
+    const row = (name, dates, ev, shop, us) => `<tr${us ? ' class="ds-us"' : ''}><td>${name}</td><td>${last(dates)}</td><td><b>${pace(dates)}</b></td><td>${ev}</td><td>${shop}</td></tr>`;
+    const tfd = (D.updates || []).map(u => u[1]);
+    const table = (cls, head, rows) => `<div class="ds-stw"><table class="${cls}"><thead><tr>${head.map(h => `<td role="columnheader">${h}</td>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    const gold = v => v >= 1e8 ? `${n(Math.round(v / 1e8))}억` : v >= 1e4 ? `${n(Math.round(v / 1e4))}만` : n(v);
+    box.innerHTML = (live.length ? `<section class="ds-g ds-st" aria-label="넥슨 게임 운영 비교"><div class="ds-lab">넥슨 게임 운영 비교</div>
+      ${table('ds-nxc', ['게임', '최근 업데이트', '업데이트 간격', '진행 중 이벤트', '판매 중 캐시샵'], row('퍼스트 디센던트', tfd, '–', '–', 1) + live.map(g => row(esc(g.name), g.update.map(x => x.date), count(g.event), count(g.shop))).join(''))}
+      <div class="ds-src">간격 = 최근 1년 업데이트 글이 올라온 날 사이의 가운데 값 (퍼스트 디센던트는 큰 업데이트만) · 이벤트·캐시샵은 최근 ${FULL}개 글 기준 · – 는 모으지 않는 값</div></section>
+     <section class="ds-g ds-st" aria-label="게임별 공지"><div class="ds-sth"><div class="ds-dtabs" role="group" aria-label="게임 고르기">${live.map(g => `<button type="button" data-g="${g.id}">${esc(g.name)}</button>`).join('')}</div>
+      <div class="ds-dtabs" role="group" aria-label="종류 고르기">${KIND.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div></div><div class="ds-nxl"></div></section>` : '')
+     + (mabi ? `<section class="ds-g ds-st" aria-label="마비노기 경매장"><div class="ds-lab">마비노기 경매장 · 1시간 거래</div>
+      <p class="ds-stn"><b>${n(mabi.trades)}건${mabi.partial ? ' 이상' : ''}</b> · ${gold(mabi.gold)} 골드 (${esc(mabi.at)} 기준)</p><div class="ds-nxm">
+      ${table('ds-nxc', ['거래 금액이 큰 종류', '거래', '금액(골드)'], mabi.cats.map(c => `<tr><td>${esc(c[0])}</td><td>${n(c[1])}</td><td><b>${gold(c[2])}</b></td></tr>`).join(''))}
+      ${table('ds-nxc', ['많이 거래된 아이템', '거래', '개당 가격(가운데 값)'], mabi.items.map(c => `<tr><td>${esc(c[0])}</td><td>${n(c[1])}</td><td><b>${gold(c[2])}</b></td></tr>`).join(''))}</div>
+      <div class="ds-src">마비노기는 공지 API가 없어 경매장 거래를 봐요. 거래한 유저 정보는 받지 않아요</div></section>` : '')
+     + `<p class="ds-src">Data based on NEXON Open API · 하루 한 번 수집이라 바뀐 공지가 늦게 반영될 수 있어요. 정확한 내용은 각 게임 홈페이지에서 확인해 주세요</p>`;
+    if (!live.length) return;
+    let g = live[0], kind = 'update';
+    const draw = () => {
+      if (!g[kind]) kind = 'update';
+      box.querySelectorAll('[data-g],[data-k]').forEach(b => { const cur = b.dataset.g ? b.dataset.g === g.id : b.dataset.k === kind; b.classList.toggle('ds-on', cur); b.setAttribute('aria-pressed', cur); if (b.dataset.k) b.hidden = !g[b.dataset.k]; });
+      const L = kind === 'update' ? g[kind] : g[kind].filter(on);
+      box.querySelector('.ds-nxl').innerHTML = (L.length ? table('ds-nxc ds-nxn', ['제목', kind === 'update' ? '올라온 날' : '기간'], L.map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</td><td>${kind === 'update' ? md(x.date) : term(x)}</td></tr>`).join('')) : '<p class="ds-stn">지금 진행 중인 항목이 없어요.</p>') + `<div class="ds-src">마지막 수집 ${esc(g.at)}</div>`;
+    };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.g) g = live.find(x => x.id === b.dataset.g); else kind = b.dataset.k;
+      draw();
+    });
+    draw();
+  }
+
+  // ---------- 대시보드 ↔ Steam ↔ 넥슨: 위쪽 메뉴는 그대로 두고 아래 내용만 바꾼다
   let asked = false;
   const pane = () => {
-    const st = $('dsst'), on = location.hash === '#steam';
+    const st = $('dsst'), nx = $('dsnx'), on = location.hash === '#steam';
     if (!st) return;
-    view.querySelectorAll('.ds-dwrap').forEach(w => { w.hidden = (w === st) !== on; });
+    const cur = on ? st : location.hash === '#nexon' && NX.length ? nx : view.querySelector('.ds-dwrap');
+    view.querySelectorAll('.ds-dwrap').forEach(w => { w.hidden = w !== cur; });
+    if (cur === nx && !nx.innerHTML) nexon(NX);
     view.querySelectorAll('nav.ds-dtabs a').forEach(a => {
       const cur = a.getAttribute('href') === location.hash;
       a.classList.toggle('ds-on', cur);
-      if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (cur) { a.setAttribute('aria-current', 'page'); a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; } else a.removeAttribute('aria-current');
     });
     if (!on || asked) return;
     asked = true;
@@ -326,7 +378,7 @@
 
   // ---------- 화면 전환: 다른 라우터들(app·biz·office)보다 늦게 돌아 다른 화면을 숨긴다
   const route = () => {
-    const on = ['#dash', '#steam'].includes(location.hash);
+    const on = ['#dash', '#steam', '#nexon'].includes(location.hash);
     view.hidden = !on;
     if (!on) return;
     document.querySelectorAll('main > section').forEach(s => { if (s !== view) s.hidden = true; });

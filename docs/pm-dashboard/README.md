@@ -18,6 +18,7 @@
 | AI 서치 구조 | 시맨틱 사전 → 오케스트레이터 → 전문 에이전트 4 → 3단 답 → 모니터링·사람 검수 (Slack·MCP·대시보드 공통) | `config/semantic.json`, `scripts/orchestrator.py`, `router.js`, `scripts/qa_monitor.py` |
 | 루터 슈터 비교 | Steam 'Looter Shooter'(353880) 태그 게임의 동접·긍정률·리뷰 수와 리뷰 1,000개 이상 게임의 중앙값 (고르기는 50개 이상) → 대시보드 탭(`#dash`) 비교표 (매일 21:23 KST, 키 없음) | `scripts/looter_games.py`, `looter_games.json`, `dash.js` |
 | Steam 탭 | 한국 게임 · 인기 순위 100위 · 인기 신작 표 (`#steam`, 대시보드 위쪽 메뉴). `steam_games.json`을 읽기만 한다 | `dash.js`, `dash.css` |
+| 넥슨 탭 | 메이플스토리 · 메이플스토리M · 마비노기 영웅전의 업데이트·이벤트·캐시샵 공지 제목과 날짜, 마비노기 경매장 1시간 거래 합계 (`#nexon`, 매일 21:43 KST). 열쇠가 등록된 게임만 나오고 하나도 없으면 탭이 숨는다. 유저 정보 API는 부르지 않는다 | `scripts/nexon_games.py` → `nexon_games.json`, `dash.js`, `dash.css` |
 | 대시보드 갱신 | 주간 리포트 뒤 내장 데이터 다시 채움 | `scripts/make_pm_dashboard.py` |
 
 MCP 연결 (Claude Code): `pip install "mcp>=2"` 후 `claude mcp add tfd-pm -- python scripts/mcp_server.py`

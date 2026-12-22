@@ -1,0 +1,36 @@
+name: Nexon games
+# 대시보드 넥슨 탭: 메이플스토리·메이플스토리M·마비노기 영웅전 공지와 마비노기 경매장 합계를 하루 한 번 모은다. 비용 0원
+# 열쇠는 게임마다 따로다. 등록 안 된 게임은 건너뛴다. 끝나면 dashboard refresh 가 이어서 사이트에 올린다
+on:
+  schedule:
+    - cron: "43 12 * * *"   # 매일 21:43 (한국 시간). 마비노기는 '최근 1시간' 거래라 늘 같은 때에 받아야 날짜끼리 비교된다
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nexon-games
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect
+        env:
+          NEXON_KEY_MAPLESTORY: ${{ secrets.NEXON_KEY_MAPLESTORY }}
+          NEXON_KEY_MAPLESTORYM: ${{ secrets.NEXON_KEY_MAPLESTORYM }}
+          NEXON_KEY_HEROES: ${{ secrets.NEXON_KEY_HEROES }}
+          NEXON_KEY_MABINOGI: ${{ secrets.NEXON_KEY_MABINOGI }}
+        run: python scripts/nexon_games.py
+      - name: Commit
+        if: ${{ !cancelled() }}   # 한 게임이 실패해도 나머지 게임은 올린다
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/pm-dashboard/nexon_games.json
+          git diff --cached --quiet || git commit -m "nexon games $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
