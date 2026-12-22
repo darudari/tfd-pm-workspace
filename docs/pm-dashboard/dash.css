@@ -194,3 +194,21 @@ body:has(#view-dash:not([hidden])) .ofback{display:none}
 #view-dash .ds-lim{display:flex;gap:18px;align-items:center;font-size:12px;color:#8a93a5;padding:12px 18px}
 #view-dash .ds-lim b{color:#cfd5e0;flex:none}
 @media(max-width:1100px){#view-dash .ds-bmain,#view-dash .ds-brow{grid-template-columns:minmax(0,1fr)}#view-dash .ds-bhl{font-size:24px}#view-dash .ds-lim{flex-direction:column;align-items:flex-start;gap:6px}}
+
+/* 플레이 노트 (#play) */
+#view-dash .ds-pt{display:flex;gap:3px;margin-top:20px;font-size:13px}
+#view-dash .ds-pt :is(i,b){font-style:normal;padding:9px 14px;line-height:1.4}
+#view-dash .ds-pt i{flex:1;background:#ffffff0d;color:#aeb5c3;border-radius:10px 0 0 10px}
+#view-dash .ds-pt b{background:#f5b544;color:#120d04;font-weight:800;border-radius:0 10px 10px 0;width:230px;text-align:center}
+#view-dash .ds-px{display:flex;justify-content:space-between;font-size:12px;color:#8a93a5;margin-top:6px}#view-dash .ds-px span:last-child{width:230px;color:#ffd27a;font-weight:700}
+#view-dash .ds-ph button{padding:7px 16px;border:0;border-radius:99px;background:none;color:#8a93a5;font:inherit;font-size:13px;cursor:pointer}
+#view-dash .ds-ph{display:flex}#view-dash .ds-ph button.ds-on{background:linear-gradient(135deg,#f5b544,#d9921f);color:#120d04;font-weight:800}
+#view-dash .ds-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#view-dash .ds-pc{padding:0;display:flex;flex-direction:column}#view-dash .ds-pc[hidden]{display:none}
+#view-dash .ds-pc>img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left top;display:block}
+#view-dash .ds-pcb{padding:18px 24px 22px;display:flex;flex-direction:column;flex:1}#view-dash .ds-pcb .ds-me{margin-top:auto;font-size:15px}
+#view-dash .ds-pk{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#8a93a5}
+#view-dash .ds-pc h3{font-size:21px;font-weight:900;margin:10px 0 0;color:#e9ecf2;line-height:1.35}
+#view-dash .ds-pl{margin:12px 0 18px;display:grid;grid-template-columns:56px 1fr;gap:10px 12px;font-size:14px;line-height:1.6;color:#c9cfdb}#view-dash .ds-pl dt{font-size:12.5px;font-weight:800;color:#6fb0ff;padding-top:1px}#view-dash .ds-pl dt.ds-ok{color:#34c38f}#view-dash .ds-pl dd{margin:0}
+@media(max-width:1100px){#view-dash .ds-pg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#view-dash .ds-pt b,#view-dash .ds-px span:last-child{width:124px}#view-dash .ds-pt :is(i,b){padding:8px 10px;font-size:12px}#view-dash .ds-pcb{padding:16px 18px 18px}}
