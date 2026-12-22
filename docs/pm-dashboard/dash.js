@@ -142,7 +142,7 @@
      <div class="ds-kpi"><div class="ds-k">${+String(c.m2.month).slice(5)}월 비추천률</div><div class="ds-v ds-dn">${c.m2.negative_pct ?? '—'}%</div><div class="ds-s ${c.m2.negative_pct > c.m1.negative_pct ? 'ds-dn' : 'ds-up'}">${c.m1.month ? `${c.m2.negative_pct > c.m1.negative_pct ? '▲' : '▼'} ${+String(c.m1.month).slice(5)}월 ${c.m1.negative_pct}%보다 ${(c.m2.negative_pct - c.m1.negative_pct > 0 ? '+' : '') + (c.m2.negative_pct - c.m1.negative_pct).toFixed(1)}%p` : ''}</div></div>
      <div class="ds-kpi"><div class="ds-k">${c.lastUp[0]} 뒤 7일 비추천</div><div class="ds-v">${afterNeg.length}<small> / ${c.after.length}건</small></div><div class="ds-s ds-am">${afterNeg.length ? `${vet}건이 100시간+ 유저` : ''}</div></div>
      <div class="ds-kpi"><div class="ds-k">최근 리뷰에서 가장 많은 말</div><div class="ds-v" style="font-size:19px;padding-top:3px">${kwTop.name}</div><div class="ds-s ds-am">리뷰 100건당 ${kwTop.a.toFixed(0)}번</div></div>
-    </div></section>
+    </div><div class="ds-rep" id="dsrep"></div></section>
   </div>
   <div class="ds-ins">
    <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">1</span><span class="ds-tt">동접: 시즌 효과 소진</span></div>
@@ -173,6 +173,32 @@
  </div></div>`;
   }
 
+  // ---------- 주간 리포트를 코파일럿(워드 파일 저장) · 노션(글 복사) · 지라(다음 주 할 일 복사)로 가져가기
+  // 키 없이 브라우저에서만 동작하고 아무것도 보내지 않는다. 누르면 이름 자리에 결과를 잠깐 보여 준다
+  const ICON = {cop:'<svg viewBox="0 0 24 24" width="24" height="24" class="ds-lg" aria-hidden="true"><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#cp0)"/><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#cp1)"/><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#cp2)"/><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#cp3)"/><defs><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.77133 19.8405 38.9403 15.7727 12.674 0.587)" gradientUnits="userSpaceOnUse" id="cp0" r="1"><stop offset=".25" stop-color="#109df2"/><stop offset=".72" stop-color="#aad445"/><stop offset=".97" stop-color="#ffd400"/></radialGradient><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.94414 20.7959 24.6537 12.5336 21.948 4.756)" gradientUnits="userSpaceOnUse" id="cp2" r="1"><stop offset=".07" stop-color="#8c48ff"/><stop offset=".5" stop-color="#f2598a"/><stop offset=".9" stop-color="#ffb152"/></radialGradient><linearGradient gradientUnits="userSpaceOnUse" id="cp1" x1="8.275" x2="8.177" y1="0.534" y2="17.776"><stop stop-color="#3dcbff"/><stop offset=".25" stop-color="#0588f7" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="cp3" x1="15.839" x2="15.829" y1="5.211" y2="9.907"><stop offset=".06" stop-color="#f8adfa"/><stop offset=".71" stop-color="#a86edd" stop-opacity="0"/></linearGradient></defs></svg>',no:'<svg viewBox="0 0 24 24" width="24" height="24" class="ds-lg" aria-hidden="true"><path fill="#fff" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg>',ji:'<svg viewBox="0 0 24 24" width="24" height="24" class="ds-lg" aria-hidden="true"><path fill="#2684ff" d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg>'};
+  function report() {
+    const box = $('dsrep'), date = B.weekly_date;
+    if (!box || !B.weekly || !date) return;
+    const due = addD(date, 7 - (new Date(day(date)).getUTCDay() + 6) % 7), todo = [];
+    let cur = '';
+    const page = `# TFD 주간 사업 리포트 · ${date}\n` + B.weekly.split('\n').map(l => {
+      l = l.trim();
+      const m = l.match(/^\*\*(.+?)\*\*\s*:?\s*(.*)$/);
+      if (m) { cur = m[1]; return `\n## ${cur}${m[2] ? '\n' + m[2] : ''}`; }
+      if (l.startsWith('- ') && cur.startsWith('다음 주 확인할 것')) { todo.push(`${l.slice(2)} (기한 ${due})`); return '- [ ] ' + l.slice(2); }
+      return l;
+    }).join('\n') + '\n\n원본: https://darudari.github.io/tfd-pm-workspace/#office';
+    box.innerHTML = `<span class="ds-lab">주간 리포트 ${md(date)}</span>
+      <a class="ds-to" href="weekly.docx?d=${date}" download="TFD_weekly_${date}.docx" aria-label="코파일럿: 리포트를 워드 파일로 저장">${ICON.cop}<b>코파일럿</b></a>
+      <button class="ds-to" type="button" aria-label="노션: 리포트 글 복사">${ICON.no}<b>노션</b></button>
+      <button class="ds-to" type="button" aria-label="지라: 다음 주 할 일 복사"${todo.length ? '' : ' disabled'}>${ICON.ji}<b>지라</b></button><span class="ds-say" role="status"></span>`;
+    const [cop, no, ji] = box.querySelectorAll('.ds-to');
+    const say = (el, t) => { const b = el.querySelector('b'), old = b.dataset.n || (b.dataset.n = b.textContent); b.textContent = t; box.querySelector('.ds-say').textContent = t; clearTimeout(el._t); el._t = setTimeout(() => { b.textContent = old; }, 2000); };
+    const copy = (el, text) => el.addEventListener('click', () => navigator.clipboard.writeText(text).then(() => say(el, '복사했어요'), () => say(el, '복사 실패')));
+    cop.addEventListener('click', () => say(cop, '저장했어요'));
+    copy(no, page); copy(ji, todo.join('\n'));
+  }
+
   // ---------- 화면 전환: 다른 라우터들(app·biz·office)보다 늦게 돌아 다른 화면을 숨긴다
   const route = () => {
     const on = location.hash === '#dash';
@@ -182,7 +208,7 @@
     document.querySelector('.app')?.classList.add('nochat');
     const back = $('ofback'); if (back) back.hidden = true;
     window.scrollTo(0, 0);
-    if (!done) { done = true; load().then(render).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); }
+    if (!done) { done = true; load().then(render).then(report).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); }
   };
   addEventListener('hashchange', () => setTimeout(route, 60));
   setTimeout(route, 60);

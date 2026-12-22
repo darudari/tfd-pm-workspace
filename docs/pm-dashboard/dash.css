@@ -74,5 +74,13 @@
 #view-dash .ds-trk u{position:absolute;top:-3px;width:2px;height:14px;background:#cfd5e0}
 #view-dash .ds-src{font-size:10.5px;color:#6b7280;margin-top:10px}
 #view-dash svg text{font-family:inherit}
+#view-dash .ds-rep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+#view-dash .ds-rep .ds-lab{margin-right:4px}
+#view-dash .ds-to{display:inline-flex;align-items:center;gap:8px;min-width:112px;padding:9px 14px;border-radius:12px;border:1px solid #ffffff14;background:#ffffff0a;color:#e9ecf2;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+#view-dash .ds-to:is(:hover,:focus-visible){background:#ffffff16;border-color:#ffffff33}
+#view-dash .ds-to:disabled{opacity:.45;cursor:default}
+#view-dash .ds-to .ds-lg{width:20px;height:20px;flex:none}
+#view-dash .ds-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1100px){#view-dash .ds-hero,#view-dash .ds-ins,#view-dash .ds-bot{grid-template-columns:minmax(0,1fr)}#view-dash .ds-flow{grid-template-columns:minmax(0,1fr)}#view-dash .ds-arr{transform:rotate(90deg);padding:4px 0}#view-dash .ds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#view-dash .ds-dwrap{padding:14px}#view-dash .ds-dtop{padding:12px 14px}#view-dash .ds-hl{font-size:21px}#view-dash .ds-dd{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){#view-dash .ds-rep .ds-lab{width:100%}#view-dash .ds-to{flex:1;min-width:0;justify-content:center;padding:9px 6px}}
