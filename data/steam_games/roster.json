@@ -35,10 +35,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg?t=1797001238",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 10,
   "name": "Hollow Knight: Silksong",
-  "peak_today": 53404,
+  "new_rank": 95,
+  "peak_today": 45336,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -50,8 +51,8 @@
   ],
   "release": "2025-09-04",
   "sellers": {
-   "KR": 27,
-   "US": 27
+   "KR": 96,
+   "US": 96
   },
   "status": "active",
   "store_cc": "KR",
@@ -91,7 +92,7 @@
   "last_top": "",
   "name": "Eternal Return",
   "name_ko": "이터널 리턴",
-  "new_rank": 37,
+  "new_rank": 35,
   "publishers": [
    "Nimble Neuron",
    "SapStaR Games",
@@ -142,10 +143,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1792530636",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 30,
+  "last_top": "2026-12-23",
+  "last_week_rank": 31,
   "name": "Terraria",
-  "peak_today": 49485,
+  "peak_today": 45866,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -199,11 +200,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/header.jpg?t=1794338497",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 38,
+  "last_top": "2026-12-23",
+  "last_week_rank": 36,
   "name": "Project Zomboid",
-  "new_rank": 19,
-  "peak_today": 53925,
+  "new_rank": 24,
+  "peak_today": 45284,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -214,10 +215,7 @@
    "The Indie Stone"
   ],
   "release": "2013-11-08",
-  "sellers": {
-   "KR": 17,
-   "US": 17
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -272,11 +270,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 42,
   "name": "Baldur's Gate 3",
-  "new_rank": 7,
-  "peak_today": 54380,
+  "new_rank": 8,
+  "peak_today": 46136,
   "price": {
    "currency": "KRW",
    "discount": 35,
@@ -287,13 +285,16 @@
    "Larian Studios"
   ],
   "release": "2023-08-03",
-  "sellers": {},
+  "sellers": {
+   "KR": 9,
+   "US": 9
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 42,
+  "top_rank": 43,
   "type": "game"
  },
  "1091500": {
@@ -333,11 +334,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 21,
+  "last_top": "2026-12-23",
+  "last_week_rank": 22,
   "name": "Cyberpunk 2077",
-  "new_rank": 5,
-  "peak_today": 71713,
+  "new_rank": 4,
+  "peak_today": 58308,
   "price": {
    "currency": "KRW",
    "discount": 70,
@@ -349,15 +350,15 @@
   ],
   "release": "2020-12-09",
   "sellers": {
-   "KR": 23,
-   "US": 23
+   "KR": 12,
+   "US": 12
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 25,
+  "top_rank": 26,
   "type": "game"
  },
  "1142710": {
@@ -399,11 +400,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg?t=1795791045",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 88,
+  "last_top": "2026-12-23",
+  "last_week_rank": 89,
   "name": "Total War: WARHAMMER III",
-  "new_rank": 68,
-  "peak_today": 31887,
+  "new_rank": 74,
+  "peak_today": 26359,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -415,13 +416,16 @@
    "Feral Interactive"
   ],
   "release": "2022-02-16",
-  "sellers": {},
+  "sellers": {
+   "KR": 86,
+   "US": 86
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 79,
+  "top_rank": 82,
   "type": "game"
  },
  "1144200": {
@@ -454,11 +458,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/2b44644b033a996a9efb95051bb01809215d0d23/header.jpg?t=1796328284",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 78,
+  "last_top": "2026-12-23",
+  "last_week_rank": 90,
   "name": "Ready or Not",
-  "new_rank": 42,
-  "peak_today": 18041,
+  "new_rank": 32,
+  "peak_today": 16288,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -469,13 +473,16 @@
    "VOID Interactive"
   ],
   "release": "2023-12-13",
-  "sellers": {},
+  "sellers": {
+   "KR": 36,
+   "US": 36
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 75,
+  "top_rank": 83,
   "type": "game"
  },
  "1172470": {
@@ -511,17 +518,17 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/4219c147f1e094297c726d537518babba7f3ae2d/header.jpg?t=1794958367",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 8,
   "name": "Apex Legends™",
-  "peak_today": 205683,
+  "peak_today": 194982,
   "publishers": [
    "Electronic Arts"
   ],
   "release": "2020-11-04",
   "sellers": {
-   "KR": 15,
-   "US": 15
+   "KR": 17,
+   "US": 17
   },
   "status": "active",
   "store_cc": "KR",
@@ -560,11 +567,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 22,
+  "last_top": "2026-12-23",
+  "last_week_rank": 23,
   "name": "Red Dead Redemption 2",
-  "new_rank": 10,
-  "peak_today": 71747,
+  "new_rank": 12,
+  "peak_today": 59663,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -576,15 +583,15 @@
   ],
   "release": "2019-12-05",
   "sellers": {
-   "KR": 82,
-   "US": 82
+   "KR": 18,
+   "US": 18
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 23,
+  "top_rank": 25,
   "type": "game"
  },
  "1203220": {
@@ -615,10 +622,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/5857b2eed59cad31bea023c1b59fbb7c7064e222/header.jpg?t=1796268728",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 46,
+  "last_top": "2026-12-23",
+  "last_week_rank": 45,
   "name": "NARAKA: BLADEPOINT",
-  "peak_today": 56695,
+  "peak_today": 70355,
   "publishers": [
    "NetEase Games "
   ],
@@ -629,7 +636,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 45,
+  "top_rank": 39,
   "type": "game"
  },
  "1203620": {
@@ -669,10 +676,10 @@
   "group": "액션 RPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/731368301f231d622bd0b1e34afd2afcd86a1dcf/header.jpg?t=1797346238",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "Enshrouded",
-  "new_rank": 38,
+  "new_rank": 49,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -683,7 +690,10 @@
    "Keen Games GmbH"
   ],
   "release": "2026-10-15",
-  "sellers": {},
+  "sellers": {
+   "KR": 55,
+   "US": 55
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -720,22 +730,25 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg?t=1796320862",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 59,
+  "last_top": "2026-12-23",
+  "last_week_rank": 61,
   "name": "The Sims™ 4",
-  "new_rank": 91,
-  "peak_today": 33422,
+  "new_rank": 62,
+  "peak_today": 29931,
   "publishers": [
    "Electronic Arts"
   ],
   "release": "2020-06-18",
-  "sellers": {},
+  "sellers": {
+   "KR": 74,
+   "US": 74
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 59,
+  "top_rank": 58,
   "type": "game"
  },
  "1245620": {
@@ -773,11 +786,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 61,
+  "last_top": "2026-12-23",
+  "last_week_rank": 64,
   "name": "ELDEN RING",
-  "new_rank": 1,
-  "peak_today": 43870,
+  "new_rank": 3,
+  "peak_today": 39512,
   "price": {
    "currency": "KRW",
    "discount": 35,
@@ -789,13 +802,16 @@
    "Bandai Namco Entertainment"
   ],
   "release": "2022-02-24",
-  "sellers": {},
+  "sellers": {
+   "KR": 4,
+   "US": 4
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 46,
+  "top_rank": 47,
   "type": "game"
  },
  "1281930": {
@@ -828,10 +844,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281930/header.jpg?t=1793819597",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 71,
+  "last_top": "2026-12-23",
+  "last_week_rank": 74,
   "name": "tModLoader",
-  "peak_today": 35929,
+  "peak_today": 35475,
   "publishers": [
    "Re-Logic",
    "TML Team"
@@ -843,7 +859,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 51,
+  "top_rank": 50,
   "type": "mod"
  },
  "1304930": {
@@ -889,10 +905,7 @@
    "Red Barrels"
   ],
   "release": "2024-03-05",
-  "sellers": {
-   "KR": 65,
-   "US": 65
-  },
+  "sellers": {},
   "status": "watch",
   "store_cc": "KR",
   "tiers": [],
@@ -930,11 +943,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 184,
+  "last_top": "2026-12-23",
+  "last_week_rank": 196,
   "name": "Sons Of The Forest",
-  "new_rank": 85,
-  "peak_today": 29203,
+  "new_rank": 90,
+  "peak_today": 27367,
   "price": {
    "currency": "KRW",
    "discount": 73,
@@ -946,13 +959,16 @@
   ],
   "release": "2024-02-22",
   "release_text": "22 Feb, 2024",
-  "sellers": {},
+  "sellers": {
+   "KR": 53,
+   "US": 53
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 87,
+  "top_rank": 89,
   "type": "game"
  },
  "1364780": {
@@ -993,10 +1009,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg?t=1796962430",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 64,
+  "last_top": "2026-12-23",
+  "last_week_rank": 62,
   "name": "Street Fighter™ 6",
-  "peak_today": 32064,
+  "peak_today": 33184,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1013,7 +1029,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 57,
+  "top_rank": 60,
   "type": "game"
  },
  "1366800": {
@@ -1045,10 +1061,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1366800/f6bb77affd6c1eaa557ad3513909a12f79624674/header.jpg?t=1796511671",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 72,
+  "last_top": "2026-12-23",
+  "last_week_rank": 65,
   "name": "Crosshair X",
-  "peak_today": 47520,
+  "peak_today": 45438,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1065,7 +1081,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 70,
+  "top_rank": 66,
   "type": "game"
  },
  "1422450": {
@@ -1074,7 +1090,7 @@
    "Multi-player"
   ],
   "coming_soon": true,
-  "details_at": "2026-12-22",
+  "details_at": "2026-12-23",
   "developers": [
    "Valve"
   ],
@@ -1086,10 +1102,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/aa249c5e8cc8f90941bd1dbdc311773cd1afe065/header.jpg?t=1790716179",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 7,
   "name": "Deadlock",
-  "peak_today": 207412,
+  "peak_today": 189358,
   "publishers": [
    "Valve"
   ],
@@ -1136,11 +1152,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 70,
+  "last_top": "2026-12-23",
+  "last_week_rank": 97,
   "name": "It Takes Two",
-  "new_rank": 41,
-  "peak_today": 46381,
+  "new_rank": 38,
+  "peak_today": 42682,
   "price": {
    "currency": "KRW",
    "discount": 80,
@@ -1151,13 +1167,16 @@
    "Electronic Arts"
   ],
   "release": "2021-03-25",
-  "sellers": {},
+  "sellers": {
+   "KR": 29,
+   "US": 29
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 53,
+  "top_rank": 67,
   "type": "game"
  },
  "1449850": {
@@ -1188,25 +1207,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449850/c3f87e2374fab93f9f05661493bdf4e43ea70776/header.jpg?t=1793252158",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 56,
+  "last_top": "2026-12-23",
+  "last_week_rank": 51,
   "name": "Yu-Gi-Oh! Master Duel",
-  "new_rank": 72,
-  "peak_today": 20163,
+  "new_rank": 61,
+  "peak_today": 16176,
   "publishers": [
    "KONAMI"
   ],
   "release": "2022-01-18",
-  "sellers": {
-   "KR": 78,
-   "US": 78
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 60,
+  "top_rank": 56,
   "type": "game"
  },
  "1599340": {
@@ -1300,11 +1316,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/191f80e09e0374234a87a87a6a258f7f9a7c1eeb/header_alt_assets_4.jpg?t=1797307552",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 45,
+  "last_top": "2026-12-23",
+  "last_week_rank": 52,
   "name": "Palworld",
-  "new_rank": 24,
-  "peak_today": 81909,
+  "new_rank": 21,
+  "peak_today": 71580,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -1316,15 +1332,15 @@
   ],
   "release": "2026-07-09",
   "sellers": {
-   "KR": 83,
-   "US": 83
+   "KR": 72,
+   "US": 72
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 35,
+  "top_rank": 37,
   "type": "game"
  },
  "1627720": {
@@ -1423,11 +1439,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/86619d0fb7126b3d5276004175f9a62181223c0f/header.jpg?t=1796263208",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 57,
+  "last_top": "2026-12-23",
+  "last_week_rank": 54,
   "name": "eFootball™",
-  "new_rank": 34,
-  "peak_today": 20919,
+  "peak_today": 20033,
   "publishers": [
    "KONAMI"
   ],
@@ -1438,7 +1453,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 58,
+  "top_rank": 52,
   "type": "game"
  },
  "1808500": {
@@ -1473,10 +1488,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/11ddff01a57313a3cc3fa0b74dc78a13b3a3fce1/header_alt_assets_11.jpg?t=1796894673",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 41,
   "name": "ARC Raiders",
-  "peak_today": 49435,
+  "new_rank": 92,
+  "peak_today": 42892,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1488,8 +1504,8 @@
   ],
   "release": "2025-10-30",
   "sellers": {
-   "KR": 93,
-   "US": 93
+   "KR": 95,
+   "US": 95
   },
   "status": "active",
   "store_cc": "KR",
@@ -1533,10 +1549,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1818450/03ac3c6b881ac2c344fb465bfec8a707d24f33a9/header.jpg?t=1797021203",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 92,
+  "last_top": "2026-12-23",
+  "last_week_rank": 84,
   "name": "STALZONE",
-  "peak_today": 34163,
+  "peak_today": 31958,
   "publishers": [
    "EXBO"
   ],
@@ -1547,7 +1563,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 97,
+  "top_rank": 93,
   "type": "game"
  },
  "1867240": {
@@ -1580,10 +1596,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/59d4daf753bd5d982e6675f7eee363bc817c574e/header.jpg?t=1794488577",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 48,
+  "last_top": "2026-12-23",
+  "last_week_rank": 47,
   "name": "WARDOGS",
-  "peak_today": 46496,
+  "peak_today": 39193,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -1594,16 +1610,13 @@
    "Team17"
   ],
   "release": "2026-09-10",
-  "sellers": {
-   "KR": 89,
-   "US": 89
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 52,
+  "top_rank": 54,
   "type": "game"
  },
  "1868140": {
@@ -1641,7 +1654,7 @@
   "last_top": "",
   "name": "DAVE THE DIVER",
   "name_ko": "데이브 더 다이버",
-  "new_rank": 71,
+  "new_rank": 80,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1678,10 +1691,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1905180/header.jpg?t=1788207455",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 60,
   "name": "OBS Studio",
-  "peak_today": 32751,
+  "peak_today": 30379,
   "publishers": [
    "OBS Project"
   ],
@@ -1743,24 +1756,24 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1797617946",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 14,
+  "last_top": "2026-12-23",
+  "last_week_rank": 15,
   "name": "Call of Duty®",
-  "peak_today": 92473,
+  "peak_today": 77887,
   "publishers": [
    "Activision"
   ],
   "release": "2022-10-27",
   "sellers": {
-   "KR": 36,
-   "US": 36
+   "KR": 79,
+   "US": 79
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 12,
+  "top_rank": 13,
   "type": "game"
  },
  "1943950": {
@@ -1810,12 +1823,9 @@
   ],
   "release": "2025-10-23",
   "sellers": {},
-  "status": "active",
+  "status": "watch",
   "store_cc": "KR",
-  "tiers": [
-   "top"
-  ],
-  "top_rank": 99,
+  "tiers": [],
   "type": "game"
  },
  "1973530": {
@@ -1838,25 +1848,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1973530/header.jpg?t=1797596506",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 23,
+  "last_top": "2026-12-23",
+  "last_week_rank": 21,
   "name": "Limbus Company",
-  "new_rank": 28,
-  "peak_today": 50968,
+  "new_rank": 26,
+  "peak_today": 43810,
   "publishers": [
    "ProjectMoon"
   ],
   "release": "2023-02-26",
-  "sellers": {
-   "KR": 46,
-   "US": 46
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 27,
+  "top_rank": 24,
   "type": "game"
  },
  "2016590": {
@@ -1983,10 +1990,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2073850/4b0efa1275c8cedc030209eb174af726a5ca1776/header.jpg?t=1796896659",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 96,
+  "last_top": "2026-12-23",
+  "last_week_rank": 94,
   "name": "THE FINALS",
-  "peak_today": 16742,
+  "peak_today": 15276,
   "publishers": [
    "Embark Studios"
   ],
@@ -1997,7 +2004,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 96,
+  "top_rank": 91,
   "type": "game"
  },
  "2074920": {
@@ -2088,8 +2095,8 @@
   "release": "2012-08-09",
   "search": "MapleStory",
   "sellers": {
-   "KR": 88,
-   "US": 88
+   "KR": 41,
+   "US": 41
   },
   "status": "active",
   "store_cc": "US",
@@ -2186,10 +2193,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 100,
+  "last_top": "2026-12-23",
+  "last_week_rank": 103,
   "name": "Warhammer 40,000: Space Marine 2",
-  "peak_today": 18080,
+  "peak_today": 15309,
   "price": {
    "currency": "KRW",
    "discount": 76,
@@ -2201,13 +2208,16 @@
   ],
   "release": "2024-09-09",
   "release_text": "9 Sep, 2024",
-  "sellers": {},
+  "sellers": {
+   "KR": 73,
+   "US": 73
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 93,
+  "top_rank": 98,
   "type": "game"
  },
  "221100": {
@@ -2240,10 +2250,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221100/header.jpg?t=1792059745",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 74,
+  "last_top": "2026-12-23",
+  "last_week_rank": 69,
   "name": "DayZ",
-  "peak_today": 55282,
+  "peak_today": 48752,
   "price": {
    "currency": "KRW",
    "discount": 55,
@@ -2260,7 +2270,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 71,
+  "top_rank": 70,
   "type": "game"
  },
  "2246340": {
@@ -2304,11 +2314,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg?t=1797310963",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 54,
+  "last_top": "2026-12-23",
+  "last_week_rank": 56,
   "name": "Monster Hunter Wilds",
-  "new_rank": 32,
-  "peak_today": 43501,
+  "new_rank": 33,
+  "peak_today": 39800,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -2320,15 +2330,15 @@
   ],
   "release": "2025-02-27",
   "sellers": {
-   "KR": 40,
-   "US": 40
+   "KR": 57,
+   "US": 57
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 54,
+  "top_rank": 57,
   "type": "game"
  },
  "2272360": {
@@ -2366,12 +2376,12 @@
   "group": "전략",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1796889810",
   "is_free": false,
-  "last_new": "2026-12-22",
-  "last_top": "2026-12-22",
-  "last_week_rank": 53,
+  "last_new": "2026-12-23",
+  "last_top": "2026-12-23",
+  "last_week_rank": 58,
   "name": "Warhammer 40,000: Dawn of War IV",
-  "new_rank": 95,
-  "peak_today": 24468,
+  "new_rank": 93,
+  "peak_today": 19526,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -2383,8 +2393,8 @@
   ],
   "release": "2026-12-03",
   "sellers": {
-   "KR": 9,
-   "US": 9
+   "KR": 25,
+   "US": 25
   },
   "status": "active",
   "store_cc": "KR",
@@ -2392,7 +2402,7 @@
    "top",
    "new"
   ],
-  "top_rank": 81,
+  "top_rank": 87,
   "type": "game"
  },
  "227300": {
@@ -2436,11 +2446,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg?t=1797325380",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 32,
+  "last_top": "2026-12-23",
+  "last_week_rank": 34,
   "name": "Euro Truck Simulator 2",
-  "new_rank": 25,
-  "peak_today": 55221,
+  "new_rank": 31,
+  "peak_today": 46901,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -2452,15 +2462,15 @@
   ],
   "release": "2012-10-12",
   "sellers": {
-   "KR": 99,
-   "US": 99
+   "KR": 40,
+   "US": 40
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 30,
+  "top_rank": 31,
   "type": "game"
  },
  "2288340": {
@@ -2496,10 +2506,10 @@
   "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797548492",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "ACE COMBAT 8: WINGS OF THEVE",
-  "new_rank": 31,
+  "new_rank": 42,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -2512,8 +2522,8 @@
   "release": "2026-10-01",
   "release_text": "1 Oct, 2026",
   "sellers": {
-   "KR": 25,
-   "US": 25
+   "KR": 34,
+   "US": 34
   },
   "status": "active",
   "store_cc": "KR",
@@ -2550,10 +2560,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/c2a205133d23cd24faf3c152d972a1d0177661b8/header.jpg?t=1793106374",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 76,
+  "last_top": "2026-12-23",
+  "last_week_rank": 80,
   "name": "Farming Simulator 25",
-  "peak_today": 43106,
+  "peak_today": 38345,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -2570,7 +2580,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 74,
+  "top_rank": 81,
   "type": "game"
  },
  "230410": {
@@ -2617,25 +2627,25 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/230410/5d14c0d5b8f09af3b7ee5f84aea51c1e0a357076/header.jpg?t=1796961151",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 15,
+  "last_top": "2026-12-23",
+  "last_week_rank": 14,
   "name": "Warframe",
-  "new_rank": 9,
-  "peak_today": 91456,
+  "new_rank": 10,
+  "peak_today": 87386,
   "publishers": [
    "Digital Extremes"
   ],
   "release": "2013-03-25",
   "sellers": {
-   "KR": 4,
-   "US": 4
+   "KR": 14,
+   "US": 14
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 15,
+  "top_rank": 14,
   "type": "game"
  },
  "2357570": {
@@ -2678,24 +2688,24 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/32426bd27ad8b76d17a19452ffb56f327a1b7fec/header_alt_assets_24.jpg?t=1797461827",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 19,
+  "last_top": "2026-12-23",
+  "last_week_rank": 18,
   "name": "Overwatch®",
-  "peak_today": 52996,
+  "peak_today": 48651,
   "publishers": [
    "Blizzard Entertainment, Inc."
   ],
   "release": "2023-08-10",
   "sellers": {
-   "KR": 11,
-   "US": 11
+   "KR": 44,
+   "US": 44
   },
   "status": "active",
   "store_cc": "US",
   "tiers": [
    "top"
   ],
-  "top_rank": 22,
+  "top_rank": 20,
   "type": "game"
  },
  "236390": {
@@ -2743,18 +2753,18 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/92ca5ee1aeb1752e3efbf0e88db6c4c6aa02bcae/header.jpg?t=1797412150",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 13,
   "name": "War Thunder",
-  "new_rank": 40,
-  "peak_today": 122493,
+  "new_rank": 39,
+  "peak_today": 101448,
   "publishers": [
    "Gaijin Network Ltd"
   ],
   "release": "2013-08-15",
   "sellers": {
-   "KR": 41,
-   "US": 41
+   "KR": 13,
+   "US": 13
   },
   "status": "active",
   "store_cc": "KR",
@@ -2805,10 +2815,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1797457053",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 94,
+  "last_top": "2026-12-23",
+  "last_week_rank": 82,
   "name": "ARK: Survival Ascended",
-  "peak_today": 44946,
+  "peak_today": 37367,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -2821,15 +2831,15 @@
   ],
   "release": "2023-10-25",
   "sellers": {
-   "KR": 19,
-   "US": 19
+   "KR": 35,
+   "US": 35
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 80,
+  "top_rank": 76,
   "type": "game"
  },
  "2429640": {
@@ -2922,10 +2932,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244210/header.jpg?t=1793288663",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 83,
+  "last_top": "2026-12-23",
+  "last_week_rank": 87,
   "name": "Assetto Corsa",
-  "peak_today": 15802,
+  "peak_today": 13424,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -2942,7 +2952,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 78,
+  "top_rank": 84,
   "type": "game"
  },
  "2456740": {
@@ -3034,11 +3044,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg?t=1797379308",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 66,
+  "last_top": "2026-12-23",
+  "last_week_rank": 73,
   "name": "Forza Horizon 6",
-  "new_rank": 33,
-  "peak_today": 19044,
+  "new_rank": 34,
+  "peak_today": 16330,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -3049,13 +3059,16 @@
    "Xbox Game Studios"
   ],
   "release": "2026-05-18",
-  "sellers": {},
+  "sellers": {
+   "KR": 24,
+   "US": 24
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 66,
+  "top_rank": 72,
   "type": "game"
  },
  "2507950": {
@@ -3093,10 +3106,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2507950/9fc49ea59dfef12281d3c0d5da699f2a2e6dba67/header_alt_assets_17.jpg?t=1797576480",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 36,
+  "last_top": "2026-12-23",
+  "last_week_rank": 33,
   "name": "Delta Force",
-  "peak_today": 88614,
+  "peak_today": 82786,
   "publishers": [
    "TiMi Studio Group"
   ],
@@ -3107,7 +3120,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 40,
+  "top_rank": 38,
   "type": "game"
  },
  "250900": {
@@ -3138,10 +3151,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250900/header.jpg?t=1731977365",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 28,
   "name": "The Binding of Isaac: Rebirth",
-  "peak_today": 39090,
+  "peak_today": 36782,
   "price": {
    "currency": "KRW",
    "discount": 67,
@@ -3158,7 +3171,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 31,
+  "top_rank": 27,
   "type": "game"
  },
  "251570": {
@@ -3203,10 +3216,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/header.jpg?t=1797530681",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 89,
+  "last_top": "2026-12-23",
+  "last_week_rank": 92,
   "name": "7 Days to Die",
-  "peak_today": 31542,
+  "peak_today": 25434,
   "price": {
    "currency": "KRW",
    "discount": 45,
@@ -3223,7 +3236,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 90,
+  "top_rank": 92,
   "type": "game"
  },
  "252490": {
@@ -3269,11 +3282,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg?t=1781536981",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 25,
+  "last_top": "2026-12-23",
+  "last_week_rank": 24,
   "name": "Rust",
-  "new_rank": 97,
-  "peak_today": 127217,
+  "new_rank": 75,
+  "peak_today": 121058,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -3285,15 +3298,15 @@
   ],
   "release": "2018-02-08",
   "sellers": {
-   "KR": 34,
-   "US": 34
+   "KR": 26,
+   "US": 26
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 17,
+  "top_rank": 18,
   "type": "game"
  },
  "252950": {
@@ -3341,10 +3354,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/f7e14a6463d87a6820d25cdaff177b7ffe459dfc/header_alt_assets_18.jpg?t=1797529800",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 51,
+  "last_top": "2026-12-23",
+  "last_week_rank": 44,
   "name": "Rocket League®",
-  "peak_today": 30660,
+  "peak_today": 29974,
   "publishers": [
    "Psyonix LLC"
   ],
@@ -3355,7 +3368,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 50,
+  "top_rank": 48,
   "type": "game"
  },
  "2582960": {
@@ -3435,11 +3448,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/header.jpg?t=1797001968",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 69,
+  "last_top": "2026-12-23",
+  "last_week_rank": 66,
   "name": "Mount & Blade II: Bannerlord",
-  "new_rank": 61,
-  "peak_today": 50141,
+  "new_rank": 52,
+  "peak_today": 44827,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -3451,15 +3464,15 @@
   ],
   "release": "2022-10-25",
   "sellers": {
-   "KR": 49,
-   "US": 49
+   "KR": 63,
+   "US": 63
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 62,
+  "top_rank": 64,
   "type": "game"
  },
  "2622380": {
@@ -3499,11 +3512,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg?t=1791488960",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 108,
+  "last_top": "2026-12-23",
+  "last_week_rank": 113,
   "name": "ELDEN RING NIGHTREIGN",
-  "new_rank": 90,
-  "peak_today": 31398,
+  "new_rank": 71,
+  "peak_today": 30921,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -3516,7 +3529,10 @@
   ],
   "release": "2025-05-29",
   "release_text": "29 May, 2025",
-  "sellers": {},
+  "sellers": {
+   "KR": 77,
+   "US": 77
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -3609,17 +3625,17 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797031047",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 4,
   "name": "Path of Exile 2",
-  "peak_today": 592303,
+  "peak_today": 519730,
   "publishers": [
    "Grinding Gear Games"
   ],
   "release": "2026-12-11",
   "sellers": {
-   "KR": 1,
-   "US": 1
+   "KR": 2,
+   "US": 2
   },
   "status": "active",
   "store_cc": "US",
@@ -3658,10 +3674,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg?t=1765387725",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 29,
+  "last_top": "2026-12-23",
+  "last_week_rank": 30,
   "name": "Grand Theft Auto V Legacy",
-  "peak_today": 74724,
+  "peak_today": 66364,
   "publishers": [
    "Rockstar Games"
   ],
@@ -3713,25 +3729,25 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1796983207",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 17,
   "name": "Marvel Rivals",
-  "new_rank": 82,
-  "peak_today": 75122,
+  "new_rank": 78,
+  "peak_today": 76471,
   "publishers": [
    "NetEase Games"
   ],
   "release": "2024-12-05",
   "sellers": {
-   "KR": 10,
-   "US": 10
+   "KR": 19,
+   "US": 19
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 13,
+  "top_rank": 12,
   "type": "game"
  },
  "2807960": {
@@ -3775,10 +3791,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/c12d12ce3c7d217398d3fcad77427bfc9d57c570/header.jpg?t=1796745552",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 35,
+  "last_top": "2026-12-23",
+  "last_week_rank": 37,
   "name": "Battlefield™ 6",
-  "peak_today": 36648,
+  "peak_today": 30020,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -3789,13 +3805,16 @@
    "Electronic Arts"
   ],
   "release": "2025-10-10",
-  "sellers": {},
+  "sellers": {
+   "KR": 47,
+   "US": 47
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 38,
+  "top_rank": 40,
   "type": "game"
  },
  "2814860": {
@@ -3885,10 +3904,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 43,
+  "last_top": "2026-12-23",
+  "last_week_rank": 46,
   "name": "BeamNG.drive",
-  "peak_today": 34457,
+  "peak_today": 31717,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -3943,11 +3962,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1797608977",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 9,
   "name": "Slay the Spire 2",
   "new_rank": 14,
-  "peak_today": 120832,
+  "peak_today": 116212,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -3958,7 +3977,10 @@
    "Mega Crit"
   ],
   "release": "2026-03-05",
-  "sellers": {},
+  "sellers": {
+   "KR": 43,
+   "US": 43
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -4010,10 +4032,7 @@
   ],
   "release": "2026-12-03",
   "release_text": "3 Dec, 2026",
-  "sellers": {
-   "KR": 63,
-   "US": 63
-  },
+  "sellers": {},
   "status": "watch",
   "store_cc": "KR",
   "tiers": [],
@@ -4073,10 +4092,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/45313f1ddb68c91c639ae4c9c6938e7dcf214b82/header.jpg?t=1797456354",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 68,
+  "last_top": "2026-12-23",
+  "last_week_rank": 72,
   "name": "Sid Meier’s Civilization® VI",
-  "peak_today": 41904,
+  "peak_today": 36460,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -4095,7 +4114,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 63,
+  "top_rank": 65,
   "type": "game"
  },
  "291550": {
@@ -4138,10 +4157,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/291550/7245c29fd18d60653b045b58de68aa8c4e097b1c/header_alt_assets_14.jpg?t=1796849878",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 75,
+  "last_top": "2026-12-23",
+  "last_week_rank": 71,
   "name": "Brawlhalla",
-  "peak_today": 14698,
+  "peak_today": 13683,
   "publishers": [
    "Ubisoft"
   ],
@@ -4152,7 +4171,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 77,
+  "top_rank": 73,
   "type": "game"
  },
  "292030": {
@@ -4193,10 +4212,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/4b5b1ba5061b8a992cc69ac58b4245434edb4296/header.jpg?t=1797005586",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 50,
+  "last_top": "2026-12-23",
+  "last_week_rank": 55,
   "name": "The Witcher 3: Wild Hunt — Remastered",
-  "peak_today": 36593,
+  "peak_today": 28019,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -4213,7 +4232,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 55,
+  "top_rank": 62,
   "type": "game"
  },
  "294100": {
@@ -4248,11 +4267,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/76e0613b8197327299d5dbabb0a7fd7828a689a2/header.jpg?t=1782756789",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 81,
+  "last_top": "2026-12-23",
+  "last_week_rank": 78,
   "name": "RimWorld",
   "new_rank": 27,
-  "peak_today": 35583,
+  "peak_today": 31195,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -4269,7 +4288,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 82,
+  "top_rank": 80,
   "type": "game"
  },
  "322170": {
@@ -4298,10 +4317,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322170/header.jpg?t=1775300400",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 20,
   "name": "Geometry Dash",
-  "peak_today": 57721,
+  "peak_today": 56937,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -4318,7 +4337,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 18,
+  "top_rank": 16,
   "type": "game"
  },
  "322330": {
@@ -4369,10 +4388,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/8f41bb4a25f7f77460894b82356e61e66541cf5b/header_alt_assets_48.jpg?t=1797535746",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 40,
+  "last_top": "2026-12-23",
+  "last_week_rank": 39,
   "name": "Don't Starve Together",
-  "peak_today": 57949,
+  "peak_today": 54945,
   "price": {
    "currency": "KRW",
    "discount": 67,
@@ -4389,7 +4408,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 37,
+  "top_rank": 35,
   "type": "game"
  },
  "3240220": {
@@ -4424,11 +4443,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 16,
+  "last_top": "2026-12-23",
+  "last_week_rank": 19,
   "name": "Grand Theft Auto V Enhanced",
-  "new_rank": 12,
-  "peak_today": 101878,
+  "new_rank": 18,
+  "peak_today": 89467,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -4440,15 +4459,15 @@
   ],
   "release": "2025-03-04",
   "sellers": {
-   "KR": 14,
-   "US": 14
+   "KR": 21,
+   "US": 21
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 16,
+  "top_rank": 19,
   "type": "game"
  },
  "3241660": {
@@ -4484,11 +4503,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg?t=1796910897",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 39,
+  "last_top": "2026-12-23",
+  "last_week_rank": 40,
   "name": "R.E.P.O.",
-  "new_rank": 66,
-  "peak_today": 35528,
+  "new_rank": 77,
+  "peak_today": 29899,
   "price": {
    "currency": "KRW",
    "discount": 35,
@@ -4505,7 +4524,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 39,
+  "top_rank": 42,
   "type": "game"
  },
  "3259780": {
@@ -4538,10 +4557,10 @@
   "group": "RPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/710da43babb2043f9f6ad0e50023e31167d94708/header.jpg?t=1796385715",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "FINAL FANTASY RESONANCE",
-  "new_rank": 67,
+  "new_rank": 72,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -4596,7 +4615,7 @@
   "last_top": "",
   "name": "Crimson Desert Enhanced",
   "name_ko": "붉은사막 Enhanced",
-  "new_rank": 8,
+  "new_rank": 9,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -4608,7 +4627,10 @@
   ],
   "release": "2026-03-19",
   "search": "Crimson Desert",
-  "sellers": {},
+  "sellers": {
+   "KR": 37,
+   "US": 37
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -4644,10 +4666,10 @@
   "group": "어드벤처",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3384600/7ca8815e48a947c0b2890a56fb115f03d1cf02c9/header.jpg?t=1797579352",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "Professor Layton and the New World of Steam",
-  "new_rank": 52,
+  "new_rank": 63,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -4658,10 +4680,7 @@
    "LEVEL5 Inc."
   ],
   "release": "2026-12-09",
-  "sellers": {
-   "KR": 44,
-   "US": 44
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -4706,24 +4725,24 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/027b2394776a86e6a089bfc6acf7ea9e538cfdca/header.jpg?t=1797429672",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 47,
+  "last_top": "2026-12-23",
+  "last_week_rank": 43,
   "name": "AION 2",
-  "peak_today": 96117,
+  "peak_today": 82977,
   "publishers": [
    "NC"
   ],
   "release": "2026-10-05",
   "sellers": {
-   "KR": 12,
-   "US": 12
+   "KR": 3,
+   "US": 3
   },
   "status": "active",
   "store_cc": "US",
   "tiers": [
    "top"
   ],
-  "top_rank": 49,
+  "top_rank": 45,
   "type": "game"
  },
  "3405690": {
@@ -4767,10 +4786,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405690/2d96aa1b06e453cd62dae9029d412f19e61932c3/header.jpg?t=1789751159",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 62,
+  "last_top": "2026-12-23",
+  "last_week_rank": 63,
   "name": "EA SPORTS FC™ 26",
-  "peak_today": 21623,
+  "peak_today": 19015,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -4823,10 +4842,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3419430/086adf69c18cb8094ad0a7e5ddf0e88548d04aa2/header_alt_assets_2.jpg?t=1796896761",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 55,
+  "last_top": "2026-12-23",
+  "last_week_rank": 49,
   "name": "Bongo Cat",
-  "peak_today": 215683,
+  "peak_today": 206561,
   "publishers": [
    "Irox Games"
   ],
@@ -4837,7 +4856,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 67,
+  "top_rank": 53,
   "type": "game"
  },
  "3432860": {
@@ -4944,7 +4963,7 @@
   "last_top": "",
   "name": "Stellar Blade™",
   "name_ko": "스텔라 블레이드™",
-  "new_rank": 60,
+  "new_rank": 57,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -4991,11 +5010,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/e8eba9795ee09675873ba60232a7ddcc4f222ad9/header.jpg?t=1794439536",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 84,
+  "last_top": "2026-12-23",
+  "last_week_rank": 81,
   "name": "Wuthering Waves",
-  "new_rank": 98,
-  "peak_today": 10935,
+  "new_rank": 7,
+  "peak_today": 8667,
   "publishers": [
    "KURO GAMES"
   ],
@@ -5006,7 +5025,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 91,
+  "top_rank": 78,
   "type": "game"
  },
  "3527290": {
@@ -5040,11 +5059,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg?t=1797261619",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 80,
+  "last_top": "2026-12-23",
+  "last_week_rank": 95,
   "name": "PEAK",
-  "new_rank": 88,
-  "peak_today": 18535,
+  "new_rank": 83,
+  "peak_today": 16535,
   "price": {
    "currency": "KRW",
    "discount": 38,
@@ -5062,7 +5081,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 72,
+  "top_rank": 75,
   "type": "game"
  },
  "3557620": {
@@ -5098,7 +5117,7 @@
   "last_top": "",
   "name": "Blue Archive",
   "name_ko": "블루 아카이브",
-  "new_rank": 59,
+  "new_rank": 47,
   "publishers": [
    "NEXON Korea"
   ],
@@ -5145,18 +5164,18 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/f9fa77ab29e5e5b1f034ef5ab74858cdfba05e00/header_alt_assets_30.jpg?t=1797341176",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 12,
   "name": "Tom Clancy's Rainbow Six Siege",
-  "new_rank": 80,
-  "peak_today": 92626,
+  "new_rank": 44,
+  "peak_today": 87120,
   "publishers": [
    "Ubisoft"
   ],
   "release": "2015-12-01",
   "sellers": {
-   "KR": 22,
-   "US": 22
+   "KR": 27,
+   "US": 27
   },
   "status": "active",
   "store_cc": "KR",
@@ -5249,7 +5268,7 @@
   "last_top": "2026-12-22",
   "last_week_rank": 105,
   "name": "ASTRONEER",
-  "new_rank": 78,
+  "new_rank": 89,
   "peak_today": 21391,
   "price": {
    "currency": "KRW",
@@ -5263,15 +5282,12 @@
   "release": "2019-02-05",
   "release_text": "5 Feb, 2019",
   "sellers": {
-   "KR": 43,
-   "US": 43
+   "KR": 68,
+   "US": 68
   },
-  "status": "active",
+  "status": "watch",
   "store_cc": "KR",
-  "tiers": [
-   "top"
-  ],
-  "top_rank": 98,
+  "tiers": [],
   "type": "game"
  },
  "367520": {
@@ -5302,10 +5318,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/3c3489495136b26b34f8a9543c7f5645b99d388c/header.jpg?t=1776125684",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 82,
+  "last_top": "2026-12-23",
+  "last_week_rank": 79,
   "name": "Hollow Knight",
-  "peak_today": 21519,
+  "peak_today": 20425,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -5316,16 +5332,13 @@
    "Team Cherry"
   ],
   "release": "2017-02-24",
-  "sellers": {
-   "KR": 55,
-   "US": 55
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 73,
+  "top_rank": 74,
   "type": "game"
  },
  "3678970": {
@@ -5359,11 +5372,11 @@
   "is_free": true,
   "kr_auto": "Smilegate STOVE",
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 93,
+  "last_top": "2026-12-23",
+  "last_week_rank": 75,
   "name": "TBH: Task Bar Hero",
   "name_ko": "TBH: 태스크바 히어로",
-  "peak_today": 66947,
+  "peak_today": 67100,
   "publishers": [
    "Nugem Studio",
    "Smilegate STOVE"
@@ -5376,7 +5389,7 @@
    "kr",
    "top"
   ],
-  "top_rank": 94,
+  "top_rank": 71,
   "type": "game"
  },
  "3681780": {
@@ -5467,11 +5480,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1796752952",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 18,
+  "last_top": "2026-12-23",
+  "last_week_rank": 16,
   "name": "Dead by Daylight",
-  "new_rank": 20,
-  "peak_today": 56208,
+  "new_rank": 15,
+  "peak_today": 48410,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -5483,15 +5496,15 @@
   ],
   "release": "2016-06-14",
   "sellers": {
-   "KR": 13,
-   "US": 13
+   "KR": 33,
+   "US": 33
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 19,
+  "top_rank": 17,
   "type": "game"
  },
  "3932890": {
@@ -5532,7 +5545,7 @@
   "last_top": "2026-12-20",
   "last_week_rank": 111,
   "name": "Escape from Tarkov",
-  "new_rank": 22,
+  "new_rank": 17,
   "peak_today": 32913,
   "price": {
    "currency": "KRW",
@@ -5544,7 +5557,10 @@
    "Battlestate Games"
   ],
   "release": "2025-11-15",
-  "sellers": {},
+  "sellers": {
+   "KR": 42,
+   "US": 42
+  },
   "status": "watch",
   "store_cc": "KR",
   "tiers": [],
@@ -5579,11 +5595,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/67bbd0057627fc2244793bcdd09260c2539499cf/header.jpg?t=1797594898",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 44,
+  "last_top": "2026-12-23",
+  "last_week_rank": 48,
   "name": "Hearts of Iron IV",
-  "new_rank": 47,
-  "peak_today": 48054,
+  "new_rank": 43,
+  "peak_today": 41176,
   "price": {
    "currency": "KRW",
    "discount": 70,
@@ -5594,13 +5610,16 @@
    "Paradox Interactive"
   ],
   "release": "2016-06-06",
-  "sellers": {},
+  "sellers": {
+   "KR": 83,
+   "US": 83
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 43,
+  "top_rank": 46,
   "type": "game"
  },
  "4000": {
@@ -5647,10 +5666,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1796661749",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 49,
+  "last_top": "2026-12-23",
+  "last_week_rank": 53,
   "name": "Garry's Mod",
-  "peak_today": 34703,
+  "peak_today": 32162,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -5667,7 +5686,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 48,
+  "top_rank": 49,
   "type": "game"
  },
  "4001890": {
@@ -5707,7 +5726,7 @@
   "last_top": "2026-12-21",
   "last_week_rank": 108,
   "name": "How to Fish",
-  "new_rank": 54,
+  "new_rank": 64,
   "peak_today": 19967,
   "price": {
    "currency": "KRW",
@@ -5759,11 +5778,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/575425a9ac423c5ed45be5018cbef6e937ec3aa7/header.jpg?t=1797502013",
   "is_free": false,
   "kr_auto": "JOYCITY",
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "FreeStyle Football 2",
   "name_ko": "프리스타일 풋볼 2",
-  "new_rank": 53,
+  "new_rank": 70,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -5808,9 +5827,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4019220/f1cd08127872e60e4c47a4bc3e40d682d94741bf/header.jpg?t=1797584132",
   "is_free": false,
   "last_new": "2026-12-20",
-  "last_top": "",
+  "last_top": "2026-12-23",
+  "last_week_rank": 98,
   "name": "Dressmaker",
-  "new_rank": 77,
+  "new_rank": 81,
+  "peak_today": 15712,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -5821,10 +5842,16 @@
    "Free Lives"
   ],
   "release": "2026-09-21",
-  "sellers": {},
-  "status": "watch",
+  "sellers": {
+   "KR": 89,
+   "US": 89
+  },
+  "status": "active",
   "store_cc": "KR",
-  "tiers": [],
+  "tiers": [
+   "top"
+  ],
+  "top_rank": 100,
   "type": "game"
  },
  "4080220": {
@@ -5869,12 +5896,12 @@
   "group": "시뮬레이션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1797596813",
   "is_free": false,
-  "last_new": "2026-12-22",
-  "last_top": "2026-12-22",
-  "last_week_rank": 37,
+  "last_new": "2026-12-23",
+  "last_top": "2026-12-23",
+  "last_week_rank": 32,
   "name": "EA SPORTS FC™ 27",
-  "new_rank": 18,
-  "peak_today": 68152,
+  "new_rank": 23,
+  "peak_today": 64185,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -5886,8 +5913,8 @@
   ],
   "release": "2026-09-24",
   "sellers": {
-   "KR": 16,
-   "US": 16
+   "KR": 7,
+   "US": 7
   },
   "status": "active",
   "store_cc": "KR",
@@ -5895,7 +5922,7 @@
    "top",
    "new"
   ],
-  "top_rank": 32,
+  "top_rank": 30,
   "type": "game"
  },
  "4115450": {
@@ -5931,12 +5958,12 @@
   "group": "액션 RPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/7f882f889630270d3d3fb93825ac6f55b55e7a6c/header.jpg?t=1793261976",
   "is_free": false,
-  "last_new": "2026-12-22",
-  "last_top": "2026-12-22",
-  "last_week_rank": 33,
+  "last_new": "2026-12-23",
+  "last_top": "2026-12-23",
+  "last_week_rank": 38,
   "name": "Phantom Blade Zero",
-  "new_rank": 49,
-  "peak_today": 52769,
+  "new_rank": 56,
+  "peak_today": 47267,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -5948,8 +5975,8 @@
   ],
   "release": "2026-10-28",
   "sellers": {
-   "KR": 37,
-   "US": 37
+   "KR": 46,
+   "US": 46
   },
   "status": "active",
   "store_cc": "KR",
@@ -5957,7 +5984,7 @@
    "top",
    "new"
   ],
-  "top_rank": 47,
+  "top_rank": 51,
   "type": "game"
  },
  "4126040": {
@@ -5996,25 +6023,25 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/f2b4f7746305a58ed8025206aea05f4ab61aad97/header.jpg?t=1796994190",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 77,
+  "last_top": "2026-12-23",
+  "last_week_rank": 70,
   "name": "Aniimo",
-  "new_rank": 70,
-  "peak_today": 20079,
+  "new_rank": 100,
+  "peak_today": 18021,
   "publishers": [
    "Pawprint Studio"
   ],
   "release": "2026-09-15",
   "sellers": {
-   "KR": 31,
-   "US": 31
+   "KR": 90,
+   "US": 90
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 88,
+  "top_rank": 86,
   "type": "game"
  },
  "413150": {
@@ -6051,11 +6078,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 26,
+  "last_top": "2026-12-23",
+  "last_week_rank": 27,
   "name": "Stardew Valley",
-  "new_rank": 16,
-  "peak_today": 107878,
+  "new_rank": 22,
+  "peak_today": 104914,
   "price": {
    "currency": "KRW",
    "discount": 40,
@@ -6066,13 +6093,16 @@
    "ConcernedApe"
   ],
   "release": "2016-02-26",
-  "sellers": {},
+  "sellers": {
+   "KR": 23,
+   "US": 23
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 14,
+  "top_rank": 15,
   "type": "game"
  },
  "4150720": {
@@ -6104,12 +6134,12 @@
   "group": "어드벤처",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596",
   "is_free": false,
-  "last_new": "2026-12-22",
-  "last_top": "2026-12-22",
+  "last_new": "2026-12-23",
+  "last_top": "2026-12-23",
   "last_week_rank": 11,
   "name": "Drunken Goddess Reflux",
-  "new_rank": 4,
-  "peak_today": 34677,
+  "new_rank": 6,
+  "peak_today": 28809,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -6121,8 +6151,8 @@
   ],
   "release": "2026-12-08",
   "sellers": {
-   "KR": 2,
-   "US": 2
+   "KR": 20,
+   "US": 20
   },
   "status": "active",
   "store_cc": "KR",
@@ -6130,7 +6160,7 @@
    "top",
    "new"
   ],
-  "top_rank": 28,
+  "top_rank": 32,
   "type": "game"
  },
  "4155970": {
@@ -6207,22 +6237,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4162040/7fbfc23ba3a4d9600cc9ad13a62e1e1c4d46e879/header_alt_assets_4.jpg?t=1797493626",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-20",
+  "last_top": "2026-12-23",
   "last_week_rank": 83,
   "name": "Zenless Zone Zero",
-  "new_rank": 45,
-  "peak_today": 8200,
+  "new_rank": 46,
+  "peak_today": 7670,
   "publishers": [
    "COGNOSPHERE PTE. LTD."
   ],
   "release": "2026-06-16",
-  "sellers": {
-   "KR": 67,
-   "US": 67
-  },
-  "status": "watch",
+  "sellers": {},
+  "status": "active",
   "store_cc": "KR",
-  "tiers": [],
+  "tiers": [
+   "top"
+  ],
+  "top_rank": 97,
   "type": "game"
  },
  "4262460": {
@@ -6256,17 +6286,17 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 6,
   "name": "ROB RUN",
-  "peak_today": 430085,
+  "peak_today": 407123,
   "publishers": [
    "Kefir"
   ],
   "release": "2026-11-04",
   "sellers": {
-   "KR": 7,
-   "US": 7
+   "KR": 8,
+   "US": 8
   },
   "status": "active",
   "store_cc": "KR",
@@ -6304,10 +6334,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431960/header.jpg?t=1796771493",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 5,
   "name": "Wallpaper Engine",
-  "peak_today": 121630,
+  "peak_today": 111997,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -6357,10 +6387,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/8e4007011f88fe325fc27b05f676420682c8c6fd/header_alt_assets_3.jpg?t=1797226482",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 52,
+  "last_top": "2026-12-23",
+  "last_week_rank": 50,
   "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-  "peak_today": 48670,
+  "peak_today": 44992,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -6377,7 +6407,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 64,
+  "top_rank": 63,
   "type": "game"
  },
  "438100": {
@@ -6419,18 +6449,15 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg?t=1796663735",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 31,
+  "last_top": "2026-12-23",
+  "last_week_rank": 29,
   "name": "VRChat",
-  "peak_today": 63987,
+  "peak_today": 56778,
   "publishers": [
    "VRChat Inc."
   ],
   "release": "2017-02-01",
-  "sellers": {
-   "KR": 75,
-   "US": 75
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
@@ -6476,24 +6503,21 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 27,
+  "last_top": "2026-12-23",
+  "last_week_rank": 26,
   "name": "Team Fortress 2",
-  "peak_today": 125203,
+  "peak_today": 120220,
   "publishers": [
    "Valve"
   ],
   "release": "2007-10-10",
-  "sellers": {
-   "KR": 54,
-   "US": 54
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 20,
+  "top_rank": 28,
   "type": "game"
  },
  "4435490": {
@@ -6543,7 +6567,7 @@
   "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1797360964",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "Call of Duty®: Modern Warfare® 4",
   "new_rank": 2,
@@ -6558,8 +6582,8 @@
   ],
   "release": "2026-10-22",
   "sellers": {
-   "KR": 35,
-   "US": 35
+   "KR": 11,
+   "US": 11
   },
   "status": "active",
   "store_cc": "KR",
@@ -6607,12 +6631,12 @@
   "group": "전략",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
   "is_free": false,
-  "last_new": "2026-12-22",
-  "last_top": "2026-12-22",
-  "last_week_rank": 67,
+  "last_new": "2026-12-23",
+  "last_top": "2026-12-23",
+  "last_week_rank": 59,
   "name": "Football Manager 27",
-  "new_rank": 6,
-  "peak_today": 65417,
+  "new_rank": 5,
+  "peak_today": 62006,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -6624,8 +6648,8 @@
   ],
   "release": "2026-11-10",
   "sellers": {
-   "KR": 84,
-   "US": 84
+   "KR": 51,
+   "US": 51
   },
   "status": "active",
   "store_cc": "KR",
@@ -6633,7 +6657,7 @@
    "top",
    "new"
   ],
-  "top_rank": 65,
+  "top_rank": 59,
   "type": "game"
  },
  "4570720": {
@@ -6678,7 +6702,7 @@
   "last_top": "",
   "name": "DragonSword : Awakening",
   "name_ko": "드래곤소드 : 어웨이크닝",
-  "new_rank": 76,
+  "new_rank": 82,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -6725,10 +6749,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg?t=1786648247",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 58,
+  "last_top": "2026-12-23",
+  "last_week_rank": 57,
   "name": "The Elder Scrolls V: Skyrim Special Edition",
-  "peak_today": 35084,
+  "peak_today": 30213,
   "price": {
    "currency": "KRW",
    "discount": 80,
@@ -6745,7 +6769,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 56,
+  "top_rank": 55,
   "type": "game"
  },
  "5019180": {
@@ -6837,10 +6861,10 @@
   "group": "캐주얼",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5099290/3e685d2a2a8486df03dd001edf581a792597ff5a/header.jpg?t=1797259176",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "Dub Night Live",
-  "new_rank": 21,
+  "new_rank": 19,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -6894,10 +6918,10 @@
   "group": "시뮬레이션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5228920/8c57f18ab6a1940b328584fe5556f4c87839e1a0/header.jpg?t=1797788708",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "Brick by Brick: Tidy Up the Small Town!",
-  "new_rank": 84,
+  "new_rank": 76,
   "price": {
    "currency": "KRW",
    "discount": 38,
@@ -6941,11 +6965,11 @@
   "group": "전략",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5246700/318c61bb0156ded3e25429d95f92d09a50b56f8c/header.jpg?t=1797346593",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "2026-12-22",
   "last_week_rank": -1,
   "name": "Defilade",
-  "new_rank": 26,
+  "new_rank": 25,
   "peak_today": 15832,
   "price": {
    "currency": "KRW",
@@ -6957,14 +6981,15 @@
    "RBGames"
   ],
   "release": "2026-12-15",
-  "sellers": {},
+  "sellers": {
+   "KR": 6,
+   "US": 6
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
-   "top",
    "new"
   ],
-  "top_rank": 100,
   "type": "game"
  },
  "5266240": {
@@ -7000,10 +7025,10 @@
   "group": "시뮬레이션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797358832",
   "is_free": false,
-  "last_new": "2026-12-22",
+  "last_new": "2026-12-23",
   "last_top": "",
   "name": "Potato Please",
-  "new_rank": 94,
+  "new_rank": 88,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -7060,12 +7085,12 @@
   "group": "전략",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
   "is_free": false,
-  "last_new": "2026-12-22",
-  "last_top": "2026-12-22",
-  "last_week_rank": 162,
+  "last_new": "2026-12-23",
+  "last_top": "2026-12-23",
+  "last_week_rank": 158,
   "name": "Moon Sweepers",
-  "new_rank": 55,
-  "peak_today": 32942,
+  "new_rank": 58,
+  "peak_today": 29992,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -7076,14 +7101,17 @@
    "DragDrop Games"
   ],
   "release": "2026-10-23",
-  "sellers": {},
+  "sellers": {
+   "KR": 84,
+   "US": 84
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top",
    "new"
   ],
-  "top_rank": 84,
+  "top_rank": 79,
   "type": "game"
  },
  "534380": {
@@ -7120,11 +7148,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 117,
+  "last_top": "2026-12-23",
+  "last_week_rank": 112,
   "name": "Dying Light 2 Stay Human: Reloaded Edition",
-  "new_rank": 73,
-  "peak_today": 29245,
+  "new_rank": 86,
+  "peak_today": 25840,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -7136,15 +7164,15 @@
   ],
   "release": "2022-02-03",
   "sellers": {
-   "KR": 29,
-   "US": 29
+   "KR": 38,
+   "US": 38
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 92,
+  "top_rank": 94,
   "type": "game"
  },
  "550": {
@@ -7198,10 +7226,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 34,
+  "last_top": "2026-12-23",
+  "last_week_rank": 35,
   "name": "Left 4 Dead 2",
-  "peak_today": 54396,
+  "peak_today": 51985,
   "price": {
    "currency": "KRW",
    "discount": 80,
@@ -7218,7 +7246,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 24,
+  "top_rank": 22,
   "type": "game"
  },
  "552990": {
@@ -7262,26 +7290,26 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552990/ff9ff26d35b84845cf97e2d1a8b6d3f7353811e0/header.jpg?t=1796842849",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 116,
+  "last_top": "2026-12-23",
+  "last_week_rank": 108,
   "name": "World of Warships",
-  "new_rank": 51,
-  "peak_today": 18725,
+  "new_rank": 66,
+  "peak_today": 15839,
   "publishers": [
    "Wargaming Group Limited"
   ],
   "release": "2017-11-15",
   "release_text": "15 Nov, 2017",
   "sellers": {
-   "KR": 32,
-   "US": 32
+   "KR": 65,
+   "US": 65
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 83,
+  "top_rank": 96,
   "type": "game"
  },
  "553850": {
@@ -7323,11 +7351,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/99c6a0ff44e7460b1c501ea6feefc34129c91a44/header.jpg?t=1796723888",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 24,
+  "last_top": "2026-12-23",
+  "last_week_rank": 25,
   "name": "HELLDIVERS™ 2",
-  "new_rank": 17,
-  "peak_today": 47797,
+  "new_rank": 13,
+  "peak_today": 43003,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -7339,15 +7367,15 @@
   ],
   "release": "2024-02-08",
   "sellers": {
-   "KR": 51,
-   "US": 51
+   "KR": 16,
+   "US": 16
   },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 26,
+  "top_rank": 23,
   "type": "game"
  },
  "570": {
@@ -7380,11 +7408,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 2,
   "name": "Dota 2",
-  "new_rank": 48,
-  "peak_today": 880269,
+  "new_rank": 53,
+  "peak_today": 774961,
   "publishers": [
    "Valve"
   ],
@@ -7398,7 +7426,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 3,
+  "top_rank": 2,
   "type": "game"
  },
  "578080": {
@@ -7434,20 +7462,20 @@
   "kr_auto": "KRAFTON, Inc.",
   "kr_note": "크래프톤",
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 3,
   "name": "PUBG: BATTLEGROUNDS",
   "name_ko": "PUBG: BATTLEGROUNDS",
-  "new_rank": 3,
-  "peak_today": 835362,
+  "new_rank": 1,
+  "peak_today": 810945,
   "publishers": [
    "KRAFTON, Inc."
   ],
   "release": "2017-12-21",
   "search": "PUBG: BATTLEGROUNDS",
   "sellers": {
-   "KR": 6,
-   "US": 6
+   "KR": 15,
+   "US": 15
   },
   "status": "active",
   "store_cc": "KR",
@@ -7455,7 +7483,7 @@
    "kr",
    "top"
   ],
-  "top_rank": 2,
+  "top_rank": 3,
   "type": "game"
  },
  "582660": {
@@ -7498,10 +7526,7 @@
   ],
   "release": "2017-05-24",
   "search": "Black Desert",
-  "sellers": {
-   "KR": 62,
-   "US": 62
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "US",
   "tiers": [
@@ -7538,10 +7563,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/594650/1e6f264ef2f81aa8c323cb9deba1cc4764a52488/header_alt_assets_30.jpg?t=1797515530",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 87,
+  "last_top": "2026-12-23",
+  "last_week_rank": 86,
   "name": "Hunt: Showdown 1896",
-  "peak_today": 32277,
+  "peak_today": 26631,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -7552,16 +7577,13 @@
    "Crytek"
   ],
   "release": "2019-08-27",
-  "sellers": {
-   "KR": 59,
-   "US": 59
-  },
+  "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 86,
+  "top_rank": 90,
   "type": "game"
  },
  "714010": {
@@ -7599,18 +7621,21 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/714010/d5e9221e92990e5736994f070ffcd7c4e3af9345/header.jpg?t=1796842117",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-21",
-  "last_week_rank": 94,
+  "last_top": "2026-12-23",
+  "last_week_rank": 93,
   "name": "Aimlabs",
-  "peak_today": 5485,
+  "peak_today": 5817,
   "publishers": [
    "Statespace"
   ],
   "release": "2023-06-16",
   "sellers": {},
-  "status": "watch",
+  "status": "active",
   "store_cc": "KR",
-  "tiers": [],
+  "tiers": [
+   "top"
+  ],
+  "top_rank": 99,
   "type": "game"
  },
  "730": {
@@ -7650,18 +7675,18 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-22",
+  "last_top": "2026-12-23",
   "last_week_rank": 1,
   "name": "Counter-Strike 2",
   "new_rank": 11,
-  "peak_today": 1329991,
+  "peak_today": 1182415,
   "publishers": [
    "Valve"
   ],
   "release": "2012-08-21",
   "sellers": {
-   "KR": 3,
-   "US": 3
+   "KR": 1,
+   "US": 1
   },
   "status": "active",
   "store_cc": "KR",
@@ -7712,10 +7737,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/b43d958e243f086ae7c1903d17e30cc9edd0baaa/header_alt_assets_15.jpg?t=1796737201",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 65,
+  "last_top": "2026-12-23",
+  "last_week_rank": 68,
   "name": "Phasmophobia",
-  "peak_today": 18991,
+  "peak_today": 16613,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -7732,7 +7757,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 76,
+  "top_rank": 77,
   "type": "game"
  },
  "813780": {
@@ -7780,10 +7805,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg?t=1790623375",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 85,
+  "last_top": "2026-12-23",
+  "last_week_rank": 88,
   "name": "Age of Empires II: Definitive Edition",
-  "peak_today": 25262,
+  "peak_today": 22544,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -7800,7 +7825,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 85,
+  "top_rank": 88,
   "type": "game"
  },
  "892970": {
@@ -7842,11 +7867,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/df65cafab20dae97a243c7cc988e8bf959e4b906/header.jpg?t=1791544831",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 63,
+  "last_top": "2026-12-23",
+  "last_week_rank": 67,
   "name": "Valheim",
-  "new_rank": 89,
-  "peak_today": 42221,
+  "new_rank": 96,
+  "peak_today": 35247,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -7892,10 +7917,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg?t=1782123772",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-22",
-  "last_week_rank": 79,
+  "last_top": "2026-12-23",
+  "last_week_rank": 77,
   "name": "Bloons TD 6",
-  "peak_today": 12117,
+  "peak_today": 11137,
   "price": {
    "currency": "KRW",
    "discount": 65,
@@ -7912,7 +7937,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 89,
+  "top_rank": 85,
   "type": "game"
  },
  "960170": {
@@ -7949,7 +7974,7 @@
   "last_top": "",
   "name": "DJMAX RESPECT V",
   "name_ko": "DJMAX RESPECT V",
-  "new_rank": 15,
+  "new_rank": 20,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -7960,7 +7985,10 @@
    "NEOWIZ"
   ],
   "release": "2020-03-11",
-  "sellers": {},
+  "sellers": {
+   "KR": 99,
+   "US": 99
+  },
   "status": "active",
   "store_cc": "KR",
   "tiers": [
