@@ -17,6 +17,7 @@
 | 질문형 에이전트 (MCP) | Claude에서 "이번 시즌 패스가 동접에 영향 줬어?" → 계획(`plan_question`) 뒤 15개 읽기 전용 도구로 조회해 출처와 답 | `scripts/mcp_server.py` |
 | AI 서치 구조 | 시맨틱 사전 → 오케스트레이터 → 전문 에이전트 4 → 3단 답 → 모니터링·사람 검수 (Slack·MCP·대시보드 공통) | `config/semantic.json`, `scripts/orchestrator.py`, `router.js`, `scripts/qa_monitor.py` |
 | 루터 슈터 비교 | Steam 'Looter Shooter'(353880) 태그 게임의 동접·긍정률·리뷰 수와 리뷰 1,000개 이상 게임의 중앙값 (고르기는 50개 이상) → 대시보드 탭(`#dash`) 비교표 (매일 21:23 KST, 키 없음) | `scripts/looter_games.py`, `looter_games.json`, `dash.js` |
+| 플레이 노트 | 직접 플레이하며 본 이벤트·BM (사람이 적음, 닉네임·녹화 시각은 빼고 올림) → 플레이 노트 탭(`#play`) 카드 | `dash.js`의 `PLAY.notes`, `img/play/` |
 | Steam 탭 | 한국 게임 · 인기 순위 100위 · 인기 신작 표 (`#steam`, 메뉴에서는 숨김·주소로만 열림). `steam_games.json`을 읽기만 한다 | `dash.js`, `dash.css` |
 | 넥슨 탭 | 메이플스토리 · 메이플스토리M · 마비노기 영웅전의 업데이트·이벤트·캐시샵 공지 제목과 날짜, 마비노기 경매장 1시간 거래 합계 (`#nexon`, 메뉴에서는 숨김·주소로만 열림, 매일 21:43 KST). 열쇠가 등록된 게임만 나오고 하나도 없으면 화면이 열리지 않는다. 유저 정보 API는 부르지 않는다 | `scripts/nexon_games.py` → `nexon_games.json`, `dash.js`, `dash.css` |
 | 대시보드 갱신 | 주간 리포트 뒤 내장 데이터 다시 채움 | `scripts/make_pm_dashboard.py` |

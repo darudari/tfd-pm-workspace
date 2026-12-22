@@ -1,4 +1,4 @@
-/* 대시보드 탭: 첫 화면 BM 반응 비교(#dash), 내가 퍼디 PM이라면(#fdpm), Steam 탭(#steam), 넥슨 탭(#nexon).
+/* 대시보드 탭: 첫 화면 BM 반응 비교(#dash), 플레이 노트(#play), 판단 노트(#fdpm), Steam 탭(#steam), 넥슨 탭(#nexon).
    #fdpm: "AI가 본 것 → 내 기준 → 내 판단"이 먼저 보이는 홈 시안 (2026-12-22, 지민 요청으로 기존 홈과 따로 둔다).
    숫자는 매일 쌓이는 데이터(dash-data · biz-data · summary.json · reviews.json)에서 계산하고,
    판단 문장·기준·할 일은 사람이 직접 쓰는 칸(JUDGE)에 둔다. 기존 화면 코드는 건드리지 않는다. */
@@ -17,33 +17,33 @@
       ['01/07', '다음 패스 무료 보상 비중 검토', 0],
       ['01/14', '공지 문구 · 한국어/중국어 FAQ', 0],
     ],
-    criteria: ['기존 유저가 떠나는가', '성장이 느껴지는가', '돈 얘기가 늘었는가'],
-    decisions: ['다음 업데이트 = 파밍 부담 줄이기', '패스는 무료 보상 먼저 공개'],
-    headline: "시즌 4 효과는 다 빠졌고(동접 <em>{drop}</em>), 새 모드로는 돌아오지 않았다.<br>다음 업데이트는 <em>새 콘텐츠보다 '반복 파밍' 부담을 줄이는 쪽</em>이 우선이다.",
+    criteria: ['기존 유저 이탈', '성장 체감', '과금 언급 변화'],
+    decisions: ['다음 업데이트: 파밍 부담 줄이기', '패스는 무료 보상 먼저 공개'],
+    headline: "월평균 동접은 9월 대비 <em>{drop}</em>이고, 새 모드 뒤에도 비슷하다.<br>다음 업데이트는 <em>새 콘텐츠보다 반복 파밍 부담 줄이기</em>를 우선한다.",
     counter: '근거 3개 · 반대 근거 1개 검토 (콜로세움 불만은 1.4.11 뒤 6일 동안 1건뿐이라 제외)',
     me: [
-      "새 모드는 돌아올 이유가 못 됐다. 떠난 이유는 '할 게 없어서'가 아니라 '성장이 안 느껴져서'다.",
-      "고난도 던전 추가보다 '이만큼 돌면 반드시 얻는다'는 천장이 먼저다.",
-      "패스보다 '또 유료'라는 피로감이 문제다. 다음 패스는 무료 구간 보상부터 공개한다.",
+      "새 모드 뒤에도 동접은 크게 늘지 않았다. 이탈에는 할 거리보다 성장 체감이 더 영향을 준 것으로 본다.",
+      "고난도 던전 추가보다, 일정 횟수를 돌면 반드시 얻는 천장을 먼저 넣는다.",
+      "패스 자체보다 유료 상품이 이어지는 피로감이 큰 것으로 본다. 다음 패스는 무료 구간 보상부터 공개한다.",
     ],
     quotes: [null,
       ['"캐릭터 하나 얻으려면 100번은 파밍해야 해요."', '스팀 비추천 리뷰 · 원문 번역'],
       ['"새 배틀패스는 돈을 더 내야 평범한 것들을 다시 쓸 수 있게 해요."', '스팀 비추천 리뷰 · 원문 번역']],
-    kwJudge: '렉은 핫픽스로 하루 만에 대응 중. 진짜 신호는 과금·지루함이 같이 오른 것.',
+    kwJudge: '렉은 핫픽스로 하루 만에 대응 중이다. 과금과 지루함 언급이 함께 늘어난 점을 더 중요하게 본다.',
   };
 
   // ---------- 대시보드 첫 화면 'BM 반응 비교' (#dash). 다른 회사 사업 PM이 읽는 화면 (2026-12-22 지민 결정)
   // 숫자는 summary.json competitors · updates, bm_mix.json 에서 읽는다. 문장은 사람이 쓰는 칸 (2026-12-22 지민 확인)
   const BM = {
     who: '라이브 게임을 운영하는 사업 PM을 위한 화면',
-    q: '어떤 유료 상품이 유저 반발을 덜 샀나?',
-    headline: '<em>외형만 판 상품</em>은 조용했고, <s>성장에 닿는 상품</s>일수록 크게 흔들렸다.',
+    q: '유료 상품 종류별로 유저 반응은 어떻게 달랐나',
+    headline: '<em>외형 상품</em>은 비추천 변화가 작았고, <s>성장 관련 상품</s>은 더 컸다.',
     follow: ['외형만 담은 상품', '퍼디 1.4.4 판타지 외형 번들 {tfd144} · 배그 IVE 협업 스킨 {ive}'],
-    avoid: ['확률·성장 이벤트와 유료 상품을 같은 날 팔기', '성장 경쟁이 있는 게임에서는 "확률을 돈으로 판다"로 읽힌다. 퍼디 1.4.5 {tfd145}. 과금 불만 5% → 23%.'],
-    ours: ['성능에 닿는 상품은 확률 이벤트와 다른 주에 낸다', '유료는 외형부터. 같은 게임에서 2주 차이로 {tfd144} vs {tfd145}.'],
+    avoid: ['확률·성장 이벤트와 유료 상품을 같은 날 출시', '성장 경쟁이 있는 게임에서는 확률을 판매하는 것으로 받아들여질 수 있다. 퍼디 1.4.5 {tfd145}, 과금 불만 5% → 23%.'],
+    ours: ['성능 관련 상품은 확률 이벤트와 다른 주에 출시한다', '유료 상품은 외형부터 시작한다. 퍼디는 2주 차이로 {tfd144}, {tfd145}.'],
     // 1.4.4·1.4.5 무엇을 팔았나: Steam 공지 Patch 1.4.4(2026-10-01, 스킨·등 장식·등장 효과·UI 테마) · reports.json 1.4.5
     pair: [['1.4.4', '스킨·등 장식·등장 효과 등', '외형 번들만'], ['1.4.5', '초월 무기 획득률 부스트', '+ 유료 할로윈 패스']],
-    mixNote: '외형을 많이 말하는 게임일수록 외형 상품이 받아들여질 여지가 크다. 다만 퍼디는 "비싸다·노출이 심하다" 같은 외형 불만도 함께 나온다.',
+    mixNote: '외형 언급이 많은 게임은 외형 상품이 받아들여질 여지가 클 수 있다. 퍼디는 외형의 가격과 노출에 대한 불만도 함께 있다.',
     // 배그 주술회전 협업(2026-09-10): data/competitors/daily_578080.csv 하루 리뷰 수·비추천 (평소 = 9/1~9/9)
     odd: { title: '배그 주술회전 협업', steps: [['9/10', '#6fb0ff', '출시일 리뷰 897건, 평소의 약 2.5배'], ['9/11~12', '#ff7a59', '비추천 37~38%, 평소 30% 안팎'], ['9/18~', '#5d6475', '대회 논란으로 비추천 90%대 · <b>7일 범위 밖</b>이라 이 숫자엔 안 들어감']],
       check: '확인할 것: 9/11~12 비추천 리뷰에 판매 방식(뽑기·가격) 이야기가 있었나. 같은 배그 IVE 협업은 {ive}였다.' },
@@ -53,6 +53,37 @@
   const BMCOL = { '퍼스트 디센던트': '#f5b544', PUBG: '#6fb0ff', 'Apex Legends': '#ff7a59', Warframe: '#b48cff', 'THE FINALS': '#34c38f' };
   const BMNAME = { '퍼스트 디센던트': '퍼스트 디센던트', PUBG: '배틀그라운드', 'Apex Legends': '에이펙스 레전드', Warframe: '워프레임', 'THE FINALS': '더 파이널스' };
   const BMLAB = { 'Black Market 2026': '블랙마켓', '주술회전 협업': '주술회전', 'IVE 협업': 'IVE', '스트리트 파이터 6 협업': '스파6', '고질라 협업 + 이벤트 패스': '고질라', '시즌 11': 'S11', '시즌 12 대형 개편': 'S12', 'Styanax 프라임 + Jade Shadows': 'Styanax', 'Citrine 프라임 + Iceblade': 'Citrine', '업데이트 1.4.4': '1.4.4', '업데이트 1.4.5': '1.4.5' };
+
+  // ---------- 직접 플레이(#play): 새로 본 것은 notes 맨 위에 한 덩어리씩 더한다. BM·이벤트만 (shop·pass·event)
+  const PLAY = {
+    kinds: { shop: '상점', pass: '패스', event: '이벤트' },
+    notes: [
+      { k: 'event', at: '24분 32초', t: '출석 이벤트', img: 'event.jpg', alt: '본부 도착 직후 열린 출석 이벤트 화면',
+        saw: '본부에 도착하면 열린다. 1일차 보상을 받고, 우편과 퀘스트 안내가 함께 나온다. 이벤트 목록에 누적 구매 이벤트도 있다.',
+        good: '첫 임무 중에는 이벤트 창이 없어 조작과 전투에 집중할 수 있다.',
+        me: '이벤트와 퀘스트 안내를 차례로 보여 준다.' },
+      { k: 'event', at: '24분 41초', t: '부스트 패스', img: 'boost.jpg', alt: '부스트 패스 설명 화면',
+        saw: '얼티밋 버니를 키우는 법을 익히는 성장 지원 이벤트다. 대상은 마스터리 랭크 20 이하다(공식 공지).',
+        good: '첫 임무에 나온 버니와 이어지는 캐릭터를 목표로 보여 준다. 쓰던 빌드는 따로 저장하라고 미리 안내한다.',
+        me: '첫 단계 보상을 먼저 보여 준다.' },
+    ],
+  };
+  function play() {
+    const P = PLAY, ks = Object.entries(P.kinds).map(([k, t]) => [k, t, P.notes.filter(x => x.k === k).length]).filter(x => x[2]);
+    return `<section class="ds-g ds-bmh"><div class="ds-glow"></div><span class="ds-who">플레이 노트 · 퍼스트 디센던트</span>
+     <div class="ds-bq">새 유저가 이벤트를 처음 보는 시점</div>
+     <p class="ds-bhl">첫 임무가 끝나고 본부에 도착하면<br><em>출석 이벤트와 부스트 패스</em>가 나온다.</p>
+     <div class="ds-pt" role="img" aria-label="시작부터 24분 32초까지는 첫 임무, 그 뒤 본부에서 출석 이벤트와 부스트 패스가 나옴"><i>첫 임무 · 이야기와 전투</i><b>출석 이벤트 → 부스트 패스</b></div>
+     <div class="ds-px"><span>시작</span><span>24분 32초 · 본부 도착</span></div></section>
+    ${ks.length > 1 ? `<div class="ds-ph"><div class="ds-dtabs" role="group" aria-label="종류 고르기"><button type="button" class="ds-on" data-pk="">전체 ${P.notes.length}</button>${ks.map(([k, t, c]) => `<button type="button" data-pk="${k}">${t} ${c}</button>`).join('')}</div></div>` : ''}
+    <div class="ds-pg">${P.notes.map(x => `<article class="ds-g ds-pc" data-k="${x.k}"><img src="img/play/${x.img}" alt="${x.alt}">
+      <div class="ds-pcb"><div class="ds-pk"><span class="ds-chip ds-c">${P.kinds[x.k]}</span>시작 후 ${x.at}</div><h3>${x.t}</h3>
+      <dl class="ds-pl"><dt>본 것</dt><dd>${x.saw}</dd><dt class="ds-ok">잘된 점</dt><dd>${x.good}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
+      <div class="ds-me"><span class="ds-lb">우리 게임이라면</span>${x.me}</div></div></article>`).join('')}</div>`;
+  }
+  view.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return;
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('ds-on', x === b));
+    view.querySelectorAll('.ds-pc').forEach(c => { c.hidden = !!b.dataset.pk && c.dataset.k !== b.dataset.pk; }); });
 
   // ---------- 리뷰 키워드 (여러 언어)
   const KW = [
@@ -170,21 +201,21 @@
      <svg width="100%" viewBox="0 0 800 ${H}" role="img" aria-label="상품 종류별 출시 뒤 7일 비추천 변화">${h}</svg>
      <div class="ds-leg">${[...games].map(g => `<span><i style="background:${BMCOL[g] || '#cfd5e0'}"></i>${BMNAME[g] || g}</span>`).join('')}</div>
      <div class="ds-src">출시 직전 14일 대비 7일 뒤 비추천 비율(%p). 세로 흰 줄 = 종류별 중앙값. 시즌 시작은 새 콘텐츠·시스템이 한꺼번에 바뀌는 날이라 상품 효과와 섞여 회색 참고용으로만 둠.</div></section>
-    <div class="ds-tk">${card('f', '✓', '따라 할 것', BM.follow)}${card('a', '✕', '피할 것', BM.avoid)}${card('u', '→', '우리라면', BM.ours)}<a class="ds-more" href="#fdpm">퍼스트 디센던트 자세히 보기 →</a></div>
+    <div class="ds-tk">${card('f', '✓', '참고할 것', BM.follow)}${card('a', '✕', '주의할 것', BM.avoid)}${card('u', '→', '우리라면', BM.ours)}<a class="ds-more" href="#fdpm">퍼스트 디센던트 자세히 보기 →</a></div>
    </div>
    <div class="ds-brow">
-    <section class="ds-g"><div class="ds-lab">같은 게임, 2주 차이 · 무엇을 팔았나가 갈랐다</div>
+    <section class="ds-g"><div class="ds-lab">같은 게임, 2주 차이 · 상품 구성 비교</div>
      <div class="ds-vs"><div><div class="ds-vd">${P[0][0]}</div><div class="ds-vn ds-ok">${t144 ? pp(t144.v) : '—'}</div><div class="ds-vw">${P[0][1]}<br><b>${P[0][2]}</b></div></div><div class="ds-vm">vs</div>
       <div><div class="ds-vd">${P[1][0]}</div><div class="ds-vn ds-dn">${t145 ? pp(t145.v) : '—'}</div><div class="ds-vw">${P[1][1]}<br><b>${P[1][2]}</b></div></div></div>
      <div class="ds-src">둘 다 시즌 시작이 아닌 업데이트.</div></section>
-    <section class="ds-g"><div class="ds-lab">왜 게임마다 다를까 · 유저가 무엇을 이야기하나</div>
+    <section class="ds-g"><div class="ds-lab">게임별 리뷰 주제</div>
      ${top ? `<div class="ds-bsub">${top.name} 리뷰는 <span class="ds-gold">외형 이야기 비중이 ${MIX.games.length}개 게임 중 가장 높다</span></div>` : ''}
      <div class="ds-mix">${mix || '<p class="ds-src">불러오지 못했어요</p>'}</div>
      <div class="ds-leg"><span><i class="ds-bar" style="background:#ff7a59"></i>전투·총·무기·빌드</span><span><i class="ds-bar" style="background:#f5b544"></i>스킨·코스튬·외형</span></div>
      <div class="ds-note ds-gnote">${BM.mixNote} <span class="ds-ex">가설</span></div>
      <div class="ds-src">${MIX ? `${MIX.how} ${MIX.built_kst} 기준` : ''}</div></section>
-    <section class="ds-g"><div class="ds-lab">왜 이건 달랐을까 · ${BM.odd.title}${(() => { const p = find('PUBG', '주술회전'); return p ? ' ' + pp(p.v) : ''; })()}</div>
-     <div class="ds-bsub">외형 상품인데도 <span class="ds-dn">비추천이 올랐다</span></div>
+    <section class="ds-g"><div class="ds-lab">예외 사례 · ${BM.odd.title}${(() => { const p = find('PUBG', '주술회전'); return p ? ' ' + pp(p.v) : ''; })()}</div>
+     <div class="ds-bsub">외형 상품이지만 <span class="ds-dn">비추천이 늘었다</span></div>
      <div class="ds-btl">${BM.odd.steps.map(([d, c, t]) => `<div><span class="ds-vd">${d}</span><i style="background:${c}"></i><span>${t}</span></div>`).join('')}</div>
      <div class="ds-note">${fill(BM.odd.check)}</div>
      <div class="ds-src">배틀그라운드 하루 리뷰 수 · 스팀</div></section>
@@ -203,7 +234,7 @@
     const conf = (lv, txt) => `<div class="ds-conf">근거 강도<span class="ds-bars${lv < 3 ? ' ds-m' : ''}">${[1, 2, 3].map(i => `<i${i <= lv ? ' class="ds-on"' : ''}></i>`).join('')}</span>${txt}</div>`;
     const chip = (t, cls = '') => `<span class="ds-chip${cls ? ' ' + cls : ''}">${t}</span>`;
     // Steam(#steam)·넥슨(#nexon) 화면은 메뉴에서만 숨긴다. 화면·데이터·수집은 그대로 (2026-12-23 지민 결정)
-    const tabs = [['office', '홈'], ['dash', '대시보드'], ['fdpm', '내가 퍼디 PM이라면']];
+    const tabs = [['office', '홈'], ['dash', '대시보드'], ['play', '플레이 노트'], ['fdpm', '판단 노트']];
     const bar = (a, b, k) => { const mx = Math.max(...c.kw.map(q => Math.max(q.a, q.b)), 1); return `<div class="ds-trk"><i style="width:${Math.min(100, a / mx * 100)}%;background:linear-gradient(90deg,${k === 'dn' ? '#ff7a5955,#ff7a59' : '#e0a10655,#e0a106'})"></i><u style="left:${Math.min(99, b / mx * 100)}%"></u></div>`; };
     const spark = () => { const v = c.ccu.map(r => r[1]), mx = Math.max(...v), mn = Math.min(...v); return `<svg width="150" height="46" viewBox="0 0 150 46"><polyline fill="none" stroke="#ff7a59" stroke-width="2.5" points="${v.map((q, i) => `${4 + i * 142 / (v.length - 1)},${42 - (q - mn) / (mx - mn || 1) * 36}`).join(' ')}"/></svg>`; };
     const pair = (a, b, col, fa, fb) => { const mx = Math.max(a, b, 1); return `<svg width="150" height="58" viewBox="0 -12 150 58"><rect x="30" y="${44 - b / mx * 38}" width="34" height="${b / mx * 38}" rx="4" fill="#ffffff22"/><rect x="86" y="${44 - a / mx * 38}" width="34" height="${a / mx * 38}" rx="4" fill="${col}"/><text x="47" y="${40 - b / mx * 38}" font-size="10" fill="#8a93a5" text-anchor="middle">${fb}</text><text x="103" y="${40 - a / mx * 38}" font-size="10" fill="${col}" text-anchor="middle">${fa}</text></svg>`; };
@@ -240,16 +271,16 @@
     </div><div class="ds-rep" id="dsrep"></div></section>
   </div>
   <div class="ds-ins">
-   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">1</span><span class="ds-tt">동접: 시즌 효과 소진</span></div>
+   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">1</span><span class="ds-tt">동접: 9월 이후 감소</span></div>
     <div class="ds-row"><span class="ds-num ds-dn">${drop}%</span>${spark()}</div>
     <div class="ds-sec">AI가 본 것</div><div class="ds-ai">월평균 동접 9월 ${n(c.sep?.[1] || 0)} → ${+c.last[0].slice(5)}월 ${n(c.last[1])}. ${c.lastUp[0]} 뒤에도 최근 7일 평균 ${n(Math.round(c.st.slice(-7).reduce((a, r) => a + r[1], 0) / Math.max(1, c.st.slice(-7).length)))}명.</div>
     <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[0]}</div>${conf(3, '높음 · 월평균 동접 + 매일 수집')}</section>
-   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">2</span><span class="ds-tt">불만 1위: 반복 파밍</span></div>
+   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">2</span><span class="ds-tt">반복 파밍 언급</span></div>
     <div class="ds-row"><span class="ds-num ds-am">${farm.a.toFixed(0)}%</span>${pair(farm.a, farm.b, '#e0a106', farm.a.toFixed(0) + '%', farm.b.toFixed(0) + '%')}</div>
     <div class="ds-sec">AI가 본 것</div><div class="ds-ai">최근 11일 리뷰 ${c.rec.length}건 중 ${farm.n}건이 파밍 이야기 (직전 한 달 ${farm.b.toFixed(0)}%).</div>
     <div class="ds-q">${J0.quotes[1][0]}<small>${J0.quotes[1][1]}</small></div>
     <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[1]}</div>${conf(c.rec.length >= 60 ? 2 : 1, `${c.rec.length >= 60 ? '중간' : '낮음'} · 표본 ${c.rec.length}건`)}</section>
-   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">3</span><span class="ds-tt">과금 언급 ${pay.x >= 1.5 ? '급증' : '추이'}</span></div>
+   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">3</span><span class="ds-tt">과금 언급 ${pay.x >= 1.5 ? '증가' : '추이'}</span></div>
     <div class="ds-row"><span class="ds-num ds-dn">×${pay.x.toFixed(1)}</span>${pair(pay.a, pay.b, '#ff7a59', pay.a.toFixed(1), pay.b.toFixed(1))}</div>
     <div class="ds-sec">AI가 본 것</div><div class="ds-ai">과금·패스 언급이 리뷰 100건당 ${pay.b.toFixed(1)} → ${pay.a.toFixed(1)}. 12/17 칼리버 유료 '윈터 패스'와 겹침. 1.4.5 할로윈 패스 때 비추천 +8.3%p.</div>
     <div class="ds-q">${J0.quotes[2][0]}<small>${J0.quotes[2][1]}</small></div>
@@ -259,7 +290,7 @@
    <section class="ds-g"><div class="ds-lab">동접과 업데이트 · 업데이트 뒤 7일 비추천 변화</div>
     <svg width="100%" viewBox="0 0 900 240" role="img" aria-label="월평균 동접과 업데이트 시점">${chart(c)}</svg>
     <div class="ds-src">월평균 동접(tracker.gg), 이번 달은 매일 밤 스팀 수집 평균 · 비추천 변화 = 업데이트 전 대비 7일 뒤 (%p)</div></section>
-   <section class="ds-g"><div class="ds-lab">이번 주 갑자기 늘어난 말</div>
+   <section class="ds-g"><div class="ds-lab">최근 늘어난 언급</div>
     <div class="ds-src" style="margin-top:4px">리뷰 100건당 언급 · 흰 눈금 = 직전 한 달</div>
     <div class="ds-kw">${c.kw.map(k => `<div class="ds-kr">${k.name}${bar(k.a, k.b, k.c)}<span class="ds-m ${k.x >= 2 ? 'ds-dn' : 'ds-am'}">×${k.x.toFixed(1)}</span></div>`).join('')}</div>
     <div class="ds-me" style="margin-top:14px;font-size:12.5px"><span class="ds-lb">내 판단</span>${J0.kwJudge}</div>
@@ -267,6 +298,7 @@
   </div>
   <section class="ds-g ds-loot" id="dsloot" aria-label="루터 슈터 경쟁작 비교" hidden></section>
  </div>
+ <div class="ds-dwrap" id="dspl" hidden>${play()}</div>
  <div class="ds-dwrap" id="dsst" hidden><section class="ds-g ds-st" aria-label="Steam 순위"><p class="ds-src">불러오는 중…</p></section></div>
  <div class="ds-dwrap" id="dsnx" hidden></div></div>`;
   }
@@ -457,7 +489,7 @@
   const pane = () => {
     const st = $('dsst'), nx = $('dsnx'), on = location.hash === '#steam';
     if (!st) return;
-    const cur = on ? st : location.hash === '#nexon' && NX.length ? nx : location.hash === '#fdpm' ? $('dsfd') : $('dsbm');
+    const cur = on ? st : location.hash === '#nexon' && NX.length ? nx : location.hash === '#play' ? $('dspl') : location.hash === '#fdpm' ? $('dsfd') : $('dsbm');
     view.querySelectorAll('.ds-dwrap').forEach(w => { w.hidden = w !== cur; });
     if (cur === nx && !nx.innerHTML) nexon(NX);
     view.querySelectorAll('nav.ds-dtabs a').forEach(a => {
@@ -472,7 +504,7 @@
 
   // ---------- 화면 전환: 다른 라우터들(app·biz·office)보다 늦게 돌아 다른 화면을 숨긴다
   const route = () => {
-    const on = ['#dash', '#fdpm', '#steam', '#nexon'].includes(location.hash);
+    const on = ['#dash', '#play', '#fdpm', '#steam', '#nexon'].includes(location.hash);
     view.hidden = !on;
     if (!on) return;
     document.querySelectorAll('main > section').forEach(s => { if (s !== view) s.hidden = true; });
