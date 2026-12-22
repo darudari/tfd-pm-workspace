@@ -79,6 +79,14 @@ def test_weekly_report_does_not_send_to_discord():
     assert "DISCORD_WEBHOOK_URL }}" not in (ROOT / ".github" / "workflows" / "weekly_report.yml").read_text(encoding="utf-8")
 
 
+def test_discord_alerts_are_off_by_default():
+    """라이브 알림·위험 경고는 저장소 변수 DISCORD_ALERTS=1 일 때만 디스코드로 간다."""
+    for p in (ROOT / ".github" / "workflows").glob("*.yml"):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if "secrets.DISCORD_WEBHOOK_URL" in line:
+                assert "vars.DISCORD_ALERTS == '1' &&" in line, f"{p.name}: {line.strip()}"
+
+
 def test_no_ungated_key_checks():
     """Claude 를 켜는 조건으로 키 존재만 보는 코드가 다시 생기지 않게."""
     for f in ["patch_risk.py", "weekly_pm_report.py", "warroom.py", "slack_agent.py"]:

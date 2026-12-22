@@ -31,7 +31,7 @@ jobs:
         id: live
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ vars.DISCORD_ALERTS == '1' && secrets.DISCORD_WEBHOOK_URL || '' }}   # 디스코드 알림은 저장소 변수 DISCORD_ALERTS=1 일 때만. 없으면 꺼짐
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           LIVE_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
           DISCORD_TEST: ${{ inputs.discord_test && '1' || '0' }}

@@ -43,7 +43,7 @@ jobs:
         timeout-minutes: 8
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ vars.DISCORD_ALERTS == '1' && secrets.DISCORD_WEBHOOK_URL || '' }}   # 디스코드 알림은 저장소 변수 DISCORD_ALERTS=1 일 때만. 없으면 꺼짐
         run: python scripts/pm_agent.py
       - name: Commit
         continue-on-error: true   # 올리기가 실패해도 화면 배포는 한다 (다음 실행이 다시 올림)
