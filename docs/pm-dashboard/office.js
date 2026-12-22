@@ -45,7 +45,8 @@ if (view) {
   const liveFresh = liveAt && Date.now() - liveAt < 90 * 6e4;
   const liveHM = D.live?.checked_at_kst ? D.live.checked_at_kst.slice(11, 16) : '';
   const liveWhen = liveAt ? (D.live.checked_at_kst.slice(0, 10) === today ? liveHM : `${md(D.live.checked_at_kst.slice(0, 10))} ${liveHM}`) : '';
-  const cal = (B.warroom?.calendar || []).filter(c => c.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  // 휴일(kind=holiday)은 게임 일정으로 오해하기 쉬워 화면에서만 뺀다. 데이터는 연휴 겹침 점검에 계속 쓴다
+  const cal = (B.warroom?.calendar || []).filter(c => c.date >= today && c.kind !== 'holiday').sort((a, b) => a.date.localeCompare(b.date));
 
   // ---------- PM될래요 옆 상태 표시: 키워드 + 색 점 (초록 정상 · 노랑 주의 · 빨강 문제 · 파랑 진행 중 · 회색 없음)
   const stat = $('ofstat');
