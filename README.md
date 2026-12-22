@@ -11,6 +11,7 @@
 | 추천 모듈 (보이드 요격전 성공 기록 기반, 최근 7일) | `data/recommendation/날짜.json` | `NEXON_API_KEY` 시크릿 필요. 계승자 5명 × Tier4 무기 × 현재 시즌 '보이드 요격전: 임계점 돌파' 리더보드 보스(아이스 메이든). 기록이 부족하면 빈 목록 |
 | Steam 리뷰 | `data/steam/reviews/YYYY-MM.json` | 리뷰 id 기준. 처음 본 원문 보존, 수정되면 `edits`에 추가. 첫 실행 때 90일치 백필 |
 | Steam 리뷰 요약·동시접속자 | `data/steam/daily_summary.csv` | 하루 1행 |
+| 넥슨 게임 시세 (마비노기 경매장 · 영웅전 거래소) | `data/nexon_market/게임/YYYY-MM.csv` | 매일 21:43 KST. API가 최근 1시간·1주만 줘서 하루 단위 숫자로 쌓음. 유저 정보 없음, 화면에는 아직 안 씀 |
 | Steam 공지(패치노트) | `data/steam/news/` | |
 
 ## 설정
