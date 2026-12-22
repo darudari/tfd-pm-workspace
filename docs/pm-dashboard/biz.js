@@ -57,7 +57,7 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
  row('데이터 수집','매일 09:17 · Steam·넥슨·경쟁작');
  row('패치 리스크','매일 수집 때 · 새 패치노트 자동 태깅');
  row('질문봇 (Slack)','구현 완료 · 대기 (API 비용) · 대시보드 질문은 지금 작동','bw');
- const sec=E('span');[['DISCORD_WEBHOOK_URL',true],['GEMINI_API_KEY',true]].forEach(([n,ok])=>{const x=E('span','sk '+(ok?'on':'idle'),(ok?'✓ ':'○ ')+n+(ok?'':' 대기'));sec.append(x)});row('비밀값',sec);
+ const sec=E('span');[['GEMINI_API_KEY',true]].forEach(([n,ok])=>{const x=E('span','sk '+(ok?'on':'idle'),(ok?'✓ ':'○ ')+n+(ok?'':' 대기'));sec.append(x)});row('비밀값',sec);
  const bt=$('obtn');[['지금 리포트 만들기',REPO+'/actions/workflows/weekly_report.yml','Run workflow 누르기'],['작성 시간 바꾸기',REPO+'/edit/main/.github/workflows/weekly_report.yml','cron 줄 수정 (UTC)'],['AI 키 바꾸기',REPO+'/settings/secrets/actions','이름 GEMINI_API_KEY'],['실행 기록',REPO+'/actions',''],['Slack 앱 설정','https://api.slack.com/apps','']].forEach(([t,u,h])=>{const a=E('a','obt',t);a.href=u;a.target='_blank';a.rel='noopener';if(h)a.title=h;bt.append(a)})}
 // 주간 리포트 원문·이력
 {const box=$('orep'),hs=$('ohist');const show=i=>{const h=O.history[i];const m=E('div','sm');const av=E('i','av b','AI');const c=E('div');const nm=E('p','nm','tfd-pm ');nm.append(E('span','sapp','앱'),E('small',null,h.date===LS.date&&LS.sent_at?LS.sent_at:h.date));const body=E('div');md(body,h.text);c.append(nm,body);m.append(av,c);box.replaceChildren(m);[...hs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
