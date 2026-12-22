@@ -400,7 +400,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
  function drawMap(byid,sid='pmap'){const g=$(sid);if(!g)return;const L=g.parentNode.clientWidth>=900;g.textContent='';g.setAttribute('viewBox',L?'0 0 1600 560':'0 0 1000 750');const RK={failed:0,stale:1,ok:2,off:3};
   const worst=ids=>{const s=ids.map(i=>byid[i]&&byid[i].status).filter(Boolean).sort((a,b)=>RK[a]-RK[b]);return s[0]||null};
   const info=ids=>ids.map(i=>byid[i]).filter(Boolean).map(n=>`${n.label}: ${LBL[n.status]}${n.last?' · '+n.last.replace('T',' ').slice(0,16):''}`).join('\n');
-  const SR=D.stream,srOk=SR&&SR.streams&&SR.streams.length?'ok':'off';const BZ=(()=>{try{return JSON.parse(document.getElementById('biz-data').textContent)}catch(e){return{}}})(),repOk=BZ.ops&&BZ.ops.last&&/200/.test(BZ.ops.last.slack||'')?'ok':'off';
+  const SR=D.stream,srOk=SR&&SR.streams&&SR.streams.length?'ok':'off';const BZ=(()=>{try{return JSON.parse(document.getElementById('biz-data').textContent)}catch(e){return{}}})(),repOk=BZ.ops&&BZ.ops.last&&BZ.ops.last.date?'ok':'off';
   // [x, y, 너비, 높이, 이름, 선 색]
   (L?[[262,16,1330,532,'','rgba(255,255,255,.4)'],[14,40,226,500,'데이터 출처','#5b9cf0'],[530,36,590,214,'검증 · 저장','#c77d8a'],[530,272,590,262,'분석','#8b7fe0'],[1140,36,440,498,'보여주기','#d49a5e']]:[[250,16,735,724,'','rgba(255,255,255,.4)'],[14,96,214,490,'데이터 출처','#5b9cf0'],[270,40,705,225,'검증 · 저장','#c77d8a'],[270,440,395,206,'분석','#8b7fe0'],[685,440,290,296,'보여주기','#d49a5e']])
    .forEach(([x,y,w,h,t,c])=>{g.append(svg('rect',{x,y,width:w,height:h,rx:14,fill:'none',stroke:c,'stroke-width':1.2,'stroke-dasharray':'2 5',opacity:.8}));if(t){const tx=svg('text',{x:x+14,y:y+24,class:'bx'});tx.textContent=t;g.append(tx)}});
@@ -418,7 +418,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    a_upd:[310,595,20,'📉','업데이트 전후',['summary']],a_win:[390,595,20,'🗓️','구간 통계',['stats']],a_riv:[470,595,20,'⚖️','루트슈터 비교',['rival_rep']],a_sr:[550,595,20,'🎬','방송 반응',null,srOk],a_risk:[630,595,20,'🛡️','패치 리스크',null,repOk],
    dash:[830,495,34,'📈','대시보드',['dashboard']],
    chat:[725,590,20,'🤖','AI 챗봇',['chatbot']],voc:[935,590,20,'📝','VOC 정리',null],
-   rep:[760,680,20,'📨','디스코드 주간 리포트',null,repOk],bot:[900,680,20,'💬','Slack 질문봇 · MCP',null]};
+   rep:[760,680,20,'📨','주간 리포트',null,repOk],bot:[900,680,20,'💬','Slack 질문봇 · MCP',null]};
   // 넓은 첫 화면용 가로 배치
   if(L)Object.entries({src_steam:[127,115],src_nexon:[127,235],src_rival:[127,355],src_yt:[127,475],hub:[395,262],check:[700,130],c_miss:[590,95],c_log:[590,192],store:[840,130],s_rev:[965,92],s_meta:[965,192],s_live:[1068,142],ana:[825,335],a_upd:[600,470],a_win:[710,470],a_riv:[820,470],a_sr:[930,470],a_risk:[1040,470],dash:[1360,115],chat:[1212,285],voc:[1508,285],rep:[1262,440],bot:[1458,440]}).forEach(([k,[x,y]])=>{P[k][0]=x;P[k][1]=y});
   const DR=['hub','chat','a_sr','a_upd','rep'];const st=k=>{const p=P[k];return p[6]||(p[5]?worst(p[5]):null)};
@@ -477,13 +477,13 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
     ['📊','평소 대비 순위','같은 게임의 · 다른 날짜와 비교',['summary'],null],
     ['💬','대표 리뷰 고르기','원문에 있는지 · 확인',null,null],
     ['📈','요약·화면','전후 비교 카드 · 챗봇 자료',['dashboard'],null]]},
-   rep:{t:'디스코드 주간 리포트',note:'매주 월요일 09:47(KST)에 GitHub Actions가 매출 신호와 위험을 모아 주간 리포트를 쓰고 디스코드로 보냅니다. 리포트 숫자가 실제 지표에 있는지 코드로 다시 검사합니다.',s:[
+   rep:{t:'주간 리포트',note:'매주 월요일 09:47(KST)에 GitHub Actions가 매출 신호와 위험을 모아 주간 리포트를 쓰고 대시보드에 올립니다. 리포트 숫자가 실제 지표에 있는지 코드로 다시 검사합니다.',s:[
     ['⏰','예약 실행','매주 월 09:47 · 수동 실행도 됨',null,null],
     ['🏆','판매 순위','Steam 주간 판매 · 미국·한국',null,null],
     ['💳','유료 상품 표','패스·콜라보·번들 · 출시 달 동접',null,null],
     ['🛡️','패치 리스크','AI가 패치노트 태깅 · 과거 23개와 비교',null,[['🤖','AI 태깅','모델']]],
     ['📝','주간 리포트','규칙 기반 · 키 넣으면 Claude 요약',null,[['🔎','숫자 검사','검사']],1],
-    ['📨','디스코드 발송',BZ.ops&&BZ.ops.last?BZ.ops.last.sent_at+' · '+BZ.ops.last.slack:'웹훅',null,[['🔑','디스코드 웹훅','키']]],
+    ['🖥️','대시보드 반영',BZ.ops&&BZ.ops.last&&BZ.ops.last.sent_at||'작성 후 자동',null,null],
     ['🩺','모니터링','라우팅 평가 · 검수 요약',null,null]]}};
   window.__drillKeys=Object.keys(F);let cur='hub';
   Object.entries(F).forEach(([k,f])=>{const b=el('button','',f.t);b.type='button';b.setAttribute('role','tab');b.dataset.k=k;b.onclick=()=>show(k);$('ptabs').append(b)});

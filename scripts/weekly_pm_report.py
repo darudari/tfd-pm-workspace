@@ -8,7 +8,7 @@
 2) 요약 (Claude): 위 숫자만 근거로 '한 줄 판단 / 핵심 숫자 / 원인 후보 / 다음 주 확인할 것'을 쓴다. 숫자를 지어내지 않게
    지표 JSON 밖의 숫자는 쓰지 말라고 지시하고, 결과에 나온 숫자가 JSON에 있는지 코드로 다시 검사한다.
 3) 저장: reports/weekly/<날짜>.md, reports/weekly/latest.json
-4) 발송(선택): DISCORD_WEBHOOK_URL 이 있으면 Discord로 보낸다 (SLACK_WEBHOOK_URL 이 있으면 Slack에도). 없으면 건너뛴다.
+4) 발송(선택): SLACK_WEBHOOK_URL 이 있을 때만 Slack으로 보낸다. 디스코드로는 보내지 않는다.
 """
 
 import argparse
@@ -24,7 +24,6 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from common import KST, claude_enabled, read_csv  # noqa: E402
-import discord  # noqa: E402
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 OUT = ROOT / "reports" / "weekly"
@@ -319,11 +318,6 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{today.isoformat()}.md").write_text(head + text + f"\n\n_요약: {engine}_\n", encoding="utf-8")
     print(head + text)
-    try:
-        sent = discord.send(head + text)
-    except Exception as e:  # 발송 실패도 기록해 대시보드에 보이게 한다
-        sent = f"실패({type(e).__name__})"
-    print("Discord:", sent)
     if os.environ.get("SLACK_WEBHOOK_URL"):
         try:
             print("Slack:", slack(head + text))
@@ -331,7 +325,7 @@ def main():
             print("Slack 실패:", type(e).__name__)
     (OUT / "latest.json").write_text(json.dumps({"date": today.isoformat(), "engine": engine, "text": text,
                                                   "sent_at": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
-                                                  "slack": sent, "metrics": m}, ensure_ascii=False, indent=1),
+                                                  "metrics": m}, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
 
 

@@ -73,6 +73,12 @@ def test_weekly_report_respects_switch(monkeypatch, no_claude):
     assert "if claude_enabled():" in src and 'if os.environ.get("ANTHROPIC_API_KEY"):' not in src
 
 
+def test_weekly_report_does_not_send_to_discord():
+    """주간 보고서는 디스코드로 보내지 않는다 (2026-12-22, 발송은 다른 쪽에서 맡음)."""
+    assert "import discord" not in (ROOT / "scripts" / "weekly_pm_report.py").read_text(encoding="utf-8")
+    assert "DISCORD_WEBHOOK_URL }}" not in (ROOT / ".github" / "workflows" / "weekly_report.yml").read_text(encoding="utf-8")
+
+
 def test_no_ungated_key_checks():
     """Claude 를 켜는 조건으로 키 존재만 보는 코드가 다시 생기지 않게."""
     for f in ["patch_risk.py", "weekly_pm_report.py", "warroom.py", "slack_agent.py"]:

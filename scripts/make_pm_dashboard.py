@@ -36,7 +36,7 @@ def build():
                        if r["version"] in SEASONS and r["change7_pp"]],
         "risk": {"latest": rk["latest"], "effects": rk["model"]["effects"],
                  "back": {k: b[k] for k in ("n", "flag_n", "flag_worse_pct", "low_n", "low_worse_pct", "corr")}},
-        "ops": {"last": {k: wk.get(k) for k in ("date", "engine", "sent_at", "slack")},
+        "ops": {"last": {k: wk.get(k) for k in ("date", "engine", "sent_at")},
                 "history": [{"date": p.stem, "text": p.read_text(encoding="utf-8")}
                             for p in sorted((ROOT / "reports" / "weekly").glob("20*.md"), reverse=True)[:8]]},
         "react": [[r["version"], r["date"], float(r["change7_pp"]), int(r["rank7"])]
