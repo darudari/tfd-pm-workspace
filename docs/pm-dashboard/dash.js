@@ -170,6 +170,7 @@
     <div class="ds-me" style="margin-top:14px;font-size:12.5px"><span class="ds-lb">내 판단</span>${J0.kwJudge}</div>
     <div class="ds-src">스팀 리뷰 다국어 키워드 · ${md(c.a0)}~ (${c.rec.length}건) vs ${md(c.b0)}~${md(c.b1)} (${c.pre.length}건)</div></section>
   </div>
+  <section class="ds-g ds-loot" id="dsloot" aria-label="루터 슈터 경쟁작 비교" hidden></section>
  </div></div>`;
   }
 
@@ -199,6 +200,54 @@
     copy(no, page); copy(ji, todo.join('\n'));
   }
 
+  // ---------- 루터 슈터 경쟁작 비교: 퍼스트 디센던트 고정 + 경쟁작 최대 4개 + 중앙값
+  // 데이터: looter_games.json (scripts/looter_games.py가 하루 한 번, 공개 Steam 수치만). 고른 게임은 이 브라우저에만 남는다
+  function loot(L) {
+    const box = $('dsloot'), OURS = '2074920', MAX = 4, KEY = 'dash.loot';
+    const us = L?.games?.find(g => g.id === OURS);
+    if (!box || !us) return;
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = v => v == null ? '–' : n(v), M = L.median, others = L.games.filter(g => g.id !== OURS), find = id => others.find(g => g.id === id), base = others.filter(g => g.reviews >= L.min_reviews);
+    let pick = null;
+    try { pick = JSON.parse(localStorage.getItem(KEY)); } catch {}
+    pick = (Array.isArray(pick) ? pick : L.rivals).filter(find).slice(0, MAX);
+    // 우리 게임 칸에는 전체 순위, 나머지 칸에는 우리 게임과의 차이를 작게 붙인다
+    const rank = k => `${L.rated}개 중 ${base.filter(g => g[k] > us[k]).length + 1}위`;
+    const times = (v, o) => { if (v == null || !o) return ''; const x = v / o; return x < .01 ? '우리의 1% 미만' : x < 1 ? `우리의 ${Math.round(x * 100)}%` : `우리의 ${x.toFixed(1)}배`; };
+    const gap = v => { const d = v - us.pos; return v == null ? '' : d ? `우리보다 ${d > 0 ? '+' : ''}${d}%p` : '우리와 같음'; };
+    const BIG = [['동접', 'ccu', num, v => times(v, us.ccu)], ['긍정률', 'pos', v => v == null ? '–' : v + '%', gap], ['리뷰 수', 'reviews', num, v => times(v, us.reviews)]];
+    const SMALL = [['출시', g => g.date.slice(0, 7).replace('-', '.')], ['정가', g => g.price == null ? '–' : g.price ? '₩' + n(g.price) : '무료'], ['특징', g => g.tags.filter(t => t !== '무료 플레이' && t !== '선정적 콘텐츠').slice(0, 3).join(', ')]];
+    box.innerHTML = `<div class="ds-lab">루터 슈터 경쟁작 비교</div><div class="ds-ltw"></div>
+     <div class="ds-lpk"><label for="dslq">경쟁작 고르기 <b></b></label><input type="search" id="dslq" placeholder="게임 이름 (한글·영어)" autocomplete="off"><div class="ds-chips"></div></div>
+     <div class="ds-src">Steam 'Looter Shooter' 태그 게임 중 리뷰 ${n(L.min_reviews)}개 이상 ${L.rated}개의 중앙값·순위 · 동접은 모두 ${esc(L.built)} 즈음 Steam 값 (다른 플랫폼·런처 제외)</div>`;
+    const table = box.querySelector('.ds-ltw'), chips = box.querySelector('.ds-lpk .ds-chips'), input = $('dslq');
+    const drawTable = () => {
+      const P = pick.map(find), blank = P.length < MAX ? '<td class="ds-lno"></td>' : '';
+      const row = (h, cls, ours, cell, mid) => `<tr${cls}><th scope="row">${h}</th><td class="ds-lus">${ours}</td>${P.map(g => `<td>${cell(g)}</td>`).join('')}${blank}<td class="ds-lmd">${mid}</td></tr>`;
+      const v = (big, sub) => `<b>${big}</b><small>${sub}</small>`;
+      // 머리글을 th로 쓰면 app.js가 휴대폰에서 표를 카드로 바꿔 ×(빼기) 버튼이 사라진다. 옆으로 미는 표로 두려고 td를 쓴다
+      table.innerHTML = `<table><thead><tr><td></td><td role="columnheader" class="ds-lus">퍼스트 디센던트</td>${P.map(g => `<td role="columnheader"><a href="https://store.steampowered.com/app/${g.id}/" target="_blank" rel="noopener">${esc(g.name)}</a><button type="button" data-id="${g.id}" aria-label="${esc(g.name)} 빼기">×</button></td>`).join('')}${blank && '<td role="columnheader" class="ds-lno">아래에서 추가</td>'}<td role="columnheader" class="ds-lmd">중앙값</td></tr></thead><tbody>
+       ${BIG.map(([h, k, f, d]) => row(h, ' class="ds-lbig"', v(f(us[k]), rank(k)), g => v(f(g[k]), d(g[k])), v(f(M[k]), d(M[k])))).join('')}
+       ${SMALL.map(([h, f]) => row(h, '', esc(f(us)), g => esc(f(g)), '')).join('')}</tbody></table>`;
+    };
+    const drawChips = () => {
+      const q = input.value.trim().toLowerCase(), full = pick.length >= MAX;
+      const list = others.filter(g => !pick.includes(g.id) && (!q || `${g.name} ${g.en || ''}`.toLowerCase().includes(q))).sort((a, b) => (b.ccu ?? 0) - (a.ccu ?? 0)).slice(0, 8);
+      box.querySelector('.ds-lpk label b').textContent = `${pick.length}/${MAX}${full ? ' · 위에서 ×로 하나를 빼면 바꿀 수 있어요' : ''}`;
+      chips.innerHTML = list.map(g => `<button type="button" class="ds-chip" data-id="${g.id}"${full ? ' disabled' : ''}>+ ${esc(g.name)}</button>`).join('') || `<span class="ds-src">맞는 게임이 없어요. 리뷰 ${L.pick_reviews}개 이상 루터 슈터만 나와요.</span>`;
+    };
+    box.addEventListener('click', e => {
+      const id = e.target.closest('button[data-id]')?.dataset.id;
+      if (!id) return;
+      if (pick.includes(id)) pick = pick.filter(x => x !== id); else if (pick.length < MAX) { pick.push(id); input.value = ''; }
+      try { localStorage.setItem(KEY, JSON.stringify(pick)); } catch {}
+      drawTable(); drawChips(); input.focus({ preventScroll: true });
+    });
+    input.addEventListener('input', drawChips);
+    drawTable(); drawChips();
+    box.hidden = false;
+  }
+
   // ---------- 화면 전환: 다른 라우터들(app·biz·office)보다 늦게 돌아 다른 화면을 숨긴다
   const route = () => {
     const on = location.hash === '#dash';
@@ -208,7 +257,7 @@
     document.querySelector('.app')?.classList.add('nochat');
     const back = $('ofback'); if (back) back.hidden = true;
     window.scrollTo(0, 0);
-    if (!done) { done = true; load().then(render).then(report).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); }
+    if (!done) { done = true; load().then(render).then(report).then(() => { fetch('looter_games.json').then(r => r.json()).then(loot).catch(() => {}); }).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); }
   };
   addEventListener('hashchange', () => setTimeout(route, 60));
   setTimeout(route, 60);
