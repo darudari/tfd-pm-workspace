@@ -142,6 +142,6 @@
 #view-dash #dsnx .ds-nxc td:nth-child(2){text-align:right;white-space:nowrap;min-width:0}
 #view-dash #dsnx .ds-nxc tr.ds-us td:first-child{color:#ffd27a;padding-left:12px}
 #view-dash #dsnx .ds-nxm{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-@media(max-width:600px){#view-dash .ds-dtabs :is(a,button){flex:none}#view-dash #dsnx .ds-nxm{grid-template-columns:1fr;gap:8px}#view-dash #dsnx .ds-nxc td{display:table-cell;font-size:12px;padding:9px 5px}#view-dash #dsnx .ds-nxc thead td{white-space:normal;font-size:11px}#view-dash #dsnx .ds-nxc td{word-break:keep-all}#view-dash #dsnx .ds-nxc td:first-child{padding-left:0}}
+@media(max-width:600px){#view-dash .ds-dtabs :is(a,button){flex:none}#view-dash #dsnx .ds-nxm{grid-template-columns:1fr;gap:8px}#view-dash #dsnx .ds-nxc td{display:table-cell;font-size:12px;padding:9px 5px}#view-dash #dsnx .ds-nxc thead td{white-space:normal;font-size:11px}#view-dash #dsnx .ds-nxc td{word-break:keep-all;overflow-wrap:break-word}#view-dash #dsnx .ds-nxc td:first-child{padding-left:0}}
 /* 주소로 바로 들어오면 office.js가 늦게 돌아 '← 홈' 버튼을 다시 켠다. 위쪽 메뉴에 홈이 있으니 이 화면에서는 늘 숨긴다 */
 body:has(#view-dash:not([hidden])) .ofback{display:none}
