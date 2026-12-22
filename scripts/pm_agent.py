@@ -1,4 +1,4 @@
-"""사업 PM AI 에이전트: 매일 데이터를 스스로 골라 보고, 홈의 AI 요약·다음 패치 리스크·판단 글을 새로 쓴다.
+"""사업 PM AI 에이전트: 매일 데이터를 스스로 골라 보고, 홈의 AI 요약·다음 패치 리스크·판단 글과 대시보드 한 줄 분석을 새로 쓴다.
 
 흐름
   1) 계획: 오늘 상황을 보고 어떤 도구(데이터)를 볼지 AI가 고른다
@@ -18,6 +18,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gemini  # noqa: E402
@@ -118,6 +119,33 @@ def t_rivals(B, D):
     return {"최근 30일 평균 동접": l30, "TFD 순위": [k for k, _ in order].index("TFD") + 1 if "TFD" in l30 else None, "비교 게임 수": len(l30)}
 
 
+def t_bm_reaction(B, D):
+    """대시보드 'BM 반응 비교'와 같은 재료: 유료 상품이 나온 뒤 7일 비추천 변화."""
+    S = json.loads((DASH / "summary.json").read_text(encoding="utf-8"))
+    rows = [{"게임": "우리 게임" if c["game"] == "퍼스트 디센던트" else "비교 게임", "날짜": c["date"], "상품 종류": {"한정 번들": "한정 번들·상점", "한정 상점": "한정 번들·상점"}.get(c["bm_type"], c["bm_type"]),  # 화면과 같은 묶음
+             "비추천 변화 %p": float(c["change7_pp"])}
+            for c in S.get("competitors", []) if c.get("bm_type") not in ("", None, "시즌 시작") and c.get("change7_pp") not in ("", None)]
+    by = {}
+    for x in rows:
+        by.setdefault(x["상품 종류"], []).append(x["비추천 변화 %p"])
+    return {"설명": "유료 상품이 나온 뒤 7일 동안 비추천 비율이 직전 14일보다 몇 %p 달라졌는지",
+            "종류별 중앙값 %p": {k: round(median(v), 1) for k, v in by.items()}, "종류별 사례 수": {k: len(v) for k, v in by.items()},
+            "우리 게임 사례": [x for x in rows if x["게임"] == "우리 게임"]}
+
+
+def t_looter(B, D):
+    """대시보드 '루터 슈터 경쟁작 비교'와 같은 재료: 같은 장르 안에서 우리 게임의 위치."""
+    L = json.loads((DASH / "looter_games.json").read_text(encoding="utf-8"))
+    G = [g for g in L.get("games", []) if (g.get("reviews") or 0) >= L.get("min_reviews", 1000)]
+    us = next((g for g in G if str(g["id"]) == "2074920"), None)
+    if not us:
+        return {"참고": "우리 게임 수치가 없음"}
+    rank = lambda k: 1 + sum(1 for g in G if (g.get(k) or 0) > (us.get(k) or 0))
+    return {"설명": "Steam 루터 슈터 장르 비교", "기준 시각": L.get("built"), "비교 게임 수": len(G),
+            "우리 게임": {"동접": us.get("ccu"), "긍정률 %": us.get("pos"), "동접 순위": rank("ccu"), "긍정률 순위": rank("pos")},
+            "장르 중앙값": {"동접": (L.get("median") or {}).get("ccu"), "긍정률 %": (L.get("median") or {}).get("pos")}}
+
+
 def t_live(B, D):
     L = D.get("live") or {}
     at = L.get("checked_at_kst")
@@ -136,6 +164,8 @@ def t_calendar(B, D):
     return {"다가오는 일정": [c for c in (B.get("warroom") or {}).get("calendar", []) if c.get("date", "") >= t][:8]}
 
 
+DASH_TOOLS = ("bm_reaction", "looter")  # 대시보드 한 줄 분석의 근거. 매일 꼭 본다
+
 TOOLS = {
     "ccu": (t_ccu, "동접 흐름: 월별 평균, 전월·작년 대비, 오늘 동접"),
     "reviews": (t_reviews, "최근 7일 Steam 리뷰: 비추천 비율, 그 전과 비교, 리뷰 원문 예시"),
@@ -143,6 +173,8 @@ TOOLS = {
     "patch_effects": (t_patch_effects, "과거 패치에서 변경 종류별로 7일 비추천이 얼마나 달라졌는지"),
     "paid": (t_paid, "유료 상품(패스·번들·콜라보)이 나온 달 동접 변화"),
     "rivals": (t_rivals, "비슷한 게임들과 최근 30일 동접 비교"),
+    "bm_reaction": (t_bm_reaction, "유료 상품 종류별로 출시 뒤 7일 비추천이 얼마나 달라졌는지 (비교 게임 포함)"),
+    "looter": (t_looter, "같은 장르(루터 슈터) 안에서 우리 게임의 동접·긍정률 순위"),
     "live": (t_live, "지금 진행 중인 유튜브 방송"),
     "calendar": (t_calendar, "다가오는 패치·판매·휴일 일정"),
 }
@@ -169,7 +201,7 @@ def plan(key, ctx):
 오늘 판단에 꼭 필요한 도구를 3~6개 골라. JSON으로만 답해: {{"tools": ["이름", ...], "why": "한 문장"}}"""
     m, j = ask(p, key)
     picked = [t for t in j.get("tools", []) if t in TOOLS] or list(TOOLS)
-    for must in ("reviews", "patch_effects"):  # 리스크 판단의 최소 근거
+    for must in ("reviews", "patch_effects") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
         if must not in picked:
             picked.append(must)
     return m, picked, j.get("why", "")
@@ -195,7 +227,8 @@ JSON으로만 답해:
   "risks": [{{"title": "다음 패치에서 주의할 점 (20자 안팎, '~인지'로 끝남)", "text": "왜 위험한지 근거 숫자와 함께, 무엇을 확인할지 (2문장)"}}, 3개],
   "judgment": "다음 패치를 어떻게 할지 PM에게 주는 판단 (3문장 안팎)",
   "level": "낮음|주의|높음",
-  "level_reason": "위험도 이유 한 문장"}}"""
+  "level_reason": "위험도 이유 한 문장",
+  "dash": "대시보드 한 줄 분석. {', '.join(DASH_TOOLS)} 근거만 보고, 유료 상품 반응이나 장르 안 위치에서 오늘 볼 점 한 문장 (70자 안팎, 근거 숫자 1~2개)"}}"""
     return ask(p, key)
 
 
@@ -216,6 +249,13 @@ def check(out, evidence, ctx):
     return ok, bad
 
 
+def check_dash(text, evidence):
+    """대시보드 한 줄은 대시보드 근거에 있는 숫자만 쓴다. 맞지 않으면 None (홈 글은 그대로 나간다)."""
+    text = " ".join(str(text or "").split())
+    have = numbers(json.dumps({k: evidence.get(k) for k in DASH_TOOLS}, ensure_ascii=False)) | {str(i) for i in range(0, 11)}
+    return text if 0 < len(text) <= 110 and numbers(text) <= have else None
+
+
 def main():
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
@@ -226,7 +266,7 @@ def main():
     prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     basis = basis_of(B)
     if not os.environ.get("AGENT_FORCE") and prev.get("date") == today() and prev.get("version") == cur \
-            and prev.get("status") == "ok" and prev.get("basis", basis) == basis:
+            and prev.get("status") == "ok" and prev.get("basis", basis) == basis and "dash" in prev:
         print("오늘 이미 썼음: 건너뜀")
         return 0
     tried = prev.get("tried_at")
@@ -261,9 +301,12 @@ def main():
         OUT.write_text(json.dumps(prev, ensure_ascii=False, indent=1), encoding="utf-8")
         return 0  # 수집·대시보드 작업은 멈추지 않음
 
+    new_dash = check_dash(out.get("dash"), evidence)
+    dash = new_dash or prev.get("dash")  # 검증을 못 넘으면 지난 한 줄을 날짜와 함께 그대로 둔다
     res = {"status": "ok", "date": today(), "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "model": model,
            "version": cur, "next": nxt, "summary": out["summary"], "risks": out["risks"][:3], "judgment": out["judgment"],
            "level": out["level"], "level_reason": out.get("level_reason", ""), "steps": log,
+           "dash": dash, "dash_at": today() if dash == new_dash and dash else prev.get("dash_at"),
            "alerted": prev.get("alerted", []), "basis": basis}
     target = nxt or cur
     if res["level"] == "높음" and target not in res["alerted"]:

@@ -58,3 +58,19 @@ def test_number_check():
     ok, bad = pm_agent.check(good({"patch_effects": {"변경 종류별 영향": [{}, {"영향 %p": 9.7}]}}),
                              {"x": {"영향 %p": 9.7}}, {})
     assert ok and bad == []
+
+
+def test_dash_line_uses_dashboard_numbers_only(monkeypatch, tmp_path):
+    B, D = pm_agent.blocks()
+    ev = {"bm_reaction": pm_agent.t_bm_reaction(B, D), "looter": pm_agent.t_looter(B, D)}
+    n = ev["looter"]["우리 게임"]["동접 순위"]
+    good_line = f"장르 안 동접 순위는 {n}위예요."
+    assert pm_agent.check_dash(good_line, ev) == good_line
+    assert pm_agent.check_dash("동접이 98765명이에요.", ev) is None and pm_agent.check_dash("", ev) is None
+    calls, out = run(monkeypatch, tmp_path, [{"tools": ["ccu"]}, lambda p: {**good(evidence_from(p)), "dash": good_line}])
+    assert out["dash"] == good_line and set(pm_agent.DASH_TOOLS) <= set(out["steps"][0]["tools"])
+
+
+def test_bad_dash_line_keeps_home_text(monkeypatch, tmp_path):
+    calls, out = run(monkeypatch, tmp_path, [{"tools": ["ccu"]}, lambda p: {**good(evidence_from(p)), "dash": "동접이 98765명이에요."}])
+    assert out["status"] == "ok" and out["dash"] is None and len(calls) == 2

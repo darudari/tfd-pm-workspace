@@ -191,6 +191,11 @@ body:has(#view-dash:not([hidden])) .ofback{display:none}
 #view-dash .ds-btl{margin-top:14px;display:grid;gap:12px}
 #view-dash .ds-btl div{display:grid;grid-template-columns:62px 14px 1fr;gap:10px;align-items:start;font-size:13.5px}
 #view-dash .ds-btl i{width:12px;height:12px;border-radius:50%;margin-top:3px}
+#view-dash .ds-agl{display:flex;gap:16px;align-items:center;padding:16px 22px;border-color:#f5b54455}
+#view-dash .ds-agl b{flex:none;font-size:13px;color:#ffd27a}
+#view-dash .ds-agl p{flex:1;margin:0;font-size:16px;font-weight:600;color:#e9ecf2}
+#view-dash .ds-agl small{flex:none;font-size:12px;color:#8a93a5}
+@media(max-width:700px){#view-dash .ds-agl{flex-direction:column;align-items:flex-start;gap:6px}}
 #view-dash .ds-lim{display:flex;gap:18px;align-items:center;font-size:12px;color:#8a93a5;padding:12px 18px}
 #view-dash .ds-lim b{color:#cfd5e0;flex:none}
 @media(max-width:1100px){#view-dash .ds-bmain,#view-dash .ds-brow{grid-template-columns:minmax(0,1fr)}#view-dash .ds-bhl{font-size:24px}#view-dash .ds-lim{flex-direction:column;align-items:flex-start;gap:6px}}

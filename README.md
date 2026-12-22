@@ -26,7 +26,7 @@ flowchart LR
 
 | 기능 | 핵심 | 코드 |
 |---|---|---|
-| **사업 PM 에이전트** | 도구 8개 자율 선택 · 일일 요약 · 위험 신호 | `scripts/pm_agent.py` |
+| **사업 PM 에이전트** | 도구 10개 자율 선택 · 일일 요약 · 위험 신호 · 대시보드 한 줄 분석 | `scripts/pm_agent.py` |
 | **오케스트레이터** | 의도 분석 · 기간 해석 · 전문 에이전트 4개 라우팅 | `scripts/orchestrator.py` |
 | **시맨틱 사전** | 데이터 11종의 정의·단위·해석 기준 | `config/semantic.json` |
 | **MCP 서버** | Claude 연동 · 읽기 전용 도구 19개 | `scripts/mcp_server.py` |
