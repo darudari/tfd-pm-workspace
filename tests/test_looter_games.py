@@ -1,0 +1,43 @@
+import datetime as dt
+
+import looter_games as m
+
+NAMES = {353880: "약탈 슈팅", 19: "액션", 12095: "선정적 콘텐츠"}
+
+
+def row(app, name, tags, date="2024년 6월 30일", price='data-price-final="0"'):
+    return (f'<a href="x" data-ds-appid="{app}" data-ds-tagids="[{tags}]"><span class="title">{name}</span>'
+            f'<div class="search_released responsive_secondrow"> {date} </div><div {price}></div></a>')
+
+
+def test_parse_keeps_only_released_looter_shooters():
+    page = "".join([
+        row(m.OURS, "퍼스트 디센던트", "12095,353880,19"),       # 우리 게임은 성인 태그가 있어도 남긴다
+        row("1", "성인 게임", "12095,353880"),
+        row("2", "태그 없음", "19"),
+        row("3", "출시 예정", "353880", date="출시 예정"),
+        row("4", "A &amp; B", "353880,19", price='class="discount_original_price">₩ 20,000</div><div data-price-final="1000000"'),
+    ])
+    games = m.parse(page, NAMES)
+    assert [g["id"] for g in games] == [m.OURS, "4"]
+    assert games[0]["price"] == 0 and games[0]["date"] == "2024-06-30"
+    assert games[1]["name"] == "A & B" and games[1]["price"] == 20000   # 할인 중이면 할인 전 값
+
+
+def test_search_reads_every_page_and_adds_english_name():
+    pages = {"koreana": [row("1", "보더랜드", "353880"), row("2", "Warframe", "353880")],
+             "english": [row("1", "Borderlands", "353880"), row("2", "Warframe", "353880")]}
+
+    def fetch(url):
+        lang = "english" if "l=english" in url else "koreana"
+        return {"total_count": 150, "results_html": pages[lang][0 if "start=0&" in url else 1]}
+
+    games = {g["id"]: g for g in m.search(NAMES, fetch, pause=0)}
+    assert games["1"]["en"] == "Borderlands" and "en" not in games["2"]
+
+
+def test_medians_skip_missing_ccu():
+    g = [{"id": str(i), "ccu": c, "pos": p, "reviews": r} for i, (c, p, r) in enumerate([(10, 50, 60), (None, 70, 500), (30, 90, 100)])]
+    out = m.build(g, 9, dt.datetime(2026, 12, 22, 21, 23))
+    assert out["median"] == {"ccu": 20, "pos": 70, "reviews": 100}
+    assert out["ccu_n"] == 2 and out["rated"] == 3 and out["games"][0]["reviews"] == 500

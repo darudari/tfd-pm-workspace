@@ -1,0 +1,29 @@
+name: Looter shooter games
+# 대시보드 탭의 경쟁작 비교: Steam 루터 슈터 게임의 동접·긍정률·리뷰 수를 하루 한 번 모은다. 공개 페이지만 읽음, 열쇠 없음, 비용 0원
+# 끝나면 dashboard refresh 가 이어서 사이트에 올린다
+on:
+  schedule:
+    - cron: "23 12 * * *"   # 매일 21:23 (한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: looter-games
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/looter_games.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/pm-dashboard/looter_games.json
+          git diff --cached --quiet || git commit -m "looter games $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
