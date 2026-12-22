@@ -1,6 +1,6 @@
 name: weekly-pm-report
 # 매주 월요일 09:47 KST: Steam 주간 판매 순위 수집 -> 유료 상품 표 갱신 -> 주간 사업 리포트 에이전트
-# AI 키(Gemini 무료 등급)가 없으면 규칙 기반 요약. 화면은 이 작업이 끝난 뒤 대시보드 작업이 다시 만든다, DISCORD_WEBHOOK_URL 이 없으면 발송을 건너뛴다.
+# AI 키(Gemini 무료 등급)가 없으면 규칙 기반 요약. 화면은 이 작업이 끝난 뒤 대시보드 작업이 다시 만든다. 디스코드로는 보내지 않는다 (2026-12-22부터, 발송은 다른 쪽에서 맡음)
 on:
   schedule:
     - cron: "47 0 * * 1"
@@ -38,7 +38,6 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           USE_CLAUDE: ${{ vars.USE_CLAUDE }}   # Claude(유료)는 저장소 변수 USE_CLAUDE=1 일 때만. 없으면 꺼짐
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: python scripts/weekly_pm_report.py
       - name: 모니터링 (라우팅 평가·Q&A 검수 요약)

@@ -40,30 +40,28 @@ const md=(el,txt)=>{el.replaceChildren();let ul=null;String(txt).split('\n').for
 // 다음 월요일 09:47 KST
 const nextRun=()=>{const n=new Date(Date.now()+9*3600e3);const d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()));let add=(8-d.getUTCDay())%7;if(add===0&&(n.getUTCHours()*60+n.getUTCMinutes())>=9*60+47)add=7;d.setUTCDate(d.getUTCDate()+add);return (d.getUTCMonth()+1)+'/'+d.getUTCDate()+'(월) 09:47'};
 const lastSent=LS.sent_at?LS.sent_at.slice(5).replace('-','/'):(LS.date?LS.date.slice(5).replace('-','/'):'—');
-const sentOk=!LS.slack||/보냄/.test(LS.slack);
 const aiOn=LS.engine&&!/규칙/.test(LS.engine);
 // 상단 현황 띠
 {const st=$('bops');const R=D.risk&&D.risk.latest;
  const tile=(k,v,s,c)=>{const t=E('span','ot');t.append(E('small',null,k),E('b',c||null,v),E('i',null,s));st.append(t)};
- tile('디스코드 주간 리포트',sentOk?'연결됨':'발송 실패',' 최근 '+lastSent+' · 다음 '+nextRun(),sentOk?'bg':'bb');
+ tile('주간 리포트','자동 작성',' 최근 '+lastSent+' · 다음 '+nextRun(),'bg');
  if(R)tile('다음 패치 리스크',R.version+' '+R.level,'7일 비추천 예측 '+(R.predicted_pp>0?'+':'')+R.predicted_pp+'%p',{'높음':'bb','주의':'bw','낮음':'bg'}[R.level]);
  tile('질문 에이전트','전문 4 · 라우팅','계획 먼저 → 3단 답 · Slack 봇 구현 완료 · 대기','bg');
  tile('요약 엔진',aiOn?(/gemini/i.test(LS.engine)?'제미나이':'Claude'):'규칙 기반',aiOn?'근거 없는 숫자 자동 차단':'AI 응답 실패 시 규칙 요약',aiOn?'bg':'bw');
  st.append(E('span','og','운영 센터 →'))}
 // 설정
 {const dl=$('oset');const row=(k,v,c)=>{dl.append(E('dt',null,k));const dd=E('dd',c||null);if(v instanceof Node)dd.append(v);else dd.textContent=v;dl.append(dd)};
- row('보내는 곳','디스코드 웹훅 (DISCORD_WEBHOOK_URL)');
  row('주간 리포트','매주 월 09:47 · 다음 '+nextRun());
- row('최근 발송',lastSent+(LS.slack?' · '+LS.slack:''),sentOk?'':'bb');
+ row('최근 작성',lastSent);
  row('요약 엔진',(LS.engine||'—')+(aiOn?'':' · 다음 리포트부터 제미나이(무료 등급) 요약'),aiOn?'':'bw');
  row('데이터 수집','매일 09:17 · Steam·넥슨·경쟁작');
  row('패치 리스크','매일 수집 때 · 새 패치노트 자동 태깅');
  row('질문봇 (Slack)','구현 완료 · 대기 (API 비용) · 대시보드 질문은 지금 작동','bw');
  const sec=E('span');[['DISCORD_WEBHOOK_URL',true],['GEMINI_API_KEY',true]].forEach(([n,ok])=>{const x=E('span','sk '+(ok?'on':'idle'),(ok?'✓ ':'○ ')+n+(ok?'':' 대기'));sec.append(x)});row('비밀값',sec);
- const bt=$('obtn');[['지금 리포트 보내기',REPO+'/actions/workflows/weekly_report.yml','Run workflow 누르기'],['발송 시간 바꾸기',REPO+'/edit/main/.github/workflows/weekly_report.yml','cron 줄 수정 (UTC)'],['AI 키 바꾸기',REPO+'/settings/secrets/actions','이름 GEMINI_API_KEY'],['실행 기록',REPO+'/actions',''],['Slack 앱 설정','https://api.slack.com/apps','']].forEach(([t,u,h])=>{const a=E('a','obt',t);a.href=u;a.target='_blank';a.rel='noopener';if(h)a.title=h;bt.append(a)})}
-// 디스코드 리포트 원문·이력
+ const bt=$('obtn');[['지금 리포트 만들기',REPO+'/actions/workflows/weekly_report.yml','Run workflow 누르기'],['작성 시간 바꾸기',REPO+'/edit/main/.github/workflows/weekly_report.yml','cron 줄 수정 (UTC)'],['AI 키 바꾸기',REPO+'/settings/secrets/actions','이름 GEMINI_API_KEY'],['실행 기록',REPO+'/actions',''],['Slack 앱 설정','https://api.slack.com/apps','']].forEach(([t,u,h])=>{const a=E('a','obt',t);a.href=u;a.target='_blank';a.rel='noopener';if(h)a.title=h;bt.append(a)})}
+// 주간 리포트 원문·이력
 {const box=$('orep'),hs=$('ohist');const show=i=>{const h=O.history[i];const m=E('div','sm');const av=E('i','av b','AI');const c=E('div');const nm=E('p','nm','tfd-pm ');nm.append(E('span','sapp','앱'),E('small',null,h.date===LS.date&&LS.sent_at?LS.sent_at:h.date));const body=E('div');md(body,h.text);c.append(nm,body);m.append(av,c);box.replaceChildren(m);[...hs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
- if(O.history.length){O.history.forEach((h,i)=>{const b=E('button','oh',h.date.slice(5).replace('-','/'));b.type='button';b.onclick=()=>show(i);hs.append(b)});show(0)}else box.append(E('p','muted','아직 보낸 리포트 없음'))}
+ if(O.history.length){O.history.forEach((h,i)=>{const b=E('button','oh',h.date.slice(5).replace('-','/'));b.type='button';b.onclick=()=>show(i);hs.append(b)});show(0)}else box.append(E('p','muted','아직 리포트 없음'))}
 // ===== 바로 물어보기 (AI 서치 구조) =====
 // 질문 → 오케스트레이터(router.js: 가드레일·날짜·라우팅·계획) → 전문 에이전트(해당 도구만) → 3단 답 → 검사 → 기록·사람 검수
 {const A=D.ai||{},SEM=A.sem,RT=window.Router;const src=(o,s)=>Object.assign(o,{source:s});
@@ -81,7 +79,7 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
    execute:()=>src({median_by_kind:kinds.map(k=>({kind:k.k,median_pct:k.m,n:k.n})),updates:D.paid.map(p=>({version:p[0],date:p[1],kind:p[2],items:p[3],ccu_change_pct:p[4]}))},'유료 상품 업데이트 표')},
   {name:'revenue_signals',description:'매출 대리 지표: 넥슨 IR의 TFD 언급(금액 미공개), Steam 판매 순위. TFD 단독 매출은 없음.',inputSchema:{type:'object',properties:{}},
    execute:()=>src(Object.assign({},A.rev||{},{source:undefined}),'매출 대리 지표')},
-  {name:'weekly_report',description:'이번 주 디스코드로 보낸 주간 사업 리포트 원문.',inputSchema:{type:'object',properties:{}},
+  {name:'weekly_report',description:'이번 주 주간 사업 리포트 원문.',inputSchema:{type:'object',properties:{}},
    execute:()=>src({text:D.weekly,date:D.weekly_date,engine:D.weekly_engine},'주간 리포트')},
   {name:'patch_risk',description:'다음 패치의 출시 전 리스크 등급: 핵심 변경, 위험 신호별 과거 7일 비추천 영향, 검증 적중률.',inputSchema:{type:'object',properties:{}},
    execute:()=>src({latest:D.risk.latest,effects:D.risk.effects,backtest:D.risk.back},'패치 리스크 점수')},
@@ -173,7 +171,7 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
  const L=[
   ['매일 09:17','GitHub Actions','자동 수집',['Steam 리뷰·공지·동접·업적','공지로 패치 일정·패치 리스크 자동 갱신','넥슨 API (메타·랭킹)','경쟁작 5종','Bungie'],'저장소 data/','NEXON·BUNGIE 키'],
   ['매시 · 하루 4번','GitHub Actions','방송 반응',['YouTube 라이브 찾기','채팅 30분 분석','새 방송 채팅 한국어 번역 (제미나이)'],'저장소 data/','YOUTUBE 키'],
-  ['매주 월 09:47','GitHub Actions','주간 사업 리포트',['Steam 판매 순위','유료 상품 표','패치 리스크 (새 패치노트 AI 태깅)','리포트 요약 (제미나이 무료 또는 규칙)','근거 없는 숫자 검사','모니터링 (라우팅 평가·Q&A 검수)'],'디스코드 · 저장소 reports/','디스코드 웹훅 ✓ · 제미나이 키 ✓ (무료 등급)'],
+  ['매주 월 09:47','GitHub Actions','주간 사업 리포트',['Steam 판매 순위','유료 상품 표','패치 리스크 (새 패치노트 AI 태깅)','리포트 요약 (제미나이 무료 또는 규칙)','근거 없는 숫자 검사','모니터링 (라우팅 평가·Q&A 검수)'],'대시보드 · 저장소 reports/','제미나이 키 ✓ (무료 등급)'],
   ['PR·push 때','GitHub Actions','테스트',['도구·라우팅 평가·가드레일·대시보드=Slack 라우터 일치'],'통과/실패 표시',''],
   ['대기','내 PC','Slack 질문봇',['@tfd-pm 질문 → 오케스트레이터 → 전문 에이전트 4 → 3단 답','범위 밖·데이터 없는 기간은 Claude 부르기 전 거절'],'Slack 스레드 답','구현 완료 · 대기 (Claude API 비용)'],
   ['켤 때만','내 PC','Slack 작전방',['@tfd-pm 작전방 <기획> → 되묻기·사례·점검·부서별 공유본','가격 변경·마감 전날만 알림 · 승인은 사람'],'Slack 스레드 · 부서 채널','Slack 토큰만 (비용 0)'],
