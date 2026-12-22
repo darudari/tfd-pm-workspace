@@ -83,4 +83,4 @@
 #view-dash .ds-say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:1100px){#view-dash .ds-hero,#view-dash .ds-ins,#view-dash .ds-bot{grid-template-columns:minmax(0,1fr)}#view-dash .ds-flow{grid-template-columns:minmax(0,1fr)}#view-dash .ds-arr{transform:rotate(90deg);padding:4px 0}#view-dash .ds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#view-dash .ds-dwrap{padding:14px}#view-dash .ds-dtop{padding:12px 14px}#view-dash .ds-hl{font-size:21px}#view-dash .ds-dd{flex-direction:column;align-items:flex-start}}
-@media(max-width:600px){#view-dash .ds-rep .ds-lab{width:100%}#view-dash .ds-to{flex:1;min-width:0;justify-content:center;padding:9px 6px}}
+@media(max-width:600px){#view-dash .ds-rep .ds-lab{width:100%}#view-dash .ds-to{flex:1 1 auto;min-width:0;justify-content:center;padding:9px 6px;gap:6px;white-space:nowrap}}
