@@ -102,13 +102,14 @@
   const pct = (a, b) => Math.round((a / b - 1) * 100);
   const today = D.today || new Date().toISOString().slice(0, 10);
 
-  let S = null, R = null, NX = [], MIX = null, done = false;
+  let S = null, R = null, NX = [], MIX = null, AG = null, done = false;
   const load = () => Promise.all([
     fetch('summary.json').then(r => r.json()).catch(() => ({})),
     fetch('reviews.json').then(r => r.json()).catch(() => []),
     fetch('nexon_games.json').then(r => r.json()).catch(() => ({})),
     fetch('bm_mix.json').then(r => r.json()).catch(() => null),
-  ]).then(([s, r, x, m]) => { S = s; R = r; NX = x.games || []; MIX = m; });
+    fetch('agent.json', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
+  ]).then(([s, r, x, m, a]) => { S = s; R = r; NX = x.games || []; MIX = m; AG = a; });
 
   function calc() {
     const ccu = (B.ccu || []).filter(r => r[0] >= '2026-05');
@@ -157,6 +158,7 @@
 
   // ---------- 대시보드 첫 화면: 상품 종류별 출시 뒤 7일 비추천 변화 (게임끼리 비교)
   function bm() {
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
     const pp = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%p';
     const rows = {};
@@ -196,6 +198,7 @@
     return `<section class="ds-g ds-bmh"><span class="ds-who">${BM.who}</span><div class="ds-bq">${BM.q}</div>
     <p class="ds-bhl">${BM.headline}</p>
     <div class="ds-scope"><span>${games.size}개 게임</span><span>유료 상품 출시 ${nProd}건 + 시즌 시작 ${nRef}건(참고)</span><span>출시 뒤 7일 스팀 비추천 비율 변화</span><span class="ds-x">매출은 공개되지 않아 보지 않음</span></div></section>
+   ${AG?.dash ? `<section class="ds-g ds-agl"><b>AI 에이전트 분석</b><p>${esc(AG.dash)}</p><small>${AG.dash_at ? md(AG.dash_at) + ' · ' : ''}Gemini</small></section>` : ''}
    <div class="ds-bmain">
     <section class="ds-g"><div class="ds-lab">상품 종류별 · 출시 뒤 7일 비추천 변화 (점 하나 = 출시 1건)</div>
      <svg width="100%" viewBox="0 0 800 ${H}" role="img" aria-label="상품 종류별 출시 뒤 7일 비추천 변화">${h}</svg>
