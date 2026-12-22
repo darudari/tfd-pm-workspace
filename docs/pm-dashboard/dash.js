@@ -9,8 +9,7 @@
 
   // ---------- 사람이 직접 쓰는 칸 (판단은 AI가 아니라 PM이 쓴다)
   const JUDGE = {
-    written: '2026-12-22',
-    next: { date: '2027-01-21', from: '2026-12-10', note: '윈터 패스 종료일(공식 공지) 기준 추정. 시즌 4 큰 업데이트는 보통 4주 간격.' },
+    next: { date: '2027-01-21', from: '2026-12-10' },
     todo: [ // [날짜, 할 일, 끝남]
       ['12/22', '윈터 패스 반응 1주 정리', 1],
       ['12/29', "파밍 '천장' 수치안 3개 비교", 0],
@@ -20,23 +19,22 @@
     criteria: ['기존 유저 이탈', '성장 체감', '과금 언급 변화'],
     decisions: ['다음 업데이트: 파밍 부담 줄이기', '패스는 무료 보상 먼저 공개'],
     headline: "월평균 동접은 9월 대비 <em>{drop}</em>이고, 새 모드 뒤에도 비슷하다.<br>다음 업데이트는 <em>새 콘텐츠보다 반복 파밍 부담 줄이기</em>를 우선한다.",
-    counter: '근거 3개 · 반대 근거 1개 검토 (콜로세움 불만은 1.4.11 뒤 6일 동안 1건뿐이라 제외)',
     me: [
       "새 모드 뒤에도 동접은 크게 늘지 않았다. 이탈에는 할 거리보다 성장 체감이 더 영향을 준 것으로 본다.",
       "고난도 던전 추가보다, 일정 횟수를 돌면 반드시 얻는 천장을 먼저 넣는다.",
       "패스 자체보다 유료 상품이 이어지는 피로감이 큰 것으로 본다. 다음 패스는 무료 구간 보상부터 공개한다.",
     ],
     quotes: [null,
-      ['"캐릭터 하나 얻으려면 100번은 파밍해야 해요."', '스팀 비추천 리뷰 · 원문 번역'],
-      ['"새 배틀패스는 돈을 더 내야 평범한 것들을 다시 쓸 수 있게 해요."', '스팀 비추천 리뷰 · 원문 번역']],
+      ['"캐릭터 하나 얻으려면 100번은 파밍해야 해요."', '스팀 비추천 리뷰'],
+      ['"새 배틀패스는 돈을 더 내야 평범한 것들을 다시 쓸 수 있게 해요."', '스팀 비추천 리뷰']],
     kwJudge: '렉은 핫픽스로 하루 만에 대응 중이다. 과금과 지루함 언급이 함께 늘어난 점을 더 중요하게 본다.',
   };
 
   // ---------- 대시보드 첫 화면 'BM 반응 비교' (#dash). 다른 회사 사업 PM이 읽는 화면 (2026-12-22 지민 결정)
   // 숫자는 summary.json competitors · updates, bm_mix.json 에서 읽는다. 문장은 사람이 쓰는 칸 (2026-12-22 지민 확인)
   const BM = {
-    who: '라이브 게임을 운영하는 사업 PM을 위한 화면',
-    q: '유료 상품 종류별로 유저 반응은 어떻게 달랐나',
+    title: '라이브 서비스 주요 지표 및 사업 현황',
+    q: '유료 상품별 유저 반응',
     headline: '<em>외형 상품</em>은 비추천 변화가 작았고, <s>성장 관련 상품</s>은 더 컸다.',
     follow: ['외형만 담은 상품', '퍼디 1.4.4 판타지 외형 번들 {tfd144} · 배그 IVE 협업 스킨 {ive}'],
     avoid: ['확률·성장 이벤트와 유료 상품을 같은 날 출시', '성장 경쟁이 있는 게임에서는 확률을 판매하는 것으로 받아들여질 수 있다. 퍼디 1.4.5 {tfd145}, 과금 불만 5% → 23%.'],
@@ -45,9 +43,8 @@
     pair: [['1.4.4', '스킨·등 장식·등장 효과 등', '외형 번들만'], ['1.4.5', '초월 무기 획득률 부스트', '+ 유료 할로윈 패스']],
     mixNote: '외형 언급이 많은 게임은 외형 상품이 받아들여질 여지가 클 수 있다. 퍼디는 외형의 가격과 노출에 대한 불만도 함께 있다.',
     // 배그 주술회전 협업(2026-09-10): data/competitors/daily_578080.csv 하루 리뷰 수·비추천 (평소 = 9/1~9/9)
-    odd: { title: '배그 주술회전 협업', steps: [['9/10', '#6fb0ff', '출시일 리뷰 897건, 평소의 약 2.5배'], ['9/11~12', '#ff7a59', '비추천 37~38%, 평소 30% 안팎'], ['9/18~', '#5d6475', '대회 논란으로 비추천 90%대 · <b>7일 범위 밖</b>이라 이 숫자엔 안 들어감']],
+    odd: { title: '배그 주술회전 협업', steps: [['9/10', '#6fb0ff', '출시일 리뷰 897건, 평소의 약 2.5배'], ['9/11~12', '#ff7a59', '비추천 37~38%, 평소 30% 안팎'], ['9/18~', '#5d6475', '대회 논란으로 비추천 90%대']],
       check: '확인할 것: 9/11~12 비추천 리뷰에 판매 방식(뽑기·가격) 이야기가 있었나. 같은 배그 IVE 협업은 {ive}였다.' },
-    limit: '스팀 리뷰 기준 · 게임별 출시 2~5건의 경향 비교 · 매출 데이터 미포함',
   };
   const BMCAT = { '협업 스킨': '협업 스킨', '한정 번들': '한정 번들·상점', '한정 상점': '한정 번들·상점', '이벤트 패스': '이벤트 패스', '시즌 시작': '시즌 시작' };
   const BMCOL = { '퍼스트 디센던트': '#f5b544', PUBG: '#6fb0ff', 'Apex Legends': '#ff7a59', Warframe: '#b48cff', 'THE FINALS': '#34c38f' };
@@ -63,15 +60,14 @@
         good: '첫 임무 중에는 이벤트 창이 없어 조작과 전투에 집중할 수 있다.',
         me: '이벤트와 퀘스트 안내를 차례로 보여 준다.' },
       { k: 'event', at: '24분 41초', t: '부스트 패스', img: 'boost.jpg', alt: '부스트 패스 설명 화면',
-        saw: '얼티밋 버니를 키우는 법을 익히는 성장 지원 이벤트다. 대상은 마스터리 랭크 20 이하다(공식 공지).',
+        saw: '얼티밋 버니를 키우는 법을 익히는 성장 지원 이벤트다. 대상은 마스터리 랭크 20 이하다.',
         good: '첫 임무에 나온 버니와 이어지는 캐릭터를 목표로 보여 준다. 쓰던 빌드는 따로 저장하라고 미리 안내한다.',
         me: '첫 단계 보상을 먼저 보여 준다.' },
     ],
   };
   function play() {
     const P = PLAY, ks = Object.entries(P.kinds).map(([k, t]) => [k, t, P.notes.filter(x => x.k === k).length]).filter(x => x[2]);
-    return `<section class="ds-g ds-bmh"><div class="ds-glow"></div><span class="ds-who">플레이 노트 · 퍼스트 디센던트</span>
-     <div class="ds-bq">새 유저가 이벤트를 처음 보는 시점</div>
+    return `<section class="ds-g ds-bmh"><div class="ds-glow"></div><div class="ds-bq">신규 유저 이벤트 첫 노출 시점</div>
      <p class="ds-bhl">첫 임무가 끝나고 본부에 도착하면<br><em>출석 이벤트와 부스트 패스</em>가 나온다.</p>
      <div class="ds-pt" role="img" aria-label="시작부터 24분 32초까지는 첫 임무, 그 뒤 본부에서 출석 이벤트와 부스트 패스가 나옴"><i>첫 임무 · 이야기와 전투</i><b>출석 이벤트 → 부스트 패스</b></div>
      <div class="ds-px"><span>시작</span><span>24분 32초 · 본부 도착</span></div></section>
@@ -157,7 +153,18 @@
   }
 
   // ---------- 대시보드 첫 화면: 상품 종류별 출시 뒤 7일 비추천 변화 (게임끼리 비교)
-  function bm() {
+  // 주요 지표 4개 (대시보드·판단 노트가 같이 쓴다)
+  function kpis(c) {
+    const kwTop = c.kw.slice().sort((a, b) => b.a - a.a)[0], afterNeg = c.after.filter(v => !v.up), vet = afterNeg.filter(v => v.h >= 100).length;
+    return `<div class="ds-kpis">
+     <div class="ds-kpi"><div class="ds-k">스팀 동접</div><div class="ds-v">${n(c.now[1])}</div><div class="ds-s ${c.sep && c.now[1] < c.sep[1] ? 'ds-dn' : 'ds-up'}">${c.sep ? `${c.now[1] < c.sep[1] ? '▼' : '▲'} 9월 평균 대비 ${pct(c.now[1], c.sep[1])}%` : ''}</div></div>
+     <div class="ds-kpi"><div class="ds-k">${+String(c.m2.month).slice(5)}월 비추천률</div><div class="ds-v ds-dn">${c.m2.negative_pct ?? '—'}%</div><div class="ds-s ${c.m2.negative_pct > c.m1.negative_pct ? 'ds-dn' : 'ds-up'}">${c.m1.month ? `${c.m2.negative_pct > c.m1.negative_pct ? '▲' : '▼'} ${+String(c.m1.month).slice(5)}월 ${c.m1.negative_pct}%보다 ${(c.m2.negative_pct - c.m1.negative_pct > 0 ? '+' : '') + (c.m2.negative_pct - c.m1.negative_pct).toFixed(1)}%p` : ''}</div></div>
+     <div class="ds-kpi"><div class="ds-k">${c.lastUp[0]} 뒤 7일 비추천</div><div class="ds-v">${afterNeg.length}<small> / ${c.after.length}건</small></div><div class="ds-s ds-am">${afterNeg.length ? `${vet}건이 100시간+ 유저` : ''}</div></div>
+     <div class="ds-kpi"><div class="ds-k">최근 리뷰에서 가장 많은 말</div><div class="ds-v" style="font-size:19px;padding-top:3px">${kwTop.name}</div><div class="ds-s ds-am">리뷰 100건당 ${kwTop.a.toFixed(0)}번</div></div>
+    </div>`;
+  }
+
+  function bm(c) {
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
     const pp = v => (v > 0 ? '+' : '') + v.toFixed(1) + '%p';
@@ -183,7 +190,7 @@
       const ref = name === '시즌 시작', pts = rows[name], y = 40 + i * 68 + (ref ? 14 : 0);
       const so = pts.map(p => p.v).sort((a, b) => a - b), m = so.length % 2 ? so[(so.length - 1) / 2] : (so[so.length / 2 - 1] + so[so.length / 2]) / 2;
       if (ref) h += `<line x1="10" x2="${x1}" y1="${y - 34}" y2="${y - 34}" stroke="#ffffff22" stroke-dasharray="4 4"/>`;
-      h += `<rect x="${x0 - 6}" y="${y - 22}" width="${x1 - x0 + 12}" height="44" rx="10" fill="#ffffff05"/><text x="10" y="${y + 5}" font-size="14" font-weight="800" fill="${ref ? '#8a93a5' : '#e9ecf2'}">${name}${ref ? ' (참고)' : ''}</text><text x="10" y="${y + 21}" font-size="10.5" fill="#8a93a5">${ref ? '상품 아님 · ' : ''}중앙값 ${pp(m)} · ${pts.length}건</text>`;
+      h += `<rect x="${x0 - 6}" y="${y - 22}" width="${x1 - x0 + 12}" height="44" rx="10" fill="#ffffff05"/><text x="10" y="${y + 5}" font-size="14" font-weight="800" fill="${ref ? '#8a93a5' : '#e9ecf2'}">${name}</text><text x="10" y="${y + 21}" font-size="10.5" fill="#8a93a5">중앙값 ${pp(m)}</text>`;
       h += `<line x1="${X(m)}" x2="${X(m)}" y1="${y - 9}" y2="${y + 9}" stroke="#fff" stroke-width="3" opacity=".9"/>`;
       pts.slice().sort((a, b) => a.v - b.v).forEach((p, j) => {
         const c = BMCOL[p.g] || '#cfd5e0';
@@ -195,35 +202,30 @@
     const top = MIX?.games?.[0];
     const card = (cls, icon, head, [b, p], draft) => `<div class="ds-bt ds-${cls}"><div class="ds-bth">${icon} ${head}${draft ? '<span class="ds-ex">초안</span>' : ''}</div><b>${b}</b><p>${fill(p)}</p></div>`;
     const P = BM.pair;
-    return `<section class="ds-g ds-bmh"><span class="ds-who">${BM.who}</span><div class="ds-bq">${BM.q}</div>
-    <p class="ds-bhl">${BM.headline}</p>
-    <div class="ds-scope"><span>${games.size}개 게임</span><span>유료 상품 출시 ${nProd}건 + 시즌 시작 ${nRef}건(참고)</span><span>출시 뒤 7일 스팀 비추천 비율 변화</span><span class="ds-x">매출은 공개되지 않아 보지 않음</span></div></section>
-   ${AG?.dash ? `<section class="ds-g ds-agl"><b>AI 에이전트 분석</b><p>${esc(AG.dash)}</p><small>${AG.dash_at ? md(AG.dash_at) + ' · ' : ''}Gemini</small></section>` : ''}
+    return `<section class="ds-g ds-now"><h2 class="ds-ttl">${BM.title}</h2>${kpis(c)}</section>
+   <section class="ds-g ds-bmh"><div class="ds-bq">${BM.q}</div>
+    <p class="ds-bhl">${BM.headline}</p></section>
+   ${AG?.dash && AG.dash_at >= addD(today, -7) ? `<section class="ds-g ds-agl"><b>AI 에이전트 분석</b><p>${esc(AG.dash)}</p></section>` : ''}
    <div class="ds-bmain">
-    <section class="ds-g"><div class="ds-lab">상품 종류별 · 출시 뒤 7일 비추천 변화 (점 하나 = 출시 1건)</div>
+    <section class="ds-g"><div class="ds-lab">상품 종류별 출시 후 7일 비추천 변화 (%p)</div>
      <svg width="100%" viewBox="0 0 800 ${H}" role="img" aria-label="상품 종류별 출시 뒤 7일 비추천 변화">${h}</svg>
-     <div class="ds-leg">${[...games].map(g => `<span><i style="background:${BMCOL[g] || '#cfd5e0'}"></i>${BMNAME[g] || g}</span>`).join('')}</div>
-     <div class="ds-src">출시 직전 14일 대비 7일 뒤 비추천 비율(%p). 세로 흰 줄 = 종류별 중앙값. 시즌 시작은 새 콘텐츠·시스템이 한꺼번에 바뀌는 날이라 상품 효과와 섞여 회색 참고용으로만 둠.</div></section>
+     <div class="ds-leg">${[...games].map(g => `<span><i style="background:${BMCOL[g] || '#cfd5e0'}"></i>${BMNAME[g] || g}</span>`).join('')}<span><i class="ds-mid"></i>중앙값</span></div></section>
     <div class="ds-tk">${card('f', '✓', '참고할 것', BM.follow)}${card('a', '✕', '주의할 것', BM.avoid)}${card('u', '→', '우리라면', BM.ours)}<a class="ds-more" href="#fdpm">퍼스트 디센던트 자세히 보기 →</a></div>
    </div>
    <div class="ds-brow">
-    <section class="ds-g"><div class="ds-lab">같은 게임, 2주 차이 · 상품 구성 비교</div>
+    <section class="ds-g"><div class="ds-lab">퍼스트 디센던트 상품 구성별 비추천 변화</div>
      <div class="ds-vs"><div><div class="ds-vd">${P[0][0]}</div><div class="ds-vn ds-ok">${t144 ? pp(t144.v) : '—'}</div><div class="ds-vw">${P[0][1]}<br><b>${P[0][2]}</b></div></div><div class="ds-vm">vs</div>
-      <div><div class="ds-vd">${P[1][0]}</div><div class="ds-vn ds-dn">${t145 ? pp(t145.v) : '—'}</div><div class="ds-vw">${P[1][1]}<br><b>${P[1][2]}</b></div></div></div>
-     <div class="ds-src">둘 다 시즌 시작이 아닌 업데이트.</div></section>
-    <section class="ds-g"><div class="ds-lab">게임별 리뷰 주제</div>
+      <div><div class="ds-vd">${P[1][0]}</div><div class="ds-vn ds-dn">${t145 ? pp(t145.v) : '—'}</div><div class="ds-vw">${P[1][1]}<br><b>${P[1][2]}</b></div></div></div></section>
+    <section class="ds-g"><div class="ds-lab">게임별 리뷰 주제 언급률</div>
      ${top ? `<div class="ds-bsub">${top.name} 리뷰는 <span class="ds-gold">외형 이야기 비중이 ${MIX.games.length}개 게임 중 가장 높다</span></div>` : ''}
      <div class="ds-mix">${mix || '<p class="ds-src">불러오지 못했어요</p>'}</div>
      <div class="ds-leg"><span><i class="ds-bar" style="background:#ff7a59"></i>전투·총·무기·빌드</span><span><i class="ds-bar" style="background:#f5b544"></i>스킨·코스튬·외형</span></div>
-     <div class="ds-note ds-gnote">${BM.mixNote} <span class="ds-ex">가설</span></div>
-     <div class="ds-src">${MIX ? `${MIX.how} ${MIX.built_kst} 기준` : ''}</div></section>
+     <div class="ds-note ds-gnote">${BM.mixNote} <span class="ds-ex">가설</span></div></section>
     <section class="ds-g"><div class="ds-lab">예외 사례 · ${BM.odd.title}${(() => { const p = find('PUBG', '주술회전'); return p ? ' ' + pp(p.v) : ''; })()}</div>
      <div class="ds-bsub">외형 상품이지만 <span class="ds-dn">비추천이 늘었다</span></div>
      <div class="ds-btl">${BM.odd.steps.map(([d, c, t]) => `<div><span class="ds-vd">${d}</span><i style="background:${c}"></i><span>${t}</span></div>`).join('')}</div>
-     <div class="ds-note">${fill(BM.odd.check)}</div>
-     <div class="ds-src">배틀그라운드 하루 리뷰 수 · 스팀</div></section>
-   </div>
-   <section class="ds-g ds-lim"><b>분석 기준</b><span>${BM.limit}</span></section>`;
+     <div class="ds-note">${fill(BM.odd.check)}</div></section>
+   </div>`;
   }
 
   function render() {
@@ -231,9 +233,7 @@
     const drop = c.sep && c.last ? pct(c.last[1], c.sep[1]) : 0;
     const dd = Math.round((day(J0.next.date) - day(today)) / 864e5);
     const span = Math.max(1, (day(J0.next.date) - day(J0.next.from)) / 864e5), gone = Math.min(1, Math.max(0, (day(today) - day(J0.next.from)) / 864e5 / span));
-    const kwTop = c.kw.slice().sort((a, b) => b.a - a.a)[0];
     const farm = c.kw.find(k => k.name === '반복 파밍'), pay = c.kw.find(k => k.name === '과금·패스');
-    const afterNeg = c.after.filter(v => !v.up), vet = afterNeg.filter(v => v.h >= 100).length;
     const conf = (lv, txt) => `<div class="ds-conf">근거 강도<span class="ds-bars${lv < 3 ? ' ds-m' : ''}">${[1, 2, 3].map(i => `<i${i <= lv ? ' class="ds-on"' : ''}></i>`).join('')}</span>${txt}</div>`;
     const chip = (t, cls = '') => `<span class="ds-chip${cls ? ' ' + cls : ''}">${t}</span>`;
     // Steam(#steam)·넥슨(#nexon) 화면은 메뉴에서만 숨긴다. 화면·데이터·수집은 그대로 (2026-12-23 지민 결정)
@@ -243,61 +243,51 @@
     const pair = (a, b, col, fa, fb) => { const mx = Math.max(a, b, 1); return `<svg width="150" height="58" viewBox="0 -12 150 58"><rect x="30" y="${44 - b / mx * 38}" width="34" height="${b / mx * 38}" rx="4" fill="#ffffff22"/><rect x="86" y="${44 - a / mx * 38}" width="34" height="${a / mx * 38}" rx="4" fill="${col}"/><text x="47" y="${40 - b / mx * 38}" font-size="10" fill="#8a93a5" text-anchor="middle">${fb}</text><text x="103" y="${40 - a / mx * 38}" font-size="10" fill="${col}" text-anchor="middle">${fa}</text></svg>`; };
 
     view.innerHTML = `<div class="ds-dw">
- <div class="ds-dtop"><div class="ds-dlogo"><i></i>라이브 게임 BM 반응 분석 <small>퍼스트 디센던트 사례 중심</small></div>
-  <nav class="ds-dtabs" aria-label="화면">${tabs.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav>
-  <div class="ds-dlive"><span><span class="ds-dot"></span>자동 수집 ${D.built || today}</span><span>판단 작성 ${md(J0.written)}</span></div></div>
- <div class="ds-dwrap" id="dsbm">${bm()}</div>
+ <div class="ds-dtop"><div class="ds-dlogo"><i></i>퍼스트 디센던트 <small>사업 대시보드</small></div>
+  <nav class="ds-dtabs" aria-label="화면">${tabs.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav></div>
+ <div class="ds-dwrap" id="dsbm">${bm(c)}</div>
  <div class="ds-dwrap" id="dsfd" hidden>
   <section class="ds-g ds-flow" aria-label="판단 흐름">
-   <div class="ds-fbox"><div class="ds-t">① AI가 본 것</div><div class="ds-chips">${chip(`스팀 리뷰 <b>${n(R.length)}</b>건 · ${c.langs}개 언어`)}${chip(`공식 공지 <b>${n(c.node('steam_news').count || 0)}</b>건`)}${chip(`동접 매일`)}${chip(`경쟁 루트슈터 <b>${(D.totals?.games || 6) - 1}</b>종`)}${chip(`업적 <b>${c.node('steam_ach').count || 0}</b>개`)}</div></div>
+   <div class="ds-fbox"><div class="ds-t">판단 기준</div><div class="ds-chips">${J0.criteria.map(t => chip(t, 'ds-c')).join('')}</div></div>
    <div class="ds-arr" aria-hidden="true">→</div>
-   <div class="ds-fbox"><div class="ds-t">② 내가 정한 기준으로 거름</div><div class="ds-chips">${J0.criteria.map(t => chip(t, 'ds-c')).join('')}</div></div>
-   <div class="ds-arr" aria-hidden="true">→</div>
-   <div class="ds-fbox"><div class="ds-t">③ 오늘의 판단</div><div class="ds-chips">${J0.decisions.map(t => chip(t, 'ds-j')).join('')}</div></div>
+   <div class="ds-fbox"><div class="ds-t">오늘의 판단</div><div class="ds-chips">${J0.decisions.map(t => chip(t, 'ds-j')).join('')}</div></div>
   </section>
   <div class="ds-hero">
    <section class="ds-g"><div class="ds-glow"></div><div class="ds-lab">다음 큰 업데이트까지<span class="ds-ex">추정</span></div>
     <div class="ds-dd"><div class="ds-ring"><svg width="150" height="150" aria-hidden="true"><defs><linearGradient id="dsgr" x1="0" x2="1"><stop offset="0" stop-color="#ffe29e"/><stop offset="1" stop-color="#d9921f"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" stroke="#ffffff10" stroke-width="10"/><circle cx="75" cy="75" r="64" fill="none" stroke="url(#dsgr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="${(402 * (1 - gone)).toFixed(0)}" transform="rotate(-90 75 75)" style="filter:drop-shadow(0 0 6px #f5b544aa)"/></svg>
      <div class="ds-n"><b>${dd >= 0 ? 'D-' + dd : 'D+' + -dd}</b><span>${c.lastUp[0]} 이후 ${Math.round(gone * 100)}%</span></div></div>
-     <div class="ds-ddt">${J0.next.date} 예상<br><span>${J0.next.note}</span></div></div>
+     <div class="ds-ddt">${J0.next.date} 예상</div></div>
     <div class="ds-lab" style="margin-top:16px">남은 기간 챙길 일</div>
     <ul class="ds-todo">${J0.todo.map(([d, t, ok]) => `<li><span class="ds-cb${ok ? ' ds-d' : ''}"></span><em>${d}</em>${t}</li>`).join('')}</ul>
    </section>
    <section class="ds-g"><div class="ds-glow"></div><div class="ds-lab">오늘의 한 줄 판단</div>
     <p class="ds-hl">${J0.headline.replace('{drop}', drop + '%')}</p>
-    <div class="ds-sig"><span class="ds-av">PM</span>${J0.counter}</div>
-    <div class="ds-kpis">
-     <div class="ds-kpi"><div class="ds-k">스팀 동접 (${md(c.now[0])} ${(D.steam || []).slice(-1)[0]?.collected_at_kst?.slice(11, 16) || ''})</div><div class="ds-v">${n(c.now[1])}</div><div class="ds-s ${c.sep && c.now[1] < c.sep[1] ? 'ds-dn' : 'ds-up'}">${c.sep ? `${c.now[1] < c.sep[1] ? '▼' : '▲'} 9월 평균 대비 ${pct(c.now[1], c.sep[1])}%` : ''}</div></div>
-     <div class="ds-kpi"><div class="ds-k">${+String(c.m2.month).slice(5)}월 비추천률</div><div class="ds-v ds-dn">${c.m2.negative_pct ?? '—'}%</div><div class="ds-s ${c.m2.negative_pct > c.m1.negative_pct ? 'ds-dn' : 'ds-up'}">${c.m1.month ? `${c.m2.negative_pct > c.m1.negative_pct ? '▲' : '▼'} ${+String(c.m1.month).slice(5)}월 ${c.m1.negative_pct}%보다 ${(c.m2.negative_pct - c.m1.negative_pct > 0 ? '+' : '') + (c.m2.negative_pct - c.m1.negative_pct).toFixed(1)}%p` : ''}</div></div>
-     <div class="ds-kpi"><div class="ds-k">${c.lastUp[0]} 뒤 7일 비추천</div><div class="ds-v">${afterNeg.length}<small> / ${c.after.length}건</small></div><div class="ds-s ds-am">${afterNeg.length ? `${vet}건이 100시간+ 유저` : ''}</div></div>
-     <div class="ds-kpi"><div class="ds-k">최근 리뷰에서 가장 많은 말</div><div class="ds-v" style="font-size:19px;padding-top:3px">${kwTop.name}</div><div class="ds-s ds-am">리뷰 100건당 ${kwTop.a.toFixed(0)}번</div></div>
-    </div><div class="ds-rep" id="dsrep"></div></section>
+    ${kpis(c)}<div class="ds-rep" id="dsrep"></div></section>
   </div>
   <div class="ds-ins">
    <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">1</span><span class="ds-tt">동접: 9월 이후 감소</span></div>
     <div class="ds-row"><span class="ds-num ds-dn">${drop}%</span>${spark()}</div>
-    <div class="ds-sec">AI가 본 것</div><div class="ds-ai">월평균 동접 9월 ${n(c.sep?.[1] || 0)} → ${+c.last[0].slice(5)}월 ${n(c.last[1])}. ${c.lastUp[0]} 뒤에도 최근 7일 평균 ${n(Math.round(c.st.slice(-7).reduce((a, r) => a + r[1], 0) / Math.max(1, c.st.slice(-7).length)))}명.</div>
-    <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[0]}</div>${conf(3, '높음 · 월평균 동접 + 매일 수집')}</section>
+    <div class="ds-sec">지표 변화</div><div class="ds-ai">월평균 동접 9월 ${n(c.sep?.[1] || 0)} → ${+c.last[0].slice(5)}월 ${n(c.last[1])}. ${c.lastUp[0]} 뒤에도 최근 7일 평균 ${n(Math.round(c.st.slice(-7).reduce((a, r) => a + r[1], 0) / Math.max(1, c.st.slice(-7).length)))}명.</div>
+    <div class="ds-me"><span class="ds-lb">판단 및 대응</span>${J0.me[0]}</div>${conf(3, '높음')}</section>
    <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">2</span><span class="ds-tt">반복 파밍 언급</span></div>
     <div class="ds-row"><span class="ds-num ds-am">${farm.a.toFixed(0)}%</span>${pair(farm.a, farm.b, '#e0a106', farm.a.toFixed(0) + '%', farm.b.toFixed(0) + '%')}</div>
-    <div class="ds-sec">AI가 본 것</div><div class="ds-ai">최근 11일 리뷰 ${c.rec.length}건 중 ${farm.n}건이 파밍 이야기 (직전 한 달 ${farm.b.toFixed(0)}%).</div>
+    <div class="ds-sec">지표 변화</div><div class="ds-ai">최근 11일 언급률 ${farm.a.toFixed(0)}%, 직전 한 달 ${farm.b.toFixed(0)}%.</div>
     <div class="ds-q">${J0.quotes[1][0]}<small>${J0.quotes[1][1]}</small></div>
-    <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[1]}</div>${conf(c.rec.length >= 60 ? 2 : 1, `${c.rec.length >= 60 ? '중간' : '낮음'} · 표본 ${c.rec.length}건`)}</section>
+    <div class="ds-me"><span class="ds-lb">판단 및 대응</span>${J0.me[1]}</div>${conf(c.rec.length >= 60 ? 2 : 1, c.rec.length >= 60 ? '중간' : '낮음')}</section>
    <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">3</span><span class="ds-tt">과금 언급 ${pay.x >= 1.5 ? '증가' : '추이'}</span></div>
     <div class="ds-row"><span class="ds-num ds-dn">×${pay.x.toFixed(1)}</span>${pair(pay.a, pay.b, '#ff7a59', pay.a.toFixed(1), pay.b.toFixed(1))}</div>
-    <div class="ds-sec">AI가 본 것</div><div class="ds-ai">과금·패스 언급이 리뷰 100건당 ${pay.b.toFixed(1)} → ${pay.a.toFixed(1)}. 12/17 칼리버 유료 '윈터 패스'와 겹침. 1.4.5 할로윈 패스 때 비추천 +8.3%p.</div>
+    <div class="ds-sec">지표 변화</div><div class="ds-ai">과금·패스 언급이 리뷰 100건당 ${pay.b.toFixed(1)} → ${pay.a.toFixed(1)}. 12/17 칼리버 유료 '윈터 패스'와 겹침. 1.4.5 할로윈 패스 때 비추천 +8.3%p.</div>
     <div class="ds-q">${J0.quotes[2][0]}<small>${J0.quotes[2][1]}</small></div>
-    <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[2]}</div>${conf(pay.n >= 20 ? 2 : 1, `${pay.n >= 20 ? '중간' : '낮음'} · ${pay.n}건${pay.n < 20 ? ' · 1주 더 지켜봄' : ''}`)}</section>
+    <div class="ds-me"><span class="ds-lb">판단 및 대응</span>${J0.me[2]}</div>${conf(pay.n >= 20 ? 2 : 1, pay.n >= 20 ? '중간' : '낮음')}</section>
   </div>
   <div class="ds-bot">
-   <section class="ds-g"><div class="ds-lab">동접과 업데이트 · 업데이트 뒤 7일 비추천 변화</div>
+   <section class="ds-g"><div class="ds-lab">월평균 동접과 업데이트 후 7일 비추천 변화 (%p)</div>
     <svg width="100%" viewBox="0 0 900 240" role="img" aria-label="월평균 동접과 업데이트 시점">${chart(c)}</svg>
-    <div class="ds-src">월평균 동접(tracker.gg), 이번 달은 매일 밤 스팀 수집 평균 · 비추천 변화 = 업데이트 전 대비 7일 뒤 (%p)</div></section>
-   <section class="ds-g"><div class="ds-lab">최근 늘어난 언급</div>
-    <div class="ds-src" style="margin-top:4px">리뷰 100건당 언급 · 흰 눈금 = 직전 한 달</div>
+    <div class="ds-src">출처: tracker.gg, Steam</div></section>
+   <section class="ds-g"><div class="ds-lab">최근 늘어난 언급 (리뷰 100건당)</div>
     <div class="ds-kw">${c.kw.map(k => `<div class="ds-kr">${k.name}${bar(k.a, k.b, k.c)}<span class="ds-m ${k.x >= 2 ? 'ds-dn' : 'ds-am'}">×${k.x.toFixed(1)}</span></div>`).join('')}</div>
-    <div class="ds-me" style="margin-top:14px;font-size:12.5px"><span class="ds-lb">내 판단</span>${J0.kwJudge}</div>
-    <div class="ds-src">스팀 리뷰 다국어 키워드 · ${md(c.a0)}~ (${c.rec.length}건) vs ${md(c.b0)}~${md(c.b1)} (${c.pre.length}건)</div></section>
+    <div class="ds-me" style="margin-top:14px;font-size:12.5px"><span class="ds-lb">판단 및 대응</span>${J0.kwJudge}</div>
+    <div class="ds-leg"><span><i class="ds-mid"></i>직전 한 달</span></div></section>
   </div>
   <section class="ds-g ds-loot" id="dsloot" aria-label="루터 슈터 경쟁작 비교" hidden></section>
  </div>
@@ -344,14 +334,13 @@
     try { pick = JSON.parse(localStorage.getItem(KEY)); } catch {}
     pick = (Array.isArray(pick) ? pick : L.rivals).filter(find).slice(0, MAX);
     // 우리 게임 칸에는 전체 순위, 나머지 칸에는 우리 게임과의 차이를 작게 붙인다
-    const rank = k => `${L.rated}개 중 ${base.filter(g => g[k] > us[k]).length + 1}위`;
+    const rank = k => `장르 ${base.filter(g => g[k] > us[k]).length + 1}위`;
     const times = (v, o) => { if (v == null || !o) return ''; const x = v / o; return x < .01 ? '우리의 1% 미만' : x < 1 ? `우리의 ${Math.round(x * 100)}%` : `우리의 ${x.toFixed(1)}배`; };
     const gap = v => { const d = v - us.pos; return v == null ? '' : d ? `우리보다 ${d > 0 ? '+' : ''}${d}%p` : '우리와 같음'; };
     const BIG = [['동접', 'ccu', num, v => times(v, us.ccu)], ['긍정률', 'pos', v => v == null ? '–' : v + '%', gap], ['리뷰 수', 'reviews', num, v => times(v, us.reviews)]];
     const SMALL = [['출시', g => g.date.slice(0, 7).replace('-', '.')], ['정가', g => g.price == null ? '–' : g.price ? '₩' + n(g.price) : '무료'], ['특징', g => g.tags.filter(t => t !== '무료 플레이' && t !== '선정적 콘텐츠').slice(0, 3).join(', ')]];
     box.innerHTML = `<div class="ds-lab">루터 슈터 경쟁작 비교</div><div class="ds-ltw"></div>
-     <div class="ds-lpk"><label for="dslq">경쟁작 고르기 <b></b></label><input type="search" id="dslq" placeholder="게임 이름 (한글·영어)" autocomplete="off"><div class="ds-chips"></div></div>
-     <div class="ds-src">Steam 'Looter Shooter' 태그 게임 중 리뷰 ${n(L.min_reviews)}개 이상 ${L.rated}개의 중앙값·순위 · 동접은 모두 ${esc(L.built)} 즈음 Steam 값 (다른 플랫폼·런처 제외)</div>`;
+     <div class="ds-lpk"><label for="dslq">경쟁작 고르기 <b></b></label><input type="search" id="dslq" placeholder="게임 이름 (한글·영어)" autocomplete="off"><div class="ds-chips"></div></div>`;
     const table = box.querySelector('.ds-ltw'), chips = box.querySelector('.ds-lpk .ds-chips'), input = $('dslq');
     const drawTable = () => {
       const P = pick.map(find), blank = P.length < MAX ? '<td class="ds-lno"></td>' : '';
@@ -366,7 +355,7 @@
       const q = input.value.trim().toLowerCase(), full = pick.length >= MAX;
       const list = others.filter(g => !pick.includes(g.id) && (!q || `${g.name} ${g.en || ''}`.toLowerCase().includes(q))).sort((a, b) => (b.ccu ?? 0) - (a.ccu ?? 0)).slice(0, 8);
       box.querySelector('.ds-lpk label b').textContent = `${pick.length}/${MAX}${full ? ' · 위에서 ×로 하나를 빼면 바꿀 수 있어요' : ''}`;
-      chips.innerHTML = list.map(g => `<button type="button" class="ds-chip" data-id="${g.id}"${full ? ' disabled' : ''}>+ ${esc(g.name)}</button>`).join('') || `<span class="ds-src">맞는 게임이 없어요. 리뷰 ${L.pick_reviews}개 이상 루터 슈터만 나와요.</span>`;
+      chips.innerHTML = list.map(g => `<button type="button" class="ds-chip" data-id="${g.id}"${full ? ' disabled' : ''}>+ ${esc(g.name)}</button>`).join('') || `<span class="ds-src">맞는 게임이 없어요.</span>`;
     };
     box.addEventListener('click', e => {
       const id = e.target.closest('button[data-id]')?.dataset.id;
@@ -392,11 +381,6 @@
       top: games.filter(g => g.tiers.includes('top') && g.top_rank).sort((a, b) => a.top_rank - b.top_rank),
       new: games.filter(g => g.tiers.includes('new') && g.new_rank).sort((a, b) => a.new_rank - b.new_rank),
     };
-    const NOTE = {
-      kr: '한국 회사가 만들거나 배급하는 게임을 지금 동접이 많은 순으로 보여 줘요. 출시 예정작은 맨 아래에 있어요.',
-      top: 'Steam이 발표하는 인기 순위 그대로예요. 순위는 하루 한 번 받아서 지금 동접 순서와 다를 수 있고, 게임으로 분류되지 않은 항목은 빠져 번호가 건너뛸 수 있어요.',
-      new: `Steam 인기 신작 목록에서 출시 ${T.rules.new_days}일이 안 된 게임만 골랐어요. 번호는 그 목록의 순위예요.`,
-    };
     const spark = g => {
       const v = (g.series || []).slice(-56).map(p => p[1]);
       if (v.length < 2 || !Math.max(...v)) return '–';
@@ -409,20 +393,16 @@
       return d ? `<span class="${d > 0 ? 'ds-up' : 'ds-dn'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}</span>` : '그대로';
     };
     const when = g => g.soon ? `${esc(g.release_text || '미정')} 예정` : esc((g.release || '').replace(/-/g, '.')) || '–';
-    // 수집을 시작한 지 7일이 안 됐으면 시작일을 밝힌다
-    const start = T.games.reduce((m, g) => g.first_seen && g.first_seen < m ? g.first_seen : m, T.today), since = start > addD(T.today, -7) ? start : '';
     let tab = 'kr', all = false;
     box.innerHTML = `<div class="ds-sth"><div class="ds-dtabs" role="group" aria-label="목록 고르기">${STEAM.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
       <input type="search" placeholder="게임·회사 이름" aria-label="게임·회사 이름으로 찾기" autocomplete="off"></div>
-     <p class="ds-stn"></p><div class="ds-stw"></div><button type="button" class="ds-to ds-more"></button>
-     <div class="ds-src">Steam 공개 수치 · 동접은 3시간마다 수집 (마지막 ${esc(T.built)}) · 흐름은 최근 7일${since ? `(${md(since)}부터 수집)` : ''} · 다른 플랫폼·런처 이용자는 빠져 있어요</div>`;
+     <div class="ds-stw"></div><button type="button" class="ds-to ds-more"></button>`;
     const input = box.querySelector('input'), more = box.querySelector('.ds-more');
     const draw = () => {
       const q = input.value.trim().toLowerCase(), L = LIST[tab].map((g, i) => [g, tab === 'kr' ? (g.soon ? '–' : i + 1) : g[tab + '_rank']])
         .filter(([g]) => !q || [g.name, g.name_en, g.dev, g.pub, g.kr_why].join(' ').toLowerCase().includes(q));
       const shown = all || q ? L : L.slice(0, SHORT);
       box.querySelectorAll('[data-k]').forEach(b => { const on = b.dataset.k === tab; b.classList.toggle('ds-on', on); b.setAttribute('aria-pressed', on); });
-      box.querySelector('.ds-stn').textContent = NOTE[tab];
       // 비교표와 같은 이유로 머리글에 th를 쓰지 않는다 (app.js가 휴대폰에서 th 표를 카드로 바꾼다)
       const head = ['순위', '게임', '지금 동접', '동접 흐름', '24시간 최고', tab === 'top' ? '지난주 대비' : '출시일', '리뷰 긍정률'];
       box.querySelector('.ds-stw').innerHTML = shown.length ? `<table><thead><tr>${head.map(h => `<td role="columnheader">${h}</td>`).join('')}</tr></thead><tbody>${shown.map(([g, rank]) => `<tr${g.appid === OURS ? ' class="ds-us"' : ''}><td>${rank}</td>
@@ -460,23 +440,21 @@
     const table = (cls, head, rows) => `<div class="ds-stw"><table class="${cls}"><thead><tr>${head.map(h => `<td role="columnheader">${h}</td>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
     const gold = v => v >= 1e8 ? `${n(Math.round(v / 1e8))}억` : v >= 1e4 ? `${n(Math.round(v / 1e4))}만` : n(v);
     box.innerHTML = (live.length ? `<section class="ds-g ds-st" aria-label="넥슨 게임 운영 비교"><div class="ds-lab">넥슨 게임 운영 비교</div>
-      ${table('ds-nxc', ['게임', '최근 업데이트', '업데이트 간격', '진행 중 이벤트', '판매 중 캐시샵'], row('퍼스트 디센던트', tfd, '–', '–', 1) + live.map(g => row(esc(g.name), g.update.map(x => x.date), count(g.event), count(g.shop))).join(''))}
-      <div class="ds-src">간격 = 최근 1년 업데이트 글이 올라온 날 사이의 가운데 값 (퍼스트 디센던트는 큰 업데이트만) · 이벤트·캐시샵은 최근 ${FULL}개 글 기준 · – 는 모으지 않는 값</div></section>
+      ${table('ds-nxc', ['게임', '최근 업데이트', '업데이트 간격', '진행 중 이벤트', '판매 중 캐시샵'], row('퍼스트 디센던트', tfd, '–', '–', 1) + live.map(g => row(esc(g.name), g.update.map(x => x.date), count(g.event), count(g.shop))).join(''))}</section>
      <section class="ds-g ds-st" aria-label="게임별 공지"><div class="ds-sth"><div class="ds-dtabs" role="group" aria-label="게임 고르기">${live.map(g => `<button type="button" data-g="${g.id}">${esc(g.name)}</button>`).join('')}</div>
       <div class="ds-dtabs" role="group" aria-label="종류 고르기">${KIND.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div></div><div class="ds-nxl"></div></section>` : '')
      + (mabi ? `<section class="ds-g ds-st" aria-label="마비노기 경매장"><div class="ds-lab">마비노기 경매장 · 1시간 거래</div>
-      <p class="ds-stn"><b>${n(mabi.trades)}건${mabi.partial ? ' 이상' : ''}</b> · ${gold(mabi.gold)} 골드 (${esc(mabi.at)} 기준)</p><div class="ds-nxm">
+      <p class="ds-stn"><b>${n(mabi.trades)}건${mabi.partial ? ' 이상' : ''}</b> · ${gold(mabi.gold)} 골드</p><div class="ds-nxm">
       ${table('ds-nxc', ['거래 금액이 큰 종류', '거래', '금액(골드)'], mabi.cats.map(c => `<tr><td>${esc(c[0])}</td><td>${n(c[1])}</td><td><b>${gold(c[2])}</b></td></tr>`).join(''))}
-      ${table('ds-nxc', ['많이 거래된 아이템', '거래', '개당 가격(가운데 값)'], mabi.items.map(c => `<tr><td>${esc(c[0])}</td><td>${n(c[1])}</td><td><b>${gold(c[2])}</b></td></tr>`).join(''))}</div>
-      <div class="ds-src">마비노기는 공지 API가 없어 경매장 거래를 봐요. 거래한 유저 정보는 받지 않아요</div></section>` : '')
-     + `<p class="ds-src">Data based on NEXON Open API · 하루 한 번 수집이라 바뀐 공지가 늦게 반영될 수 있어요. 정확한 내용은 각 게임 홈페이지에서 확인해 주세요</p>`;
+      ${table('ds-nxc', ['많이 거래된 아이템', '거래', '개당 가격(가운데 값)'], mabi.items.map(c => `<tr><td>${esc(c[0])}</td><td>${n(c[1])}</td><td><b>${gold(c[2])}</b></td></tr>`).join(''))}</div></section>` : '')
+     + `<p class="ds-src">Data based on NEXON Open API</p>`;
     if (!live.length) return;
     let g = live[0], kind = 'update';
     const draw = () => {
       if (!g[kind]) kind = 'update';
       box.querySelectorAll('[data-g],[data-k]').forEach(b => { const cur = b.dataset.g ? b.dataset.g === g.id : b.dataset.k === kind; b.classList.toggle('ds-on', cur); b.setAttribute('aria-pressed', cur); if (b.dataset.k) b.hidden = !g[b.dataset.k]; });
       const L = kind === 'update' ? g[kind] : g[kind].filter(on);
-      box.querySelector('.ds-nxl').innerHTML = (L.length ? table('ds-nxc ds-nxn', ['제목', kind === 'update' ? '올라온 날' : '기간'], L.map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</td><td>${kind === 'update' ? md(x.date) : term(x)}</td></tr>`).join('')) : '<p class="ds-stn">지금 진행 중인 항목이 없어요.</p>') + `<div class="ds-src">마지막 수집 ${esc(g.at)}</div>`;
+      box.querySelector('.ds-nxl').innerHTML = (L.length ? table('ds-nxc ds-nxn', ['제목', kind === 'update' ? '올라온 날' : '기간'], L.map(x => `<tr><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)}</td><td>${kind === 'update' ? md(x.date) : term(x)}</td></tr>`).join('')) : '<p class="ds-stn">지금 진행 중인 항목이 없어요.</p>');
     };
     box.addEventListener('click', e => {
       const b = e.target.closest('button');

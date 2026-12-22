@@ -14,7 +14,7 @@
 #view-dash .ds-g{background:linear-gradient(180deg,#ffffff0b,#ffffff04);border:1px solid #ffffff14;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden;box-shadow:0 10px 40px #00000055,inset 0 1px 0 #ffffff12}
 #view-dash .ds-lab{font-size:11px;letter-spacing:.14em;color:#8a93a5;font-weight:700}
 #view-dash .ds-ex{font-size:10px;color:#e0a106;border:1px dashed #e0a10688;border-radius:5px;padding:1px 6px;margin-left:6px;letter-spacing:0;font-weight:600}
-#view-dash .ds-flow{display:grid;grid-template-columns:1.25fr 30px 1fr 30px 1fr;padding:14px 18px}
+#view-dash .ds-flow{display:grid;grid-template-columns:auto 60px 1fr;padding:14px 18px}
 #view-dash .ds-fbox{display:flex;flex-direction:column;gap:8px}
 #view-dash .ds-fbox .ds-t{font-size:12px;color:#8a93a5;font-weight:700}
 #view-dash .ds-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -191,10 +191,20 @@ body:has(#view-dash:not([hidden])) .ofback{display:none}
 #view-dash .ds-btl{margin-top:14px;display:grid;gap:12px}
 #view-dash .ds-btl div{display:grid;grid-template-columns:62px 14px 1fr;gap:10px;align-items:start;font-size:13.5px}
 #view-dash .ds-btl i{width:12px;height:12px;border-radius:50%;margin-top:3px}
+#view-dash .ds-hero>.ds-g,#view-dash .ds-ic,#view-dash .ds-brow>.ds-g{display:flex;flex-direction:column}
+#view-dash .ds-hero .ds-kpis{margin:auto 0;padding-top:16px}
+#view-dash .ds-hero .ds-rep{margin-top:16px}
+#view-dash .ds-ic .ds-conf{margin-top:auto;padding-top:10px}
+#view-dash .ds-brow .ds-vs{margin:auto 0}
+#view-dash .ds-now{padding:22px 26px}
+#view-dash .ds-ttl{margin:0;font-size:20px;font-weight:800;color:#e9ecf2}
+#view-dash .ds-now .ds-kpi{padding:14px 16px}
+#view-dash .ds-now .ds-kpi .ds-k,#view-dash .ds-now .ds-kpi .ds-s{font-size:12.5px}
+#view-dash .ds-now .ds-kpi .ds-v{font-size:28px}
+#view-dash .ds-leg i.ds-mid{width:3px;height:12px;border-radius:0;background:#fff;vertical-align:-2px}
 #view-dash .ds-agl{display:flex;gap:16px;align-items:center;padding:16px 22px;border-color:#f5b54455}
 #view-dash .ds-agl b{flex:none;font-size:13px;color:#ffd27a}
 #view-dash .ds-agl p{flex:1;margin:0;font-size:16px;font-weight:600;color:#e9ecf2}
-#view-dash .ds-agl small{flex:none;font-size:12px;color:#8a93a5}
 @media(max-width:700px){#view-dash .ds-agl{flex-direction:column;align-items:flex-start;gap:6px}}
 #view-dash .ds-lim{display:flex;gap:18px;align-items:center;font-size:12px;color:#8a93a5;padding:12px 18px}
 #view-dash .ds-lim b{color:#cfd5e0;flex:none}
