@@ -2,7 +2,7 @@
 
 pm-workspace 저장소의 scripts/defense_games.py를 루터 슈터용으로 바꾼 것. 다른 점:
   - 퍼스트 디센던트가 무료 게임이라 정가 중앙값 대신 동접·긍정률·리뷰 수의 중앙값을 낸다
-  - 동접 중앙값이 한쪽으로 쏠리지 않게, 화면용 일부가 아니라 리뷰 50개 이상 게임 '전부'의 동접을 같은 때에 읽는다
+  - 동접 중앙값이 한쪽으로 쏠리지 않게, 고를 수 있는 게임 '전부'의 동접을 같은 때에 읽는다
 공개 Steam 페이지만 읽는다. 열쇠 없음, AI 없음, 비용 0. 하루 한 번 (.github/workflows/looter_games.yml)
 
 사용법:  python scripts/looter_games.py
@@ -25,7 +25,8 @@ from common import CONFIG, KST, ROOT, read_csv  # noqa: E402
 
 TAG = 353880          # Steam 태그 'Looter Shooter' (한국어 화면 이름은 '약탈 슈팅'). 2026-12-22 Steam 태그 목록에서 확인
 OURS = "2074920"      # 퍼스트 디센던트
-MIN_REVIEWS = 50      # 중앙값에 넣는 기준
+PICK_REVIEWS = 50     # 화면에서 고를 수 있는 기준
+MIN_REVIEWS = 1000    # 중앙값·순위에 넣는 기준. 50개로 하면 하는 사람이 거의 없는 게임이 많아 동접 중앙값이 2명이 된다
 PAGE = 100
 STORE = "https://store.steampowered.com/"
 TAGS = STORE + "tagdata/populartags/koreana"
@@ -118,10 +119,11 @@ def each(fn, games):
 
 
 def build(games, scanned, now):
-    """리뷰 많은 순 게임 목록 + 중앙값"""
-    return {"built": now.strftime("%Y-%m-%d %H:%M"), "tag": TAG, "min_reviews": MIN_REVIEWS, "scanned": scanned,
-            "rated": len(games), "ccu_n": sum(g["ccu"] is not None for g in games),
-            "median": {k: median(games, k) for k in ("ccu", "pos", "reviews")},
+    """리뷰 많은 순 게임 목록 + 리뷰 MIN_REVIEWS개 이상 게임의 중앙값"""
+    base = [g for g in games if g["reviews"] >= MIN_REVIEWS]
+    return {"built": now.strftime("%Y-%m-%d %H:%M"), "tag": TAG, "pick_reviews": PICK_REVIEWS, "min_reviews": MIN_REVIEWS, "scanned": scanned,
+            "rated": len(base), "ccu_n": sum(g["ccu"] is not None for g in base),
+            "median": {k: median(base, k) for k in ("ccu", "pos", "reviews")},
             "rivals": [i for i in RIVALS if i in {g["id"] for g in games}],
             "games": sorted(games, key=lambda g: -g["reviews"])}
 
@@ -136,14 +138,14 @@ def main():
         raise SystemExit(f"게임을 {len(games)}개밖에 못 읽었거나 퍼스트 디센던트가 없음: Steam 검색 화면이 바뀌었는지 확인")
     each(reviews, games)
     failed = sum(g["reviews"] is None for g in games)
-    rated = [g for g in games if (g["reviews"] or 0) >= MIN_REVIEWS]
+    rated = [g for g in games if (g["reviews"] or 0) >= PICK_REVIEWS]
     each(ccu, rated)
     no_ccu = sum(g["ccu"] is None for g in rated)
     if failed > len(games) * 0.1 or no_ccu > len(rated) * 0.1:
         raise SystemExit(f"못 읽은 게임이 너무 많음: 리뷰 {failed}/{len(games)}, 동접 {no_ccu}/{len(rated)}")
     out = build(rated, len(games), dt.datetime.now(KST))
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"루터 슈터 {len(games)}개 중 리뷰 {MIN_REVIEWS}개 이상 {len(rated)}개, 중앙값 {out['median']}")
+    print(f"루터 슈터 {len(games)}개 중 고를 수 있는 게임 {len(rated)}개, 리뷰 {MIN_REVIEWS}개 이상 {out['rated']}개의 중앙값 {out['median']}")
 
 
 if __name__ == "__main__":

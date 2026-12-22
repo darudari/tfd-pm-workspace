@@ -207,19 +207,19 @@
     const us = L?.games?.find(g => g.id === OURS);
     if (!box || !us) return;
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const num = v => v == null ? '–' : n(v), M = L.median, others = L.games.filter(g => g.id !== OURS), find = id => others.find(g => g.id === id);
+    const num = v => v == null ? '–' : n(v), M = L.median, others = L.games.filter(g => g.id !== OURS), find = id => others.find(g => g.id === id), base = others.filter(g => g.reviews >= L.min_reviews);
     let pick = null;
     try { pick = JSON.parse(localStorage.getItem(KEY)); } catch {}
     pick = (Array.isArray(pick) ? pick : L.rivals).filter(find).slice(0, MAX);
     // 우리 게임 칸에는 전체 순위, 나머지 칸에는 우리 게임과의 차이를 작게 붙인다
-    const rank = k => `${L.rated}개 중 ${others.filter(g => g[k] > us[k]).length + 1}위`;
+    const rank = k => `${L.rated}개 중 ${base.filter(g => g[k] > us[k]).length + 1}위`;
     const times = (v, o) => { if (v == null || !o) return ''; const x = v / o; return x < .01 ? '우리의 1% 미만' : x < 1 ? `우리의 ${Math.round(x * 100)}%` : `우리의 ${x.toFixed(1)}배`; };
     const gap = v => { const d = v - us.pos; return v == null ? '' : d ? `우리보다 ${d > 0 ? '+' : ''}${d}%p` : '우리와 같음'; };
     const BIG = [['동접', 'ccu', num, v => times(v, us.ccu)], ['긍정률', 'pos', v => v == null ? '–' : v + '%', gap], ['리뷰 수', 'reviews', num, v => times(v, us.reviews)]];
     const SMALL = [['출시', g => g.date.slice(0, 7).replace('-', '.')], ['정가', g => g.price == null ? '–' : g.price ? '₩' + n(g.price) : '무료'], ['특징', g => g.tags.filter(t => t !== '무료 플레이' && t !== '선정적 콘텐츠').slice(0, 3).join(', ')]];
     box.innerHTML = `<div class="ds-lab">루터 슈터 경쟁작 비교</div><div class="ds-ltw"></div>
      <div class="ds-lpk"><label for="dslq">경쟁작 고르기 <b></b></label><input type="search" id="dslq" placeholder="게임 이름 (한글·영어)" autocomplete="off"><div class="ds-chips"></div></div>
-     <div class="ds-src">Steam 'Looter Shooter' 태그 게임 중 리뷰 ${L.min_reviews}개 이상 ${L.rated}개의 중앙값 · 동접은 모두 ${esc(L.built)} 즈음 Steam 값 (다른 플랫폼·런처 제외)</div>`;
+     <div class="ds-src">Steam 'Looter Shooter' 태그 게임 중 리뷰 ${n(L.min_reviews)}개 이상 ${L.rated}개의 중앙값·순위 · 동접은 모두 ${esc(L.built)} 즈음 Steam 값 (다른 플랫폼·런처 제외)</div>`;
     const table = box.querySelector('.ds-ltw'), chips = box.querySelector('.ds-lpk .ds-chips'), input = $('dslq');
     const drawTable = () => {
       const P = pick.map(find), blank = P.length < MAX ? '<td class="ds-lno"></td>' : '';
@@ -234,7 +234,7 @@
       const q = input.value.trim().toLowerCase(), full = pick.length >= MAX;
       const list = others.filter(g => !pick.includes(g.id) && (!q || `${g.name} ${g.en || ''}`.toLowerCase().includes(q))).sort((a, b) => (b.ccu ?? 0) - (a.ccu ?? 0)).slice(0, 8);
       box.querySelector('.ds-lpk label b').textContent = `${pick.length}/${MAX}${full ? ' · 위에서 ×로 하나를 빼면 바꿀 수 있어요' : ''}`;
-      chips.innerHTML = list.map(g => `<button type="button" class="ds-chip" data-id="${g.id}"${full ? ' disabled' : ''}>+ ${esc(g.name)}</button>`).join('') || `<span class="ds-src">맞는 게임이 없어요. 리뷰 ${L.min_reviews}개 이상 루터 슈터만 나와요.</span>`;
+      chips.innerHTML = list.map(g => `<button type="button" class="ds-chip" data-id="${g.id}"${full ? ' disabled' : ''}>+ ${esc(g.name)}</button>`).join('') || `<span class="ds-src">맞는 게임이 없어요. 리뷰 ${L.pick_reviews}개 이상 루터 슈터만 나와요.</span>`;
     };
     box.addEventListener('click', e => {
       const id = e.target.closest('button[data-id]')?.dataset.id;

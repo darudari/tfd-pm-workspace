@@ -36,8 +36,9 @@ def test_search_reads_every_page_and_adds_english_name():
     assert games["1"]["en"] == "Borderlands" and "en" not in games["2"]
 
 
-def test_medians_skip_missing_ccu():
-    g = [{"id": str(i), "ccu": c, "pos": p, "reviews": r} for i, (c, p, r) in enumerate([(10, 50, 60), (None, 70, 500), (30, 90, 100)])]
+def test_medians_use_1000_reviews_and_skip_missing_ccu():
+    rows = [(10, 50, 1000), (None, 70, 5000), (30, 90, 2000), (0, 10, 999)]    # 마지막은 고를 수만 있고 중앙값에는 안 들어간다
+    g = [{"id": str(i), "ccu": c, "pos": p, "reviews": r} for i, (c, p, r) in enumerate(rows)]
     out = m.build(g, 9, dt.datetime(2026, 12, 22, 21, 23))
-    assert out["median"] == {"ccu": 20, "pos": 70, "reviews": 100}
-    assert out["ccu_n"] == 2 and out["rated"] == 3 and out["games"][0]["reviews"] == 500
+    assert out["median"] == {"ccu": 20, "pos": 70, "reviews": 2000}
+    assert out["ccu_n"] == 2 and out["rated"] == 3 and len(out["games"]) == 4 and out["games"][0]["reviews"] == 5000
