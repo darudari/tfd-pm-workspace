@@ -133,5 +133,15 @@
 #view-dash .ds-st tr.ds-us td a{color:#ffd27a}
 #view-dash .ds-more{display:flex;justify-content:center;width:100%;margin-top:12px}
 @media(max-width:600px){#view-dash .ds-dtabs{max-width:100%;overflow-x:auto}#view-dash .ds-dtabs :is(a,button){white-space:nowrap;padding:7px 12px}#view-dash .ds-sth input{width:100%}#view-dash .ds-st table{min-width:0}#view-dash .ds-st td{padding:9px 6px}#view-dash .ds-st td:nth-child(2){min-width:0}#view-dash .ds-st td:is(:nth-child(4),:nth-child(5),:nth-child(7)){display:none}#view-dash .ds-st td:first-child{width:34px;padding-left:0}#view-dash .ds-st td:is(:nth-child(3),:nth-child(6)){width:1%}#view-dash .ds-st td:nth-child(6){font-size:11px}#view-dash .ds-st td b{font-size:13px}#view-dash .ds-st td a{font-size:12.5px}#view-dash .ds-st td i{display:inline-block;margin-left:0}}
+/* 넥슨 탭(#nexon): Steam 표 모양을 쓰되 첫 칸이 순위가 아니라 이름이다 */
+#view-dash #dsnx .ds-sth button[hidden]{display:none}
+#view-dash #dsnx .ds-stw{margin-top:12px}
+#view-dash #dsnx .ds-nxc{min-width:0}
+#view-dash #dsnx .ds-nxc td:first-child{width:auto;text-align:left;white-space:normal;color:#e9ecf2;font-weight:700;padding-left:0}
+#view-dash #dsnx .ds-nxc thead td:first-child{color:#8a93a5}
+#view-dash #dsnx .ds-nxc td:nth-child(2){text-align:right;white-space:nowrap;min-width:0}
+#view-dash #dsnx .ds-nxc tr.ds-us td:first-child{color:#ffd27a;padding-left:12px}
+#view-dash #dsnx .ds-nxm{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:600px){#view-dash .ds-dtabs :is(a,button){flex:none}#view-dash #dsnx .ds-nxm{grid-template-columns:1fr;gap:8px}#view-dash #dsnx .ds-nxc td{display:table-cell;font-size:12px;padding:9px 5px}#view-dash #dsnx .ds-nxc thead td{white-space:normal;font-size:11px}#view-dash #dsnx .ds-nxc td{word-break:keep-all}#view-dash #dsnx .ds-nxc td:first-child{padding-left:0}}
 /* 주소로 바로 들어오면 office.js가 늦게 돌아 '← 홈' 버튼을 다시 켠다. 위쪽 메뉴에 홈이 있으니 이 화면에서는 늘 숨긴다 */
 body:has(#view-dash:not([hidden])) .ofback{display:none}

@@ -17,6 +17,7 @@
 1. 넥슨 오픈 API에서 개발 단계 앱 등록 → API Key 발급
 2. 저장소 Settings → Secrets and variables → Actions → `NEXON_API_KEY` 추가
 3. Actions 탭 → daily-collect → Run workflow
+4. (선택) 넥슨 탭: 열쇠는 게임마다 따로 발급 → `NEXON_KEY_MAPLESTORY`, `NEXON_KEY_MAPLESTORYM`, `NEXON_KEY_HEROES`, `NEXON_KEY_MABINOGI` 추가 → Actions 탭 → Nexon games → Run workflow
 
 메타데이터·Steam 데이터는 API Key 없이도 수집됩니다.
 
