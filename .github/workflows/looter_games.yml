@@ -20,10 +20,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/looter_games.py
+      - run: python scripts/bm_mix.py   # 대시보드 첫 화면: 게임별 리뷰의 전투·외형 언급 비율
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add docs/pm-dashboard/looter_games.json
+          git add docs/pm-dashboard/looter_games.json docs/pm-dashboard/bm_mix.json
           git diff --cached --quiet || git commit -m "looter games $(TZ=Asia/Seoul date '+%F %H:%M')"
           for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
