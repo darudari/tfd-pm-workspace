@@ -541,7 +541,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    $('srmom').textContent='';if(!s.moments.length)$('srmom').append(el('p','muted2','없음'));
    s.moments.forEach(m=>{const d=el('div','mom'),h=el('div');h.append(el('b','',m.label),el('span','kd'+(/부정|이탈|급감/.test(m.kind)?' neg':''),m.kind));if(!SR.demo){const a=el('a','',' 다시보기 ↗');a.href=`https://youtu.be/${s.video_id}?t=${Math.max(0,m.start*60-30)}`;a.target='_blank';a.rel='noopener';h.append(a)}
     d.append(h,el('div','',m.detail));if(m.samples.length)d.append(el('div','q',m.samples.map(x=>`“${x}”`).join(' ')));$('srmom').append(d)})}
-  const pick=()=>{$('srpick').textContent='';SR.streams.forEach((s,i)=>{const t=tk(s),b=el('button','',`방송 ${i+1}${t?' · '+t.lang:''}`);b.title=s.title;b.onclick=()=>{cur=i;show()};$('srpick').append(b)})};pick();show();
+  const pick=()=>{$('srpick').textContent='';SR.streams.forEach((s,i)=>{const t=tk(s),b=el('button','',`${s.date?s.date.slice(5).replace('-','/'):'방송 '+(i+1)}${t?' · '+t.lang:''}`);b.title=s.title;b.onclick=()=>{cur=i;show()};$('srpick').append(b)})};pick();show();
 
  function renderSum(){const box=$('srsumb');if(!box)return;const S=SR.streams.map(s=>({s,t:tk(s)})).filter(x=>x.t);if(!S.length){$('srsum').hidden=true;return}$('srsum').hidden=false;
   const NEG=[['콜로세움·대전 강제',/콜로세움|PvP|매칭|마일스톤|15판|강요|대전/,/콜로세움|대전/],['초월 무기 운·재조정',/재조정|초월|드롭률|40%|천장|운만|안 나와|WC/,/초월|파밍|드롭/],['과금·판매',/\d+엔|과금|판매|못 사|사요|스킨/,/과금|배틀패스|유료/],['버그·조작감',/버그|딜레이|내려|작동을 안|뻑뻑|조작|거래가 안|인증/,/버그|서버|최적화/],['빌드·밸런스',/빌드|모듈|애매|근접|치명타|총 쓰는|잊혔/,/너프|빌드/],['반복·지루함',/재미없|재방송|반복|지루|고문/,/반복|지루|콘텐츠 공백/]],
@@ -551,7 +551,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   tp=S.reduce((a,x)=>a+x.t.pos.length,0),tn=S.reduce((a,x)=>a+x.t.neg.length,0),tc=S.reduce((a,x)=>a+x.t.n,0);
   {const NG=group('neg',NEG).filter(g=>g.n!=='기타'),K=$('srk');K.textContent='';[['분석한 방송',S.length+'개','YouTube 라이브'],['분석한 채팅',num(tc)+'개','긍정 '+tp+' · 부정 '+tn],['부정 비율',Math.round(tn/Math.max(1,tp+tn)*100)+'%','긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배'],['1위 불만',NG[0]?NG[0].n:'–',NG[0]?NG[0].c+'건':'']].forEach(([l,v,sub],i)=>{const d=el('div','panel'+(i===2?' bad':''));d.append(el('div','l',l),el('div','v',v),el('div','s',sub));K.append(d)})}
   {const L=$('srail');if(L){L.textContent='';const VL=window.__vocLines||[],inSteam=g=>g.sre&&VL.slice(1,-1).some(x=>g.sre.test(x)),NG=group('neg',NEG).filter(g=>g.n!=='기타'),PG=group('pos',POS).filter(g=>g.n!=='기타'),only=NG.filter(g=>VL.length&&!inSteam(g)),mv=Math.max(0,...SR.streams.map(x=>x.avg_viewers||0));
-   const it=[['부정 우세','분석한 채팅 '+num(tc)+'개 중 부정이 긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배예요. 방송 분위기도 좋지 않아요.'],
+   const it=[tn>tp?['부정 우세','분석한 채팅 '+num(tc)+'개 중 부정이 긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배예요. 방송 분위기도 좋지 않아요.']:['채팅 반응','분석한 채팅 '+num(tc)+'개 중 긍정 '+tp+'건, 부정 '+tn+'건이에요.'],
     NG[0]?['1위 불만',NG[0].n+' 불만이 가장 많아요.'+(inSteam(NG[0])?' Steam 리뷰에서도 나온 문제라 우선 대응이 필요해요.':'')]:null,
     only[0]?['방송에서만',only.map(g=>g.n).join(', ')+' 불만은 Steam 리뷰엔 아직 없어요. 리뷰보다 먼저 잡힌 신호예요.']:null,
     PG[0]?['좋았던 점',PG[0].n+' 반응이 가장 좋아요. 홍보 포인트로 쓸 수 있어요.']:null,
