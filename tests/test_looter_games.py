@@ -1,5 +1,7 @@
 import datetime as dt
 
+import pytest
+
 import looter_games as m
 
 NAMES = {353880: "약탈 슈팅", 19: "액션", 12095: "선정적 콘텐츠"}
@@ -24,16 +26,37 @@ def test_parse_keeps_only_released_looter_shooters():
     assert games[1]["name"] == "A & B" and games[1]["price"] == 20000   # 할인 중이면 할인 전 값
 
 
-def test_search_reads_every_page_and_adds_english_name():
-    pages = {"koreana": [row("1", "보더랜드", "353880"), row("2", "Warframe", "353880")],
-             "english": [row("1", "Borderlands", "353880"), row("2", "Warframe", "353880")]}
-
+def test_search_reads_every_page():
     def fetch(url):
-        lang = "english" if "l=english" in url else "koreana"
-        return {"total_count": 150, "results_html": pages[lang][0 if "start=0&" in url else 1]}
+        return {"total_count": 150, "results_html": row("1" if "start=0&" in url else "2", "A", "353880")}
 
-    games = {g["id"]: g for g in m.search(NAMES, fetch, pause=0)}
-    assert games["1"]["en"] == "Borderlands" and "en" not in games["2"]
+    assert [g["id"] for g in m.search(NAMES, fetch, pause=0)] == ["1", "2"]
+
+
+def test_patient_waits_only_when_steam_says_too_many():
+    calls = []
+
+    def fetch(url, error="HTTP 429 x"):
+        calls.append(url)
+        if len(calls) < 3:
+            raise RuntimeError(error)
+        return "ok"
+
+    assert m.patient("u", fetch, waits=(0, 0, 0)) == "ok" and len(calls) == 3
+    calls.clear()
+    with pytest.raises(RuntimeError):
+        m.patient("u", lambda u: fetch(u, "HTTP 404 x"), waits=(0, 0, 0))
+    assert len(calls) == 1
+
+
+def test_english_name_is_optional():
+    games = [{"id": "1", "name": "보더랜드"}, {"id": "2", "name": "Warframe"}]
+    m.english(games, lambda u: {"response": {"store_items": [{"appid": 1, "name": "Borderlands"}, {"appid": 2, "name": "Warframe"}]}})
+    assert games[0]["en"] == "Borderlands" and "en" not in games[1]
+
+    def broken(url):
+        raise RuntimeError("HTTP 500")
+    m.english([{"id": "3", "name": "C"}], broken)
 
 
 def test_medians_use_1000_reviews_and_skip_missing_ccu():
