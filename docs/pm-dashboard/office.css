@@ -126,10 +126,12 @@
 
 /* 주간 리포트 이어 쓰기: 코파일럿 · 노션 · 지라 */
 #view-office .lrxt{margin:6px 0 0;font-size:14px;color:#9aa3b2}
-#view-office .lrx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#view-office .lrxb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid #2a303b;border-radius:12px;background:rgba(255,255,255,.03);color:#e9edf3;font:inherit;text-decoration:none;cursor:pointer}
+#view-office .lrx{display:grid;gap:8px}
+#view-office .lrxb{display:flex;align-items:center;gap:12px;padding:11px 12px;text-align:left;border:1px solid #2a303b;border-radius:12px;background:rgba(255,255,255,.03);color:#e9edf3;font:inherit;text-decoration:none;cursor:pointer}
 #view-office .lrxb:is(:hover,:focus-visible){background:rgba(255,255,255,.08);border-color:#4b5563}
 #view-office .lrxb:disabled{opacity:.45;cursor:default}
+#view-office .lrxb svg{flex:none}
+#view-office .lrr~.lrx .lrxg{display:flex;flex-direction:column;gap:3px;min-width:0}
 #view-office .lrxb b{font-size:14px;color:#fff}
 #view-office .lrxb small{font-size:13px;color:#9aa3b2}
 #view-office .lrxn{margin:0;font-size:13px;color:#cfd5de}

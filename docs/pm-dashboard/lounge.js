@@ -118,12 +118,12 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
    if(l.startsWith('- ')&&cur.startsWith('다음 주 확인할 것')){todo.push(l.slice(2)+' (기한 '+dd+')');return '- [ ] '+l.slice(2)}return l});
   const page='# TFD 주간 사업 리포트 · '+day+'\n'+out.join('\n')+'\n\n원본: https://darudari.github.io/tfd-pm-workspace/#office';
   const box=E('div','lrx'),note=E('p','lrxn');note.setAttribute('role','status');
-  const add=(ic,name,act,el)=>{el.className='lrxb';el.innerHTML=ic;el.append(E('b','',name),E('small','',act));box.append(el);return el};
+  const add=(ic,name,act,el)=>{el.className='lrxb';el.innerHTML=ic;const t=E('span','lrxg');t.append(E('b','',name),E('small','',act));el.append(t);box.append(el);return el};
   const copy=(text,ok)=>async()=>{try{await navigator.clipboard.writeText(text);note.textContent=ok}catch(e){note.textContent='복사하지 못했어요. 브라우저의 복사 권한을 확인해 주세요.'}};
-  const a=add(IC.cop,'코파일럿','워드 받기',E('a'));a.href='weekly.docx?d='+day;a.download='TFD_weekly_'+day+'.docx';a.onclick=()=>{note.textContent='받은 워드 파일을 코파일럿에 넣어 이어 쓰세요.'};
-  const n=add(IC.no,'노션','본문 복사',E('button'));n.type='button';n.onclick=copy(page,'복사했어요. 노션 빈 페이지에 붙여 넣으세요.');
-  const j=add(IC.ji,'지라','할 일 복사',E('button'));j.type='button';j.disabled=!todo.length;j.onclick=copy(todo.join('\n'),'할 일 '+todo.length+'개를 복사했어요. 지라에 붙여 넣으세요.');
-  B.append(E('p','lrxt',md(day)+' 리포트 이어 쓰기'),box,note)}
+  const a=add(IC.cop,'코파일럿으로 문서 만들기','워드 파일로 저장돼요',E('a'));a.href='weekly.docx?d='+day;a.download='TFD_weekly_'+day+'.docx';a.onclick=()=>{note.textContent='✓ 저장했어요. 이 파일을 코파일럿에 넣고 "발표 자료로 바꿔 줘"라고 해 보세요.'};
+  const n=add(IC.no,'노션에 리포트 옮기기','복사해서 노션에 붙여넣기',E('button'));n.type='button';n.onclick=copy(page,'✓ 리포트를 복사했어요. 노션 빈 페이지에 붙여넣으세요 (Ctrl+V).');
+  const j=add(IC.ji,'지라에 할 일 옮기기','복사해서 지라에 붙여넣기',E('button'));j.type='button';j.disabled=!todo.length;j.onclick=copy(todo.join('\n'),'✓ 다음 주 할 일 '+todo.length+'개를 복사했어요. 지라의 새 할 일에 붙여넣으세요 (Ctrl+V).');
+  B.append(E('p','lrxt',md(day)+' 리포트를 다른 도구에서 쓰기'),box,note)}
 }}
 
 // 업데이트 VOC: 솔로 랭킹 + 넥슨 추천 빌드 (biz-data.lbx, make_pm_dashboard.py lb_extra)
