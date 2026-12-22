@@ -33,7 +33,7 @@
   };
 
   // ---------- 대시보드 첫 화면 'BM 반응 비교' (#dash). 다른 회사 사업 PM이 읽는 화면 (2026-12-22 지민 결정)
-  // 숫자는 summary.json competitors · updates, bm_mix.json 에서 읽는다. 문장은 사람이 쓰는 칸 (아직 초안)
+  // 숫자는 summary.json competitors · updates, bm_mix.json 에서 읽는다. 문장은 사람이 쓰는 칸 (2026-12-22 지민 확인)
   const BM = {
     who: '라이브 게임을 운영하는 사업 PM을 위한 화면',
     q: '어떤 유료 상품이 유저 반발을 덜 샀나?',
@@ -163,14 +163,14 @@
     const card = (cls, icon, head, [b, p], draft) => `<div class="ds-bt ds-${cls}"><div class="ds-bth">${icon} ${head}${draft ? '<span class="ds-ex">초안</span>' : ''}</div><b>${b}</b><p>${fill(p)}</p></div>`;
     const P = BM.pair;
     return `<section class="ds-g ds-bmh"><span class="ds-who">${BM.who}</span><div class="ds-bq">${BM.q}</div>
-    <p class="ds-bhl">${BM.headline} <span class="ds-ex">초안</span></p>
+    <p class="ds-bhl">${BM.headline}</p>
     <div class="ds-scope"><span>${games.size}개 게임</span><span>유료 상품 출시 ${nProd}건 + 시즌 시작 ${nRef}건(참고)</span><span>출시 뒤 7일 스팀 비추천 비율 변화</span><span class="ds-x">매출은 공개되지 않아 보지 않음</span></div></section>
    <div class="ds-bmain">
     <section class="ds-g"><div class="ds-lab">상품 종류별 · 출시 뒤 7일 비추천 변화 (점 하나 = 출시 1건)</div>
      <svg width="100%" viewBox="0 0 800 ${H}" role="img" aria-label="상품 종류별 출시 뒤 7일 비추천 변화">${h}</svg>
      <div class="ds-leg">${[...games].map(g => `<span><i style="background:${BMCOL[g] || '#cfd5e0'}"></i>${BMNAME[g] || g}</span>`).join('')}</div>
      <div class="ds-src">출시 직전 14일 대비 7일 뒤 비추천 비율(%p). 세로 흰 줄 = 종류별 중앙값. 시즌 시작은 새 콘텐츠·시스템이 한꺼번에 바뀌는 날이라 상품 효과와 섞여 회색 참고용으로만 둠.</div></section>
-    <div class="ds-tk">${card('f', '✓', '따라 할 것', BM.follow)}${card('a', '✕', '피할 것', BM.avoid)}${card('u', '→', '우리라면', BM.ours, 1)}<a class="ds-more" href="#fdpm">퍼스트 디센던트 자세히 보기 →</a></div>
+    <div class="ds-tk">${card('f', '✓', '따라 할 것', BM.follow)}${card('a', '✕', '피할 것', BM.avoid)}${card('u', '→', '우리라면', BM.ours)}<a class="ds-more" href="#fdpm">퍼스트 디센던트 자세히 보기 →</a></div>
    </div>
    <div class="ds-brow">
     <section class="ds-g"><div class="ds-lab">같은 게임, 2주 차이 · 무엇을 팔았나가 갈랐다</div>
