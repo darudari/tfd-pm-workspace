@@ -120,6 +120,7 @@ if (view) {
   const SV = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
   const MENU = [
     { h: 'office', ic: SV('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'), name: '홈', on: 1 },
+    { h: 'dash', ic: SV('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'), name: '대시보드' },
     { h: 'biz', ic: SV('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), name: '사업 KPI' },
     { h: 'overview', ic: SV('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>'), name: '업데이트 분석' },
     { h: 'stream', ic: SV('<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>'), name: '유튜브 반응' },
