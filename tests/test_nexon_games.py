@@ -54,3 +54,19 @@ def test_auction_days_keep_30_days_and_one_row_per_day():
     old = {"days": [["2026-11-22", 1, 1], ["2026-11-23", 2, 2], ["2026-12-22", 9, 9]]}
     days = m.auction(lambda p: fake(p, {"x-nxopen-api-key": "k"}), old, "2026-12-22", pause=0)["days"]
     assert days == [["2026-11-23", 2, 2], ["2026-12-22", 2, 400]]
+
+
+def test_reads_dates_written_only_in_titles():
+    n = m.notice({"title": "로얄 헤어&amp;성형 (12/10 ~ 1/7)", "date": "2026-12-09T03:00:00Z"})
+    assert (n["title"], n["start"], n["end"]) == ("로얄 헤어&성형", "2026-12-10", "2027-01-07")
+    n = m.notice({"title": "루나 쁘띠 펫 안내 (12/10 ~ )", "date": "2026-12-09T03:00:00Z"})
+    assert (n["start"], n["end"]) == ("2026-12-10", "")
+    assert m.notice({"title": "(수정)7/9(목) 패치노트", "date": "2026-07-08T03:00:00Z"})["date"] == "2026-07-09"
+    assert m.notice({"title": "1/1(금) 패치노트", "date": "2026-12-31T03:00:00Z"})["date"] == "2027-01-01"
+    assert m.notice({"title": "행사 (12/3 ~ 1/6)", "date": "2026-12-03T03:00:00Z", "date_event_end": "2027-02-01T00:00+09:00"})["end"] == "2027-02-01"   # API 값이 먼저
+
+
+def test_test_server_posts_are_not_updates():
+    rows = [{"title": "12/17(목) 정식 서버 변경점 안내", "date": "2026-12-17T03:00:00Z"}, {"title": "12/4(금) 테스트 서버 업데이트 변경점 안내", "date": "2026-12-04T03:00:00Z"}]
+    game = {"id": "heroes", "paths": {"update": ("notice-patch", "patch_notice")}}
+    assert len(m.notices(game, lambda p: {"patch_notice": rows})["update"]) == 1

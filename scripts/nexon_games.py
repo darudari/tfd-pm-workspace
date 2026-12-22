@@ -9,8 +9,10 @@
 """
 
 import datetime as dt
+import html
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -52,18 +54,47 @@ def safe_url(url):
     return url if u.scheme == "https" and (host == "nexon.com" or host.endswith(".nexon.com")) else ""
 
 
+def near(month, date, base):
+    """제목 속 '12/17'에는 연도가 없다 -> 글이 올라온 날과 가장 가까운 해로 정한다"""
+    base = dt.date.fromisoformat(base)
+    days = []
+    for y in (base.year - 1, base.year, base.year + 1):
+        try:
+            days.append(dt.date(y, int(month), int(date)))
+        except ValueError:
+            pass
+    return min(days, key=lambda d: abs(d - base)).isoformat() if days else ""
+
+
 def notice(row):
-    """공지 한 건에서 화면에 쓸 칸만 남긴다"""
-    return {"title": " ".join(str(row.get("title") or "").split())[:120], "url": safe_url(row.get("url")), "date": day(row.get("date")),
-            "start": day(row.get("date_event_start") or row.get("date_sale_start")),
-            "end": day(row.get("date_event_end") or row.get("date_sale_end")),
-            "always": str(row.get("ongoing_flag")).lower() == "true"}
+    """공지 한 건에서 화면에 쓸 칸만 남긴다.
+    메이플스토리M은 이벤트 기간을 제목에만 적고(12/17 ~ 2/4), 패치노트를 하루 전에 올린다(12/3(목) 패치노트). 그래서 제목의 날짜를 읽는다"""
+    title = " ".join(html.unescape(str(row.get("title") or "")).split())
+    n = {"title": title[:120], "url": safe_url(row.get("url")), "date": day(row.get("date")),
+         "start": day(row.get("date_event_start") or row.get("date_sale_start")),
+         "end": day(row.get("date_event_end") or row.get("date_sale_end")),
+         "always": str(row.get("ongoing_flag")).lower() == "true"}
+    if not n["date"]:
+        return n
+    term = re.search(r"\s*\((\d{1,2})/(\d{1,2})\s*~\s*(?:(\d{1,2})/(\d{1,2}))?\s*\)$", title)
+    if term and not n["start"] and not n["end"]:
+        n["title"] = title[:term.start()][:120]
+        n["start"] = near(term[1], term[2], n["date"])
+        n["end"] = near(term[3], term[4], n["start"]) if term[3] and n["start"] else ""
+    told = re.match(r"(?:\([^)]*\)\s*)?(\d{1,2})/(\d{1,2})\([월화수목금토일]\)", title)
+    if told:
+        real = near(told[1], told[2], n["date"])
+        if real and abs((dt.date.fromisoformat(real) - dt.date.fromisoformat(n["date"])).days) <= 14:
+            n["date"] = real
+    return n
 
 
 def notices(game, call):
     out = {}
     for kind, (path, field) in game["paths"].items():
-        out[kind] = [notice(r) for r in call(f"/{game['id']}/v1/{path}")[field]]
+        rows = [notice(r) for r in call(f"/{game['id']}/v1/{path}")[field]]
+        # 마비노기 영웅전은 테스트 서버 글도 같은 목록에 올린다. 업데이트 간격에는 정식 서버만 센다
+        out[kind] = [n for n in rows if kind != "update" or "테스트 서버" not in n["title"]]
     return out
 
 
