@@ -64,7 +64,8 @@ def metrics(today):
     if hist:
         h = hist[-1]
         m["latest_measured_reaction"] = {"version": h["version"], "neg7_change_pp": float(h["change7_pp"]),
-                                         "rank_vs_usual": int(h["rank7"]) if h.get("rank7") else None}
+                                         "rank_vs_usual": int(h["rank7"]) if h.get("rank7") else None,
+                                         "worst_top_pct": 100 - int(h["rank7"]) if h.get("rank7") else None}
     paid = read_csv(ROOT / "reports" / "paid_updates.csv")
     if paid:
         p = paid[-1]
@@ -99,6 +100,8 @@ SYSTEM = """당신은 라이브 서비스 게임 '퍼스트 디센던트'(TFD)�
 - 숫자를 그냥 나열하지 말고 '그래서 좋은지 나쁜지'를 같은 줄에 씁니다. 숫자에는 단위(명, 위, %p)를 붙입니다.
 - 버전 번호만 쓰지 말고 무슨 업데이트인지(예: 할로윈 패스) 함께 씁니다.
 - 데이터가 모자라면(예: days_now가 7보다 작음) 그렇다고 짧게 적습니다.
+- rank_vs_usual은 순위가 아니라 백분위이니 '위'로 쓰지 않습니다. '역대 업데이트 중 나쁜 쪽 상위 (worst_top_pct)%'로 씁니다.
+- 데이터에 없는 효과(예: 유료화 효과 약화)나 원인은 단정하지 않습니다.
 - 동접(동시 접속자)이 주인공이고, 유저 반응(비추천)은 선행지표로만 씁니다.
 - 아래 형식만 출력합니다. 각 줄은 짧게, 전체 14줄 이내. 영어 약어(CCU, pp)는 쓰지 않습니다.
 

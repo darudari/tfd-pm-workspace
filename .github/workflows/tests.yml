@@ -12,5 +12,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q "mcp>=2.3" "anthropic>=2.20" pytest
+      - run: pip install -q "mcp>=2.3" "anthropic>=2.20" pytest python-docx
       - run: python -m pytest tests -q
