@@ -145,3 +145,52 @@
 @media(max-width:600px){#view-dash .ds-dtabs :is(a,button){flex:none}#view-dash #dsnx .ds-nxm{grid-template-columns:1fr;gap:8px}#view-dash #dsnx .ds-nxc td{display:table-cell;font-size:12px;padding:9px 5px}#view-dash #dsnx .ds-nxc thead td{white-space:normal;font-size:11px}#view-dash #dsnx .ds-nxc td{word-break:keep-all;overflow-wrap:break-word}#view-dash #dsnx .ds-nxc td:first-child{padding-left:0}}
 /* 주소로 바로 들어오면 office.js가 늦게 돌아 '← 홈' 버튼을 다시 켠다. 위쪽 메뉴에 홈이 있으니 이 화면에서는 늘 숨긴다 */
 body:has(#view-dash:not([hidden])) .ofback{display:none}
+/* 첫 화면 BM 반응 비교 (#dash) */
+#view-dash .ds-bmh{padding:24px 26px}
+#view-dash .ds-who{display:inline-flex;font-size:13px;color:#ffd27a;background:#f5b5441a;border:1px solid #f5b54455;border-radius:99px;padding:5px 12px;font-weight:700}
+#view-dash .ds-bq{font-size:18px;color:#aeb5c3;margin-top:14px;font-weight:600}
+#view-dash .ds-bhl{font-size:32px;font-weight:900;line-height:1.35;margin:6px 0 0;letter-spacing:-.015em}
+#view-dash .ds-bhl em{font-style:normal;background:linear-gradient(90deg,#ffe29e,#f5b544);-webkit-background-clip:text;background-clip:text;color:transparent}
+#view-dash .ds-bhl s{text-decoration:none;color:#ff7a59}
+#view-dash .ds-scope{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#view-dash .ds-scope span{font-size:12px;padding:4px 10px;border-radius:99px;background:#ffffff0a;border:1px solid #ffffff14;color:#aeb5c3}
+#view-dash .ds-scope span.ds-x{color:#8a93a5;border-style:dashed}
+#view-dash .ds-bmain{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+#view-dash .ds-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#aeb5c3;margin-top:10px}
+#view-dash .ds-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#view-dash .ds-leg i.ds-bar{height:6px;border-radius:3px;vertical-align:1px}
+#view-dash .ds-tk{display:grid;gap:12px;align-content:start}
+#view-dash .ds-bt{border-radius:16px;padding:18px 20px;border:1px solid}
+#view-dash .ds-bth{font-size:12px;font-weight:800;letter-spacing:.06em}
+#view-dash .ds-bt b{display:block;font-size:19px;font-weight:900;margin-top:6px;line-height:1.35}
+#view-dash .ds-bt p{font-size:13px;color:#aeb5c3;margin:6px 0 0;line-height:1.5}
+#view-dash .ds-bt.ds-f{background:#34c38f12;border-color:#34c38f55}#view-dash .ds-bt.ds-f .ds-bth{color:#34c38f}
+#view-dash .ds-bt.ds-a{background:#ff7a5912;border-color:#ff7a5955}#view-dash .ds-bt.ds-a .ds-bth{color:#ff7a59}
+#view-dash .ds-bt.ds-u{background:linear-gradient(135deg,#f5b5441f,#f5b54406);border-color:#f5b54477}#view-dash .ds-bt.ds-u .ds-bth{color:#f5b544}
+#view-dash .ds-more{font-size:12.5px;color:#6fb0ff;text-decoration:none}
+#view-dash .ds-ok{color:#34c38f}
+#view-dash .ds-brow{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px}
+#view-dash .ds-vs{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;margin-top:16px;text-align:center}
+#view-dash .ds-vd{font-size:12px;color:#8a93a5;font-weight:700}
+#view-dash .ds-vn{font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+#view-dash .ds-vw{font-size:13px;color:#cfd5e0;margin-top:6px;line-height:1.45}
+#view-dash .ds-vm{color:#6b7280;font-size:13px;font-weight:800}
+#view-dash .ds-bsub{font-size:17px;font-weight:900;line-height:1.4;margin-top:10px}
+#view-dash .ds-mix{display:grid;gap:7px;margin-top:12px}
+#view-dash .ds-mx{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px}
+#view-dash .ds-mx.ds-top{color:#ffd27a;font-weight:800}
+#view-dash .ds-mx small{color:#8a93a5;font-size:11px;white-space:nowrap}
+#view-dash .ds-mx .ds-mk small{color:#ffd27a}
+#view-dash .ds-mc,#view-dash .ds-mk{display:flex;align-items:center;gap:6px}
+#view-dash .ds-mc{justify-content:flex-end}
+#view-dash .ds-mc i,#view-dash .ds-mk i{display:block;height:9px;max-width:100%}
+#view-dash .ds-mc i{background:#ff7a59;border-radius:4px 0 0 4px;opacity:.85}
+#view-dash .ds-mk i{background:#f5b544;border-radius:0 4px 4px 0}
+#view-dash .ds-note{margin-top:12px;font-size:12.5px;color:#cfd5e0;background:#ffffff06;border-left:2px solid #6fb0ff88;padding:8px 10px;border-radius:0 8px 8px 0;line-height:1.5}
+#view-dash .ds-note.ds-gnote{background:#f5b54412;border-left-color:#f5b544}
+#view-dash .ds-btl{margin-top:14px;display:grid;gap:12px}
+#view-dash .ds-btl div{display:grid;grid-template-columns:62px 14px 1fr;gap:10px;align-items:start;font-size:13.5px}
+#view-dash .ds-btl i{width:12px;height:12px;border-radius:50%;margin-top:3px}
+#view-dash .ds-lim{display:flex;gap:18px;align-items:center;font-size:12px;color:#8a93a5;padding:12px 18px}
+#view-dash .ds-lim b{color:#cfd5e0;flex:none}
+@media(max-width:1100px){#view-dash .ds-bmain,#view-dash .ds-brow{grid-template-columns:minmax(0,1fr)}#view-dash .ds-bhl{font-size:24px}#view-dash .ds-lim{flex-direction:column;align-items:flex-start;gap:6px}}
