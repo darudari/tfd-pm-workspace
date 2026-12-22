@@ -30,7 +30,8 @@ MIN_REVIEWS = 1000    # 중앙값·순위에 넣는 기준. 50개로 하면 하�
 PAGE = 100
 STORE = "https://store.steampowered.com/"
 TAGS = STORE + "tagdata/populartags/koreana"
-SEARCH = STORE + "search/results/?query&start={}&count=" + str(PAGE) + "&tags=" + str(TAG) + "&category1=998&infinite=1&l={}&cc=kr"
+SEARCH = STORE + "search/results/?query&start={}&count=" + str(PAGE) + "&tags=" + str(TAG) + "&category1=998&infinite=1&l=koreana&cc=kr"
+ITEMS = "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json="
 REVIEWS = "https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/?input_json="
 CCU = "https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid="
 REVIEW_Q = {"filter": 1, "languages": ["all"], "review_type": 0, "purchase_type": 1, "num_per_page": 0,
@@ -74,21 +75,45 @@ def parse(page, names):
     return out
 
 
-def search(names, fetch=get_json, pause=1):
-    """태그가 붙은 게임을 끝까지 읽는다. 영어 이름은 찾기용으로 같이 담는다"""
-    seen, english, start, total = {}, {}, 0, 1
+def patient(url, fetch=get_json, waits=(30, 60, 120, 180)):
+    """Steam 상점은 짧은 때에 많이 물으면 잠깐 막는다(HTTP 429). 넉넉히 쉬었다가 같은 쪽을 다시 묻는다"""
+    for w in waits:
+        try:
+            return fetch(url)
+        except RuntimeError as e:
+            if not str(e).startswith("HTTP 429"):
+                raise
+            time.sleep(w)
+    return fetch(url)
+
+
+def search(names, fetch=patient, pause=2):
+    """태그가 붙은 게임을 끝까지 읽는다"""
+    seen, start, total = {}, 0, 1
     while start < total:
-        d = fetch(SEARCH.format(start, "koreana"))
+        d = fetch(SEARCH.format(start))
         total = d["total_count"]
         for g in parse(d["results_html"], names):
             seen.setdefault(g["id"], g)
-        english.update((app, name) for app, name, _ in rows(fetch(SEARCH.format(start, "english"))["results_html"]))
         start += PAGE
         time.sleep(pause)
-    for g in seen.values():
-        if english.get(g["id"], g["name"]) != g["name"]:
-            g["en"] = english[g["id"]]
     return list(seen.values())
+
+
+def english(games, fetch=get_json):
+    """영어 이름을 찾기용으로 붙인다 (100개씩 한 번에). 못 읽어도 한국어 이름으로는 찾을 수 있으니 그냥 넘어간다"""
+    by_id = {g["id"]: g for g in games}
+    ids = list(by_id)
+    for i in range(0, len(ids), 100):
+        q = {"ids": [{"appid": int(x)} for x in ids[i:i + 100]], "context": {"language": "english", "country_code": "KR"}}
+        try:
+            items = fetch(ITEMS + urllib.parse.quote(json.dumps(q)))["response"]["store_items"]
+        except (RuntimeError, KeyError, ValueError):
+            continue
+        for it in items:
+            g = by_id.get(str(it.get("appid")))
+            if g and it.get("name") and it["name"] != g["name"]:
+                g["en"] = it["name"]
 
 
 def reviews(g, fetch=get_json):
@@ -140,6 +165,7 @@ def main():
     failed = sum(g["reviews"] is None for g in games)
     rated = [g for g in games if (g["reviews"] or 0) >= PICK_REVIEWS]
     each(ccu, rated)
+    english(rated)
     no_ccu = sum(g["ccu"] is None for g in rated)
     if failed > len(games) * 0.1 or no_ccu > len(rated) * 0.1:
         raise SystemExit(f"못 읽은 게임이 너무 많음: 리뷰 {failed}/{len(games)}, 동접 {no_ccu}/{len(rated)}")
