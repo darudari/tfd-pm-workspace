@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-22 18:51",
+ "built_at_utc": "2026-12-22 19:33",
  "today_utc": "2026-12-22",
  "how_to_read": "규모가 달라 변화율만 비교. change = 업데이트 직후 비추천 비율 - 직전 14일 비추천 비율(%p). volume = 직후 하루 평균 리뷰 수 / 직전 하루 평균. 스팀 어워드 기간이 끼면 계산하지 않음.",
  "games": [
@@ -17,8 +17,8 @@
    "measured14": 9,
    "median_volume7_x": 1.0,
    "ccu_days": 12,
-   "ccu_last": 2526,
-   "ccu_change_pct": -13.2,
+   "ccu_last": 2435,
+   "ccu_change_pct": -16.3,
    "reactions": [
     {
      "date": "2026-02-05",
@@ -1693,8 +1693,8 @@
    "measured14": 2,
    "median_volume7_x": 5.5,
    "ccu_days": 9,
-   "ccu_last": 14934,
-   "ccu_change_pct": 35.3,
+   "ccu_last": 14873,
+   "ccu_change_pct": 34.7,
    "reactions": [
     {
      "date": "2026-05-21",
@@ -3270,8 +3270,8 @@
    "measured14": 1,
    "median_volume7_x": 0.7,
    "ccu_days": 9,
-   "ccu_last": 62922,
-   "ccu_change_pct": -29.9,
+   "ccu_last": 62375,
+   "ccu_change_pct": -30.5,
    "reactions": [
     {
      "date": "2026-10-07",
@@ -4847,8 +4847,8 @@
    "measured14": 9,
    "median_volume7_x": 1.2,
    "ccu_days": 9,
-   "ccu_last": 6849,
-   "ccu_change_pct": 73.4,
+   "ccu_last": 6877,
+   "ccu_change_pct": 74.1,
    "reactions": [
     {
      "date": "2026-04-20",
@@ -6512,8 +6512,8 @@
    "measured14": 22,
    "median_volume7_x": 1.0,
    "ccu_days": 9,
-   "ccu_last": 4101,
-   "ccu_change_pct": 128.0,
+   "ccu_last": 4359,
+   "ccu_change_pct": 142.3,
    "reactions": [
     {
      "date": "2026-01-15",
@@ -8309,8 +8309,8 @@
    "measured14": 21,
    "median_volume7_x": 1.1,
    "ccu_days": 9,
-   "ccu_last": 11153,
-   "ccu_change_pct": -19.6,
+   "ccu_last": 10828,
+   "ccu_change_pct": -22.0,
    "reactions": [
     {
      "date": "2025-12-23",
