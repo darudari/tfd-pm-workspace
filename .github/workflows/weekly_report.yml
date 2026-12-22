@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Claude SDK
-        run: pip install -q "anthropic>=2.20"
+        run: pip install -q "anthropic>=2.20" python-docx
       - name: Steam top sellers
         continue-on-error: true
         run: python scripts/topsellers.py
@@ -40,6 +40,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: python scripts/weekly_pm_report.py
+      - name: 리포트 내보내기 (워드 · 노션 · 지라, 키가 없으면 건너뜀)
+        continue-on-error: true
+        env:
+          NOTION_REPORT_TOKEN: ${{ secrets.NOTION_REPORT_TOKEN }}
+          NOTION_REPORT_PAGE: ${{ secrets.NOTION_REPORT_PAGE }}
+          JIRA_SITE: ${{ secrets.JIRA_SITE }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+          JIRA_PROJECT: ${{ secrets.JIRA_PROJECT }}
+          JIRA_ISSUE_TYPE: ${{ vars.JIRA_ISSUE_TYPE }}
+        run: python scripts/report_export.py
       - name: 모니터링 (라우팅 평가·Q&A 검수 요약)
         run: python scripts/qa_monitor.py
       - name: Commit
