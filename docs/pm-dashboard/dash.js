@@ -1,0 +1,189 @@
+/* 대시보드 탭(#dash): "AI가 본 것 → 내 기준 → 내 판단"이 먼저 보이는 홈 시안 (2026-12-22, 지민 요청으로 기존 홈과 따로 둔다).
+   숫자는 매일 쌓이는 데이터(dash-data · biz-data · summary.json · reviews.json)에서 계산하고,
+   판단 문장·기준·할 일은 사람이 직접 쓰는 칸(JUDGE)에 둔다. 기존 화면 코드는 건드리지 않는다. */
+(function () {
+  const $ = id => document.getElementById(id);
+  const view = $('view-dash');
+  if (!view) return;
+
+  // ---------- 사람이 직접 쓰는 칸 (판단은 AI가 아니라 PM이 쓴다)
+  const JUDGE = {
+    written: '2026-12-22',
+    next: { date: '2027-01-21', from: '2026-12-10', note: '윈터 패스 종료일(공식 공지) 기준 추정. 시즌 4 큰 업데이트는 보통 4주 간격.' },
+    todo: [ // [날짜, 할 일, 끝남]
+      ['12/22', '윈터 패스 반응 1주 정리', 1],
+      ['12/29', "파밍 '천장' 수치안 3개 비교", 0],
+      ['01/07', '다음 패스 무료 보상 비중 검토', 0],
+      ['01/14', '공지 문구 · 한국어/중국어 FAQ', 0],
+    ],
+    criteria: ['기존 유저가 떠나는가', '성장이 느껴지는가', '돈 얘기가 늘었는가'],
+    decisions: ['다음 업데이트 = 파밍 부담 줄이기', '패스는 무료 보상 먼저 공개'],
+    headline: "시즌 4 효과는 다 빠졌고(동접 <em>{drop}</em>), 새 모드로는 돌아오지 않았다.<br>다음 업데이트는 <em>새 콘텐츠보다 '반복 파밍' 부담을 줄이는 쪽</em>이 우선이다.",
+    counter: '근거 3개 · 반대 근거 1개 검토 (콜로세움 불만은 1.4.11 뒤 6일 동안 1건뿐이라 제외)',
+    me: [
+      "새 모드는 돌아올 이유가 못 됐다. 떠난 이유는 '할 게 없어서'가 아니라 '성장이 안 느껴져서'다.",
+      "고난도 던전 추가보다 '이만큼 돌면 반드시 얻는다'는 천장이 먼저다.",
+      "패스보다 '또 유료'라는 피로감이 문제다. 다음 패스는 무료 구간 보상부터 공개한다.",
+    ],
+    quotes: [null,
+      ['"캐릭터 하나 얻으려면 100번은 파밍해야 해요."', '스팀 비추천 리뷰 · 원문 번역'],
+      ['"새 배틀패스는 돈을 더 내야 평범한 것들을 다시 쓸 수 있게 해요."', '스팀 비추천 리뷰 · 원문 번역']],
+    kwJudge: '렉은 핫픽스로 하루 만에 대응 중. 진짜 신호는 과금·지루함이 같이 오른 것.',
+  };
+
+  // ---------- 리뷰 키워드 (여러 언어)
+  const KW = [
+    ['과금·패스', /p2w|pay to win|microtrans|battle ?pass|донат|氪|과금/i, 'dn'],
+    ['지루함', /boring|скучн|无聊|지루/i, 'dn'],
+    ['렉·크래시', /lag|crash|stutter|лаг|вылет|卡顿|闪退|렉|튕/i, 'am'],
+    ['반복 파밍', /grind|farm|гринд|фарм|刷|파밍/i, 'am'],
+  ];
+
+  const J = id => { try { return JSON.parse($(id)?.textContent || '{}'); } catch { return {}; } };
+  const D = J('dash-data'), B = J('biz-data');
+  const n = v => Number(v).toLocaleString('ko-KR');
+  const md = s => { const [, m, d] = String(s).slice(0, 10).split('-'); return `${+m}/${+d}`; };
+  const day = s => Date.parse(s + 'T00:00:00Z');
+  const addD = (s, k) => new Date(day(s) + k * 864e5).toISOString().slice(0, 10);
+  const pct = (a, b) => Math.round((a / b - 1) * 100);
+  const today = D.today || new Date().toISOString().slice(0, 10);
+
+  let S = null, R = null, done = false;
+  const load = () => Promise.all([
+    fetch('summary.json').then(r => r.json()).catch(() => ({})),
+    fetch('reviews.json').then(r => r.json()).catch(() => []),
+  ]).then(([s, r]) => { S = s; R = r; });
+
+  function calc() {
+    const ccu = (B.ccu || []).filter(r => r[0] >= '2026-05');
+    const sep = (B.ccu || []).find(r => r[0] === '2026-09'), last = ccu[ccu.length - 1];
+    const st = (D.steam || []).map(r => [r.date, +r.current_players]).filter(r => r[1] > 0);
+    const now = st[st.length - 1] || [today, 0];
+    const curM = now[0].slice(0, 7), mon = st.filter(r => r[0].startsWith(curM));
+    const monAvg = mon.length ? Math.round(mon.reduce((a, r) => a + r[1], 0) / mon.length) : 0;
+    // 리뷰: 최근 11일 vs 그 전 30일
+    const lastD = R.reduce((m, v) => v.d > m ? v.d : m, '0'), a0 = addD(lastD, -10), b0 = addD(a0, -31), b1 = addD(a0, -1);
+    const rec = R.filter(v => v.d >= a0), pre = R.filter(v => v.d >= b0 && v.d <= b1);
+    const rate = (arr, re) => arr.length ? arr.filter(v => re.test(v.t)).length / arr.length * 100 : 0;
+    const kw = KW.map(([name, re, c]) => { const a = rate(rec, re), b = rate(pre, re); return { name, c, a, b, n: rec.filter(v => re.test(v.t)).length, x: b ? a / b : 0 }; });
+    const ups = (D.updates || []), lastUp = ups[ups.length - 1] || ['', ''];
+    const after = R.filter(v => v.d > lastUp[1] && v.d <= addD(lastUp[1], 6));
+    const rbm = (S.reviews_by_month || []), m2 = rbm[rbm.length - 1] || {}, m1 = rbm[rbm.length - 2] || {};
+    const langs = new Set(R.map(v => v.lang)).size;
+    const node = id => (D.pipeline?.nodes || []).find(x => x.id === id) || {};
+    return { ccu, sep, last, st, now, monAvg, curM, kw, rec, pre, a0, b0, b1, lastUp, after, m1, m2, langs, node };
+  }
+
+  function chart(c) {
+    const pts = c.ccu.map(r => [r[0] + '-15', r[1]]);
+    if (c.monAvg && !c.ccu.some(r => r[0] === c.curM)) pts.push([c.curM + '-16', c.monAvg]);
+    const x0 = 60, x1 = 880, t0 = day(pts[0][0].slice(0, 7) + '-01'), t1 = day(addD(pts[pts.length - 1][0], 15));
+    const X = d => x0 + (day(d) - t0) / (t1 - t0) * (x1 - x0), Y = v => 210 - (v - 2500) / 4000 * 170;
+    let h = '<defs><linearGradient id="dsar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b544" stop-opacity=".35"/><stop offset="1" stop-color="#f5b544" stop-opacity="0"/></linearGradient></defs>';
+    [3000, 4000, 5000, 6000].forEach(v => h += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff0d"/><text x="${x0 - 8}" y="${Y(v) + 4}" font-size="10" fill="#6b7280" text-anchor="end">${v / 1000}k</text>`);
+    const p = pts.map(([d, v]) => X(d) + ',' + Y(v)).join(' ');
+    h += `<polygon points="${X(pts[0][0])},210 ${p} ${X(pts[pts.length - 1][0])},210" fill="url(#dsar)"/><polyline points="${p}" fill="none" stroke="#f5b544" stroke-width="3" style="filter:drop-shadow(0 0 6px #f5b54499)"/>`;
+    pts.forEach(([d, v]) => h += `<circle cx="${X(d)}" cy="${Y(v)}" r="3.5" fill="#0a0d13" stroke="#f5b544" stroke-width="2"/><text x="${X(d)}" y="232" font-size="11" fill="#8a93a5" text-anchor="middle">${+d.slice(5, 7)}월</text>`);
+    // 업데이트 표시: summary.json의 큰 업데이트(7일 비추천 변화) + 아직 측정 전인 최신 업데이트
+    const lo = pts[0][0].slice(0, 7) + '-01';
+    const ev = (S.updates || []).filter(u => u.date >= lo).map(u => [u.date, u.version + (u.season_start ? ' 시즌 시작' : ''), u.change7_pp === '' || u.change7_pp == null ? null : +u.change7_pp])
+      .filter((e, i, a) => e[2] == null ? i === a.length - 1 : e[2] >= 3); // 비추천이 3%p 넘게 오른 업데이트 + 최신 1개
+    if (c.lastUp[1] && !ev.some(e => e[0] === c.lastUp[1])) ev.push([c.lastUp[1], c.lastUp[0], null]);
+    ev.forEach(([d, name, ch]) => {
+      const x = X(d), col = ch == null ? '#8a93a5' : ch >= 15 ? '#ff7a59' : ch >= 5 ? '#e0a106' : '#8a93a5';
+      h += `<line x1="${x}" x2="${x}" y1="38" y2="210" stroke="${col}" stroke-dasharray="3 4" opacity=".7"/><rect x="${x - 44}" y="4" width="88" height="34" rx="8" fill="#0f141d" stroke="${col}" stroke-opacity=".7"/><text x="${x}" y="18" font-size="10" fill="#cfd5e0" text-anchor="middle">${name}</text><text x="${x}" y="32" font-size="11" font-weight="800" fill="${col}" text-anchor="middle">${ch == null ? '측정 중' : '비추천 ' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%p'}</text>`;
+    });
+    const top = pts.reduce((m, q) => q[1] > m[1] ? q : m, pts[0]), low = c.last;
+    h += `<text x="${X(top[0]) - 12}" y="${Y(top[1]) + 4}" font-size="11" fill="#ffd27a" font-weight="700" text-anchor="end">${n(top[1])} 정점</text>`;
+    if (low) h += `<text x="${X(low[0] + '-15')}" y="${Y(low[1]) + 20}" font-size="11" fill="#ff7a59" font-weight="700" text-anchor="middle">${n(low[1])}</text>`;
+    return h;
+  }
+
+  function render() {
+    const c = calc(), J0 = JUDGE;
+    const drop = c.sep && c.last ? pct(c.last[1], c.sep[1]) : 0;
+    const dd = Math.round((day(J0.next.date) - day(today)) / 864e5);
+    const span = Math.max(1, (day(J0.next.date) - day(J0.next.from)) / 864e5), gone = Math.min(1, Math.max(0, (day(today) - day(J0.next.from)) / 864e5 / span));
+    const kwTop = c.kw.slice().sort((a, b) => b.a - a.a)[0];
+    const farm = c.kw.find(k => k.name === '반복 파밍'), pay = c.kw.find(k => k.name === '과금·패스');
+    const afterNeg = c.after.filter(v => !v.up), vet = afterNeg.filter(v => v.h >= 100).length;
+    const conf = (lv, txt) => `<div class="ds-conf">근거 강도<span class="ds-bars${lv < 3 ? ' ds-m' : ''}">${[1, 2, 3].map(i => `<i${i <= lv ? ' class="ds-on"' : ''}></i>`).join('')}</span>${txt}</div>`;
+    const chip = (t, cls = '') => `<span class="ds-chip${cls ? ' ' + cls : ''}">${t}</span>`;
+    const tabs = [['office', '홈'], ['dash', '대시보드'], ['overview', '업데이트 분석'], ['games', '경쟁작 분석']];
+    const bar = (a, b, k) => { const mx = Math.max(...c.kw.map(q => Math.max(q.a, q.b)), 1); return `<div class="ds-trk"><i style="width:${Math.min(100, a / mx * 100)}%;background:linear-gradient(90deg,${k === 'dn' ? '#ff7a5955,#ff7a59' : '#e0a10655,#e0a106'})"></i><u style="left:${Math.min(99, b / mx * 100)}%"></u></div>`; };
+    const spark = () => { const v = c.ccu.map(r => r[1]), mx = Math.max(...v), mn = Math.min(...v); return `<svg width="150" height="46" viewBox="0 0 150 46"><polyline fill="none" stroke="#ff7a59" stroke-width="2.5" points="${v.map((q, i) => `${4 + i * 142 / (v.length - 1)},${42 - (q - mn) / (mx - mn || 1) * 36}`).join(' ')}"/></svg>`; };
+    const pair = (a, b, col, fa, fb) => { const mx = Math.max(a, b, 1); return `<svg width="150" height="58" viewBox="0 -12 150 58"><rect x="30" y="${44 - b / mx * 38}" width="34" height="${b / mx * 38}" rx="4" fill="#ffffff22"/><rect x="86" y="${44 - a / mx * 38}" width="34" height="${a / mx * 38}" rx="4" fill="${col}"/><text x="47" y="${40 - b / mx * 38}" font-size="10" fill="#8a93a5" text-anchor="middle">${fb}</text><text x="103" y="${40 - a / mx * 38}" font-size="10" fill="${col}" text-anchor="middle">${fa}</text></svg>`; };
+
+    view.innerHTML = `<div class="ds-dw">
+ <div class="ds-dtop"><div class="ds-dlogo"><i></i>TFD 업데이트 판단 <small>퍼스트 디센던트 라이브 PM 데일리</small></div>
+  <nav class="ds-dtabs" aria-label="화면">${tabs.map(([h, t]) => `<a href="#${h}"${h === 'dash' ? ' class="ds-on" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <div class="ds-dlive"><span><span class="ds-dot"></span>자동 수집 ${D.built || today}</span><span>판단 작성 ${md(J0.written)}</span></div></div>
+ <div class="ds-dwrap">
+  <section class="ds-g ds-flow" aria-label="판단 흐름">
+   <div class="ds-fbox"><div class="ds-t">① AI가 본 것</div><div class="ds-chips">${chip(`스팀 리뷰 <b>${n(R.length)}</b>건 · ${c.langs}개 언어`)}${chip(`공식 공지 <b>${n(c.node('steam_news').count || 0)}</b>건`)}${chip(`동접 매일`)}${chip(`경쟁 루트슈터 <b>${(D.totals?.games || 6) - 1}</b>종`)}${chip(`업적 <b>${c.node('steam_ach').count || 0}</b>개`)}</div></div>
+   <div class="ds-arr" aria-hidden="true">→</div>
+   <div class="ds-fbox"><div class="ds-t">② 내가 정한 기준으로 거름</div><div class="ds-chips">${J0.criteria.map(t => chip(t, 'ds-c')).join('')}</div></div>
+   <div class="ds-arr" aria-hidden="true">→</div>
+   <div class="ds-fbox"><div class="ds-t">③ 오늘의 판단</div><div class="ds-chips">${J0.decisions.map(t => chip(t, 'ds-j')).join('')}</div></div>
+  </section>
+  <div class="ds-hero">
+   <section class="ds-g"><div class="ds-glow"></div><div class="ds-lab">다음 큰 업데이트까지<span class="ds-ex">추정</span></div>
+    <div class="ds-dd"><div class="ds-ring"><svg width="150" height="150" aria-hidden="true"><defs><linearGradient id="dsgr" x1="0" x2="1"><stop offset="0" stop-color="#ffe29e"/><stop offset="1" stop-color="#d9921f"/></linearGradient></defs><circle cx="75" cy="75" r="64" fill="none" stroke="#ffffff10" stroke-width="10"/><circle cx="75" cy="75" r="64" fill="none" stroke="url(#dsgr)" stroke-width="10" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="${(402 * (1 - gone)).toFixed(0)}" transform="rotate(-90 75 75)" style="filter:drop-shadow(0 0 6px #f5b544aa)"/></svg>
+     <div class="ds-n"><b>${dd >= 0 ? 'D-' + dd : 'D+' + -dd}</b><span>${c.lastUp[0]} 이후 ${Math.round(gone * 100)}%</span></div></div>
+     <div class="ds-ddt">${J0.next.date} 예상<br><span>${J0.next.note}</span></div></div>
+    <div class="ds-lab" style="margin-top:16px">남은 기간 챙길 일</div>
+    <ul class="ds-todo">${J0.todo.map(([d, t, ok]) => `<li><span class="ds-cb${ok ? ' ds-d' : ''}"></span><em>${d}</em>${t}</li>`).join('')}</ul>
+   </section>
+   <section class="ds-g"><div class="ds-glow"></div><div class="ds-lab">오늘의 한 줄 판단</div>
+    <p class="ds-hl">${J0.headline.replace('{drop}', drop + '%')}</p>
+    <div class="ds-sig"><span class="ds-av">PM</span>${J0.counter}</div>
+    <div class="ds-kpis">
+     <div class="ds-kpi"><div class="ds-k">스팀 동접 (${md(c.now[0])} ${(D.steam || []).slice(-1)[0]?.collected_at_kst?.slice(11, 16) || ''})</div><div class="ds-v">${n(c.now[1])}</div><div class="ds-s ${c.sep && c.now[1] < c.sep[1] ? 'ds-dn' : 'ds-up'}">${c.sep ? `${c.now[1] < c.sep[1] ? '▼' : '▲'} 9월 평균 대비 ${pct(c.now[1], c.sep[1])}%` : ''}</div></div>
+     <div class="ds-kpi"><div class="ds-k">${+String(c.m2.month).slice(5)}월 비추천률</div><div class="ds-v ds-dn">${c.m2.negative_pct ?? '—'}%</div><div class="ds-s ${c.m2.negative_pct > c.m1.negative_pct ? 'ds-dn' : 'ds-up'}">${c.m1.month ? `${c.m2.negative_pct > c.m1.negative_pct ? '▲' : '▼'} ${+String(c.m1.month).slice(5)}월 ${c.m1.negative_pct}%보다 ${(c.m2.negative_pct - c.m1.negative_pct > 0 ? '+' : '') + (c.m2.negative_pct - c.m1.negative_pct).toFixed(1)}%p` : ''}</div></div>
+     <div class="ds-kpi"><div class="ds-k">${c.lastUp[0]} 뒤 7일 비추천</div><div class="ds-v">${afterNeg.length}<small> / ${c.after.length}건</small></div><div class="ds-s ds-am">${afterNeg.length ? `${vet}건이 100시간+ 유저` : ''}</div></div>
+     <div class="ds-kpi"><div class="ds-k">최근 리뷰에서 가장 많은 말</div><div class="ds-v" style="font-size:19px;padding-top:3px">${kwTop.name}</div><div class="ds-s ds-am">리뷰 100건당 ${kwTop.a.toFixed(0)}번</div></div>
+    </div></section>
+  </div>
+  <div class="ds-ins">
+   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">1</span><span class="ds-tt">동접: 시즌 효과 소진</span></div>
+    <div class="ds-row"><span class="ds-num ds-dn">${drop}%</span>${spark()}</div>
+    <div class="ds-sec">AI가 본 것</div><div class="ds-ai">월평균 동접 9월 ${n(c.sep?.[1] || 0)} → ${+c.last[0].slice(5)}월 ${n(c.last[1])}. ${c.lastUp[0]} 뒤에도 최근 7일 평균 ${n(Math.round(c.st.slice(-7).reduce((a, r) => a + r[1], 0) / Math.max(1, c.st.slice(-7).length)))}명.</div>
+    <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[0]}</div>${conf(3, '높음 · 월평균 동접 + 매일 수집')}</section>
+   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">2</span><span class="ds-tt">불만 1위: 반복 파밍</span></div>
+    <div class="ds-row"><span class="ds-num ds-am">${farm.a.toFixed(0)}%</span>${pair(farm.a, farm.b, '#e0a106', farm.a.toFixed(0) + '%', farm.b.toFixed(0) + '%')}</div>
+    <div class="ds-sec">AI가 본 것</div><div class="ds-ai">최근 11일 리뷰 ${c.rec.length}건 중 ${farm.n}건이 파밍 이야기 (직전 한 달 ${farm.b.toFixed(0)}%).</div>
+    <div class="ds-q">${J0.quotes[1][0]}<small>${J0.quotes[1][1]}</small></div>
+    <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[1]}</div>${conf(c.rec.length >= 60 ? 2 : 1, `${c.rec.length >= 60 ? '중간' : '낮음'} · 표본 ${c.rec.length}건`)}</section>
+   <section class="ds-g ds-ic"><div class="ds-hd"><span class="ds-rk">3</span><span class="ds-tt">과금 언급 ${pay.x >= 1.5 ? '급증' : '추이'}</span></div>
+    <div class="ds-row"><span class="ds-num ds-dn">×${pay.x.toFixed(1)}</span>${pair(pay.a, pay.b, '#ff7a59', pay.a.toFixed(1), pay.b.toFixed(1))}</div>
+    <div class="ds-sec">AI가 본 것</div><div class="ds-ai">과금·패스 언급이 리뷰 100건당 ${pay.b.toFixed(1)} → ${pay.a.toFixed(1)}. 12/17 칼리버 유료 '윈터 패스'와 겹침. 1.4.5 할로윈 패스 때 비추천 +8.3%p.</div>
+    <div class="ds-q">${J0.quotes[2][0]}<small>${J0.quotes[2][1]}</small></div>
+    <div class="ds-me"><span class="ds-lb">내 판단</span>${J0.me[2]}</div>${conf(pay.n >= 20 ? 2 : 1, `${pay.n >= 20 ? '중간' : '낮음'} · ${pay.n}건${pay.n < 20 ? ' · 1주 더 지켜봄' : ''}`)}</section>
+  </div>
+  <div class="ds-bot">
+   <section class="ds-g"><div class="ds-lab">동접과 업데이트 · 업데이트 뒤 7일 비추천 변화</div>
+    <svg width="100%" viewBox="0 0 900 240" role="img" aria-label="월평균 동접과 업데이트 시점">${chart(c)}</svg>
+    <div class="ds-src">월평균 동접(tracker.gg), 이번 달은 매일 밤 스팀 수집 평균 · 비추천 변화 = 업데이트 전 대비 7일 뒤 (%p)</div></section>
+   <section class="ds-g"><div class="ds-lab">이번 주 갑자기 늘어난 말</div>
+    <div class="ds-src" style="margin-top:4px">리뷰 100건당 언급 · 흰 눈금 = 직전 한 달</div>
+    <div class="ds-kw">${c.kw.map(k => `<div class="ds-kr">${k.name}${bar(k.a, k.b, k.c)}<span class="ds-m ${k.x >= 2 ? 'ds-dn' : 'ds-am'}">×${k.x.toFixed(1)}</span></div>`).join('')}</div>
+    <div class="ds-me" style="margin-top:14px;font-size:12.5px"><span class="ds-lb">내 판단</span>${J0.kwJudge}</div>
+    <div class="ds-src">스팀 리뷰 다국어 키워드 · ${md(c.a0)}~ (${c.rec.length}건) vs ${md(c.b0)}~${md(c.b1)} (${c.pre.length}건)</div></section>
+  </div>
+ </div></div>`;
+  }
+
+  // ---------- 화면 전환: 다른 라우터들(app·biz·office)보다 늦게 돌아 다른 화면을 숨긴다
+  const route = () => {
+    const on = location.hash === '#dash';
+    view.hidden = !on;
+    if (!on) return;
+    document.querySelectorAll('main > section').forEach(s => { if (s !== view) s.hidden = true; });
+    document.querySelector('.app')?.classList.add('nochat');
+    const back = $('ofback'); if (back) back.hidden = true;
+    window.scrollTo(0, 0);
+    if (!done) { done = true; load().then(render).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); }
+  };
+  addEventListener('hashchange', () => setTimeout(route, 60));
+  setTimeout(route, 60);
+})();

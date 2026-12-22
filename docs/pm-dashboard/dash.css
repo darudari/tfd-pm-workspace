@@ -1,0 +1,78 @@
+/* 대시보드 탭(#dash): 판단 먼저 보이는 홈 시안. 다른 화면 스타일에 영향 없게 #view-dash 안에서만 쓴다 */
+#view-dash .ds-dw{font-family:Pretendard,"Noto Sans CJK KR",sans-serif;color:#e9ecf2;background:#0a0d13;background-image:radial-gradient(900px 500px at 15% -10%,#f5b54422,transparent 60%),radial-gradient(800px 500px at 100% 20%,#5b9cf014,transparent 60%);border-radius:22px;padding:0 0 28px;min-height:calc(100vh - 40px)}
+#view-dash .ds-dtop{display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px;padding:14px 28px;border-bottom:1px solid #ffffff10}
+#view-dash .ds-dlogo{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800}
+#view-dash .ds-dlogo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#ffd27a,#c8861b);box-shadow:0 0 18px #f5b54488;display:block}
+#view-dash .ds-dlogo small{font-weight:500;color:#8a93a5;font-size:12px}
+#view-dash .ds-dtabs{display:flex;gap:4px;background:#ffffff08;border:1px solid #ffffff10;border-radius:99px;padding:4px}
+#view-dash .ds-dtabs a{padding:7px 16px;border-radius:99px;font-size:13px;color:#8a93a5;text-decoration:none}
+#view-dash .ds-dtabs a:hover{color:#e9ecf2}
+#view-dash .ds-dtabs a.ds-on{background:linear-gradient(135deg,#f5b544,#d9921f);color:#120d04;font-weight:800}
+#view-dash .ds-dlive{margin-left:auto;font-size:12px;color:#8a93a5;display:flex;gap:14px;align-items:center}
+#view-dash .ds-dlive .ds-dot{width:8px;height:8px;border-radius:50%;background:#34c38f;box-shadow:0 0 10px #34c38f;display:inline-block;margin-right:6px}
+#view-dash .ds-dwrap{padding:20px 28px;display:grid;gap:16px}
+#view-dash .ds-g{background:linear-gradient(180deg,#ffffff0b,#ffffff04);border:1px solid #ffffff14;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden;box-shadow:0 10px 40px #00000055,inset 0 1px 0 #ffffff12}
+#view-dash .ds-lab{font-size:11px;letter-spacing:.14em;color:#8a93a5;font-weight:700}
+#view-dash .ds-ex{font-size:10px;color:#e0a106;border:1px dashed #e0a10688;border-radius:5px;padding:1px 6px;margin-left:6px;letter-spacing:0;font-weight:600}
+#view-dash .ds-flow{display:grid;grid-template-columns:1.25fr 30px 1fr 30px 1fr;padding:14px 18px}
+#view-dash .ds-fbox{display:flex;flex-direction:column;gap:8px}
+#view-dash .ds-fbox .ds-t{font-size:12px;color:#8a93a5;font-weight:700}
+#view-dash .ds-chips{display:flex;flex-wrap:wrap;gap:6px}
+#view-dash .ds-chip{font-size:12px;padding:4px 10px;border-radius:99px;background:#ffffff0a;border:1px solid #ffffff14}
+#view-dash .ds-chip b{color:#fff}
+#view-dash .ds-chip.ds-c{border-color:#5b9cf066;background:#5b9cf014}
+#view-dash .ds-chip.ds-j{border-color:#f5b54477;background:#f5b5441a;color:#ffd27a}
+#view-dash .ds-arr{display:flex;align-items:center;justify-content:center;color:#f5b544;font-size:20px}
+#view-dash .ds-hero{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px}
+#view-dash .ds-dd{display:flex;gap:20px;align-items:center;margin-top:12px}
+#view-dash .ds-ring{position:relative;width:150px;height:150px;flex:none}
+#view-dash .ds-ring .ds-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#view-dash .ds-ring .ds-n b{font-size:46px;font-weight:900;background:linear-gradient(180deg,#ffe29e,#f5b544);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+#view-dash .ds-ring .ds-n span{font-size:11px;color:#8a93a5;margin-top:4px}
+#view-dash .ds-ddt{font-size:12.5px;color:#aeb5c3;line-height:1.6}
+#view-dash .ds-ddt span{color:#6b7280}
+#view-dash .ds-todo{list-style:none;display:grid;gap:7px;margin:14px 0 0;padding:0;font-size:13px}
+#view-dash .ds-todo li{display:grid;grid-template-columns:16px 42px 1fr;gap:8px;align-items:center}
+#view-dash .ds-todo em{font-style:normal;color:#8a93a5;font-size:11px}
+#view-dash .ds-cb{width:14px;height:14px;border-radius:4px;border:1.5px solid #6b7280}
+#view-dash .ds-cb.ds-d{background:#34c38f;border-color:#34c38f}
+#view-dash .ds-hl{font-size:27px;font-weight:800;line-height:1.42;letter-spacing:-.01em;margin:12px 0 0}
+#view-dash .ds-hl em,#view-dash .ds-gold{font-style:normal;background:linear-gradient(90deg,#ffe29e,#f5b544);-webkit-background-clip:text;background-clip:text;color:transparent}
+#view-dash .ds-sig{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:#8a93a5}
+#view-dash .ds-sig .ds-av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#f5b544,#8a5a12);display:flex;align-items:center;justify-content:center;color:#120d04;font-weight:900;font-size:11px;flex:none}
+#view-dash .ds-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+#view-dash .ds-kpi{background:#ffffff07;border:1px solid #ffffff10;border-radius:12px;padding:10px 12px}
+#view-dash .ds-kpi .ds-k{font-size:11px;color:#8a93a5}
+#view-dash .ds-kpi .ds-v{font-size:22px;font-weight:800;margin-top:2px}
+#view-dash .ds-kpi .ds-v small{font-size:14px;color:#8a93a5}
+#view-dash .ds-kpi .ds-s{font-size:11px;margin-top:2px}
+#view-dash .ds-dn{color:#ff7a59}#view-dash .ds-up{color:#6fb0ff}#view-dash .ds-am{color:#e0a106}#view-dash .ds-mu{color:#8a93a5}
+#view-dash .ds-glow{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#f5b544,transparent)}
+#view-dash .ds-ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#view-dash .ds-ic .ds-hd{display:flex;align-items:center;gap:10px}
+#view-dash .ds-rk{width:26px;height:26px;border-radius:8px;background:#f5b544;color:#120d04;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 0 14px #f5b54466}
+#view-dash .ds-ic .ds-tt{font-size:15px;font-weight:800}
+#view-dash .ds-ic .ds-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}
+#view-dash .ds-ic .ds-num{font-size:40px;font-weight:900;letter-spacing:-.02em}
+#view-dash .ds-sec{font-size:10px;letter-spacing:.14em;color:#6fb0ff;font-weight:800;margin-top:14px}
+#view-dash .ds-ai{font-size:12.5px;color:#aeb5c3;line-height:1.6;margin-top:6px}
+#view-dash .ds-q{margin-top:8px;font-size:12px;color:#c9cfdb;background:#ffffff06;border-left:2px solid #6fb0ff88;padding:7px 10px;border-radius:0 8px 8px 0;line-height:1.5}
+#view-dash .ds-q small{display:block;color:#6b7280;font-size:10.5px;margin-top:2px}
+#view-dash .ds-me{margin-top:12px;background:linear-gradient(135deg,#f5b5441f,#f5b54408);border:1px solid #f5b54455;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+#view-dash .ds-me .ds-lb{font-size:10px;letter-spacing:.14em;color:#f5b544;font-weight:800;display:block;margin-bottom:3px}
+#view-dash .ds-conf{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:#8a93a5}
+#view-dash .ds-conf .ds-bars{display:flex;gap:3px}
+#view-dash .ds-conf .ds-bars i{width:14px;height:6px;border-radius:3px;background:#ffffff18}
+#view-dash .ds-conf .ds-bars i.ds-on{background:#34c38f}
+#view-dash .ds-conf .ds-bars.ds-m i.ds-on{background:#e0a106}
+#view-dash .ds-bot{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+#view-dash .ds-kw{display:grid;gap:10px;margin-top:12px}
+#view-dash .ds-kr{display:grid;grid-template-columns:86px 1fr 58px;gap:10px;align-items:center;font-size:13px}
+#view-dash .ds-kr .ds-m{font-weight:900;text-align:right}
+#view-dash .ds-trk{height:8px;border-radius:4px;background:#ffffff0c;position:relative}
+#view-dash .ds-trk i{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+#view-dash .ds-trk u{position:absolute;top:-3px;width:2px;height:14px;background:#cfd5e0}
+#view-dash .ds-src{font-size:10.5px;color:#6b7280;margin-top:10px}
+#view-dash svg text{font-family:inherit}
+@media(max-width:1100px){#view-dash .ds-hero,#view-dash .ds-ins,#view-dash .ds-bot{grid-template-columns:minmax(0,1fr)}#view-dash .ds-flow{grid-template-columns:minmax(0,1fr)}#view-dash .ds-arr{transform:rotate(90deg);padding:4px 0}#view-dash .ds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#view-dash .ds-dwrap{padding:14px}#view-dash .ds-dtop{padding:12px 14px}#view-dash .ds-hl{font-size:21px}#view-dash .ds-dd{flex-direction:column;align-items:flex-start}}
