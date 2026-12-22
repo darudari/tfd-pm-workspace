@@ -3,7 +3,7 @@
 사용법:  python scripts/report_export.py            (reports/weekly/latest.json 을 읽어 내보낸다)
          python scripts/report_export.py --dry-run  (보낼 내용만 출력, 파일·전송 없음)
 
-- 워드: reports/weekly/<날짜>.docx (python-docx 가 없으면 건너뜀)
+- 워드: reports/weekly/<날짜>.docx 와 사이트에서 받는 docs/pm-dashboard/weekly.docx (python-docx 가 없으면 건너뜀)
 - 노션: NOTION_REPORT_TOKEN, NOTION_REPORT_PAGE 가 둘 다 있을 때만. 그 페이지 아래에 새 페이지를 만든다
 - 지라: JIRA_SITE(예: https://이름.atlassian.net), JIRA_EMAIL, JIRA_TOKEN, JIRA_PROJECT 가 모두 있을 때만
         '다음 주 확인할 것'을 다음 월요일 기한의 할 일로 등록한다. 종류 이름은 JIRA_ISSUE_TYPE (기본 Task)
@@ -17,6 +17,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import sys
 import urllib.error
 import urllib.request
@@ -24,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEEKLY = ROOT / "reports" / "weekly"
+SITE_DOCX = ROOT / "docs" / "pm-dashboard" / "weekly.docx"
 SITE = "https://darudari.github.io/tfd-pm-workspace/#office"
 NOTION_VERSION = "2026-03-11"
 TODO = "다음 주 확인할 것"
@@ -157,6 +159,14 @@ def to_docx(rep, path):
     return "저장함"
 
 
+def save_docx(rep):
+    path = WEEKLY / f"{rep['date']}.docx"
+    done = to_docx(rep, path)
+    if path.exists():
+        shutil.copyfile(path, SITE_DOCX)
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -167,7 +177,7 @@ def main():
         print("\n".join(f"- {t}" for t in todos(rep)))
         return 0
     failed = 0
-    for name, fn in (("워드", lambda: to_docx(rep, WEEKLY / f"{rep['date']}.docx")),
+    for name, fn in (("워드", lambda: save_docx(rep)),
                      ("노션", lambda: to_notion(rep, os.environ)), ("지라", lambda: to_jira(rep, os.environ))):
         try:
             print(f"{name}: {fn()}")

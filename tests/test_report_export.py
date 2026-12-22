@@ -61,6 +61,7 @@ def test_jira_skips_existing(sent):
 def test_failure_hides_details(monkeypatch, tmp_path, capsys):
     (tmp_path / "latest.json").write_text(json.dumps(REP), encoding="utf-8")
     monkeypatch.setattr(rx, "WEEKLY", tmp_path)
+    monkeypatch.setattr(rx, "SITE_DOCX", tmp_path / "site.docx")
     monkeypatch.setattr(sys, "argv", ["x"])
     for k, v in {**JIRA, **NOTION}.items():
         monkeypatch.setenv(k, v)
@@ -70,6 +71,7 @@ def test_failure_hides_details(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(rx, "call", boom)
     assert rx.main() == 1
     out = capsys.readouterr().out
+    assert (tmp_path / "site.docx").exists() == (tmp_path / "2026-12-21.docx").exists()
     assert "401" in out and "secret" not in out and "example.com" not in out and "atlassian" not in out
 
 

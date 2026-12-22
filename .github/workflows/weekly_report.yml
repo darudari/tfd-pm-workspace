@@ -57,7 +57,7 @@ jobs:
         run: |
           git config user.name "tfd-collector-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/steam/topsellers.csv reports/paid_updates.csv reports/weekly reports/patch_risk.json data/tfd_history/tags reports/qa_monitor.json || true
+          git add data/steam/topsellers.csv reports/paid_updates.csv reports/weekly docs/pm-dashboard/weekly.docx reports/patch_risk.json data/tfd_history/tags reports/qa_monitor.json || true
           git diff --cached --quiet && exit 0
           git commit -m "weekly: $(TZ=Asia/Seoul date +%F) 사업 리포트"
           for i in 1 2 3 4; do git pull --rebase -X theirs --autostash && git push && break; sleep $((i*7)); done; [ "$(git rev-parse HEAD)" = "$(git rev-parse @{u})" ] || exit 1   # 다른 작업과 동시에 올릴 때 거절되면 다시 시도
