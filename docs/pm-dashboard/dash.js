@@ -1,4 +1,4 @@
-/* 대시보드 탭(#dash): "AI가 본 것 → 내 기준 → 내 판단"이 먼저 보이는 홈 시안 (2026-12-22, 지민 요청으로 기존 홈과 따로 둔다).
+/* 대시보드 탭(#dash)과 그 안의 Steam 탭(#steam): "AI가 본 것 → 내 기준 → 내 판단"이 먼저 보이는 홈 시안 (2026-12-22, 지민 요청으로 기존 홈과 따로 둔다).
    숫자는 매일 쌓이는 데이터(dash-data · biz-data · summary.json · reviews.json)에서 계산하고,
    판단 문장·기준·할 일은 사람이 직접 쓰는 칸(JUDGE)에 둔다. 기존 화면 코드는 건드리지 않는다. */
 (function () {
@@ -109,14 +109,14 @@
     const afterNeg = c.after.filter(v => !v.up), vet = afterNeg.filter(v => v.h >= 100).length;
     const conf = (lv, txt) => `<div class="ds-conf">근거 강도<span class="ds-bars${lv < 3 ? ' ds-m' : ''}">${[1, 2, 3].map(i => `<i${i <= lv ? ' class="ds-on"' : ''}></i>`).join('')}</span>${txt}</div>`;
     const chip = (t, cls = '') => `<span class="ds-chip${cls ? ' ' + cls : ''}">${t}</span>`;
-    const tabs = [['office', '홈'], ['dash', '대시보드'], ['overview', '업데이트 분석'], ['games', '경쟁작 분석']];
+    const tabs = [['office', '홈'], ['dash', '대시보드'], ['overview', '업데이트 분석'], ['games', '경쟁작 분석'], ['steam', 'Steam']];
     const bar = (a, b, k) => { const mx = Math.max(...c.kw.map(q => Math.max(q.a, q.b)), 1); return `<div class="ds-trk"><i style="width:${Math.min(100, a / mx * 100)}%;background:linear-gradient(90deg,${k === 'dn' ? '#ff7a5955,#ff7a59' : '#e0a10655,#e0a106'})"></i><u style="left:${Math.min(99, b / mx * 100)}%"></u></div>`; };
     const spark = () => { const v = c.ccu.map(r => r[1]), mx = Math.max(...v), mn = Math.min(...v); return `<svg width="150" height="46" viewBox="0 0 150 46"><polyline fill="none" stroke="#ff7a59" stroke-width="2.5" points="${v.map((q, i) => `${4 + i * 142 / (v.length - 1)},${42 - (q - mn) / (mx - mn || 1) * 36}`).join(' ')}"/></svg>`; };
     const pair = (a, b, col, fa, fb) => { const mx = Math.max(a, b, 1); return `<svg width="150" height="58" viewBox="0 -12 150 58"><rect x="30" y="${44 - b / mx * 38}" width="34" height="${b / mx * 38}" rx="4" fill="#ffffff22"/><rect x="86" y="${44 - a / mx * 38}" width="34" height="${a / mx * 38}" rx="4" fill="${col}"/><text x="47" y="${40 - b / mx * 38}" font-size="10" fill="#8a93a5" text-anchor="middle">${fb}</text><text x="103" y="${40 - a / mx * 38}" font-size="10" fill="${col}" text-anchor="middle">${fa}</text></svg>`; };
 
     view.innerHTML = `<div class="ds-dw">
  <div class="ds-dtop"><div class="ds-dlogo"><i></i>TFD 업데이트 판단 <small>퍼스트 디센던트 라이브 PM 데일리</small></div>
-  <nav class="ds-dtabs" aria-label="화면">${tabs.map(([h, t]) => `<a href="#${h}"${h === 'dash' ? ' class="ds-on" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <nav class="ds-dtabs" aria-label="화면">${tabs.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav>
   <div class="ds-dlive"><span><span class="ds-dot"></span>자동 수집 ${D.built || today}</span><span>판단 작성 ${md(J0.written)}</span></div></div>
  <div class="ds-dwrap">
   <section class="ds-g ds-flow" aria-label="판단 흐름">
@@ -171,7 +171,8 @@
     <div class="ds-src">스팀 리뷰 다국어 키워드 · ${md(c.a0)}~ (${c.rec.length}건) vs ${md(c.b0)}~${md(c.b1)} (${c.pre.length}건)</div></section>
   </div>
   <section class="ds-g ds-loot" id="dsloot" aria-label="루터 슈터 경쟁작 비교" hidden></section>
- </div></div>`;
+ </div>
+ <div class="ds-dwrap" id="dsst" hidden><section class="ds-g ds-st" aria-label="Steam 순위"><p class="ds-src">불러오는 중…</p></section></div></div>`;
   }
 
   // ---------- 주간 리포트를 코파일럿(워드 파일 저장) · 노션(글 복사) · 지라(다음 주 할 일 복사)로 가져가기
@@ -248,16 +249,91 @@
     box.hidden = false;
   }
 
+  // ---------- Steam 탭(#steam): 한국 게임 · 인기 순위 100위 · 인기 신작
+  // 데이터: steam_games.json (steam_games.yml이 3시간마다 갱신, 공개 수치만). 여기서는 읽기만 한다
+  const SHORT = 20, STEAM = [['kr', '한국 게임'], ['top', '인기 순위 100위'], ['new', '인기 신작']];
+  function steam(T) {
+    const box = document.querySelector('#dsst > section'), OURS = '2074920';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const num = v => v ? n(v) : '–', kr = g => g.tiers.includes('kr'), games = T.games.filter(g => g.status !== 'dropped');
+    const LIST = {
+      kr: games.filter(kr).sort((a, b) => a.soon - b.soon || (b.ccu_now || 0) - (a.ccu_now || 0)),
+      top: games.filter(g => g.tiers.includes('top') && g.top_rank).sort((a, b) => a.top_rank - b.top_rank),
+      new: games.filter(g => g.tiers.includes('new') && g.new_rank).sort((a, b) => a.new_rank - b.new_rank),
+    };
+    const NOTE = {
+      kr: '한국 회사가 만들거나 배급하는 게임을 지금 동접이 많은 순으로 보여 줘요. 출시 예정작은 맨 아래에 있어요.',
+      top: 'Steam이 발표하는 인기 순위 그대로예요. 순위는 하루 한 번 받아서 지금 동접 순서와 다를 수 있고, 게임으로 분류되지 않은 항목은 빠져 번호가 건너뛸 수 있어요.',
+      new: `Steam 인기 신작 목록에서 출시 ${T.rules.new_days}일이 안 된 게임만 골랐어요. 번호는 그 목록의 순위예요.`,
+    };
+    const spark = g => {
+      const v = (g.series || []).slice(-56).map(p => p[1]);
+      if (v.length < 2 || !Math.max(...v)) return '–';
+      const mx = Math.max(...v), mn = Math.min(...v);
+      return `<svg width="96" height="26" viewBox="0 0 96 26" aria-hidden="true"><polyline points="${v.map((q, i) => `${(2 + i * 92 / (v.length - 1)).toFixed(1)},${(23 - (q - mn) / (mx - mn || 1) * 20).toFixed(1)}`).join(' ')}"/></svg>`;
+    };
+    const move = g => {
+      if (!(g.last_week_rank > 0)) return '<span class="ds-am">새로 진입</span>';
+      const d = g.last_week_rank - g.top_rank;
+      return d ? `<span class="${d > 0 ? 'ds-up' : 'ds-dn'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}</span>` : '그대로';
+    };
+    const when = g => g.soon ? `${esc(g.release_text || '미정')} 예정` : esc((g.release || '').replace(/-/g, '.')) || '–';
+    // 수집을 시작한 지 7일이 안 됐으면 시작일을 밝힌다
+    const start = T.games.reduce((m, g) => g.first_seen && g.first_seen < m ? g.first_seen : m, T.today), since = start > addD(T.today, -7) ? start : '';
+    let tab = 'kr', all = false;
+    box.innerHTML = `<div class="ds-sth"><div class="ds-dtabs" role="group" aria-label="목록 고르기">${STEAM.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
+      <input type="search" placeholder="게임·회사 이름" aria-label="게임·회사 이름으로 찾기" autocomplete="off"></div>
+     <p class="ds-stn"></p><div class="ds-stw"></div><button type="button" class="ds-to ds-more"></button>
+     <div class="ds-src">Steam 공개 수치 · 동접은 3시간마다 수집 (마지막 ${esc(T.built)}) · 흐름은 최근 7일${since ? `(${md(since)}부터 수집)` : ''} · 다른 플랫폼·런처 이용자는 빠져 있어요</div>`;
+    const input = box.querySelector('input'), more = box.querySelector('.ds-more');
+    const draw = () => {
+      const q = input.value.trim().toLowerCase(), L = LIST[tab].map((g, i) => [g, tab === 'kr' ? (g.soon ? '–' : i + 1) : g[tab + '_rank']])
+        .filter(([g]) => !q || [g.name, g.name_en, g.dev, g.pub, g.kr_why].join(' ').toLowerCase().includes(q));
+      const shown = all || q ? L : L.slice(0, SHORT);
+      box.querySelectorAll('[data-k]').forEach(b => { const on = b.dataset.k === tab; b.classList.toggle('ds-on', on); b.setAttribute('aria-pressed', on); });
+      box.querySelector('.ds-stn').textContent = NOTE[tab];
+      // 비교표와 같은 이유로 머리글에 th를 쓰지 않는다 (app.js가 휴대폰에서 th 표를 카드로 바꾼다)
+      const head = ['순위', '게임', '지금 동접', '동접 흐름', '24시간 최고', tab === 'top' ? '지난주 대비' : '출시일', '리뷰 긍정률'];
+      box.querySelector('.ds-stw').innerHTML = shown.length ? `<table><thead><tr>${head.map(h => `<td role="columnheader">${h}</td>`).join('')}</tr></thead><tbody>${shown.map(([g, rank]) => `<tr${g.appid === OURS ? ' class="ds-us"' : ''}><td>${rank}</td>
+        <td><a href="https://store.steampowered.com/app/${encodeURIComponent(g.appid)}/" target="_blank" rel="noopener">${esc(g.name)}</a>${tab !== 'kr' && kr(g) ? '<i>한국 게임</i>' : tab !== 'top' && g.top_rank ? `<i>인기 ${g.top_rank}위</i>` : ''}<small>${esc([kr(g) && g.kr_why || g.dev, g.group !== '기타' && g.group].filter(Boolean).join(' · '))}</small></td>
+        <td><b>${g.soon && tab === 'kr' ? '출시 전' : num(g.ccu_now)}</b></td><td>${spark(g)}</td><td>${num(g.peak24)}</td><td>${tab === 'top' ? move(g) : when(g)}</td><td>${g.reviews?.pos == null ? '–' : Math.round(g.reviews.pos) + '%'}</td></tr>`).join('')}</tbody></table>` : '<p class="ds-stn">맞는 게임이 없어요.</p>';
+      more.hidden = shown.length === L.length;
+      more.textContent = `나머지 ${L.length - shown.length}개 더 보기`;
+    };
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-k]');
+      if (b) { tab = b.dataset.k; all = false; draw(); } else if (e.target === more) { all = true; draw(); }
+    });
+    input.addEventListener('input', draw);
+    draw();
+  }
+
+  // ---------- 대시보드 ↔ Steam: 위쪽 메뉴는 그대로 두고 아래 내용만 바꾼다
+  let asked = false;
+  const pane = () => {
+    const st = $('dsst'), on = location.hash === '#steam';
+    if (!st) return;
+    view.querySelectorAll('.ds-dwrap').forEach(w => { w.hidden = (w === st) !== on; });
+    view.querySelectorAll('nav.ds-dtabs a').forEach(a => {
+      const cur = a.getAttribute('href') === location.hash;
+      a.classList.toggle('ds-on', cur);
+      if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (!on || asked) return;
+    asked = true;
+    fetch('steam_games.json').then(r => r.json()).then(steam).catch(() => { asked = false; st.querySelector('section').innerHTML = '<p class="ds-src">Steam 데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; });
+  };
+
   // ---------- 화면 전환: 다른 라우터들(app·biz·office)보다 늦게 돌아 다른 화면을 숨긴다
   const route = () => {
-    const on = location.hash === '#dash';
+    const on = ['#dash', '#steam'].includes(location.hash);
     view.hidden = !on;
     if (!on) return;
     document.querySelectorAll('main > section').forEach(s => { if (s !== view) s.hidden = true; });
     document.querySelector('.app')?.classList.add('nochat');
     const back = $('ofback'); if (back) back.hidden = true;
     window.scrollTo(0, 0);
-    if (!done) { done = true; load().then(render).then(report).then(() => { fetch('looter_games.json').then(r => r.json()).then(loot).catch(() => {}); }).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); }
+    if (!done) { done = true; load().then(render).then(() => { pane(); report(); }).then(() => { fetch('looter_games.json').then(r => r.json()).then(loot).catch(() => {}); }).catch(() => { view.innerHTML = '<p style="padding:24px">데이터를 불러오지 못했어요.</p>'; }); } else pane();
   };
   addEventListener('hashchange', () => setTimeout(route, 60));
   setTimeout(route, 60);

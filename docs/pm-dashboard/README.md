@@ -17,6 +17,7 @@
 | 질문형 에이전트 (MCP) | Claude에서 "이번 시즌 패스가 동접에 영향 줬어?" → 계획(`plan_question`) 뒤 15개 읽기 전용 도구로 조회해 출처와 답 | `scripts/mcp_server.py` |
 | AI 서치 구조 | 시맨틱 사전 → 오케스트레이터 → 전문 에이전트 4 → 3단 답 → 모니터링·사람 검수 (Slack·MCP·대시보드 공통) | `config/semantic.json`, `scripts/orchestrator.py`, `router.js`, `scripts/qa_monitor.py` |
 | 루터 슈터 비교 | Steam 'Looter Shooter'(353880) 태그 게임의 동접·긍정률·리뷰 수와 리뷰 1,000개 이상 게임의 중앙값 (고르기는 50개 이상) → 대시보드 탭(`#dash`) 비교표 (매일 21:23 KST, 키 없음) | `scripts/looter_games.py`, `looter_games.json`, `dash.js` |
+| Steam 탭 | 한국 게임 · 인기 순위 100위 · 인기 신작 표 (`#steam`, 대시보드 위쪽 메뉴). `steam_games.json`을 읽기만 한다 | `dash.js`, `dash.css` |
 | 대시보드 갱신 | 주간 리포트 뒤 내장 데이터 다시 채움 | `scripts/make_pm_dashboard.py` |
 
 MCP 연결 (Claude Code): `pip install "mcp>=2"` 후 `claude mcp add tfd-pm -- python scripts/mcp_server.py`
