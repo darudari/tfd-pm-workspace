@@ -268,7 +268,7 @@
     };
     const spark = g => {
       const v = (g.series || []).slice(-56).map(p => p[1]);
-      if (v.length < 2) return '–';
+      if (v.length < 2 || !Math.max(...v)) return '–';
       const mx = Math.max(...v), mn = Math.min(...v);
       return `<svg width="96" height="26" viewBox="0 0 96 26" aria-hidden="true"><polyline points="${v.map((q, i) => `${(2 + i * 92 / (v.length - 1)).toFixed(1)},${(23 - (q - mn) / (mx - mn || 1) * 20).toFixed(1)}`).join(' ')}"/></svg>`;
     };
