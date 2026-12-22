@@ -26,10 +26,11 @@ MCP 연결 (Claude Code): `pip install "mcp>=2"` 후 `claude mcp add tfd-pm -- p
 
 Secrets (선택): `ANTHROPIC_API_KEY`(없으면 규칙 기반 요약), `SLACK_WEBHOOK_URL`(없으면 발송 생략)
 
-## 데이터 한계
-- 과거 월별 동접은 외부 집계(steambase, tracker.gg)를 옮긴 값이다(`data/external/README.md`). 직접 수집은 2026-12-11부터라 업데이트별 7일·30일 동접 변화는 이후 업데이트부터 계산된다.
-- 유료 상품 효과는 월 단위 상관이며 같은 달 시즌 효과가 섞여 있다.
-- TFD는 부분 유료라 Steam 할인 이력이 없다. 게임 안 할인은 패치노트 태그(예: 칼리버 할인 쿠폰)로만 잡힌다.
+## 데이터 기준
+- 과거 월별 동접: 외부 집계(steambase, tracker.gg) (`data/external/README.md`)
+- 직접 수집 동접: 2026-12-11부터
+- 유료 상품 효과: 월 단위 상관
+- 게임 안 할인: 패치노트 태그 기준
 
 ## 개인 화면 (`#me`, `me.js`, `me.css`) · Steam 게임 분석
 - 홈(오피스)에서 옆으로 밀기(터치·트랙패드), → 방향키, 오른쪽 끝 작은 화살표로 들어간다. 메뉴에는 없다.
