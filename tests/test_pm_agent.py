@@ -10,9 +10,9 @@ import pm_agent  # noqa: E402
 def good(ev):
     r = ev["patch_effects"]["변경 종류별 영향"][1]
     return {"summary": "최근 리뷰 비추천이 늘고 있어요.",
-            "risks": [{"title": "유료 상품에 성능이 섞이는지", "text": f"이런 패치는 비추천이 {r['영향 %p']}%p 늘었어요."},
-                      {"title": "보상이 줄어드는지", "text": "보상 수치를 확인해요."},
-                      {"title": "과제가 반복되는지", "text": "반복 횟수를 확인해요."}],
+            "risks": [{"title": "유료 상품 성능 논란", "action": "판매 일정 분리", "text": f"이런 패치는 비추천이 {r['영향 %p']}%p 늘었어요."},
+                      {"title": "보상 감소", "action": "기존 보상과 비교", "text": "보상 수치를 확인해요."},
+                      {"title": "과제 반복", "action": "주간 과제 횟수 조정", "text": "반복 횟수를 확인해요."}],
             "judgment": "외형 위주 상품으로 가요.", "level": "주의", "level_reason": "유료 상품이 있어요."}
 
 
@@ -74,3 +74,15 @@ def test_dash_line_uses_dashboard_numbers_only(monkeypatch, tmp_path):
 def test_bad_dash_line_keeps_home_text(monkeypatch, tmp_path):
     calls, out = run(monkeypatch, tmp_path, [{"tools": ["ccu"]}, lambda p: {**good(evidence_from(p)), "dash": "동접이 98765명이에요."}])
     assert out["status"] == "ok" and out["dash"] is None and len(calls) == 2
+
+
+def test_priority_actions_are_required_and_grounded():
+    ev = {"patch_effects": {"변경 종류별 영향": [{}, {"영향 %p": 9.7}]}}
+    item = good(ev)
+    item["risks"][0]["action"] = "보상 98765개 지급"
+    assert pm_agent.check(item, ev, {})[1] == ["98765"]
+    del item["risks"][0]["action"]
+    assert not pm_agent.check(item, ev, {})[0]
+    item = good(ev)
+    item["risks"][0]["title"] = "부담이 큰지?"
+    assert not pm_agent.check(item, ev, {})[0]

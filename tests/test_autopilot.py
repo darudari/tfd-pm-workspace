@@ -163,7 +163,7 @@ def test_agent_live_tool_ignores_stale_check(monkeypatch):
 
 
 def test_agent_rejects_text_too_long_for_screen():
-    out = {"summary": "가" * 120, "risks": [{"title": "a", "text": "b"}] * 3, "judgment": "c", "level": "주의"}
+    out = {"summary": "가" * 120, "risks": [{"title": title, "text": "b", "action": "검토안"} for title in ("a", "b", "c")], "judgment": "c", "level": "주의"}
     ok, bad = pm_agent.check(out, {}, {})
     assert not ok and bad == []
     out["summary"] = "짧은 요약이에요."

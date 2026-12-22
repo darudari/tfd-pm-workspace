@@ -99,10 +99,11 @@ function revPanel(){const el=$('krev');if(!el||!RE||!RE.rows)return;el.replaceCh
  const t2=(rc&&rp?'최근 30일 평가는 직전 30일보다 '+(rc.pct>rp.pct?'좋아졌지만':'나빠졌고')+', ':'')+'Steam 판매 순위는 '+(tsT.some(r=>r.rank)?'일부 국가에서만 100위 안이에요.':'미국·한국 모두 100위 밖이에요.');
  [t1,t2].forEach(t=>{const li=E('li',null,t);L.append(li)})})();
 (()=>{const L=$('btodol');if(!L)return;const a=avg(last),ay=avg(ym(last,-12)),KM=(D.warroom||{}).kind_median||{},pm=KM['패스'];
- const items=[['동접 하락','1년 전의 약 '+Math.round(a/ay*100)+'% 수준이에요. 빠지는 흐름을 멈추는 게 1순위예요.'],
-  ['시즌 다음 달',(pm?'패스가 나온 달은 동접이 보통 '+(pm.median>0?'+':'')+pm.median+'% 올랐지만, ':'')+'한두 달이면 다시 빠져요. 시즌 시작 1~2달 뒤에 다음 상품이나 이벤트를 준비해야 해요.'],
-  ['매출 신호',(tsT.some(r=>r.rank)?'Steam 판매 순위가 일부 국가에서만 100위 안이에요.':'Steam 판매 순위가 미국·한국 모두 100위 밖이에요.')+' 새 유료 상품의 반응을 꼭 확인해야 해요.'],
-  ['평가 유지',(rc&&rp?'최근 30일 평가가 '+Math.round(rc.pct)+'%로 직전 30일('+Math.round(rp.pct)+'%)보다 좋아졌어요. ':'')+'다음 업데이트 직후 버그·불만 대응으로 이 흐름을 지켜야 해요.']];
+ const items=[
+  ['월평균 동접',ay&&a?'전년 동월 '+ay.toLocaleString()+'명 → '+a.toLocaleString()+'명':'전년 동월 비교 자료 부족'],
+  ['패스 출시 월 동접',pm?'전월 대비 변화율 중앙값 '+(pm.median>0?'+':'')+pm.median+'%':'집계 중'],
+  ['Steam 판매 순위',tsTxt],
+  ['Steam 긍정률',rc&&rp?'직전 30일 '+rp.pct.toFixed(1)+'% → 최근 30일 '+rc.pct.toFixed(1)+'%':'집계 중']];
  items.forEach(([k,t])=>{const li=E('li');li.append(E('b',null,k),document.createTextNode(t));L.append(li)})})();
 (()=>{const el=$('bpaidk');if(!el)return;const KM=(D.warroom||{}).kind_median||{};const rows=[['패스','#5b9cf0'],['콜라보','#c48cf5'],['번들','#8b93a3'],['기타 (할인·쿠폰 등)','#8b93a3','기타']];
  const mx=Math.max(...rows.map(r=>Math.abs((KM[r[2]||r[0]]||{}).median||0)))||1;

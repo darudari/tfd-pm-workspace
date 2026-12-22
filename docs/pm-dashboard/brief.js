@@ -1,0 +1,26 @@
+// 홈과 판단 노트는 같은 시점의 검증된 에이전트 결과를 사용한다.
+window.pmBrief = (() => {
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  // action 필드를 도입하기 전 이미 발행된 카드에만 적용하는 편집 문구.
+  const previous = new Map([
+    ['유료 상품 반발을 줄였는지', ['유료 패스 출시 시 과금 반발 재발 가능성', '1.4.5에서 무기 획득률 부스트와 할로윈 패스를 함께 출시한 후 7일간 비추천 비율이 직전 14일보다 8.3%p 상승했습니다.', '무료 보상 선공개 및 성장 이벤트와 판매 일정 분리']],
+    ['가방 정리 피로를 줄였는지', ['소지품 부족으로 인한 파밍 피로', '가방이 자주 차서 파밍 도중 전투를 멈추고 장비를 정리해야 한다는 의견이 나왔습니다.', '자동 분해 기능 및 소지품 보관 한도 개선']],
+    ['전투 난이도 조절이 맞는지', ['낮은 전투 난이도로 인한 성장 체감 저하', '적이 너무 빨리 쓰러져 캐릭터를 육성하고 장비 조합을 바꿀 이유가 적다는 의견이 나왔습니다.', '선택형 고난도 콘텐츠 확대 검토']]
+  ]);
+  function normalize(a) {
+    if (!Array.isArray(a?.risks)) return null;
+    let risks = a.risks.filter(r => r?.title && r.text);
+    if (!risks.length) return null;
+    const legacy = a.at === '2026-12-23 03:45' && risks.length === previous.size && [...previous.keys()].every(
+      key => risks.some(r => !r.action && r.title === key));
+    if (legacy) {
+      risks = [...previous.values()].map(([title,text,action]) => ({title,text,action}));
+    }
+    return {...a, risks:risks.slice(0, 3), stale:a.status !== 'ok' || a.date !== today,
+      summary:legacy ? '유료 패스 출시 일정과 반복 파밍 중 가방 정리 부담을 먼저 점검합니다.' : a.summary,
+      judgment:legacy ? '무료 보상을 먼저 알리고, 유료 패스와 성장 이벤트의 일정을 나눠 과금 관련 반응을 비교합니다.' : a.judgment};
+  }
+  const data = fetch('agent.json',{cache:'no-store'}).then(r => r.ok ? r.json() : null)
+    .then(normalize).catch(() => null);
+  return {today, data};
+})();

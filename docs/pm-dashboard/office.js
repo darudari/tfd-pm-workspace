@@ -57,12 +57,12 @@ if (view) {
       const lc = { '낮음': 'g', '주의': 'y', '높음': 'r' }[A?.level] || 'n';
       stat.innerHTML = [
         row(issues.length ? 'r' : 'g', '자동 수집', issues.length ? `문제 ${issues.length}개` : '정상'),
-        row(A?.level ? lc : 'n', '패치 위험도', A?.level || '확인 전'),  // 오늘 호출이 실패해도 마지막으로 쓴 판단을 보여 줌
+        row(A?.level ? lc : 'n', A?.stale ? '이전 위험도' : '패치 위험도', A?.level || '확인 전'),  // 오늘 호출이 실패해도 마지막으로 쓴 판단을 보여 줌
         row('b', '지금 하는 일', nx ? `${nx.name.replace(/ \(KST\)/, '')} ${nx.date === today ? '반응 점검 중' : '대비 중'}` : (up ? `${up[0]} 반응 점검 중` : '점검 중')),
       ].join('');
     };
     draw(null);
-    fetch('agent.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(draw).catch(() => {});
+    window.pmBrief.data.then(draw);
   }
 
   // ---------- 비서 "PM될래요" 말풍선: 실제 데이터로 채우기
@@ -73,8 +73,7 @@ if (view) {
   if (st?.current_players) lines.push({ t: `지금 동접 ${n(st.current_players)}명이에요 (${md(st.date)} 수집)` });
   const neg = /7일 비추천 ([\d.]+%)\((\d+)건\)/.exec(D.tiles?.summary || '');
   if (neg) lines.push({ t: `최근 7일 리뷰 비추천은 ${neg[1]}예요 (${neg[2]}건)` });
-  const rk = B.risk?.latest;
-  if (up) lines.push({ t: `최신 업데이트는 ${up[0]} (${md(up[1])})` + (rk?.version === up[0] ? `, 위험도 ${rk.level} 예상이에요` : '이에요') });
+  if (up) lines.push({ t: `최신 업데이트는 ${up[0]} (${md(up[1])})이에요` });
   if (cal[0]) { const d0 = cal[0].date, same = cal.filter(c => c.date === d0).map(c => c.name.replace(/ \(KST\)/, '')); lines.push({ t: `${d0 === today ? '오늘' : d0 === tmr ? '내일' : md(d0)} 일정: ${same.join(' · ')}` }); }
   const cc = (B.ccu || []).at(-1);
   if (cc) lines.push({ t: `${+cc[0].slice(5)}월 평균 동접은 ${n(cc[1])}명이었어요` });

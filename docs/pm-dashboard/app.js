@@ -160,16 +160,16 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
  function rvSum(V,O,days,om,vm){const ul=$('rvsum');if(!ul)return;ul.textContent='';const on=V===O||V.short==='D2';ul.hidden=!on;document.querySelector('.rvsh').hidden=!on;if(!on)return;const f=v=>v.toFixed(0)+'%',last=m=>{for(let i=days.length-1;i>=0;i--)if(m[days[i]]!=null)return m[days[i]];return null},avg=m=>{const a=days.map(d=>m[d]).filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
   const add=(k,t)=>{const li=el('li');li.append(el('b','',k),document.createTextNode(t));ul.append(li)};
   const oL=last(om),oA=avg(om);let pk=null;days.forEach(d=>{if(om[d]!=null&&(pk==null||om[d]>om[pk]))pk=d});const pu=O.reactions.filter(r=>r.date<=pk).slice(-1)[0];
-  if(V===O){add('지금',` 최근 14일 비추천 비율은 ${f(oL)}로, 1년 평균 ${f(oA)}보다 ${oL>oA?'높아요':'낮아요'}.`);
-   add('최악 구간',` ${+pk.slice(5,7)}월에 ${f(om[pk])}까지 올랐어요${pu?` (${pu.title.replace(/^TFD /,'')} 업데이트 뒤)`:''}.`);
-   add('업데이트 뒤',` 업데이트 ${O.measured14}건 중 ${O.worse14}건은 14일 뒤 비추천이 늘었어요. 중앙값 ${pp(O.median_change14_pp)}.`);return}
+  if(V===O){add('최근 14일',` 최근 14일 비추천 비율은 ${f(oL)}로, 1년 평균 ${f(oA)}보다 ${oL>oA?'높아요':'낮아요'}.`);
+   add('비추천 비율 최고점',` ${+pk.slice(5,7)}월에 ${f(om[pk])}까지 올랐어요${pu?` (${pu.title.replace(/^TFD /,'')} 업데이트 뒤)`:''}.`);
+   add('패치 전후 변화',` 업데이트 ${O.measured14}건 중 ${O.worse14}건은 14일 뒤 비추천이 늘었어요. 중앙값 ${pp(O.median_change14_pp)}.`);return}
   const vL=last(vm),vA=avg(vm),gap=oA-vA;
-  add('평소 수준',` 1년 평균 비추천 비율은 퍼스트 디센던트 ${f(oA)}, ${V.name} ${f(vA)}예요. ${Math.abs(gap)<3?'두 게임이 비슷해요.':gap>0?`퍼스트 디센던트가 ${gap.toFixed(0)}%p 높아요.`:`퍼스트 디센던트가 ${(-gap).toFixed(0)}%p 낮아요.`}`);
-  add('지금',` 최근 14일은 퍼스트 디센던트 ${f(oL)}, ${V.name} ${f(vL)}예요.`);
+  add('연간 평균',` 1년 평균 비추천 비율은 퍼스트 디센던트 ${f(oA)}, ${V.name} ${f(vA)}예요. ${Math.abs(gap)<3?'두 게임이 비슷해요.':gap>0?`퍼스트 디센던트가 ${gap.toFixed(0)}%p 높아요.`:`퍼스트 디센던트가 ${(-gap).toFixed(0)}%p 낮아요.`}`);
+  add('최근 14일',` 최근 14일은 퍼스트 디센던트 ${f(oL)}, ${V.name} ${f(vL)}예요.`);
   const d=(O.median_change14_pp??0)-(V.median_change14_pp??0);
-  add('업데이트 뒤',` 14일 비추천 변화 중앙값은 퍼스트 디센던트 ${pp(O.median_change14_pp)}, ${V.name} ${pp(V.median_change14_pp)}예요. ${Math.abs(d)<1?'업데이트 뒤 반응은 비슷해요.':d>0?'업데이트 뒤 반응은 퍼스트 디센던트가 더 나빠요.':'업데이트 뒤 반응은 퍼스트 디센던트가 더 좋아요.'}`);
-  add('주기',` 업데이트는 최근 1년 퍼스트 디센던트 ${O.updates}건(${O.median_gap_days??'–'}일 간격), ${V.name} ${V.updates}건(${V.median_gap_days??'–'}일 간격)이에요.`);
-  add('최악 구간',` 퍼스트 디센던트는 ${+pk.slice(5,7)}월에 ${f(om[pk])}까지 올랐어요${pu?` (${pu.title.replace(/^TFD /,'')} 업데이트 뒤)`:''}.`)}
+  add('패치 전후 변화',` 14일 비추천 변화 중앙값은 퍼스트 디센던트 ${pp(O.median_change14_pp)}, ${V.name} ${pp(V.median_change14_pp)}예요. ${Math.abs(d)<1?'업데이트 뒤 반응은 비슷해요.':d>0?'업데이트 뒤 반응은 퍼스트 디센던트가 더 나빠요.':'업데이트 뒤 반응은 퍼스트 디센던트가 더 좋아요.'}`);
+  add('업데이트 주기',` 업데이트는 최근 1년 퍼스트 디센던트 ${O.updates}건(${O.median_gap_days??'–'}일 간격), ${V.name} ${V.updates}건(${V.median_gap_days??'–'}일 간격)이에요.`);
+  add('비추천 비율 최고점',` 퍼스트 디센던트는 ${+pk.slice(5,7)}월에 ${f(om[pk])}까지 올랐어요${pu?` (${pu.title.replace(/^TFD /,'')} 업데이트 뒤)`:''}.`)}
  const tag=g=>g.short==='TFD'?'분석 게임':'비교 게임';
  function gimg(g,big){const d=el('div','gimg');if(g.image){d.style.backgroundImage=`url("${g.image}")`;if(g.imgpos)d.style.backgroundPosition=g.imgpos}else{d.append(el('span','ph',g.short),el('small','',big?'이미지 자리 (img/'+g.appid+'.jpg)':'이미지 자리'))}d.append(el('span','tag'+(g.short==='TFD'?' us':''),tag(g)));return d}
  const cards={};G.forEach(g=>{const b=el('button','gcard');b.type='button';b.setAttribute('aria-label',g.name+' 자세히 보기');
@@ -549,17 +549,35 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   const group=(key,T)=>{const out=T.map(([n,re,sre])=>({n,re,sre,c:0,langs:new Set(),q:[]})),etc={n:'기타',c:0,langs:new Set(),q:[]};
    S.forEach(({t})=>t[key].forEach(([m,x])=>{const g=out.find(o=>o.re.test(x))||etc;g.c++;g.langs.add(t.lang);if(g.q.length<2)g.q.push(x)}));return[...out.filter(g=>g.c).sort((a,b)=>b.c-a.c),etc].filter(g=>g.c)};
   tp=S.reduce((a,x)=>a+x.t.pos.length,0),tn=S.reduce((a,x)=>a+x.t.neg.length,0),tc=S.reduce((a,x)=>a+x.t.n,0);
-  {const NG=group('neg',NEG).filter(g=>g.n!=='기타'),K=$('srk');K.textContent='';[['분석한 방송',S.length+'개','YouTube 라이브'],['분석한 채팅',num(tc)+'개','긍정 '+tp+' · 부정 '+tn],['부정 비율',Math.round(tn/Math.max(1,tp+tn)*100)+'%','긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배'],['1위 불만',NG[0]?NG[0].n:'–',NG[0]?NG[0].c+'건':'']].forEach(([l,v,sub],i)=>{const d=el('div','panel'+(i===2?' bad':''));d.append(el('div','l',l),el('div','v',v),el('div','s',sub));K.append(d)})}
-  {const L=$('srail');if(L){L.textContent='';const VL=window.__vocLines||[],inSteam=g=>g.sre&&VL.slice(1,-1).some(x=>g.sre.test(x)),NG=group('neg',NEG).filter(g=>g.n!=='기타'),PG=group('pos',POS).filter(g=>g.n!=='기타'),only=NG.filter(g=>VL.length&&!inSteam(g)),mv=Math.max(0,...SR.streams.map(x=>x.avg_viewers||0));
-   const it=[tn>tp?['부정 우세','분석한 채팅 '+num(tc)+'개 중 부정이 긍정의 '+(tn/Math.max(1,tp)).toFixed(1)+'배예요. 방송 분위기도 좋지 않아요.']:['채팅 반응','분석한 채팅 '+num(tc)+'개 중 긍정 '+tp+'건, 부정 '+tn+'건이에요.'],
-    NG[0]?['1위 불만',NG[0].n+' 불만이 가장 많아요.'+(inSteam(NG[0])?' Steam 리뷰에서도 나온 문제라 우선 대응이 필요해요.':'')]:null,
-    only[0]?['방송에서만',only.map(g=>g.n).join(', ')+' 불만은 Steam 리뷰엔 아직 없어요. 리뷰보다 먼저 잡힌 신호예요.']:null,
-    PG[0]?['좋았던 점',PG[0].n+' 반응이 가장 좋아요. 홍보 포인트로 쓸 수 있어요.']:null,
-    ['방송 규모','가장 큰 방송도 평균 시청자 '+num(mv)+'명이라, 단독 근거보다 참고 신호로 봐야 해요.']].filter(Boolean);
-   it.forEach(([a,b])=>{const li=el('li');li.append(el('b','',a),document.createTextNode(b));L.append(li)});$('srai').hidden=false}}
+  const classified=tp+tn, share=classified?Math.round(tn/classified*100):null;
+  // 10건 미만은 방향 판단 보류. 긍정·부정 비율 차이가 10%p 이하면 비슷한 반응.
+  const state=classified<10?'판단 보류':Math.abs(tn-tp)<=classified*.1?'반응 엇갈림':tn>tp?'부정 우세':'긍정 우세';
+  const NG=group('neg',NEG).filter(g=>g.n!=='기타'), PG=group('pos',POS).filter(g=>g.n!=='기타');
+  const K=$('srk');K.textContent='';
+  const cells=[['분석 방송',S.length+'개','YouTube 라이브'],['전체 채팅',num(tc)+'건','긍정 '+tp+' · 부정 '+tn],
+    ['분류된 채팅 중 부정 비율',share==null?'–':share+'%',tn+' / '+classified+'건'],
+    ['주요 불만',NG[0]?.n||'–',NG[0]?NG[0].c+'건':'']];
+  cells.forEach(([l,v,sub],i)=>{
+    const d=el('div','panel'+(i===2&&state==='부정 우세'?' bad':''));
+    d.append(el('div','l',l),el('div','v',v),el('div','s',sub));K.append(d)
+  });
+  const L=$('srail');
+  if(L){
+    L.textContent='';
+    const VL=window.__vocLines||[];
+    const shared=NG.filter(g=>g.sre&&VL.slice(1,-1).some(x=>g.sre.test(x)));
+    const lines=[['채팅 반응 분포',state+' · 긍정 '+tp+'건 / 부정 '+tn+'건']];
+    if(classified>=10){
+      if(NG[0])lines.push(['주요 불만',NG[0].n+' · '+NG[0].c+'건']);
+      if(PG[0])lines.push(['주요 호평',PG[0].n+' · '+PG[0].c+'건']);
+      if(shared.length)lines.push(['Steam 리뷰 공통 주제',shared.map(g=>g.n).join(', ')]);
+    }else lines.push(['집계 현황','감정이 분류된 채팅이 적어 추가 방송을 기다립니다.']);
+    for(const [a,b] of lines){const li=el('li');li.append(el('b','',a),document.createTextNode(b));L.append(li)}
+    $('srai').hidden=false;
+  }
   const k=$('srsumk');k.textContent='';[['방송',S.length+'개'],['분석한 채팅',num(tc)+'개'],['긍정',tp+'건'],['부정',tn+'건'+(tp?` · 긍정의 ${(tn/tp).toFixed(1)}배`:'')],['언어',[...new Set(S.map(x=>x.t.lang))].join(' · ')]].forEach(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b));k.append(d)});
   const draw=(id,G,tot,cls)=>{const b=$(id);b.textContent='';const mx=Math.max(1,...G.map(g=>g.c));G.forEach(g=>{const r=el('div','srth '+cls),h=el('div','h'),bar=el('div','t'),i=el('i');i.style.width=g.c/mx*100+'%';bar.append(i);
-    h.append(el('b','',g.n));{const VL=window.__vocLines||[];let rk=0;for(let j=1;j<VL.length-1;j++)if(g.sre&&g.sre.test(VL[j])){rk=j;break}if(rk)h.append(el('span','both',`Steam 불만 ${rk}위`));else if(g.sre&&VL.length)h.append(el('span','only','방송에서만'))}
+    h.append(el('b','',g.n));{const VL=window.__vocLines||[];let rk=0;for(let j=1;j<VL.length-1;j++)if(g.sre&&g.sre.test(VL[j])){rk=j;break}if(rk)h.append(el('span','both',`Steam 불만 ${rk}위`));else if(g.sre&&VL.length)h.append(el('span','only','방송 주요 주제'))}
     r.append(h,bar,el('div','n',`${g.c}건 · ${Math.round(g.c/tot*100)}%`));r.title=g.q.map(x=>`“${x}”`).join('\n');b.append(r)})};
   draw('srneg2',group('neg',NEG),tn||1,'neg');draw('srpos2',group('pos',POS),tp||1,'pos')}
  fetch('voc.json').then(r=>r.ok?r.json():null).catch(()=>null).then(v=>{window.__vocLines=v&&v.lines&&v.lines.length>2?v.lines.map(x=>String(x).replace(/<[^>]+>/g,'')):[];renderSum()});
@@ -757,20 +775,20 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    $('rpsel').innerHTML=[...RP.order,'누적 패턴'].map(v=>`<button class="rpc${v===cur?' on':''}" data-v="${v}">${v}</button>`).join('');
    $('rpsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;draw()});
    const it=RP.items[cur];if($('rpold'))$('rpold').hidden=cur!=='누적 패턴';if(cur==='누적 패턴'){$('rpbody').innerHTML='';return}
-   if(!it){$('rpbody').innerHTML=`<div class="rphead"><h2>${cur}</h2><span class="pill wait pbig">측정 중</span></div><div class="panel rpwait"><b>${(RP.pending||{})[cur]||'준비 중'}</b></div>`;return}
+   if(!it){$('rpbody').innerHTML=`<div class="rphead"><h2>${cur}</h2><span class="pill wait pbig">측정 중</span></div><div class="panel rpwait"><b>리포트 집계 중</b></div>`;return}
    const I=it,S=I.steam,mx=Math.max(...I.topics.flatMap(t=>[t[1],t[2]]),1);
    const bar=(l,v,c)=>`<div class="rpb"><span>${l}</span><i><em class="${c}" style="width:${v}%"></em></i><b>${v}%</b></div>`;
    $('rpbody').innerHTML=`
    <div class="rphead"><h2>${cur} <small>${md(I.date)}</small></h2><span class="pill ${I.verdict[0]} pbig">${I.verdict[1]}</span></div>
    <div class="rpgrid">
     <section class="panel rps"><h3><em>1</em>업데이트 내용</h3><ul class="vlist">${I.patch.map(x=>`<li>${x}</li>`).join('')}</ul><p class="vtake"><span>방향성</span>${I.take}</p></section>
-    <section class="panel rps"><h3><em>2</em>유저 반응 <small>Steam</small></h3>
+    <section class="panel rps"><h3><em>2</em>업데이트 전후 비추천 비율 <small>Steam</small></h3>
      <div class="rpsteam">${bar('직전 14일',S.before,'g')}${bar('직후 7일',S.after7,S.c7>0?'r':'g')}${bar('직후 14일',S.after14,S.c14>0?'r':'g')}</div>
      <div class="rpnums"><div><b class="${S.c7>0?'up':'dn'}">${sg(S.c7)}%p</b><span>7일 변화</span></div><div><b class="${S.c14>0?'up':'dn'}">${sg(S.c14)}%p</b><span>14일 변화</span></div><div><b>${I.vet[0]}% → ${I.vet[1]}%</b><span>비추천 중 기존 유저</span></div></div>
-     <p class="rpk">늘어난 불만 <small>비추천 리뷰 중 언급 비율 · 직전 → 직후 7일</small></p>
+     <p class="rpk">비추천 리뷰 내 주제별 언급률 <small>직전 14일 → 직후 7일</small></p>
      <ul class="rptop">${I.topics.map(([k,a,b])=>`<li><span>${k}</span><i><em class="a" style="width:${a/mx*100}%"></em><em class="b" style="width:${b/mx*100}%"></em></i><b class="${b>a?'up':b<a?'dn':''}">${a} → ${b}%</b></li>`).join('')}</ul>
      <ul class="vlist rplines">${I.lines.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-    <section class="panel rps"><h3><em>3</em>과거 업데이트 비교</h3><ul class="vlist">${I.compare.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <section class="panel rps"><h3><em>3</em>과거 업데이트 반응 비교</h3><ul class="vlist">${I.compare.map(x=>`<li>${x}</li>`).join('')}</ul>
      <p class="rpk">유저 목소리</p><div class="rpq">${I.quotes.map(([t,k,h,up])=>`<blockquote class="${up?'p':'n'}"><p>${t}</p><cite>${k} · ${h.toLocaleString()}시간</cite></blockquote>`).join('')}</div></section>
     <section class="panel rps"><h3><em>4</em>시사점</h3>${I.next.map(([k,t])=>`<p class="rpnext"><span class="${k==='유지'?'keep':'fix'}">${k}</span>${t}</p>`).join('')}
      <p class="muted2 rpsrc">출처: Steam 공식 일별 집계(직전 ${S.n[0]} · 7일 ${S.n[1]} · 14일 ${S.n[2]}건), 수집 리뷰 원문(직전 ${I.rev_n[0]} · 직후 7일 ${I.rev_n[1]}건), 패치 노트</p></section>

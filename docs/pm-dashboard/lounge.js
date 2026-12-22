@@ -8,8 +8,6 @@ const sg=v=>(v>0?'+':'')+v,fmt=n=>n.toLocaleString('en-US'),nm=k=>k==='기타'?'
 const ym=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo>12){mo-=12;y++}while(mo<1){mo+=12;y--}return y+'-'+String(mo).padStart(2,'0')};
 const M={};(D.ccu||[]).forEach(r=>M[r[0]]=r);const ccu=D.ccu||[],last=ccu[ccu.length-1],L=last[0];
 const mom=M[ym(L,-1)]?Math.round((last[1]/M[ym(L,-1)][1]-1)*100):null;
-// 시즌 4 [이름, 시작일, 시작월]. 유지율은 시작월(시즌인 날이 절반 이상인 첫 달) 2개월 뒤 달 기준
-const S4=(D.seasons||[]).find(r=>r[0]==='시즌 4'),s4m=S4[1].slice(0,7),s4b=M[ym(s4m,-1)][1],bump=Math.round((Math.max(M[s4m][1],M[ym(s4m,1)][1])/s4b-1)*100),keep=Math.round(M[ym(S4[2],2)][1]/s4b*100);
 const km=Object.entries(KM).sort((a,b)=>b[1].median-a[1].median),up=km.filter(x=>x[1].median>0),dn=km.filter(x=>x[1].median<0);
 const n1=(V.neg||[])[0],pay=(O.pay||[]).slice(-1)[0],ideas=((O.ideas||{}).ideas||[]);
 const rivals=Object.keys(D.last30||{}).filter(k=>k!=='TFD');
@@ -18,34 +16,68 @@ const rank=D.last30&&D.last30.TFD!=null?Object.values(D.last30).filter(v=>v>D.la
 void '데이터: Steam 동접 '+ccu.length+'개월 · Steam 리뷰 · 넥슨 오픈 API · 패치노트 '+(D.paid||[]).length+'개 · 경쟁작 '+rivals.length+'개';
 // 시즌·업데이트 (출처: Steam 공식 패치노트 1.4.0, 'Patch 1.4.12 Schedule' 공지 12/15)
 // 운영 중 버전: 오늘(한국 시간)까지 나온 마지막 패치, 없으면 리스크 데이터 버전
-const TODAY=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const TODAY=window.pmBrief.today;
 const PV=(W.calendar||[]).filter(c=>c.kind==='patch'&&c.date<=TODAY).map(c=>(c.name.match(/\d+\.\d+\.\d+/)||[])[0]).filter(Boolean).pop();
 const SV=PV||(O.risk&&O.risk.version)||'1.4.11';
 // 시즌 번호 = 버전 가운데 숫자 (1.4.x = 시즌 4). 1.5.0이 나오면 자동으로 시즌 5
 const SEASON={no:+(SV.split('.')[1]||4),ver:SV};
 // 핵심 지표 (실제 데이터)
-{const K=$('lkpi'); K.append(E('h3','lh3big','시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중'));
- // AI 요약: VOC 요약(voc.json voc_take)을 한 문장으로
- {const p=E('p','lins lai');const v=E('span',null,'새 재미를 더하는 방향이지만 반복 파밍·성장 체감 부족이 그대로라 기존 유저가 빠지고 있어요.');v.id='lnow';p.append(E('b',null,'AI 요약'),v);K.append(p)}
- const g=E('div','lkg');[[(+L.slice(0,4))+'년 '+(+L.slice(5))+'월 평균 동접',fmt(last[1])+'명',''],['전월 대비 동접',mom!=null?sg(mom)+'%':'-',''],['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'-',''],['이번 달 비추천 비율',pay?Math.round(pay.neg/pay.reviews*100)+'%':'-','']]
-  .forEach(([a,b,c])=>{const x=E('div','lk1');x.append(E('p','lkl',a),E('p','lkv2',b));g.append(x)});K.append(g);
+{
+ const K=$('lkpi'), h=E('h3','lh3big','시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중');
+ h.append(Object.assign(E('a','pm-detail','대시보드 보기 →'),{href:'#dash'}));
+ const p=E('p','lins lai'), label=E('b',null,'AI 요약'), summary=E('span',null,'분석을 불러오는 중…');
+ summary.id='lnow';p.append(label,summary);
+ const grid=E('div','lkg');
+ const stats=[
+   [Number(L.slice(5))+'월 평균 동접',fmt(last[1])+'명'],
+   ['전월 대비 동접',mom!=null?sg(mom)+'%':'–'],
+   ['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'–'],
+   ['월간 비추천 비율',pay?.reviews?(pay.neg/pay.reviews*100).toFixed(1)+'%':'–']
+ ];
+ for(const [title,value] of stats){
+   const cell=E('div','lk1');cell.append(E('p','lkl',title),E('p','lkv2',value));grid.append(cell);
+ }
+ K.append(h,p,grid);
+ const months=$('pm-months');
+ if(months){
+   const series=(O.pay||[]).filter(r=>r.reviews).slice(-4);
+   const max=Math.max(40,...series.map(r=>r.neg/r.reviews*100));
+   for(const r of series){
+     const rate=r.neg/r.reviews*100, cell=E('div','mc'), bar=E('i');
+     bar.style.height=(rate/max*100)+'%';
+     cell.append(E('b',null,rate.toFixed(1)+'%'),bar,E('span',null,+r.month.slice(5)+'월'));
+     months.append(cell);
+   }
+ }
+ const X=$('lrisk');
+ X.append(E('h2','lrh','다음 업데이트 우선 검토 사항'));
+ window.pmBrief.data.then(a=>{
+   if(!a) {
+     summary.textContent='검증된 요약이 아직 없습니다.';
+     X.append(E('p',null,'데이터 집계 후 검토 사항을 표시합니다.'));
+     return;
+   }
+   const stale=a.stale||a.version!==SV;
+   label.textContent=stale?'이전 요약':'AI 요약';
+   summary.textContent=a.summary||a.risks[0].title;
+   const ul=E('ol','pm-priorities');
+   a.risks.forEach((r,i)=>{
+     const row=E('li'), title=E('h3');
+     title.append(E('strong',null,String(i+1).padStart(2,'0')),document.createTextNode(r.title));
+     row.append(title,E('p',null,r.text));
+     if(r.action){
+       const action=E('p','pm-action');
+       action.append(E('b',null,'검토안'),document.createTextNode(r.action));row.append(action);
+     }
+     ul.append(row);
+   });
+   const j=E('div','lrj');
+   j.append(E('b',null,'PM 대응 제안'),E('p',null,a.judgment),
+     E('p','lrm',(stale?'이전 분석 · ':'')+'위험도 '+a.level+' · '+(a.at||a.date)+' 기준'),
+     Object.assign(E('a','pm-detail','판단 노트 보기 →'),{href:'#fdpm'}));
+   X.append(ul,j);
+ });
 }
-// 다음 패치 리스크: 주의할 점 3개와 판단 글. 기본 글(과거 패치 7일 비추천 영향 = D.risk.effects)을 먼저 그리고,
-// 사업 PM AI 에이전트(scripts/pm_agent.py → agent.json)가 오늘 쓴 글이 있으면 그걸로 바꿔 그림
-{const X=$('lrisk');if(X){const ef=f=>((D.risk&&D.risk.effects)||[]).find(e=>e.feature===f)||{};const pp=f=>{const e=ef(f);return e.effect_pp!=null?(e.effect_pp>0?'+':'')+e.effect_pp+'%p ('+e.n+'회)':'-'};
- const nx=(W.calendar||[]).filter(c=>c.kind==='patch'&&c.date>=TODAY).map(c=>(c.name.match(/\d+\.\d+\.\d+/)||[])[0]).filter(Boolean)[0]||SEASON.ver;
- const draw=(risks,judge,meta)=>{X.replaceChildren(E('h2','lrh','다음 패치 리스크'));
-  const ul=E('ul','lrl');risks.forEach(([t,x])=>{const li=E('li');li.append(E('b',null,t),E('span',null,x));ul.append(li)});X.append(ul);
-  const j=E('div','lrj');j.append(E('b',null,'AI 판단'),E('p',null,judge));if(meta)j.append(E('p','lrm',meta));X.append(j)};
- draw([
-  ['유료 상품에 성능이 섞이는지','새 이벤트 패스·상품이 들어와요. 유료 성능 상품이 있던 패치는 7일 비추천이 '+pp('유료 성능 상품')+' 늘었어요. 외형·편의 위주인지 확인해야 해요.'],
-  ['패스 과제가 반복 파밍을 늘리는지','지금 비추천의 중심은 반복 파밍·성장 체감 부족이에요. 과제가 같은 판을 여러 번 돌게 하면 기존 유저 이탈이 빨라져요.'],
-  ['콘텐츠 개선에 보상 하향이 숨어 있는지','보상 하향이 있던 패치는 7일 비추천이 '+pp('보상 하향')+' 늘었어요. 드롭률·보상 수치 변경을 따로 봐야 해요.']
- ],nx+'는 새 이벤트 패스와 상품이 중심이라 수익은 기대할 수 있어요. 다만 유저 불만이 반복 파밍에 몰려 있어서, 패스 보상은 외형 위주로 두고 과제는 짧게 가져가는 게 안전해요. 패치 뒤 7일 동안 비추천 비율이 이번 달 '+(pay?Math.round(pay.neg/pay.reviews*100)+'%':'수준')+'보다 오르는지 지켜봐요.');
- fetch('agent.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(A=>{if(!A||!A.summary||!(A.risks||[]).length)return;
-  $('lnow').textContent=A.summary;
-  draw(A.risks.map(r=>[r.title,r.text]),A.judgment,'위험도 '+A.level+' · '+(A.at||A.date)+' AI 에이전트 작성')}).catch(()=>{});
-}}
 // 기획안 예시: 데이터 추천 이벤트로 (이벤트 = 무료 이벤트, BM = 판매 상품)
 const EX={'이벤트':ideas.find(x=>x.id==='less_grind')||ideas[0],'BM · 상품':ideas.find(x=>x.id==='return_pass')||ideas[1]};
 let cur='이벤트';
@@ -69,12 +101,13 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
  const T=j.themes||{},neg=T.neg||[],pos=T.pos||[],nn=C.post.neg,pn=C.post.reviews-C.post.neg;
  {const h=$('luh');if(h){h.textContent=j.version+' 업데이트 분석';const ud=(D.paid||[]).find(r=>r[0]===j.version),en=ud?new Date(ud[1]+'T00:00:00Z'):null;if(en)en.setUTCDate(en.getUTCDate()+8);if(!en||new Date()<en)h.append(E('span','pill wait luwait','측정 중'))}}
  {const L=$('luail'),P=C.pre,Q=C.post,vb=(a,t)=>a&&t?Math.round(a[2]/t*100):null;if(L){
-  const it=[['비추천 증가','비추천 비율이 업데이트 전 '+Math.round(pre)+'%에서 '+Math.round(post)+'%로 올랐어요. 이번 업데이트는 반응이 좋지 않아요.'],
-   ['기존 유저 이탈',vb(Q.neg_by_hours,Q.neg)!=null?'비추천 중 100시간 이상 기존 유저가 '+vb(P.neg_by_hours,P.neg)+'%에서 '+vb(Q.neg_by_hours,Q.neg)+'%로 늘었어요. 오래 한 유저가 돌아서고 있어요.':null],
-   ['불만 원인',neg[0]?'새 모드보다 '+neg[0][0]+' 불만이 가장 많아요. 오래된 문제라 파밍 부담부터 줄여야 해요.':null],
-   ['지킬 강점',pos[0]?pos[0][0]+' 칭찬이 가장 많아요. 스킨 같은 꾸미기 상품은 계속 통할 가능성이 커요.':null]];
+  const before=vb(P.neg_by_hours,P.neg),after=vb(Q.neg_by_hours,Q.neg);
+  const it=[['비추천 비율',P.reviews&&Q.reviews?'직전 '+Math.round(pre)+'% → 직후 '+Math.round(post)+'%':'리뷰 집계 중'],
+   ['100시간 이상 유저 비중',before!=null&&after!=null?'비추천 리뷰 중 직전 '+before+'% → 직후 '+after+'%':null],
+   ['주요 불만',neg[0]?neg[0][0]+' · 비추천 '+nn+'건 중 '+neg[0][1]+'건':null],
+   ['주요 호평',pos[0]?pos[0][0]+' · 추천 '+pn+'건 중 '+pos[0][1]+'건':null]];
   try{const DD=JSON.parse($('dash-data').textContent),PK=DD.picks||{},bn=Object.keys(PK).find(b=>b.includes('요격전 4'));if(bn){const ds=Object.keys(PK[bn]).sort(),t=Object.entries(PK[bn][ds[ds.length-1]].pick).sort((a,b)=>b[1]-a[1])[0];
-   if(t)it.push(['캐릭터 쏠림','보이드 요격전 상위 팀의 '+Math.round(t[1])+'%가 '+t[0]+'를 써요. 이 캐릭터를 조정하면 반발이 클 수 있어요.'])}}catch(e){}
+   if(t)it.push(['캐릭터 선택률','보이드 요격전 상위 팀의 '+Math.round(t[1])+'%가 '+t[0]+' 선택'])}}catch(e){}
   it.filter(x=>x[1]).forEach(([k,t])=>{const li=E('li');li.append(E('b',null,k),document.createTextNode(t));L.append(li)})}}
 
  const two=E('div','lu2');
@@ -93,7 +126,7 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
   const l=E('div','ludc');l.append(E('p','ludt','비추천 비율'));const d=E('div','donut');d.style.setProperty('--p',Math.round(post));d.append(E('b',null,Math.round(post)+'%'));l.append(d,E('p','ludm','업데이트 전 '+Math.round(pre)+'%'));
   const r=E('div','ludc ludr');r.append(E('p','ludt','비추천 유저 플레이 시간'));
   const lg=E('div','ludlg');[['s1',nh+'시간 미만 신규'],['s2',nh+'~'+vh+'시간'],['s3',vh+'시간 이상 기존']].forEach(([k,t])=>{const x=E('span');x.append(E('i',k),document.createTextNode(t));lg.append(x)});r.append(lg);
-  [['업데이트 후',Q.neg_by_hours,Q.neg],['업데이트 전',P.neg_by_hours,P.neg]].forEach(([t,arr,tot])=>{if(!arr)return;const row=E('div','ludrow');row.append(E('b',null,t));const bar=E('div','ludbar');
+  [['업데이트 후',Q.neg_by_hours,Q.neg],['업데이트 전',P.neg_by_hours,P.neg]].forEach(([t,arr,tot])=>{if(!arr||!tot)return;const row=E('div','ludrow');row.append(E('b',null,t));const bar=E('div','ludbar');
    arr.forEach((c,i)=>{const s=E('i','s'+(i+1),Math.round(c/tot*100)+'%');s.style.flex=c;bar.append(s)});row.append(bar);r.append(row)});
   dn.append(l,r);U.append(dn)}
 

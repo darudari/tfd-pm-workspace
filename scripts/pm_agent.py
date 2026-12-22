@@ -1,4 +1,4 @@
-"""사업 PM AI 에이전트: 매일 데이터를 스스로 골라 보고, 홈의 AI 요약·다음 패치 리스크·판단 글과 대시보드 한 줄 분석을 새로 쓴다.
+"""사업 PM AI 에이전트: 매일 데이터를 스스로 골라 보고, 홈의 AI 요약·우선 검토 사항·판단 글과 대시보드 한 줄 분석을 새로 쓴다.
 
 흐름
   1) 계획: 오늘 상황을 보고 어떤 도구(데이터)를 볼지 AI가 고른다
@@ -186,10 +186,10 @@ def ask(prompt, key=None):
 
 
 RULES = """규칙:
-- 한국어, '~해요/~예요' 말투. 짧고 쉬운 문장. 영어 약어·전문용어 대신 쉬운 말.
+- 한국어 업무 보고서 문체. 본문은 짧은 '~합니다/~했습니다' 문장, 제목과 검토안은 명사형. 영어 약어·전문용어 대신 쉬운 말.
 - 숫자는 아래 근거에 있는 숫자만 그대로 써요. 계산해서 새 숫자를 만들지 마요.
 - 회사 이름, 사람 이름, 논문·외부 자료 이름은 쓰지 마요. 게임 이름도 '우리 게임'이라고 써요.
-- 확실하지 않으면 '확인이 필요해요'라고 써요.
+- 같이 일어난 일을 원인으로 단정하지 마세요. 무엇이 불확실한지, 무엇을 비교할지 구체적으로 쓰세요.
 - 표본 수, 비교 대상 수, 분석 방법, 데이터 출처, 작성 시점은 쓰지 마요. 지표와 판단만 써요."""
 
 
@@ -212,7 +212,7 @@ def fixmsg(fix):
     if not fix:
         return ""
     if fix == ["형식 오류"]:
-        return "지난번 글은 형식이나 길이가 맞지 않았어. 요약 60자 안팎, 리스크 제목 20자 안팎, 리스크 설명 2문장으로 다시 써."
+        return "지난번 글은 형식이나 길이가 맞지 않았어. 요약 60자 안팎, 리스크 제목 20자 안팎, 근거 한 문장과 별도 action 검토안으로 다시 써."
     return "지난번 글에서 근거에 없는 숫자가 나왔어: " + ", ".join(fix) + ". 이 숫자를 빼거나 근거의 숫자로 고쳐서 다시 써."
 
 
@@ -223,10 +223,13 @@ def write(key, ctx, evidence, fix=None):
 근거(도구 결과): {json.dumps(evidence, ensure_ascii=False)}
 {RULES}
 {fixmsg(fix)}
+서로 다른 검토 사항을 최대 3개 선정하고, 영향 범위와 근거의 강도, 반복 여부, 예정된 일정과의 관련성을 고려해 중요한 순서로 배열하세요.
+현재 관찰과 과거 사례를 구분하고 과거 사례는 해당 버전이나 시점을 명시하세요. 표본이 적으면 전체 반응으로 일반화하지 마세요.
+각 검토안은 실제로 할 수 있는 조치나 비교 대상을 쓰고 ‘확인 필요’는 쓰지 마세요. 예정된 일정이 없으면 날짜를 추측하지 마세요.
 JSON으로만 답해:
-{{"summary": "지금 상황 한 문장 (60자 안팎)",
-  "risks": [{{"title": "다음 패치에서 주의할 점 (20자 안팎, '~인지'로 끝남)", "text": "왜 위험한지 근거 숫자와 함께, 무엇을 확인할지 (2문장)"}}, 3개],
-  "judgment": "다음 패치를 어떻게 할지 PM에게 주는 판단 (3문장 안팎)",
+{{"summary": "핵심 지표 변화와 먼저 볼 이슈 한 문장 (60자 안팎)",
+  "risks": [{{"title": "검토 대상과 위험을 담은 명사형 소제목 (20자 안팎)", "text": "관찰한 사실과 근거 한 문장", "action": "실행 가능한 검토안 (40자 안팎)"}}],
+  "judgment": "최우선 대응과 우선순위를 바꿀 조건을 두 문장 이내로 제안",
   "level": "낮음|주의|높음",
   "level_reason": "위험도 이유 한 문장",
   "dash": "대시보드 한 줄 분석. {', '.join(DASH_TOOLS)} 근거만 보고, 유료 상품 반응이나 장르 안 위치에서 오늘 볼 점 한 문장 (70자 안팎, 근거 숫자 1~2개)"}}"""
@@ -240,13 +243,29 @@ def numbers(text):
 def check(out, evidence, ctx):
     have = numbers(json.dumps([evidence, ctx], ensure_ascii=False))
     have |= {str(i) for i in range(0, 11)}  # '3개', '7일' 같은 작은 수는 허용
-    text = " ".join([out.get("summary", ""), out.get("judgment", ""), out.get("level_reason", "")] +
-                    [r.get("title", "") + " " + r.get("text", "") for r in out.get("risks", [])])
-    bad = sorted(n for n in numbers(text) if n not in have and n.rstrip("0").rstrip(".") not in have)
-    ok = bool(out.get("summary")) and len(out.get("risks", [])) >= 2 and bool(out.get("judgment")) and out.get("level") in ("낮음", "주의", "높음")
-    # 화면에 깔끔하게 들어가는 길이인지 (말풍선·리스크 카드)
-    ok = ok and len(out["summary"]) <= 90 and all(len(r.get("title", "")) <= 30 and 0 < len(r.get("text", "")) <= 220
-                                                   for r in out["risks"]) and len(out["judgment"]) <= 400
+    if not isinstance(out, dict):
+        return False, []
+    risks = out.get("risks")
+    if not isinstance(risks, list) or not 1 <= len(risks) <= 3:
+        return False, []
+    def valid(obj, key, limit):
+        v = obj.get(key)
+        return isinstance(v, str) and bool(v.strip()) and len(v) <= limit
+
+    if not (valid(out, "summary", 90) and valid(out, "judgment", 220)
+            and isinstance(out.get("level_reason", ""), str)
+            and out.get("level") in ("낮음", "주의", "높음")):
+        return False, []
+    fields = {"title": 30, "text": 160, "action": 80}
+    if not all(isinstance(r, dict) and all(valid(r, k, limit) for k, limit in fields.items())
+               for r in risks):
+        return False, []
+    ok = len({r["title"].strip() for r in risks}) == len(risks) and all(
+        not re.search(r"(?:는지|인지|[?？])$", r["title"].strip()) for r in risks)
+    text = " ".join([out["summary"], out["judgment"], out.get("level_reason", "")] +
+                    [r[k] for r in risks for k in fields])
+    bad = sorted(n for n in numbers(text) if n not in have and
+                 not ("." in n and n.rstrip("0").rstrip(".") in have))
     return ok, bad
 
 
