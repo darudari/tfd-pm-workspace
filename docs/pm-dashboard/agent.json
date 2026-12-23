@@ -1,5 +1,5 @@
 {
- "status": "ok",
+ "status": "failed",
  "date": "2026-12-23",
  "at": "2026-12-23 03:45",
  "model": "gemini-3.8-flash",
@@ -56,5 +56,7 @@
  "dash": "비교 대상 54개 게임 중 동접은 9위지만 긍정률은 57%로 47위에 머물러 평가 관리가 필요해요.",
  "dash_at": "2026-12-23",
  "alerted": [],
- "basis": "1.4.12"
+ "basis": "1.4.12",
+ "error": "gemini-flash-latest: HTTP 503",
+ "tried_at": "2026-12-24 01:31"
 }
