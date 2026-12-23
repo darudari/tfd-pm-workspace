@@ -225,5 +225,7 @@ body:has(#view-dash:not([hidden])) .ofback{display:none}
 #view-dash .ds-pk{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#8a93a5}
 #view-dash .ds-pc h3{font-size:21px;font-weight:900;margin:10px 0 0;color:#e9ecf2;line-height:1.35}
 #view-dash .ds-pl{margin:12px 0 18px;display:grid;grid-template-columns:56px 1fr;gap:10px 12px;font-size:14px;line-height:1.6;color:#c9cfdb}#view-dash .ds-pl dt{font-size:12.5px;font-weight:800;color:#6fb0ff;padding-top:1px}#view-dash .ds-pl dt.ds-ok{color:#34c38f}#view-dash .ds-pl dd{margin:0}
+#view-dash .ds-pg[hidden],#view-dash .ds-pgt[hidden]{display:none}#view-dash .ds-pgt{margin:14px 0 0;font-size:19px;font-weight:800;color:#e9ecf2}
+@media(min-width:1101px){#view-dash .ds-pw{grid-column:1/-1;flex-direction:row}#view-dash .ds-pw>img{width:50%;align-self:center}}
 @media(max-width:1100px){#view-dash .ds-pg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#view-dash .ds-pt b,#view-dash .ds-px span:last-child{width:124px}#view-dash .ds-pt :is(i,b){padding:8px 10px;font-size:12px}#view-dash .ds-pcb{padding:16px 18px 18px}}
+@media(max-width:600px){#view-dash .ds-pt b,#view-dash .ds-px span:last-child{width:124px}#view-dash .ds-pt :is(i,b){padding:8px 10px;font-size:12px}#view-dash .ds-pcb{padding:16px 18px 18px}#view-dash .ds-ph .ds-dtabs{flex-wrap:wrap;border-radius:22px}#view-dash .ds-ph button{padding:7px 12px}}
