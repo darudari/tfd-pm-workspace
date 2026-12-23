@@ -1,5 +1,5 @@
 {
- "built_at_utc": "2026-12-23 09:01",
+ "built_at_utc": "2026-12-23 16:00",
  "today_utc": "2026-12-23",
  "how_to_read": "규모가 달라 변화율만 비교. change = 업데이트 직후 비추천 비율 - 직전 14일 비추천 비율(%p). volume = 직후 하루 평균 리뷰 수 / 직전 하루 평균. 스팀 어워드 기간이 끼면 계산하지 않음.",
  "games": [
@@ -16,9 +16,9 @@
    "worse14": 7,
    "measured14": 9,
    "median_volume7_x": 1.0,
-   "ccu_days": 12,
-   "ccu_last": 2569,
-   "ccu_change_pct": -11.7,
+   "ccu_days": 13,
+   "ccu_last": 3219,
+   "ccu_change_pct": 10.7,
    "reactions": [
     {
      "date": "2026-02-05",
@@ -1672,12 +1672,12 @@
      30.3
     ]
    ],
-   "ach_date": "2026-12-23",
+   "ach_date": "2026-12-24",
    "ach_count": 24,
    "ach_top_pct": 83.2,
    "ach_median_pct": 22.4,
-   "ach_days": 9,
-   "ach_change_pp": 0.0
+   "ach_days": 10,
+   "ach_change_pp": -0.01
   },
   {
    "appid": "1085660",
@@ -1692,9 +1692,9 @@
    "worse14": 0,
    "measured14": 2,
    "median_volume7_x": 5.5,
-   "ccu_days": 9,
-   "ccu_last": 8582,
-   "ccu_change_pct": -22.3,
+   "ccu_days": 10,
+   "ccu_last": 12230,
+   "ccu_change_pct": 10.8,
    "reactions": [
     {
      "date": "2026-05-21",
@@ -3249,11 +3249,11 @@
      22.0
     ]
    ],
-   "ach_date": "2026-12-23",
+   "ach_date": "2026-12-24",
    "ach_count": 23,
    "ach_top_pct": 82.1,
    "ach_median_pct": 17.1,
-   "ach_days": 9,
+   "ach_days": 10,
    "ach_change_pp": -0.01
   },
   {
@@ -3269,9 +3269,9 @@
    "worse14": 0,
    "measured14": 1,
    "median_volume7_x": 0.7,
-   "ccu_days": 9,
-   "ccu_last": 52922,
-   "ccu_change_pct": -41.0,
+   "ccu_days": 10,
+   "ccu_last": 72810,
+   "ccu_change_pct": -18.9,
    "reactions": [
     {
      "date": "2026-10-07",
@@ -4826,11 +4826,11 @@
      13.1
     ]
    ],
-   "ach_date": "2026-12-23",
+   "ach_date": "2026-12-24",
    "ach_count": 193,
    "ach_top_pct": 65.2,
    "ach_median_pct": 13.8,
-   "ach_days": 9,
+   "ach_days": 10,
    "ach_change_pp": 0.0
   },
   {
@@ -4846,9 +4846,9 @@
    "worse14": 4,
    "measured14": 9,
    "median_volume7_x": 1.2,
-   "ccu_days": 9,
-   "ccu_last": 4267,
-   "ccu_change_pct": 8.0,
+   "ccu_days": 10,
+   "ccu_last": 6757,
+   "ccu_change_pct": 71.1,
    "reactions": [
     {
      "date": "2026-04-20",
@@ -6491,11 +6491,11 @@
      27.5
     ]
    ],
-   "ach_date": "2026-12-23",
+   "ach_date": "2026-12-24",
    "ach_count": 78,
    "ach_top_pct": 59.9,
    "ach_median_pct": 10.9,
-   "ach_days": 9,
+   "ach_days": 10,
    "ach_change_pp": 0.02
   },
   {
@@ -6511,9 +6511,9 @@
    "worse14": 13,
    "measured14": 22,
    "median_volume7_x": 1.0,
-   "ccu_days": 9,
-   "ccu_last": 2361,
-   "ccu_change_pct": 31.2,
+   "ccu_days": 10,
+   "ccu_last": 4152,
+   "ccu_change_pct": 130.8,
    "reactions": [
     {
      "date": "2026-01-15",
@@ -8288,12 +8288,12 @@
      52.8
     ]
    ],
-   "ach_date": "2026-12-23",
+   "ach_date": "2026-12-24",
    "ach_count": 63,
    "ach_top_pct": 82.2,
    "ach_median_pct": 7.2,
-   "ach_days": 9,
-   "ach_change_pp": -0.05
+   "ach_days": 10,
+   "ach_change_pp": -0.06
   },
   {
    "appid": "2139460",
@@ -8308,9 +8308,9 @@
    "worse14": 13,
    "measured14": 21,
    "median_volume7_x": 1.1,
-   "ccu_days": 9,
-   "ccu_last": 8317,
-   "ccu_change_pct": -40.1,
+   "ccu_days": 10,
+   "ccu_last": 12652,
+   "ccu_change_pct": -8.8,
    "reactions": [
     {
      "date": "2025-12-23",
@@ -10107,11 +10107,11 @@
      8.4
     ]
    ],
-   "ach_date": "2026-12-23",
+   "ach_date": "2026-12-24",
    "ach_count": 36,
    "ach_top_pct": 4.2,
    "ach_median_pct": 0.6,
-   "ach_days": 9,
+   "ach_days": 10,
    "ach_change_pp": 0.02
   }
  ]
