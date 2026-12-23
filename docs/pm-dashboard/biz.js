@@ -183,10 +183,18 @@ const aiOn=LS.engine&&!/규칙/.test(LS.engine);
 // charts
 function tipOf(box){let t=box.querySelector('.tip');if(!t){t=E('div','tip');t.hidden=true;box.append(t)}return t}
 // 동접 그래프 AI 요약 (데이터에서 계산)
-{const L=document.getElementById('bail');if(L){const c=D.ccu.filter(r=>r[0]>='2024-10'),a=c[0],z=c[c.length-1],f=m=>m.slice(2).replace('-','.');
- const up=[];for(let i=1;i<c.length;i++){const g=c[i][1]/c[i-1][1]-1;if(g>=.25)up.push(i)}
- const bp=up.filter(i=>D.paid.some(p=>p[1].slice(0,7)===c[i][0]&&/배틀패스|배틀 패스/.test(p[3]))).length,dn=up.filter(i=>i+1<c.length&&c[i+1][1]<c[i][1]).length;
- ['2년 동안 동접이 계속 줄어, 지금은 2024년 10월의 약 '+Math.round(z[1]/a[1]*100)+'% 수준이에요.','새 배틀패스가 나올 때만 잠깐 오르고, 대부분 한 달 만에 다시 떨어져요.'].forEach(t=>{const li=document.createElement('li');li.textContent=t;L.append(li)})}}
+{
+ const list=document.getElementById('bail');
+ const months=D.ccu.slice(-12);
+ if(list && months.length>1){
+   const first=months[0],last=months.at(-1);
+   const gains=months.filter((m,i)=>i>0&&months[i-1][1]>0&&m[1]>=months[i-1][1]*1.25);
+   const passes=gains.filter(m=>D.paid.some(p=>p[1].slice(0,7)===m[0]&&p[2]==='패스'));
+   const lines=[`${first[0]} 평균 ${fmt(first[1])}명 → ${last[0]} 평균 ${fmt(last[1])}명`];
+   if(gains.length)lines.push(`동접이 전월보다 25% 이상 증가한 ${gains.length}개월 중 ${passes.length}개월에 패스가 출시됐습니다.`);
+   for(const t of lines){const li=document.createElement('li');li.textContent=t;list.append(li)}
+ }
+}
 function ccu(){const el=$('bccu'),W=el.clientWidth;if(!W)return;el.querySelectorAll('svg').forEach(s=>s.remove());
  const rows=D.ccu.slice(-12),H=250,ml=48,mr=14,mt=16,mb=26,n=rows.length;
  const X=i=>ml+(W-ml-mr)*i/Math.max(1,n-1),interval=Math.max(1000,Math.ceil(Math.max(...rows.map(r=>r[1]))/5000)*1000),mx=Math.ceil(Math.max(...rows.map(r=>r[1]))*1.1/interval)*interval,Y=v=>mt+(H-mt-mb)*(1-v/mx);

@@ -114,7 +114,7 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
  const neg=j.themes?.neg||[],pos=j.themes?.pos||[],nn=Q.neg,pn=Q.reviews-Q.neg;
  $('luh').textContent=j.version+' 업데이트 분석';
  const versions=E('div');
- const history=E('details','review-fold');history.append(E('summary',null,'지난 업데이트별 반응과 판정'),$('o3a'));U.after(history);
+ U.after($('o3a'));
  $('luai').replaceWith(versions);
  window.pmBrief.reports.then(rp=>window.pmBrief.versions(versions,j,rp));
  const contrast=E('section','review-grid review-compare'), rates=E('div'),vets=E('div');
@@ -135,8 +135,8 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
  const ul=E('ul','vlist');
  for(const text of j.patch||[]){const li=E('li');li.innerHTML=text;ul.append(li)}
  ch.append(ul);
- const rv=E('details','review-fold');
- rv.append(E('summary',null,'주제별 리뷰 원문 · AI 번역'));
+ const rv=E('section','report-section');
+ rv.append(E('h3','report-label','주제별 리뷰 원문 · AI 번역'));
  const topics=E('div','review-grid');
  const max=Math.max(10,...[...neg,...pos].map(r=>r[1]));
  for(const [title,list,count] of [['비추천 리뷰의 주요 불만',neg,nn],['추천 리뷰의 주요 호평',pos,pn]]){
@@ -151,8 +151,8 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
   [['비추천 이유',neg,'kbad'],['추천 이유',pos,'kgood']].forEach(([t,rows,k])=>{const col=E('div');col.append(E('p','ludh '+k,t));
    rows.forEach(([name,n,ids])=>{const qi=(ids||[]).find(id=>{const x=(j.tr||{})[id];return x&&!/^\(/.test(x)});if(!qi)return;const q=j.tr[qi],lg=LN[LG[qi]]||'';const it=E('div','ludi');const hb=E('b',null,name);if(lg)hb.append(E('span','lulg',lg));it.append(hb,E('p',null,'“'+q+'”'));col.append(it)});g.append(col)});
   dt.append(g);rv.append(dt)}
- const builds=E('details','review-fold');
- builds.append(E('summary',null,'계승자별 인기 빌드와 모듈'));
+ const builds=E('section','report-section');
+ builds.append(E('h3','report-label','계승자별 인기 빌드와 모듈'));
  for(const node of [$('rp4'),$('hpick'),lbxPanel()])if(node)builds.append(node);
  U.replaceChildren(ch,contrast,topics,rv,builds);
 }).catch(()=>{});

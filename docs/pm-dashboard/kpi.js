@@ -129,8 +129,6 @@ function revPanel(){const el=$('krev');if(!el||!RE||!RE.rows)return;el.replaceCh
  ach.querySelectorAll('em,.atag').forEach(x=>x.remove());
  tip.replaceChildren(E('b',null,'튜토리얼과 킹스턴 완료율 차이'),E('strong',null,Number.isFinite(a-b)?Math.abs(a-b).toFixed(1)+'%p':'집계 중'),
   '첫 지역의 임무 길이와 보상 구성을 점검합니다. 실제 이탈 규모는 구간별 플레이 기록으로 확인해야 합니다.');
- const panel=$('kpiblk'),fold=E('details','review-fold');
- panel.before(fold);fold.append(E('summary',null,'KPI 목표 관리와 매출 추정 기준'),panel);
 })();
 (()=>{const el=$('hpickb'),mb=$('hpm');const P=DD.picks||{};const keys=Object.keys(P);if(!el||!keys.length)return;
  const modes=[...new Set(keys.map(k=>k.replace(/\s*\d인$/,'')))],sizes=[...new Set(keys.map(k=>(k.match(/\d인$/)||[''])[0]))].filter(Boolean);

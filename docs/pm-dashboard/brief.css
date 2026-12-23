@@ -150,14 +150,25 @@
 .review-versions {padding:14px 6px;border-radius:12px;background:#19273b;color:#d2e6ff;text-align:center;font-weight:700;font-size:15px;gap:0}
 .review-versions span+span {border-left:1px solid #4a5770}
 .review-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
-.review-grid>div,.review-changes,.review-metrics>div,.review-fold,#view-stream #srk:not(:empty) {
+.review-grid>div,.review-changes,.review-metrics>div,.report-section,#view-stream #srk:not(:empty) {
  padding:22px 24px;background:#191e26;border:1px solid #ffffff14;border-radius:16px;min-width:0
 }
-.review-fold {margin:0;color:#dbe4f0;font-size:16px;padding-block:17px}
-.review-fold summary, #decision-content summary,#rpbody summary {cursor:pointer;color:#c0dcff;font-size:16px;font-weight:700}
-.review-fold[open]>summary,#decision-content details {margin:16px 0}
-.review-fold[open]>summary {margin-top:0}
-.review-fold a {color:#ffce72}
+.report-section {margin:0;color:#dbe4f0;font-size:16px;padding-block:17px}
+main .report-label,#view-dash .report-section>h3.report-label {font-size:clamp(18px,1.5vw,22px);color:#eef3fb;font-weight:750;line-height:1.45;margin:0 0 16px}
+main .bai .report-label,main .evd .report-label {font-size:16px;color:#ffcf75;margin-bottom:8px}
+#decision-content .note-criteria {margin:20px 0 0;padding-top:18px;border-top:1px solid #ffffff1a}
+#view-dash .report-section .ds-tk {grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));margin:16px 0}
+#view-dash .report-section .ds-kpi :is(.ds-k,.ds-s) {font-size:14px;color:#b5c1d1}
+#view-dash .report-section svg {display:block;margin-top:18px}
+#view-dash .report-section .ds-kpis {grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr))}
+#view-games #dsloot .report-section {background:transparent;padding:20px 0 0;border:0;border-top:1px solid #ffffff1a;border-radius:0}
+#view-games .ds-ltw,#kpiblk .scroll {max-width:100%;overflow-x:auto}
+#view-overview #lupd .report-section>.panel {margin-bottom:14px}
+#view-overview #lupd .ludet {border:0;padding:0;margin:0}
+#view-biz #kpiblk {margin-top:20px}
+#view-stream #srone,#view-stream #srlive {margin-top:16px}
+#rpbody .pm-head+p+.report-label {margin:18px 0 8px}
+.report-section a {color:#ffce72}
 #view-dash .pm-legend b:before,#rpbody .pm-legend b:before {content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:currentColor;margin-right:7px}
 #view-dash .ds-g h3,.review-grid h3,.review-changes h3,#srsumb h3 {margin:0;color:#f2f5fc;font-size:clamp(18px,1.6vw,23px)}
 #view-dash .pm-head>span,.review-compare span,#srk span,.product-mini {color:#b5c1d1;font-size:15px}
@@ -224,12 +235,11 @@
 #srsum .srgrid {grid-template-columns:1fr!important}
 .chat-example {border-top:1px solid #333945;padding:14px 0;margin-top:12px}
 .chat-example p {margin:8px 0 0;line-height:1.55;font-size:16px}
-#view-stream>.review-fold {margin-top:15px}
 #view-games #gdots {display:none!important}
 #view-games #gdetail,#view-games #dsloot,#view-games #bg {margin-bottom:16px}
-#view-games .review-fold {padding:12px;background:#131821;margin-top:14px}
+#view-games .report-section {padding:12px;background:#131821;margin-top:14px}
 #view-games #bg {padding:0}
-#view-games #bg details {margin:0}
+#view-games #bg .report-section {margin:0}
 #genre-list h3 {margin:19px 0;color:#aed3ff;font-size:19px}
 .genre-row {grid-template-columns:30% 1fr 1fr;gap:40px;padding:12px;font-size:16px}
 .genre-row:nth-child(2) {color:#b6c0d1}
@@ -273,7 +283,7 @@
  .review-count {font-size:14px;gap:8px;margin-top:16px}
  .review-compare .review-count {grid-template-columns:1fr auto auto}
  .review-compare .review-count i {grid-row:2;grid-column:1/-1}
- .review-grid>div,.review-changes,.review-metrics>div,.review-fold,#view-stream #srk:not(:empty) {padding:15px}
+ .review-grid>div,.review-changes,.review-metrics>div,.report-section,#view-stream #srk:not(:empty) {padding:15px}
  .note-tabs,.note-facts,.option-row,.review-changes .vlist {grid-template-columns:1fr;gap:8px}
  #decision-content .note-tabs button {font-size:15px;text-align:left;padding:10px}
  .note-facts div+div {border:0;padding:0}
@@ -292,9 +302,12 @@
  #rpbody .pm-pair {grid-template-columns:1fr 42px 42px 58px;font-size:13px}
  .genre-row {grid-template-columns:1.1fr .9fr .7fr;font-size:13px;padding:10px 0;gap:8px}
  #genre-list h3 {font-size:16px;line-height:1.65}
- #view-games .review-fold {padding:10px}
+ #view-games .report-section {padding:10px}
  #view-games .ds-lpk input {max-width:100%}
  #view-games #dsloot {min-width:0;overflow:hidden}
+ #hpick .hpr {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px}
+ #hpick .hpr b {font-size:15px;overflow-wrap:anywhere}
+ #hpick .hpv {font-size:16px}
  #view-stream #srk .pm-head {font-size:14px}
 }
 

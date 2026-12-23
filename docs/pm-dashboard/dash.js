@@ -315,7 +315,7 @@
     const nums=rows.flatMap(r=>r.slice(1,3)), lo=Math.min(0,...nums), hi=Math.max(1,...nums);
     const pos=v=>100*(v-lo)/(hi-lo);
     const fmt=v=>(unit==='%p'&&v>0?'+':'')+v+unit;
-    return `<section class="ds-g pm-chart"><h3>${title}</h3>
+    return `<section class="ds-g pm-chart"><div class="pm-head"><h3>${title}</h3>${unit==='%'?'<a href="#report">업데이트 결과 리포트 →</a>':''}</div>
       <div class="pm-legend"><span>${safe(subtitle)}</span><b>${legend[0]}</b><b>${legend[1]}</b></div>
       ${rows.map(([name,a,b])=>`<div class="pm-pair"><strong>${safe(name)}</strong>
         <div class="pm-track" aria-hidden="true" style="--zero:${pos(0)}%">
@@ -384,11 +384,11 @@
      <h3>${safe(first?.title||'검토 항목 집계 중')}</h3><p>${safe(first?.action||AG?.judgment||'')}</p></div>
      <a href="#fdpm" data-choice="0">판단 노트 보기 →</a></section>
     ${mentions(c)}
-    <details class="review-fold"><summary>비추천 리뷰 내 주제별 언급률</summary>${responses(true)}<a href="#report">업데이트 결과 리포트 →</a></details>
-    <details class="review-fold"><summary>접속 지표와 AI 분석</summary>${kpis(c)}
+    ${responses(true)}
+    <section class="report-section"><h3 class="report-label">접속 지표와 AI 분석</h3>${kpis(c)}
     ${AG?.dash?`<p>${safe(AG.dash_at)} · ${safe(AG.dash)}</p>`:''}
-    <svg width="100%" viewBox="0 0 900 240" role="img" aria-label="월평균 동접과 업데이트 시점">${chart(c)}</svg></details>
-    <details class="review-fold"><summary>상품 구성과 게임별 사례</summary>
+    <svg width="100%" viewBox="0 0 900 240" role="img" aria-label="월평균 동접과 업데이트 시점">${chart(c)}</svg></section>
+    <section class="report-section"><h3 class="report-label">상품 구성과 게임별 사례</h3>
     <div class="ds-tk">${card('f','✓','참고할 것',BM.follow)}${card('a','✕','주의할 것',BM.avoid)}${card('u','→','우리라면',BM.ours)}</div>
    <div class="ds-brow">
     <section class="ds-g"><div class="ds-lab">퍼스트 디센던트 상품 구성별 비추천 변화</div>
@@ -403,7 +403,7 @@
      <div class="ds-bsub">외형 상품이지만 <span class="ds-dn">비추천 비율이 상승했다</span></div>
      <div class="ds-btl">${BM.odd.steps.map(([d, c, t]) => `<div><span class="ds-vd">${d}</span><i style="background:${c}"></i><span>${t}</span></div>`).join('')}</div>
      <div class="ds-note">${fill(BM.odd.check)}</div></section>
-   </div></details>`;
+   </div></section>`;
   }
 
   // 한 리뷰에 같은 단어가 여러 번 있어도 주제별 1건. 기간별 전체 리뷰가 분모다.
@@ -477,7 +477,7 @@
        ${option.options.map(([k,a,b],index)=>`<div class="option-row ${index===1?'preferred':''}"><b>${k}${index===1?'　추천':''}</b><span>${a}</span><span>${b}</span></div>`).join('')}</section>`:''}
       <div class="pm-decision"><section class="ds-g"><h3>${option?'재검토 조건':'대응 방향'}</h3>
         <p>${safe(option?.check||source.judgment||chosen.action)}</p>
-        <details><summary>우선순위 판단 기준</summary><dl class="pm-rules">${window.pmBrief.criteria.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details></section>
+        <section class="note-criteria"><h3>우선순위 판단 기준</h3><dl class="pm-rules">${window.pmBrief.criteria.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section></section>
        <section class="ds-g"><div class="pm-head"><h3>다음 검토 일정</h3>
        <b class="pm-label">${days==null?'등록된 일정 없음':days?'D-'+days:'오늘'}</b></div>
        <ul class="ds-todo">${upcoming.map(([d,t])=>`<li><em>${md(d)}</em>${t}</li>`).join('')}</ul></section></div>`;
@@ -562,8 +562,8 @@
     const BIG = [['동접', 'ccu', num, v => times(v, us.ccu)], ['긍정률', 'pos', v => v == null ? '–' : v + '%', gap], ['리뷰 수', 'reviews', num, v => times(v, us.reviews)]];
     const SMALL = [['출시', g => g.date.slice(0, 7).replace('-', '.')], ['정가', g => g.price == null ? '–' : g.price ? '₩' + n(g.price) : '무료'], ['특징', g => g.tags.filter(t => t !== '무료 플레이' && t !== '선정적 콘텐츠').slice(0, 3).join(', ')]];
     box.innerHTML = `<div class="ds-lab">루트슈터 장르 내 위치 · ${safe(L.built)} 기준</div><div id="genre-list"></div>
-     <details class="review-fold"><summary>비교작 선택과 세부 지표</summary><div class="ds-ltw"></div>
-     <div class="ds-lpk"><label for="dslq">경쟁작 고르기 <b></b></label><input type="search" id="dslq" placeholder="게임 이름 (한글·영어)" autocomplete="off"><div class="ds-chips"></div></div></details>`;
+     <section class="report-section"><h3 class="report-label">비교작 선택과 세부 지표</h3><div class="ds-ltw"></div>
+     <div class="ds-lpk"><label for="dslq">경쟁작 고르기 <b></b></label><input type="search" id="dslq" placeholder="게임 이름 (한글·영어)" autocomplete="off"><div class="ds-chips"></div></div></section>`;
     const table = box.querySelector('.ds-ltw'), chips = box.querySelector('.ds-lpk .ds-chips'), input = $('dslq');
     const drawTable = () => {
       const P = pick.map(find), blank = P.length < MAX ? '<td class="ds-lno"></td>' : '';
@@ -598,7 +598,7 @@
 
   // ---------- Steam 탭(#steam): 한국 게임 · 인기 순위 100위 · 인기 신작
   // 데이터: steam_games.json (steam_games.yml이 3시간마다 갱신, 공개 수치만). 여기서는 읽기만 한다
-  const SHORT = 20, STEAM = [['kr', '한국 게임'], ['top', '인기 순위 100위'], ['new', '인기 신작']];
+  const STEAM = [['kr', '한국 게임'], ['top', '인기 순위 100위'], ['new', '인기 신작']];
   function steam(T) {
     const box = document.querySelector('#dsst > section'), OURS = '2074920';
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -620,27 +620,25 @@
       return d ? `<span class="${d > 0 ? 'ds-up' : 'ds-dn'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}</span>` : '그대로';
     };
     const when = g => g.soon ? `${esc(g.release_text || '미정')} 예정` : esc((g.release || '').replace(/-/g, '.')) || '–';
-    let tab = 'kr', all = false;
+    let tab = 'kr';
     box.innerHTML = `<div class="ds-sth"><div class="ds-dtabs" role="group" aria-label="목록 고르기">${STEAM.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
       <input type="search" placeholder="게임·회사 이름" aria-label="게임·회사 이름으로 찾기" autocomplete="off"></div>
-     <div class="ds-stw"></div><button type="button" class="ds-to ds-more"></button>`;
-    const input = box.querySelector('input'), more = box.querySelector('.ds-more');
+     <div class="ds-stw"></div>`;
+    const input = box.querySelector('input');
     const draw = () => {
       const q = input.value.trim().toLowerCase(), L = LIST[tab].map((g, i) => [g, tab === 'kr' ? (g.soon ? '–' : i + 1) : g[tab + '_rank']])
         .filter(([g]) => !q || [g.name, g.name_en, g.dev, g.pub, g.kr_why].join(' ').toLowerCase().includes(q));
-      const shown = all || q ? L : L.slice(0, SHORT);
+      const shown = L;
       box.querySelectorAll('[data-k]').forEach(b => { const on = b.dataset.k === tab; b.classList.toggle('ds-on', on); b.setAttribute('aria-pressed', on); });
       // 비교표와 같은 이유로 머리글에 th를 쓰지 않는다 (app.js가 휴대폰에서 th 표를 카드로 바꾼다)
       const head = ['순위', '게임', '지금 동접', '동접 흐름', '24시간 최고', tab === 'top' ? '지난주 대비' : '출시일', '리뷰 긍정률'];
       box.querySelector('.ds-stw').innerHTML = shown.length ? `<table><thead><tr>${head.map(h => `<td role="columnheader">${h}</td>`).join('')}</tr></thead><tbody>${shown.map(([g, rank]) => `<tr${g.appid === OURS ? ' class="ds-us"' : ''}><td>${rank}</td>
         <td><a href="https://store.steampowered.com/app/${encodeURIComponent(g.appid)}/" target="_blank" rel="noopener">${esc(g.name)}</a>${tab !== 'kr' && kr(g) ? '<i>한국 게임</i>' : tab !== 'top' && g.top_rank ? `<i>인기 ${g.top_rank}위</i>` : ''}<small>${esc([kr(g) && g.kr_why || g.dev, g.group !== '기타' && g.group].filter(Boolean).join(' · '))}</small></td>
         <td><b>${g.soon && tab === 'kr' ? '출시 전' : num(g.ccu_now)}</b></td><td>${spark(g)}</td><td>${num(g.peak24)}</td><td>${tab === 'top' ? move(g) : when(g)}</td><td>${g.reviews?.pos == null ? '–' : Math.round(g.reviews.pos) + '%'}</td></tr>`).join('')}</tbody></table>` : '<p class="ds-stn">맞는 게임이 없어요.</p>';
-      more.hidden = shown.length === L.length;
-      more.textContent = `나머지 ${L.length - shown.length}개 더 보기`;
     };
     box.addEventListener('click', e => {
       const b = e.target.closest('[data-k]');
-      if (b) { tab = b.dataset.k; all = false; draw(); } else if (e.target === more) { all = true; draw(); }
+      if (b) { tab = b.dataset.k; draw(); }
     });
     input.addEventListener('input', draw);
     draw();

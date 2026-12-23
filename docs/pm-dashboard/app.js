@@ -202,8 +202,8 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
   c.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(down||innerWidth>=1000)return;const k=near();if(k&&k!==RS)pick(k)},160)},{passive:true});
   if(window.ResizeObserver)new ResizeObserver(()=>{if(c.clientWidth) {go(cur(),false);drawRv()}}).observe(c);
   setTimeout(()=>{__gSync(RS);go(cur(),false)},0)})($('gcards'));
- const extra=el('details','review-fold');
- extra.append(el('summary','','선택한 게임의 연간 업데이트 지표와 Steam 정보'),$('gbanner'),$('gstats'),document.querySelector('.rvsh'),$('rvsum'));
+ const extra=el('section','report-section');
+ extra.append(el('h3','report-label','연간 업데이트 지표와 Steam 정보'),$('gbanner'),$('gstats'),document.querySelector('.rvsh'),$('rvsum'));
  $('gdetail').append(extra);
  document.querySelector('.rvt').textContent='비추천 비율 추이 · 각 날짜까지 14일 집계';
  pick(G[1].short)}
@@ -213,9 +213,9 @@ if(D.bungie&&D.bungie.groups){const BG=D.bungie.groups['엔드게임 PvE'];if(BG
  const fill=(id,list)=>list.slice(0,8).forEach(([k,v])=>{const t=el('div','t'),i=el('i');i.style.width=v+'%';t.append(i);$(id).append(el('div','',k),t,el('div','n',v.toFixed(0)+'%'),el('div',''))});
  const tb=Object.keys(P).find(b=>b.includes('요격전 4'));if(tb){const ds=Object.keys(P[tb]).sort(),L=P[tb][ds[ds.length-1]].pick;fill('bgt',Object.entries(L).sort((a,b)=>b[1]-a[1]))}
  fill('bgw',BG.weapon_share);fill('bgc',BG.class_share);
- const bg=$('bg'),fold=el('details','review-fold');
+ const bg=$('bg'),builds=el('section','report-section');
  bg.querySelector('h2').remove();$('bgnote').remove();
- fold.append(el('summary','','게임별 인기 빌드 · 계승자 / 무기 / 클래스'),bg.querySelector('.grid'));bg.append(fold);
+ builds.append(el('h3','report-label','게임별 인기 빌드 · 계승자 / 무기 / 클래스'),bg.querySelector('.grid'));bg.append(builds);
 }}
 
 // ---- 구간 비교 ----
@@ -606,10 +606,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
 {
  const one=$('srone'),live=$('srlive');
  document.querySelector('.srhead .h1').textContent='유튜브 라이브 반응';
- for(const [target,title] of [[one,'방송별 채팅 흐름과 원문'],[live,'라이브 알림과 최근 방송']]){
-   const more=el('details','review-fold');
-   more.append(el('summary','',title),target);$('view-stream').append(more);
- }
+ $('view-stream').append(one,live);
  if(D.live?.checked_at_kst)document.querySelector('.srhead .lusrc').append(el('span','','마지막 확인 '+D.live.checked_at_kst.replace('T',' ')));
 }
 // ---- 실시간 방송 알림 (data/youtube_live.json, 마지막 확인 기준) ----
@@ -671,13 +668,17 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   const box=el('div','o3hist cmp');rows.forEach(([g,v])=>{const row=el('div','hr'+(g===T?' us':''));row.innerHTML=`<span>${g.short||g.name}${g.measured14<3?' <small>n='+g.measured14+'</small>':''}</span><i><em style="width:${Math.abs(v)/m*50}%;${v>=0?'left:50%':'right:50%'}"></em></i><b class="${cls(v)}">${f1(v)}</b>`;box.append(row)});c.append(box)}
  render();fetch('summary.json').then(r=>r.json()).then(j=>{window.__sum=j;render()}).catch(()=>{});fetch('reviews.json').then(r=>r.json()).then(j=>{window.__rev=j;render()}).catch(()=>{})})();
 
-// ---- 근거 리뷰 펼치기 · 시즌 체크리스트 · 첫 화면 버튼 ----
+// ---- 근거 리뷰 표시 · 시즌 체크리스트 · 첫 화면 버튼 ----
 (()=>{const BAD=/fuck|shit|병신|씨발|ㅅㅂ|ㅈ같|ㅈㄴ|retard/i;let RVp=null;const getR=()=>RVp||(RVp=fetch('reviews.json').then(r=>r.json()).catch(()=>[]));
- document.querySelectorAll('details.evd').forEach(d=>d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.done)return;d.dataset.done=1;const box=d.querySelector('.evl');box.textContent='…';const R=await getR();
+ const loadEvidence=()=>{
+  if(location.hash!=='#insight')return;
+  document.querySelectorAll('.evd:not([data-done])').forEach(async d=>{d.dataset.done=1;const box=d.querySelector('.evl');box.textContent='…';const R=await getR();
   const re=new RegExp(d.dataset.rx,'i'),dr=(d.dataset.dr||'').split(',').filter(Boolean).map(x=>x.split(':'));
   const L=R.filter(r=>!r.up&&r.t&&r.t.length>=25&&r.t.length<=220&&!BAD.test(r.t)&&re.test(r.t)&&(!dr.length||dr.some(([a,b])=>r.d>=a&&r.d<=b))&&['koreana','english'].includes(r.lang)).sort((a,b)=>b.h-a.h).slice(0,3);
   box.innerHTML='';if(!L.length){box.append(el('p','evn','해당 리뷰 없음'));return}
-  L.forEach(r=>{const q=el('blockquote');q.append(el('p','',r.t.replace(/\s+/g,' ')),el('cite','',`${r.d} · ${r.h.toLocaleString()}시간 · ${r.lang==='koreana'?'한국어':'영어'}`));box.append(q)})}));
+  L.forEach(r=>{const q=el('blockquote');q.append(el('p','',r.t.replace(/\s+/g,' ')),el('cite','',`${r.d} · ${r.h.toLocaleString()}시간 · ${r.lang==='koreana'?'한국어':'영어'}`));box.append(q)})});
+ };
+ addEventListener('hashchange',loadEvidence);loadEvidence();
  const W=document.querySelector('.cwiz');if(W){const S=[...W.querySelectorAll('.cstep')],N=S.length,done=W.querySelector('.cdone');let i=0;let mem={};try{mem=JSON.parse(localStorage.getItem('tfd-chk')||'{}')}catch(e){}
   W.querySelectorAll('input[type=checkbox]').forEach(c=>{c.checked=!!mem[c.dataset.k];c.onchange=()=>{mem[c.dataset.k]=c.checked;try{localStorage.setItem('tfd-chk',JSON.stringify(mem))}catch(e){}show()}});
   const tot=W.querySelectorAll('input[type=checkbox]').length;
@@ -799,7 +800,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
     <small>${diff==null?'':'직전 대비 '+sg(diff)+'%p · '}리뷰 ${count}건</small></div>`;
    $('rpbody').innerHTML=`
      <section class="panel"><div class="pm-head"><h2>${cur}　${md(I.date)} 적용</h2><span>검증 완료 · ${I.verdict[1]}</span></div>
-      <p>${I.take}</p><details><summary>주요 변경 사항</summary><ul class="vlist">${I.patch.map(t=>`<li>${t}</li>`).join('')}</ul></details></section>
+      <p>${I.take}</p><h3 class="report-label">주요 변경 사항</h3><ul class="vlist">${I.patch.map(t=>`<li>${t}</li>`).join('')}</ul></section>
      <div class="review-metrics">${metric('직전 14일',S.before,null,S.n[0])}${metric('직후 7일',S.after7,S.c7,S.n[1])}${metric('직후 14일',S.after14,S.c14,S.n[2])}</div>
      <section class="panel"><div class="pm-head"><h2>비추천 리뷰 내 주제별 언급률</h2>
       <div class="pm-legend"><b>직전 14일</b><b>직후 7일</b></div></div>
@@ -811,10 +812,10 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
      <section class="panel pm-highlight"><div class="pm-head"><h3>다음 검토 사항</h3><a href="#fdpm">판단 노트 보기 →</a></div>
        ${cur==='1.4.5'?'<p>성장 이벤트와 패스 판매 일정을 분리해 반응을 확인합니다. 무기 밸런스도 함께 바뀌어 패스만의 영향은 구분하기 어렵습니다.</p>':''}
        ${I.next.map(([k,t])=>`<p class="rpnext"><span class="${k==='유지'?'keep':'fix'}">${k}</span>${t}</p>`).join('')}</section>
-     <details class="review-fold"><summary>플레이 시간별 리뷰와 원문 · 과거 패치 비교</summary>
+     <section class="report-section"><h3 class="report-label">플레이 시간별 리뷰와 원문 · 과거 패치 비교</h3>
       <p>비추천 중 기존 유저 비중　${I.vet[0]}% → ${I.vet[1]}%</p>
       <ul class="vlist">${[...I.lines,...I.compare].map(t=>`<li>${t}</li>`).join('')}</ul>
-      <div class="rpq">${I.quotes.map(([t,k,h,up])=>`<blockquote class="${up?'p':'n'}"><p>${t}</p><cite>${k} · ${h.toLocaleString()}시간</cite></blockquote>`).join('')}</div></details>`};
+      <div class="rpq">${I.quotes.map(([t,k,h,up])=>`<blockquote class="${up?'p':'n'}"><p>${t}</p><cite>${k} · ${h.toLocaleString()}시간</cite></blockquote>`).join('')}</div></section>`};
   document.addEventListener('click',event=>{
     if(event.target.closest('#rpbody a[href="#fdpm"]')){
       window.pmBrief.selected=0;
