@@ -168,7 +168,7 @@ fetch('voc.json').then(r=>r.json()).then(j=>{const U=$('lupd');if(!U||!j.compare
  // 다음 월요일 예정 1줄 + 가장 최근 리포트 1줄만. 월요일 리포트가 나가면 지난 것은 내려가고 새 것이 그 자리에 들어옴
  const O=Z.ops||{},H=(O.history||[]).slice(0,1),LS=O.last||{},W=['일','월','화','수','목','금','토'],E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const md=d=>{const x=new Date(d+'T00:00:00Z');return `${x.getUTCMonth()+1}/${x.getUTCDate()} (${W[x.getUTCDay()]})`};
- {const h=E('h3','lsh');h.append('주간 리포트');B.append(h)}
+ {const h=E('h3','lsh');h.append('주간 사업 리포트');B.append(h)}
  // 다음 작성일은 오늘(한국 시간) 기준: 오늘이 월요일이고 아직 안 썼으면 오늘, 아니면 다음 월요일
  const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);let nx;{const x=new Date(today+'T00:00:00Z');if(!(x.getUTCDay()===1&&!(H[0]&&H[0].date>=today)))do{x.setUTCDate(x.getUTCDate()+1)}while(x.getUTCDay()!==1);nx=x.toISOString().slice(0,10)}
  if(nx){const d=E('div','lrr lrnx');d.append(E('i','ck','○'),E('b','',md(nx)),E('span','','09:47 예정'));B.append(d)}

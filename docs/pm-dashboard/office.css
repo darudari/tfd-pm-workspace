@@ -10,7 +10,6 @@
 #view-office .ofcard{background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:12px 14px}
 #view-office .ofcard p{margin:4px 0;font-size:13.5px;line-height:1.5}
 #view-office .ofh{margin:8px 2px 0;font-size:12.5px;color:#6b7280;font-weight:700}
-@keyframes ofpb{to{width:85%}}
 @media(max-width:1200px){#view-office .ofw{grid-template-columns:minmax(0,1fr)}}
 
 /* 닉네임(머리 바로 위)과 말풍선(그 위): 위치는 office.js가 머리를 따라 매 프레임 정함 */
@@ -31,9 +30,6 @@
 #view-office .ofsteps b{display:block;font-size:13.5px}
 #view-office .ofsteps small{color:#6b7280;font-size:12px}
 #view-office .ofsteps li:not(.done):not(.now){color:#9aa1ad}
-#view-office .ofpb{display:block;height:4px;border-radius:4px;background:#e6e8ec;margin-top:6px;overflow:hidden}
-#view-office .ofpb i{display:block;height:100%;width:40%;background:#2563eb;border-radius:4px;animation:ofpb 2.4s ease-in-out infinite alternate}
-@keyframes ofpb{to{width:85%}}
 
 #view-office .ofrail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 14px 6px 0;border-right:1px solid #d5d9e0}
 
@@ -67,9 +63,8 @@
 #view-office .ofr :is(.ofroom small,.ofsteps small){color:#9aa3b2}
 #view-office .ofsteps li::before{background:#171b22;border-color:#4b5563}
 #view-office .ofsteps li::after{background:#2a303b}
-#view-office .ofsteps li.done::before{background:#e9edf3;border-color:#e9edf3}
-#view-office .ofsteps li:not(.done):not(.now) b{color:#6b7280}
-#view-office .ofpb{background:#2a303b}
+#view-office .ofsteps li.done::before{background:#53d4aa;border-color:#53d4aa}
+#view-office .ofsteps li:not(.done):not(.now) b{color:#b9c4d2}
 #view-office .ofr .lside{border-radius:14px;padding:16px 18px}
 #view-office .ofr .lsh{font-size:17px}
 #view-office .ofr .lrr b{font-size:15px}
@@ -78,9 +73,17 @@
 #view-office .ofstage{position:relative;flex:none}
 #view-office #ofcv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #view-office .ofname{position:absolute;left:50%;top:30%;transform:translate(-50%,-100%);color:#fff;font-size:14px;font-weight:800;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #0b0d12,0 0 8px #0b0d12}
-/* 지금 하는 일: 제목까지 한 상자 안에 */
+/* 업데이트 효과 검증 */
 #view-office #ofp-s{background:#171b22;border:1px solid #2a303b;border-radius:14px;padding:14px 16px 14px;box-shadow:0 12px 32px rgba(17,24,39,.08),0 2px 6px rgba(17,24,39,.05)}
-#view-office #ofp-s .ofh{margin:0 0 14px 4px;font-size:14px;font-weight:700;color:#fff}
+#view-office #ofp-s .ofh{margin:0 0 9px;font-size:18px;color:#fff}
+#of-version{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:#dce5f2;margin-bottom:16px}
+#of-version b{font-size:16px;color:#ffce78;padding:3px 10px;border-radius:8px;background:#ffbc4717}
+#ofp-s #ofsteps b{font-size:15px}
+#ofp-s #ofsteps small{display:block;font-size:13px;line-height:1.55;margin-top:3px;color:#b5c1d1}
+#ofp-s #ofsteps strong{color:#f0f5fe}
+#ofp-s #ofsteps .now b,#ofp-s #ofsteps .now strong{color:#97c5ff}
+#view-office #ofp-s .ofrep{display:flex;align-items:center;justify-content:space-between;border:0;border-top:1px solid #313844;border-radius:0;margin-top:14px;padding:12px 0 0;font-size:14px;color:#a8ccff;font-weight:700}
+#view-office #ofp-s .ofrep:hover{text-decoration:underline}
 #view-office #ofp-s .ofsteps{background:none;border:0;box-shadow:none;padding:0}
 #view-office .oftag{position:absolute;left:50%;top:20%;transform:translate(-50%,-100%);background:#fff;border:2px solid #111827;border-radius:16px;padding:9px 14px;font-size:14px;font-weight:600;line-height:1.45;max-width:min(300px,90%);width:max-content;text-align:center;color:#111827;transition:opacity .35s;pointer-events:none}
 #view-office .oftag::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid #111827;border-bottom:2px solid #111827;transform:translateX(-50%) rotate(45deg)}

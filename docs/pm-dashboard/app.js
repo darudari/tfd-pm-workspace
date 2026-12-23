@@ -770,7 +770,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
 // ---- 분석 리포트: 업데이트 결과 리포트 ----
 (()=>{if(!$('rpbody'))return;
  fetch('reports.json').then(r=>r.ok?r.json():null).catch(()=>null).then(RP=>{if(!RP){$('rpbody').innerHTML='<p class="muted2">리포트 없음</p>';return}
-  const md=d=>d.slice(5).replace('-','/'),sg=x=>(x>0?'+':'')+x;let cur=RP.order[0];
+  const md=d=>d.slice(5).replace('-','/'),sg=x=>(x>0?'+':'')+x;let cur=RP.order.find(v=>RP.items[v]) || RP.order[0];
   const draw=()=>{
    $('rpsel').innerHTML=[...RP.order,'누적 패턴'].map(v=>`<button class="rpc${v===cur?' on':''}" data-v="${v}">${v}</button>`).join('');
    $('rpsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;draw()});

@@ -1,4 +1,5 @@
 // 홈(오피스): 왼쪽 아이콘 메뉴, 가운데 기존 홈 화면, 오른쪽 PM될래요 수집 상태 · 지금 하는 일 · 카드 3개
+import { patchReview } from './patch-review.js';
 import * as THREE from './vendor/three.module.min.js';
 import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 
@@ -25,7 +26,7 @@ if (view) {
   const n = v => Number(v).toLocaleString('ko-KR');
   const md = s => { const [, m, d] = String(s).slice(0, 10).split('-'); return `${+m}/${+d}`; };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  const kday = off => new Date(Date.now() + off * 864e5).toLocaleDateString('en-CA', { timeZone: 'Asia/Seoul' });
+  const kday = off => new Date(Date.now() + 9 * 36e5 + off * 864e5).toISOString().slice(0,10);
   const today = kday(0), tmr = kday(1);
   const nodes = D.pipeline?.nodes || [];
   const STAT = { stale: '늦어지고 있어요', failed: '끊겼어요', off: '꺼져 있어요' };
@@ -95,28 +96,66 @@ if (view) {
   };
   setTimeout(() => { say(); setInterval(say, 6000); }, 2500); // 처음엔 '오늘 현황 확인 중…'
 
-  // ---------- 오른쪽 스레드: PM될래요 수집 상태 · 지금 하는 일
-  const steps = $('ofsteps');
-  if (steps) {
-    const nx = cal.find(c => c.kind === 'patch');
+  // ---------- 홈 우측: Steam 리뷰의 업데이트 전후 변화
+  function showPatchReview() {
+    const steps = $('ofsteps'), version = $('of-version');
+    if (!steps || !version) return;
+    const collected = D.last_run?.status === 'success' ? D.last_run.run_at_kst?.slice(0,10) : null;
+    const calendarDay = kday(0);
+    const review = patchReview(up?.[1], calendarDay, collected, D.daily);
+    if (!review) {
+      version.textContent = '업데이트 일정 확인 중';
+      steps.replaceChildren();
+      return;
+    }
+    const {age, before, week, fortnight} = review;
+    version.innerHTML = `<span>Ver. ${esc(up[0])}</span><b>${age ? 'D+' + age : 'D-Day'}</b>`;
+    const stats = w => {
+      if (w.state === 'missing') return '일별 리뷰 집계 미완료';
+      if (!w.through) return '리뷰 수집 대기 중';
+      if (!w.count) return '집계된 리뷰 없음';
+      return `비추천 <strong>${w.rate}%</strong> · 리뷰 ${n(w.count)}건`;
+    };
+    const step = (state,title,info) => `<li class="${state}"><b>${title}</b><small>${info}</small></li>`;
+    const checkpoint = (w, num, title, active) => {
+      const complete = w.state === 'closed';
+      const label = age < num ? '검토 예정' : age === num ? '오늘 검토' : complete ? '집계 완료' : '집계 대기';
+      const timeline = `D+${num} · ${md(w.due)} ${label}`;
+      let lines = [];
+      if (age >= (num === 7 ? 1 : 8)) {
+        if (w.through && !complete) lines.push(md(w.through) + '까지 중간 집계');
+        lines.push(stats(w));
+      }
+      lines.push(timeline);
+      return step(complete ? 'done' : active ? 'now' : '', title, lines.join('<br>'));
+    };
     steps.innerHTML = [
-      ['done', '자동 수집 확인', issues.length ? `문제 ${issues.length}개 발견` : `${nodes.length}개 모두 정상`],
-      ['done', '오늘 현황 정리', '동접 · 리뷰 · 라이브 방송'],
-      ['now', nx ? '다음 패치 지켜보기' : '업데이트 반응 지켜보기', nx ? `${nx.name.replace(/ \(KST\)/, '')} · ${md(nx.date)}` : (up ? `${up[0]} 이후 리뷰` : '')],
-      ['', '주간 리포트', '매주 월요일 아침'],
-    ].map(([c, b, s]) => `<li class="${c}"><b>${b}</b><small>${esc(s)}</small>${c === 'now' ? '<span class="ofpb"><i></i></span>' : ''}</li>`).join('');
+      step(before.state === 'closed' ? 'done' : '', '업데이트 직전 14일', stats(before)),
+      step('done', '업데이트 적용', md(up[1]) + ' (' + '일월화수목금토'[new Date(up[1]).getUTCDay()] + ')'),
+      checkpoint(week, 7, '초기 유저 반응 분석', age <= 7),
+      checkpoint(fortnight, 14, '반응 지속 여부 검증', age > 7)
+    ].join('');
   }
+  showPatchReview();
+  // 장시간 열어 놓은 탭에서도 검토일은 자정에 전환하고 집계 시점은 유지한다.
+  let displayedDay = today;
+  setInterval(() => {
+    if (displayedDay !== kday(0)) {
+      displayedDay = kday(0);
+      showPatchReview();
+    }
+  }, 60000);
 
   // ---------- 홈 카드
   const lv = liveFresh ? (D.live?.lives?.length || 0) : 0;
   const dayWord = d => d === today ? '오늘' : d === tmr ? '내일' : md(d);
-  // 오른쪽 지금 하는 일 아래 카드 2개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
+  // 오른쪽 업데이트 검증 아래 카드 2개 (문구는 docs/UI_COPY_GUIDE.md): 보기 전용
   // 실시간 방송은 유튜브 로고
   const LOGO = {
     yt: '<svg viewBox="0 0 28 20" width="30" height="22" aria-label="유튜브"><rect width="28" height="20" rx="6" fill="#ff0033"/><path d="M11 6v8l7-4z" fill="#fff"/></svg>' };
   const HOME = [
-    { r: 'overview', emo: '⏰', name: '일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
-    { r: 'stream', logo: 'yt', name: '실시간 방송 리뷰 수집', sum: lv ? `라이브 ${lv}개 진행 중` : liveFresh ? `지금 라이브 없음 · ${liveHM} 확인` : liveWhen ? `마지막 확인 ${liveWhen}` : '라이브 없음' },
+    { r: 'overview', emo: '⏰', name: '주요 운영 일정', sum: cal[0] ? `${dayWord(cal[0].date)} ${cal.filter(c => c.date === cal[0].date).map(c => c.name.replace(/ \(KST\)/, '')).join(' · ')}` : '—' },
+    { r: 'stream', logo: 'yt', name: '유튜브 라이브 현황', sum: lv ? `라이브 ${lv}개 진행 중` : liveFresh ? `지금 라이브 없음 · ${liveHM} 확인` : liveWhen ? `마지막 확인 ${liveWhen}` : '라이브 없음' },
   ];
   // 맨 왼쪽 아이콘 메뉴: 각 화면으로 이동
   const SV = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
