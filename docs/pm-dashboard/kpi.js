@@ -98,19 +98,40 @@ function revPanel(){const el=$('krev');if(!el||!RE||!RE.rows)return;el.replaceCh
  const t1='동접은 전달보다 '+(a<ap?'조금 줄었고':'늘었고')+', 1년 전의 약 '+Math.round(a/ay*100)+'% 수준이에요. 다만 최고 동접은 전달보다 '+(p>pp?'올라':'내려')+' 반짝 몰리는 날은 있어요.';
  const t2=(rc&&rp?'최근 30일 평가는 직전 30일보다 '+(rc.pct>rp.pct?'좋아졌지만':'나빠졌고')+', ':'')+'Steam 판매 순위는 '+(tsT.some(r=>r.rank)?'일부 국가에서만 100위 안이에요.':'미국·한국 모두 100위 밖이에요.');
  [t1,t2].forEach(t=>{const li=E('li',null,t);L.append(li)})})();
-(()=>{const L=$('btodol');if(!L)return;const a=avg(last),ay=avg(ym(last,-12)),KM=(D.warroom||{}).kind_median||{},pm=KM['패스'];
- const items=[
-  ['월평균 동접',ay&&a?'전년 동월 '+ay.toLocaleString()+'명 → '+a.toLocaleString()+'명':'전년 동월 비교 자료 부족'],
-  ['패스 출시 월 동접',pm?'전월 대비 변화율 중앙값 '+(pm.median>0?'+':'')+pm.median+'%':'집계 중'],
-  ['Steam 판매 순위',tsTxt],
-  ['Steam 긍정률',rc&&rp?'직전 30일 '+rp.pct.toFixed(1)+'% → 최근 30일 '+rc.pct.toFixed(1)+'%':'집계 중']];
- items.forEach(([k,t])=>{const li=E('li');li.append(E('b',null,k),document.createTextNode(t));L.append(li)})})();
-(()=>{const el=$('bpaidk');if(!el)return;const KM=(D.warroom||{}).kind_median||{};const rows=[['패스','#5b9cf0'],['콜라보','#c48cf5'],['번들','#8b93a3'],['기타 (할인·쿠폰 등)','#8b93a3','기타']];
- const mx=Math.max(...rows.map(r=>Math.abs((KM[r[2]||r[0]]||{}).median||0)))||1;
- el.classList.add('bpdg');rows.forEach(([n,c,key])=>{const m=KM[key||n];if(!m)return;const v=m.median;
-  const col=v>=0?c:'#e8673f',r=42,C=2*Math.PI*r,len=Math.min(1,Math.abs(v)/100)*C,d=E('div','bpd');
-  d.innerHTML=`<svg viewBox="0 0 110 110" width="150" height="150"><circle cx="55" cy="55" r="${r}" fill="none" stroke="#2a303b" stroke-width="12"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${len} ${C}" transform="${v<0?'translate(110 0) scale(-1 1) ':''}rotate(-90 55 55)" /><text x="55" y="62" text-anchor="middle" font-size="22" font-weight="800" fill="${v>=0?'#5ec8a0':'#e8673f'}">${v>0?'+':''}${v}%</text></svg><b>${n}</b>`;
-  el.append(d)})})();
+(()=>{
+ const metrics=$('btodo'),prev=ym(last,-1);
+ const change=get=>get(prev)&&get(last)!=null?'전월 대비 '+sg(Number(((get(last)/get(prev)-1)*100).toFixed(1)))+'%':'전월 자료 없음';
+ const sales=tsT.length&&tsT.every(r=>!r.rank)?'100위 밖':tsTxt;
+ metrics.className='review-metrics'; metrics.replaceChildren();
+ for(const [title,v,desc] of [
+   [Number(last.slice(5))+'월 평균 동시접속자',fmt(avg(last))+'명',change(avg)],
+   [Number(last.slice(5))+'월 최고 동시접속자',fmt(pk(last))+'명',change(pk)],
+   ['주간 판매 순위',sales||'집계 중',tsT.map(r=>r.country).join(' · ')+' '+(tsWeek||'')],
+   ['최근 30일 추천 비율',rc?rc.pct.toFixed(1)+'%':'집계 중',rp&&rc?'이전 30일 대비 '+sg(Number((rc.pct-rp.pct).toFixed(1)))+'%p':'']
+ ]){
+   const tile=E('div');tile.append(E('span',null,title),E('strong',null,v),E('small',null,desc));metrics.append(tile);
+ }
+ const graph=$('bccu').closest('section'),salesPanel=$('bpaidk').closest('section'),row=E('div','review-grid kpi-charts');
+ graph.querySelector('h2').textContent='월평균 동시접속자 추이 · 최근 12개월';
+ graph.before(row); row.append(graph,salesPanel);
+ const paid=$('bpaidk'),KM=D.warroom?.kind_median||{};
+ paid.append(E('p',null,'전월 대비 월평균 동접 증감률 중앙값'));
+ const mx=Math.max(1,...Object.values(KM).map(r=>Math.abs(r.median||0)));
+ for(const [name,key] of [['패스','패스'],['협업 상품','콜라보'],['번들','번들'],['기타','기타']]){
+   const v=KM[key]?.median;if(v==null)continue;
+   const item=E('div','paid-row'),track=E('div'),bar=E('i');
+   bar.style.width=50*Math.abs(v)/mx+'%';item.classList.toggle('minus',v<0);
+   track.append(bar);item.append(E('span',null,name),track,E('b',null,sg(v)+'%'));paid.append(item);
+ }
+ const ach=document.querySelector('.bachp'),tip=ach.querySelector('.aai');
+ const [a,b]=[...ach.querySelectorAll('.ach strong')].map(el=>parseFloat(el.textContent));
+ ach.querySelector('h2').textContent='초반 진행 구간별 Steam 업적 달성률';
+ ach.querySelectorAll('em,.atag').forEach(x=>x.remove());
+ tip.replaceChildren(E('b',null,'튜토리얼과 킹스턴 완료율 차이'),E('strong',null,Number.isFinite(a-b)?Math.abs(a-b).toFixed(1)+'%p':'집계 중'),
+  '첫 지역의 임무 길이와 보상 구성을 점검합니다. 실제 이탈 규모는 구간별 플레이 기록으로 확인해야 합니다.');
+ const panel=$('kpiblk'),fold=E('details','review-fold');
+ panel.before(fold);fold.append(E('summary',null,'KPI 목표 관리와 매출 추정 기준'),panel);
+})();
 (()=>{const el=$('hpickb'),mb=$('hpm');const P=DD.picks||{};const keys=Object.keys(P);if(!el||!keys.length)return;
  const modes=[...new Set(keys.map(k=>k.replace(/\s*\d인$/,'')))],sizes=[...new Set(keys.map(k=>(k.match(/\d인$/)||[''])[0]))].filter(Boolean);
  let md=modes.find(m=>m.includes('요격전'))||modes[0],sz=sizes.includes('4인')?'4인':sizes[0];

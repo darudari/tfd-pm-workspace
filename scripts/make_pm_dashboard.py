@@ -6,6 +6,7 @@
 화면 코드는 docs/pm-dashboard/biz.js, 스타일은 biz.css (원본 대시보드 style.css 위에 얹음). 표준 라이브러리만 사용.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -147,6 +148,14 @@ def main():
                      lambda m: m.group(1) + data + m.group(2), html, count=1, flags=re.S)
     if not n:
         raise SystemExit("biz-data 자리를 못 찾음")
+    # Refresh local asset URLs on deployment without touching embedded snapshot data.
+    def asset(match):
+        name = match.group(2)
+        digest = hashlib.sha256((page.parent / name).read_bytes()).hexdigest()[:10]
+        return f'{match.group(1)}{name}?v={digest}"'
+
+    new = re.sub(r'(<(?:script src|link rel="stylesheet" href)=")([a-z0-9_-]+\.(?:js|css))(?:\?v=[a-f0-9]+)?"',
+                 asset, new)
     page.write_text(new, encoding="utf-8")
     print(f"갱신 -> {page.relative_to(ROOT)}")
 

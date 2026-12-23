@@ -188,10 +188,10 @@ function tipOf(box){let t=box.querySelector('.tip');if(!t){t=E('div','tip');t.hi
  const bp=up.filter(i=>D.paid.some(p=>p[1].slice(0,7)===c[i][0]&&/배틀패스|배틀 패스/.test(p[3]))).length,dn=up.filter(i=>i+1<c.length&&c[i+1][1]<c[i][1]).length;
  ['2년 동안 동접이 계속 줄어, 지금은 2024년 10월의 약 '+Math.round(z[1]/a[1]*100)+'% 수준이에요.','새 배틀패스가 나올 때만 잠깐 오르고, 대부분 한 달 만에 다시 떨어져요.'].forEach(t=>{const li=document.createElement('li');li.textContent=t;L.append(li)})}}
 function ccu(){const el=$('bccu'),W=el.clientWidth;if(!W)return;el.querySelectorAll('svg').forEach(s=>s.remove());
- const rows=D.ccu.filter(r=>r[0]>='2024-10'),H=250,ml=48,mr=14,mt=16,mb=26,n=rows.length;
- const X=i=>ml+(W-ml-mr)*i/(n-1),mx=Math.ceil(Math.max(...rows.map(r=>r[1]))*1.1/5000)*5000,Y=v=>mt+(H-mt-mb)*(1-v/mx);
+ const rows=D.ccu.slice(-12),H=250,ml=48,mr=14,mt=16,mb=26,n=rows.length;
+ const X=i=>ml+(W-ml-mr)*i/Math.max(1,n-1),interval=Math.max(1000,Math.ceil(Math.max(...rows.map(r=>r[1]))/5000)*1000),mx=Math.ceil(Math.max(...rows.map(r=>r[1]))*1.1/interval)*interval,Y=v=>mt+(H-mt-mb)*(1-v/mx);
  const svg=S('svg',{height:H,role:'img','aria-label':'월 평균 동접 꺾은선'});
- for(let g=0;g<=mx;g+=5000){svg.append(S('line',{x1:ml,x2:W-mr,y1:Y(g),y2:Y(g),stroke:'rgba(255,255,255,.07)'}));const t=S('text',{x:ml-8,y:Y(g)+4,'text-anchor':'end'});t.textContent=g?g/1000+'k':'0';svg.append(t)}
+ for(let g=0;g<=mx;g+=interval){svg.append(S('line',{x1:ml,x2:W-mr,y1:Y(g),y2:Y(g),stroke:'rgba(255,255,255,.07)'}));const t=S('text',{x:ml-8,y:Y(g)+4,'text-anchor':'end'});t.textContent=g?g/1000+'k':'0';svg.append(t)}
  const step=Math.max(1,Math.ceil(n/(W/70)));rows.forEach((r,i)=>{if(i%step)return;const t=S('text',{x:X(i),y:H-6,'text-anchor':'middle'});t.textContent=r[0].slice(2).replace('-','.');svg.append(t)});
  [['2025-08','시즌 3'],['2026-08','시즌 4']].forEach(([m,l])=>{const i=rows.findIndex(r=>r[0]===m);if(i<0)return;svg.append(S('line',{x1:X(i),x2:X(i),y1:mt,y2:H-mb,stroke:'rgba(245,181,68,.5)','stroke-dasharray':'3 3'}));const t=S('text',{x:X(i)+4,y:mt+10});t.textContent=l;t.style.fill='var(--acc)';svg.append(t)});
  svg.append(S('path',{d:rows.map((r,i)=>(i?'L':'M')+X(i)+','+Y(r[1])).join(''),fill:'none',stroke:'var(--acc)','stroke-width':2.5}));

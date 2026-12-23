@@ -140,7 +140,10 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
  rows('rvo',O.reactions);
  function drawRv(){const V=G.find(g=>g.short===RS);rows('rvr',V.reactions);$('rvrname').textContent=V.name+' 업데이트';
   $('rvlegend').textContent='';(V===O?[[O.name,'#5b9cf0']]:[[O.name,'#5b9cf0'],[V.name,'#e8673f']]).forEach(([k,c])=>{const sp=el('span'),i=el('i');i.style.background=c;sp.append(i,k);$('rvlegend').append(sp)});
-  const days=V.series.map(x=>x[0]),om=Object.fromEntries(O.series),vm=Object.fromEntries(V.series),W2=1000,H=300,X0=40,X1=W2-80,T=24,B=H-40,n2=days.length;
+  const om=Object.fromEntries(O.series),vm=Object.fromEntries(V.series);
+  const common=V.series.map(x=>x[0]).filter(d=>om[d]!=null&&vm[d]!=null),days=common.slice(-14);
+  if(!days.length){$('rvchart').querySelector('svg')?.remove();$('rvlegend').textContent='비교 가능한 공통 기간이 없습니다.';$('rvsum').replaceChildren();return}
+  const W2=innerWidth<700?440:1000,H=innerWidth<700?256:210,X0=40,X1=W2-80,T=24,B=H-40,n2=days.length;
   const g=svg('svg',{viewBox:`0 0 ${W2} ${H}`,role:'img','aria-label':'두 게임의 14일 비추천 비율'}),xs=i=>X0+i*(X1-X0)/Math.max(1,n2-1);
   const all=[...days.map(d=>vm[d]),...days.map(d=>om[d])].filter(v=>v!=null),mx=Math.max(60,...all),ys=v=>B-v/mx*(B-T);
   for(let p=0;p<=mx;p+=20){g.append(svg('line',{x1:X0,x2:X1,y1:ys(p),y2:ys(p),stroke:'rgba(255,255,255,.07)'}));const t=svg('text',{x:X0-6,y:ys(p)+4,'text-anchor':'end'});t.textContent=p+'%';g.append(t)}
@@ -149,13 +152,13 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
   const tick=(list,y1,y2,c)=>list.forEach(r=>{const i=days.indexOf(r.date);if(i>=0)g.append(svg('line',{x1:xs(i),x2:xs(i),y1,y2,stroke:c,'stroke-width':2}))});
   tick(O.reactions,T-14,T-4,'#5b9cf0');if(V!==O)tick(V.reactions,B+4,B+14,'#e8673f');
   (V===O?[[om,O.name]]:[[om,O.name],[vm,V.name]]).forEach(([m,lab])=>{for(let i=n2-1;i>=0;i--){const v=m[days[i]];if(v!=null){const t=svg('text',{x:xs(i)+6,y:ys(v)+4});t.textContent=`${v.toFixed(0)}%`;t.style.fill='#e6e9ef';t.style.fontSize='10px';g.append(t);break}}});
-  for(let k=0;k<6;k++){const i=Math.round(k*(n2-1)/5),t=svg('text',{x:xs(i),y:H-8,'text-anchor':'middle'});t.textContent=(days[i]||'').slice(2,7).replace('-','.');g.append(t)}
+  for(let k=0;k<6;k++){const i=Math.round(k*(n2-1)/5),t=svg('text',{x:xs(i),y:H-8,'text-anchor':'middle'});t.textContent=days[i].slice(5).replace('-','/');g.append(t)}
   const cr=svg('line',{y1:T,y2:B,stroke:'#e6e9ef',visibility:'hidden'}),hit=svg('rect',{x:X0,y:T,width:X1-X0,height:B-T,fill:'transparent'});g.append(cr,hit);
   const tip=$('rvtip'),box=$('rvchart');hit.onmousemove=ev=>{const pt=g.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const px=pt.matrixTransform(g.getScreenCTM().inverse()).x,i=Math.max(0,Math.min(n2-1,Math.round((px-X0)/(X1-X0)*(n2-1)))),d=days[i];
    cr.setAttribute('x1',xs(i));cr.setAttribute('x2',xs(i));cr.setAttribute('visibility','visible');tip.textContent='';tip.append(el('b','',d),el('div','',`${O.name} ${om[d]==null?'–':om[d]+'%'}`),el('div','',`${V.name} ${vm[d]==null?'–':vm[d]+'%'}`));
    [...O.reactions,...V.reactions].filter(r=>r.date===d).forEach(r=>tip.append(el('div','',r.title)));
    tip.hidden=false;const bx=box.getBoundingClientRect(),lx=ev.clientX-bx.left;tip.style.left=Math.min(bx.width-tip.offsetWidth,Math.max(0,lx+(lx>bx.width/2?-tip.offsetWidth-14:14)))+'px'};
-  hit.onmouseleave=()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')};box.querySelector('svg')?.remove();box.prepend(g);rvSum(V,O,days,om,vm)}
+  hit.onmouseleave=()=>{tip.hidden=true;cr.setAttribute('visibility','hidden')};box.querySelector('svg')?.remove();box.prepend(g);rvSum(V,O,common,om,vm)}
 
  function rvSum(V,O,days,om,vm){const ul=$('rvsum');if(!ul)return;ul.textContent='';const on=V===O||V.short==='D2';ul.hidden=!on;document.querySelector('.rvsh').hidden=!on;if(!on)return;const f=v=>v.toFixed(0)+'%',last=m=>{for(let i=days.length-1;i>=0;i--)if(m[days[i]]!=null)return m[days[i]];return null},avg=m=>{const a=days.map(d=>m[d]).filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
   const add=(k,t)=>{const li=el('li');li.append(el('b','',k),document.createTextNode(t));ul.append(li)};
@@ -182,7 +185,7 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
   drawRv()}
  (function(c){if(!c)return;let down=false,sx=0,sl=0,moved=0,t=0,wl=0;
   const list=()=>[...c.children],cur=()=>cards[RS],pos=b=>b.offsetLeft-(c.clientWidth-b.offsetWidth)/2;
-  const go=(b,smooth=true)=>{if(b)c.scrollTo({left:pos(b),behavior:smooth?'smooth':'auto'})};
+  const go=(b,smooth=true)=>{if(b&&innerWidth<1000)c.scrollTo({left:pos(b),behavior:smooth?'smooth':'auto'})};
   const step=d=>{const L=list(),i=L.indexOf(cur()),j=Math.max(0,Math.min(L.length-1,i+d));if(j===i)return false;const k=Object.keys(cards).find(x=>cards[x]===L[j]);pick(k);go(L[j]);return true};
   $('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);
   const dots=$('gdots');G.forEach(g=>{const b=el('button','',g.name);b.type='button';b.dataset.g=g.short;b.onclick=()=>{pick(g.short);go(cards[g.short])};dots.append(b)});
@@ -195,10 +198,14 @@ if(D.rival&&D.rival.games&&D.rival.games.length>1){const G=D.rival.games,O=G[0];
   window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);window.addEventListener('blur',up);
   c.addEventListener('click',e=>{if(moved>5){e.stopPropagation();e.preventDefault()}moved=0},true);
   c.addEventListener('dragstart',e=>e.preventDefault());
-  c.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)return;const now=Date.now();const L=list(),i=L.indexOf(cur()),d=e.deltaY>0?1:-1;if((d>0&&i>=L.length-1)||(d<0&&i<=0))return;e.preventDefault();if(now-wl<350)return;wl=now;step(d)},{passive:false});
-  c.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(down)return;const k=near();if(k&&k!==RS)pick(k)},160)},{passive:true});
-  if(window.ResizeObserver)new ResizeObserver(()=>{if(c.clientWidth)go(cur(),false)}).observe(c);
+  c.addEventListener('wheel',e=>{if(innerWidth>=1000||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)return;const now=Date.now();const L=list(),i=L.indexOf(cur()),d=e.deltaY>0?1:-1;if((d>0&&i>=L.length-1)||(d<0&&i<=0))return;e.preventDefault();if(now-wl<350)return;wl=now;step(d)},{passive:false});
+  c.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{if(down||innerWidth>=1000)return;const k=near();if(k&&k!==RS)pick(k)},160)},{passive:true});
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(c.clientWidth) {go(cur(),false);drawRv()}}).observe(c);
   setTimeout(()=>{__gSync(RS);go(cur(),false)},0)})($('gcards'));
+ const extra=el('details','review-fold');
+ extra.append(el('summary','','선택한 게임의 연간 업데이트 지표와 Steam 정보'),$('gbanner'),$('gstats'),document.querySelector('.rvsh'),$('rvsum'));
+ $('gdetail').append(extra);
+ document.querySelector('.rvt').textContent='비추천 비율 추이 · 각 날짜까지 14일 집계';
  pick(G[1].short)}
 
 // ---- D2 메타 집중도 (Bungie API) ----
@@ -206,8 +213,10 @@ if(D.bungie&&D.bungie.groups){const BG=D.bungie.groups['엔드게임 PvE'];if(BG
  const fill=(id,list)=>list.slice(0,8).forEach(([k,v])=>{const t=el('div','t'),i=el('i');i.style.width=v+'%';t.append(i);$(id).append(el('div','',k),t,el('div','n',v.toFixed(0)+'%'),el('div',''))});
  const tb=Object.keys(P).find(b=>b.includes('요격전 4'));if(tb){const ds=Object.keys(P[tb]).sort(),L=P[tb][ds[ds.length-1]].pick;fill('bgt',Object.entries(L).sort((a,b)=>b[1]-a[1]))}
  fill('bgw',BG.weapon_share);fill('bgc',BG.class_share);
- {const tl=P[Object.keys(P).find(b=>b.includes('요격전 4'))],te=tl?Object.entries(tl[Object.keys(tl).sort().pop()].pick).sort((a,b)=>b[1]-a[1])[0]:null,dw=BG.weapon_share[0];
- $('bgnote').innerHTML=te&&dw?`TFD 상위 파티 <b>${te[1].toFixed(0)}%</b>가 ${te[0]}를 써요. Destiny 2는 1위 무기도 <b>${dw[1].toFixed(0)}%</b>예요.<br>TFD 메타가 훨씬 한쪽으로 쏠려 있어요. (TFD 상위 100팀 · D2 최근 고난도 기록 ${BG.games}판)`:''}}}
+ const bg=$('bg'),fold=el('details','review-fold');
+ bg.querySelector('h2').remove();$('bgnote').remove();
+ fold.append(el('summary','','게임별 인기 빌드 · 계승자 / 무기 / 클래스'),bg.querySelector('.grid'));bg.append(fold);
+}}
 
 // ---- 구간 비교 ----
 const ST=D.stats||{windows:[],stats:[],milestones:{}},W=ST.windows,WI=Object.fromEntries(W.map(w=>[w.id,w]));
@@ -514,7 +523,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
 // ---- 방송 반응 (game-reaction-analyzer 리포트) ----
 {const SR=D.stream;let TRS={};const tk=s=>TRS[s.video_id];if(!SR||!SR.streams.length){$('srempty').hidden=false;$('srcmp').hidden=true;$('srone').hidden=true}
  else{const P0=v=>Math.round(v*100)+'%',fm=i=>i>=60?`${Math.floor(i/60)}:${String(i%60).padStart(2,'0')}`:i+'분';
-  
+
   const ttl=s=>s.title,cnt=s=>{const t=tk(s);return t?{n:t.n,p:t.pos.length,g:t.neg.length,l:t.lang}:null},pc=(a,n)=>n?`${a}건 (${Math.round(a/n*100)}%)`:'–';
   function fillTab(){$('srtab').textContent='';SR.streams.forEach(s=>{const tr=el('tr'),c=cnt(s),td=el('td','',ttl(s));td.title=s.title;tr.append(td,el('td','n',s.avg_viewers==null?'–':num(s.avg_viewers)),el('td','n',num(s.chats)),el('td','',c?c.l:'–'),el('td','n pos',c?pc(c.p,c.n):'–'),el('td','n neg',c?pc(c.g,c.n):'–'),el('td','n',c?pc(c.n-c.p-c.g,c.n):'–'),el('td','n',s.moments.length+'개'));$('srtab').append(tr)})}fillTab();
   function line(box,pts,color,marks,H,tipOf,dots){const W=1000,X0=44,X1=W-16,T=12,B=H-24,n=pts.length,xs=i=>X0+i*(X1-X0)/Math.max(1,n-1),vals=pts.map(p=>p[1]).filter(v=>v!=null),mx=Math.max(1,...vals)*1.1,ys=v=>B-v/mx*(B-T);
@@ -550,32 +559,31 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    S.forEach(({t})=>t[key].forEach(([m,x])=>{const g=out.find(o=>o.re.test(x))||etc;g.c++;g.langs.add(t.lang);if(g.q.length<2)g.q.push(x)}));return[...out.filter(g=>g.c).sort((a,b)=>b.c-a.c),etc].filter(g=>g.c)};
   tp=S.reduce((a,x)=>a+x.t.pos.length,0),tn=S.reduce((a,x)=>a+x.t.neg.length,0),tc=S.reduce((a,x)=>a+x.t.n,0);
   const classified=tp+tn, share=classified?Math.round(tn/classified*100):null;
-  // 10건 미만은 방향 판단 보류. 긍정·부정 비율 차이가 10%p 이하면 비슷한 반응.
-  const state=classified<10?'판단 보류':Math.abs(tn-tp)<=classified*.1?'반응 엇갈림':tn>tp?'부정 우세':'긍정 우세';
+  // 10건 미만은 방향 판단 보류.
+
   const NG=group('neg',NEG).filter(g=>g.n!=='기타'), PG=group('pos',POS).filter(g=>g.n!=='기타');
-  const K=$('srk');K.textContent='';
-  const cells=[['분석 방송',S.length+'개','YouTube 라이브'],['전체 채팅',num(tc)+'건','긍정 '+tp+' · 부정 '+tn],
-    ['분류된 채팅 중 부정 비율',share==null?'–':share+'%',tn+' / '+classified+'건'],
-    ['주요 불만',NG[0]?.n||'–',NG[0]?NG[0].c+'건':'']];
-  cells.forEach(([l,v,sub],i)=>{
-    const d=el('div','panel'+(i===2&&state==='부정 우세'?' bad':''));
-    d.append(el('div','l',l),el('div','v',v),el('div','s',sub));K.append(d)
-  });
-  const L=$('srail');
-  if(L){
-    L.textContent='';
-    const VL=window.__vocLines||[];
-    const shared=NG.filter(g=>g.sre&&VL.slice(1,-1).some(x=>g.sre.test(x)));
-    const lines=[['채팅 반응 분포',state+' · 긍정 '+tp+'건 / 부정 '+tn+'건']];
-    if(classified>=10){
-      if(NG[0])lines.push(['주요 불만',NG[0].n+' · '+NG[0].c+'건']);
-      if(PG[0])lines.push(['주요 호평',PG[0].n+' · '+PG[0].c+'건']);
-      if(shared.length)lines.push(['Steam 리뷰 공통 주제',shared.map(g=>g.n).join(', ')]);
-    }else lines.push(['집계 현황','감정이 분류된 채팅이 적어 추가 방송을 기다립니다.']);
-    for(const [a,b] of lines){const li=el('li');li.append(el('b','',a),document.createTextNode(b));L.append(li)}
-    $('srai').hidden=false;
+  const K=$('srk');K.replaceChildren();
+  $('srai').hidden=true;
+  const head=el('div','pm-head');
+  head.append(el('h2','','분류된 채팅의 긍정·부정 비율'),el('span','',`방송 ${S.length}개 · 전체 ${num(tc)}건 / 분류 ${classified}건 / 미분류 ${num(Math.max(0,tc-classified))}건`));
+  K.append(head);
+  const graph=el('div','sentiment');
+  if(classified){
+    const bar=el('i');bar.style.width=100*tn/classified+'%';graph.append(bar);
+    const legend=el('div','pm-head');
+    legend.append(el('b','',`부정 ${tn}건 · ${share}%`),el('b','',`긍정 ${tp}건 · ${100-share}%`));
+    K.append(graph,legend);
   }
-  const k=$('srsumk');k.textContent='';[['방송',S.length+'개'],['분석한 채팅',num(tc)+'개'],['긍정',tp+'건'],['부정',tn+'건'+(tp?` · 긍정의 ${(tn/tp).toFixed(1)}배`:'')],['언어',[...new Set(S.map(x=>x.t.lang))].join(' · ')]].forEach(([a,b])=>{const d=el('div');d.append(el('span','',a),el('b','',b));k.append(d)});
+  if(classified<10)K.append(el('p','','분류된 채팅이 적어 판단을 보류합니다.'));
+  box.replaceChildren(el('h3','','주제별 채팅 예시 · AI 번역'));
+  for(const [name,groups] of [['부정',NG],['긍정',PG]]){
+    for(const g of groups.slice(0,2)){
+      if(!g.q.length)continue;
+      const note=el('div','chat-example');
+      note.append(el('b',name==='부정'?'neg':'pos',name+' · '+g.n),el('p','',g.q[0]));
+      box.append(note);
+    }
+  }
   const draw=(id,G,tot,cls)=>{const b=$(id);b.textContent='';const mx=Math.max(1,...G.map(g=>g.c));G.forEach(g=>{const r=el('div','srth '+cls),h=el('div','h'),bar=el('div','t'),i=el('i');i.style.width=g.c/mx*100+'%';bar.append(i);
     h.append(el('b','',g.n));{const VL=window.__vocLines||[];let rk=0;for(let j=1;j<VL.length-1;j++)if(g.sre&&g.sre.test(VL[j])){rk=j;break}if(rk)h.append(el('span','both',`Steam 불만 ${rk}위`));else if(g.sre&&VL.length)h.append(el('span','only','방송 주요 주제'))}
     r.append(h,bar,el('div','n',`${g.c}건 · ${Math.round(g.c/tot*100)}%`));r.title=g.q.map(x=>`“${x}”`).join('\n');b.append(r)})};
@@ -595,6 +603,15 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   rows.forEach(r=>{const a=el('a','srlv');a.href=r.u;a.target='_blank';a.rel='noopener';a.title=r.t;a.append(el('span','w'+(r.w==='LIVE'?' on':''),r.w),el('b','',r.t.length>60?r.t.slice(0,60)+'…':r.t),el('span','v',r.v==null?'':num(r.v)+'명'));L2.append(a)});
   box.append(L1,L2)};draw();addEventListener('stream-tr',draw)}}
 
+{
+ const one=$('srone'),live=$('srlive');
+ document.querySelector('.srhead .h1').textContent='유튜브 라이브 반응';
+ for(const [target,title] of [[one,'방송별 채팅 흐름과 원문'],[live,'라이브 알림과 최근 방송']]){
+   const more=el('details','review-fold');
+   more.append(el('summary','',title),target);$('view-stream').append(more);
+ }
+ if(D.live?.checked_at_kst)document.querySelector('.srhead .lusrc').append(el('span','','마지막 확인 '+D.live.checked_at_kst.replace('T',' ')));
+}
 // ---- 실시간 방송 알림 (data/youtube_live.json, 마지막 확인 기준) ----
 {const L=D.live;if(L&&L.lives&&L.lives.length){const box=$('live'),h=el('div','lh'),ago=Math.round((Date.now()-new Date(L.checked_at_kst+':00+09:00'))/6e4);
  h.append(el('i','dot'),`퍼스트 디센던트 라이브 ${L.lives.length}개`,el('small','',ago<60?`${Math.max(0,ago)}분 전 확인`:`${L.checked_at_kst.slice(5).replace('T',' ')} 확인`));box.append(h);
@@ -772,27 +789,40 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
  fetch('reports.json').then(r=>r.ok?r.json():null).catch(()=>null).then(RP=>{if(!RP){$('rpbody').innerHTML='<p class="muted2">리포트 없음</p>';return}
   const md=d=>d.slice(5).replace('-','/'),sg=x=>(x>0?'+':'')+x;let cur=RP.order.find(v=>RP.items[v]) || RP.order[0];
   const draw=()=>{
-   $('rpsel').innerHTML=[...RP.order,'누적 패턴'].map(v=>`<button class="rpc${v===cur?' on':''}" data-v="${v}">${v}</button>`).join('');
+   $('rpsel').innerHTML=[...RP.order,'누적 패턴'].map(v=>`<button class="rpc${v===cur?' on':''}" data-v="${v}">${v}${!RP.items[v]&&v!=='누적 패턴'?' · 집계 중':''}</button>`).join('');
    $('rpsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;draw()});
    const it=RP.items[cur];if($('rpold'))$('rpold').hidden=cur!=='누적 패턴';if(cur==='누적 패턴'){$('rpbody').innerHTML='';return}
    if(!it){$('rpbody').innerHTML=`<div class="rphead"><h2>${cur}</h2><span class="pill wait pbig">측정 중</span></div><div class="panel rpwait"><b>리포트 집계 중</b></div>`;return}
-   const I=it,S=I.steam,mx=Math.max(...I.topics.flatMap(t=>[t[1],t[2]]),1);
-   const bar=(l,v,c)=>`<div class="rpb"><span>${l}</span><i><em class="${c}" style="width:${v}%"></em></i><b>${v}%</b></div>`;
+   const I=it,S=I.steam,topics=I.topics.slice().sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]));
+   const mx=Math.max(1,...topics.flatMap(row=>row.slice(1,3)));
+   const metric=(title,value,diff,count)=>`<div><span>${title} 비추천 비율</span><strong>${value==null?'–':value.toFixed(1)+'%'}</strong>
+    <small>${diff==null?'':'직전 대비 '+sg(diff)+'%p · '}리뷰 ${count}건</small></div>`;
    $('rpbody').innerHTML=`
-   <div class="rphead"><h2>${cur} <small>${md(I.date)}</small></h2><span class="pill ${I.verdict[0]} pbig">${I.verdict[1]}</span></div>
-   <div class="rpgrid">
-    <section class="panel rps"><h3><em>1</em>업데이트 내용</h3><ul class="vlist">${I.patch.map(x=>`<li>${x}</li>`).join('')}</ul><p class="vtake"><span>방향성</span>${I.take}</p></section>
-    <section class="panel rps"><h3><em>2</em>업데이트 전후 비추천 비율 <small>Steam</small></h3>
-     <div class="rpsteam">${bar('직전 14일',S.before,'g')}${bar('직후 7일',S.after7,S.c7>0?'r':'g')}${bar('직후 14일',S.after14,S.c14>0?'r':'g')}</div>
-     <div class="rpnums"><div><b class="${S.c7>0?'up':'dn'}">${sg(S.c7)}%p</b><span>7일 변화</span></div><div><b class="${S.c14>0?'up':'dn'}">${sg(S.c14)}%p</b><span>14일 변화</span></div><div><b>${I.vet[0]}% → ${I.vet[1]}%</b><span>비추천 중 기존 유저</span></div></div>
-     <p class="rpk">비추천 리뷰 내 주제별 언급률 <small>직전 14일 → 직후 7일</small></p>
-     <ul class="rptop">${I.topics.map(([k,a,b])=>`<li><span>${k}</span><i><em class="a" style="width:${a/mx*100}%"></em><em class="b" style="width:${b/mx*100}%"></em></i><b class="${b>a?'up':b<a?'dn':''}">${a} → ${b}%</b></li>`).join('')}</ul>
-     <ul class="vlist rplines">${I.lines.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-    <section class="panel rps"><h3><em>3</em>과거 업데이트 반응 비교</h3><ul class="vlist">${I.compare.map(x=>`<li>${x}</li>`).join('')}</ul>
-     <p class="rpk">유저 목소리</p><div class="rpq">${I.quotes.map(([t,k,h,up])=>`<blockquote class="${up?'p':'n'}"><p>${t}</p><cite>${k} · ${h.toLocaleString()}시간</cite></blockquote>`).join('')}</div></section>
-    <section class="panel rps"><h3><em>4</em>시사점</h3>${I.next.map(([k,t])=>`<p class="rpnext"><span class="${k==='유지'?'keep':'fix'}">${k}</span>${t}</p>`).join('')}
-     <p class="muted2 rpsrc">출처: Steam 공식 일별 집계(직전 ${S.n[0]} · 7일 ${S.n[1]} · 14일 ${S.n[2]}건), 수집 리뷰 원문(직전 ${I.rev_n[0]} · 직후 7일 ${I.rev_n[1]}건), 패치 노트</p></section>
-   </div>`};
+     <section class="panel"><div class="pm-head"><h2>${cur}　${md(I.date)} 적용</h2><span>검증 완료 · ${I.verdict[1]}</span></div>
+      <p>${I.take}</p><details><summary>주요 변경 사항</summary><ul class="vlist">${I.patch.map(t=>`<li>${t}</li>`).join('')}</ul></details></section>
+     <div class="review-metrics">${metric('직전 14일',S.before,null,S.n[0])}${metric('직후 7일',S.after7,S.c7,S.n[1])}${metric('직후 14일',S.after14,S.c14,S.n[2])}</div>
+     <section class="panel"><div class="pm-head"><h2>비추천 리뷰 내 주제별 언급률</h2>
+      <div class="pm-legend"><b>직전 14일</b><b>직후 7일</b></div></div>
+      ${topics.map(([k,a,b])=>`<div class="pm-pair"><strong>${k}</strong>
+       <div class="pm-track" aria-hidden="true"><i style="left:${100*Math.min(a,b)/mx}%;width:${100*Math.abs(b-a)/mx}%"></i>
+       <b style="left:${100*a/mx}%"></b><b style="left:${100*b/mx}%"></b></div>
+       <span>${a}%</span><span>${b}%</span><b>${sg(Number((b-a).toFixed(1)))}%p</b></div>`).join('')}
+     </section>
+     <section class="panel pm-highlight"><div class="pm-head"><h3>다음 검토 사항</h3><a href="#fdpm">판단 노트 보기 →</a></div>
+       ${cur==='1.4.5'?'<p>성장 이벤트와 패스 판매 일정을 분리해 반응을 확인합니다. 무기 밸런스도 함께 바뀌어 패스만의 영향은 구분하기 어렵습니다.</p>':''}
+       ${I.next.map(([k,t])=>`<p class="rpnext"><span class="${k==='유지'?'keep':'fix'}">${k}</span>${t}</p>`).join('')}</section>
+     <details class="review-fold"><summary>플레이 시간별 리뷰와 원문 · 과거 패치 비교</summary>
+      <p>비추천 중 기존 유저 비중　${I.vet[0]}% → ${I.vet[1]}%</p>
+      <ul class="vlist">${[...I.lines,...I.compare].map(t=>`<li>${t}</li>`).join('')}</ul>
+      <div class="rpq">${I.quotes.map(([t,k,h,up])=>`<blockquote class="${up?'p':'n'}"><p>${t}</p><cite>${k} · ${h.toLocaleString()}시간</cite></blockquote>`).join('')}</div></details>`};
+  document.addEventListener('click',event=>{
+    if(event.target.closest('#rpbody a[href="#fdpm"]')){
+      window.pmBrief.selected=0;
+      window.pmBrief.archive=cur==='1.4.5';
+    }
+    const v=event.target.closest('[data-report]')?.dataset.report;
+    if(v&&RP.items[v]){cur=v;draw()}
+  });
   draw()})})();
 
 // ---- 토큰 사용 (추정) ----

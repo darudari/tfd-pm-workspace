@@ -85,30 +85,30 @@
 @media(max-width:600px){#view-dash .ds-dwrap{padding:14px}#view-dash .ds-dtop{padding:12px 14px}#view-dash .ds-hl{font-size:21px}#view-dash .ds-dd{flex-direction:column;align-items:flex-start}}
 @media(max-width:600px){#view-dash .ds-rep .ds-lab{width:100%}#view-dash .ds-to{flex:1 1 auto;min-width:0;justify-content:center;padding:9px 6px;gap:6px;white-space:nowrap}}
 /* 루터 슈터 경쟁작 비교 */
-#view-dash .ds-ltw{overflow-x:auto;margin-top:12px}
-#view-dash .ds-loot table{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed}
-#view-dash .ds-loot :is(th,td){padding:10px 12px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #ffffff10;background:none;color:#aeb5c3;font-weight:500;line-height:1.45;overflow-wrap:anywhere;white-space:normal;position:static}
-#view-dash .ds-loot tr>:first-child{width:72px;color:#8a93a5;padding-left:0;position:sticky;left:0;z-index:1;background:#12161d}
-#view-dash .ds-loot thead td{font-size:13px;font-weight:800;color:#e9ecf2;vertical-align:bottom}
-#view-dash .ds-loot thead a{color:inherit;text-decoration:none}
-#view-dash .ds-loot thead a:hover{text-decoration:underline}
-#view-dash .ds-loot thead button{margin-left:4px;padding:2px 7px;border:0;border-radius:8px;background:none;color:#8a93a5;font:inherit;cursor:pointer}
-#view-dash .ds-loot thead button:is(:hover,:focus-visible){background:#ffffff16;color:#fff}
-#view-dash .ds-loot tr>.ds-lus{position:sticky;left:72px;z-index:1;background:#2a2417;color:#ffd27a}
-#view-dash .ds-loot thead .ds-lus{border-radius:12px 12px 0 0}
-#view-dash .ds-loot tr>.ds-lmd{border-left:1px dashed #ffffff2e;color:#8a93a5}
-#view-dash .ds-loot tr>.ds-lno{color:#6b7280;font-weight:500}
-#view-dash .ds-lbig b{display:block;font-size:22px;font-weight:800;color:#e9ecf2;line-height:1.25}
-#view-dash .ds-lbig .ds-lus b{color:#ffd27a}
-#view-dash .ds-lbig small{font-size:11px;color:#8a93a5}
-#view-dash .ds-lpk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;color:#8a93a5}
-#view-dash .ds-lpk label b{color:#ffd27a;font-weight:700}
-#view-dash .ds-lpk input{width:210px;padding:8px 12px;border-radius:10px;border:1px solid #ffffff24;background:#ffffff0a;color:#e9ecf2;font:inherit}
-#view-dash .ds-lpk .ds-chips{width:100%}
-#view-dash .ds-lpk button.ds-chip{color:#cfd5e0;font:inherit;font-size:12px;cursor:pointer}
-#view-dash .ds-lpk button.ds-chip:is(:hover,:focus-visible){border-color:#f5b54477;background:#f5b5441a}
-#view-dash .ds-lpk button.ds-chip:disabled{opacity:.4;cursor:default}
-@media(max-width:600px){#view-dash .ds-loot table{min-width:700px}#view-dash .ds-loot :is(th,td){padding:9px 8px}#view-dash .ds-loot tr>:first-child{width:50px}#view-dash .ds-loot tr>.ds-lus{left:50px}#view-dash .ds-lbig b{font-size:18px}#view-dash .ds-lpk input{width:100%}}
+#view-games .ds-ltw{overflow-x:auto;margin-top:12px}
+#view-games .ds-loot table{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed}
+#view-games .ds-loot :is(th,td){padding:10px 12px;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #ffffff10;background:none;color:#aeb5c3;font-weight:500;line-height:1.45;overflow-wrap:anywhere;white-space:normal;position:static}
+#view-games .ds-loot tr>:first-child{width:72px;color:#8a93a5;padding-left:0;position:sticky;left:0;z-index:1;background:#12161d}
+#view-games .ds-loot thead td{font-size:13px;font-weight:800;color:#e9ecf2;vertical-align:bottom}
+#view-games .ds-loot thead a{color:inherit;text-decoration:none}
+#view-games .ds-loot thead a:hover{text-decoration:underline}
+#view-games .ds-loot thead button{margin-left:4px;padding:2px 7px;border:0;border-radius:8px;background:none;color:#8a93a5;font:inherit;cursor:pointer}
+#view-games .ds-loot thead button:is(:hover,:focus-visible){background:#ffffff16;color:#fff}
+#view-games .ds-loot tr>.ds-lus{position:sticky;left:72px;z-index:1;background:#2a2417;color:#ffd27a}
+#view-games .ds-loot thead .ds-lus{border-radius:12px 12px 0 0}
+#view-games .ds-loot tr>.ds-lmd{border-left:1px dashed #ffffff2e;color:#8a93a5}
+#view-games .ds-loot tr>.ds-lno{color:#6b7280;font-weight:500}
+#view-games .ds-lbig b{display:block;font-size:22px;font-weight:800;color:#e9ecf2;line-height:1.25}
+#view-games .ds-lbig .ds-lus b{color:#ffd27a}
+#view-games .ds-lbig small{font-size:11px;color:#8a93a5}
+#view-games .ds-lpk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:12.5px;color:#8a93a5}
+#view-games .ds-lpk label b{color:#ffd27a;font-weight:700}
+#view-games .ds-lpk input{width:210px;padding:8px 12px;border-radius:10px;border:1px solid #ffffff24;background:#ffffff0a;color:#e9ecf2;font:inherit}
+#view-games .ds-lpk .ds-chips{width:100%}
+#view-games .ds-lpk button.ds-chip{color:#cfd5e0;font:inherit;font-size:12px;cursor:pointer}
+#view-games .ds-lpk button.ds-chip:is(:hover,:focus-visible){border-color:#f5b54477;background:#f5b5441a}
+#view-games .ds-lpk button.ds-chip:disabled{opacity:.4;cursor:default}
+@media(max-width:600px){#view-games .ds-loot table{min-width:700px}#view-games .ds-loot :is(th,td){padding:9px 8px}#view-games .ds-loot tr>:first-child{width:50px}#view-games .ds-loot tr>.ds-lus{left:50px}#view-games .ds-lbig b{font-size:18px}#view-games .ds-lpk input{width:100%}}
 /* Steam 탭(#steam) */
 #view-dash .ds-dwrap[hidden],#view-dash .ds-more[hidden]{display:none}
 #view-dash .ds-sth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
