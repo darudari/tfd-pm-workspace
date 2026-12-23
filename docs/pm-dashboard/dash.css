@@ -221,6 +221,7 @@ body:has(#view-dash:not([hidden])) .ofback{display:none}
 #view-dash .ds-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 #view-dash .ds-pc{padding:0;display:flex;flex-direction:column}#view-dash .ds-pc[hidden]{display:none}
 #view-dash .ds-pc>img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left top;display:block}
+#view-dash .ds-fig{width:100%;aspect-ratio:16/9;display:block;background:#0d1320;font-family:inherit}
 #view-dash .ds-pcb{padding:18px 24px 22px;display:flex;flex-direction:column;flex:1}#view-dash .ds-pcb .ds-me{margin-top:auto;font-size:15px}
 #view-dash .ds-pk{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#8a93a5}
 #view-dash .ds-pc h3{font-size:21px;font-weight:900;margin:10px 0 0;color:#e9ecf2;line-height:1.35}

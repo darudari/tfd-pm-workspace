@@ -43,11 +43,11 @@
         saw: '배틀패스는 캐릭터 레벨 1부터 열려 있다. 패스 레벨, 도전 진행도, 유료 혜택이 한 화면에 나온다.',
         me: '지금 레벨에서 업그레이드하면 바로 받는 보상을 버튼 옆에 보여 준다.' },
       { k: 'pass', where: '배틀패스 구매 화면', t: '배틀패스 3단계 가격', img: 'pass.jpg', alt: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버 구매 화면',
-        saw: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버. 번들은 정가 3,000에서 할인하며 25레벨을 포함한다. 프리미엄은 520칼리버(10,800원)로 살 수 있다.',
+        saw: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버. 번들은 정가 3,000에서 할인하며 25레벨을 포함한다. 프리미엄은 520칼리버(10,800원)로 살 수 있고, 패스 레벨을 올리면 최대 300칼리버를 돌려받는다.',
         good: '단계마다 더해지는 혜택을 한 화면에서 비교할 수 있다.',
         me: '혜택 아이콘 옆에 이름을 함께 보여 준다.' },
       { k: 'shop', where: '상점 · 한정 번들', t: '한정 번들 할인', img: 'bundle.jpg', alt: '할인 중인 한정 번들 6종',
-        saw: '한정 번들 6종을 20~41% 할인한다. 할인 폭이 가장 큰 상품은 첫눈 축제 번들로, 5,100에서 2,990칼리버다.',
+        saw: '한정 번들 6종을 20~41% 할인한다. 스킨 2세트 번들은 20%, 6세트인 첫눈 축제 번들은 41%로 5,100에서 2,990칼리버가 된다.',
         good: '정가, 할인가, 남은 기간을 카드 한 장에서 확인할 수 있다.',
         me: '할인율을 숫자로 표시하고, 이미 가진 구성품만큼 가격을 뺀다.' },
       { k: 'pass', where: '배틀패스 · 일일 도전', t: '일일 도전 보너스', img: 'daily.jpg', alt: '일일 도전 6개와 보너스 경험치',
@@ -55,17 +55,29 @@
         good: '보너스의 47%를 2개째에 받아, 짧게 접속해도 진행이 쌓인다.',
         me: '2개를 끝낸 직후 패스 레벨이 얼마나 올랐는지 보여 준다.' },
       { k: 'event', where: '로비 · 이벤트 목록', t: '누적 구매 이벤트', img: 'collect.jpg', alt: '겨울 콜렉션 누적 구매 이벤트 설명',
-        saw: '겨울 스킨 3개 테마의 주요 스킨 10세트를 모두 가지면 1,000칼리버 할인 쿠폰을 준다.',
+        saw: '겨울 스킨 3개 테마의 주요 스킨 10세트를 모두 가지면 1,000칼리버 할인 쿠폰을 준다. 번들 3개로 모으면 6,140칼리버(약 12만~14만 원)이고, 쿠폰은 한정 번들에만 쓸 수 있다.',
         good: '대상 스킨 목록을 이벤트 창에서 바로 확인할 수 있다.',
         me: '3세트, 6세트, 10세트로 보상을 나눠 중간 구매에도 혜택을 준다.' },
       { k: 'event', seconds: 1472, t: '출석 이벤트', img: 'event.jpg', alt: '본부 도착 직후 열린 출석 이벤트 화면',
-        saw: '본부에 도착하면 열린다. 1일차 보상을 받고, 우편과 퀘스트 안내가 함께 나온다. 이벤트 목록에 누적 구매 이벤트도 있다.',
+        saw: '본부에 도착하면 열린다. 1일차 보상을 받고, 우편과 퀘스트 안내가 함께 나온다. 49일 동안 49일치 보상을 주며, 42일차 보상은 이네즈 스킨이다.',
         good: '첫 임무 중에는 이벤트 창이 없어 조작과 전투에 집중할 수 있다.',
-        me: '이벤트와 퀘스트 안내를 차례로 보여 준다.' },
+        me: '퀘스트 안내가 끝난 뒤 이벤트를 보여 주고, 늦게 시작한 유저에게는 따라잡기 출석을 준다.' },
       { k: 'event', seconds: 1481, t: '부스트 패스', img: 'boost.jpg', alt: '부스트 패스 설명 화면',
         saw: '얼티밋 버니를 키우는 법을 익히는 성장 지원 이벤트다. 대상은 마스터리 랭크 20 이하다.',
         good: '첫 임무에 나온 버니와 이어지는 캐릭터를 목표로 보여 준다. 쓰던 빌드는 따로 저장하라고 미리 안내한다.',
         me: '첫 단계 보상을 먼저 보여 준다.' },
+      { k: 'shop', official: true, where: '공식 상점 · 초보자', t: '첫 결제 상품', fig: 'first',
+        saw: '얼티밋 계승자는 단품 2,200칼리버다. 얼티밋 프레이나 스타터 번들은 펫과 부스트를 더해 490칼리버이고, 계정당 한 번 살 수 있다.',
+        me: '첫 구매 뒤에는 500~1,000칼리버 상품을 이어서 추천한다.' },
+      { k: 'shop', official: true, where: '공식 상점 · 초보자', t: '신규 유저 7일 한정 번들', fig: 'week',
+        saw: '신규 번들 8종은 계정을 만든 지 7일 안에만 살 수 있다. 가격은 1,290~3,900칼리버다.',
+        me: '계정 생성일 대신 첫 본부 도착이나 캐릭터 레벨을 기준으로 판매 기간을 시작한다.' },
+      { k: 'pass', official: true, where: '공식 안내 · 윈터 패스', t: '윈터 패스 스킨 보상', fig: 'winter',
+        saw: '15레벨과 50레벨에서 머리 스킨은 무료, 같은 테마의 몸 스킨은 프리미엄 보상이다. 프리미엄은 1,000칼리버다.',
+        me: '무료 보상만으로 완성되는 스킨 세트를 하나 넣는다.' },
+      { k: 'event', official: true, where: '공식 안내 · 홀리데이 이벤트', t: '이벤트 간 연결', fig: 'loop',
+        saw: '다이스 런 임무에 홀리데이 상점 이용이 있고, 다이스 런 보상으로 상점 토큰을 준다. 적 처치로 얻는 토큰은 하루 1,000개까지다.',
+        me: '두 이벤트의 오늘 할 일과 토큰 수를 한 화면에 보여 준다.' },
       { k: 'grow', where: '킹스턴 · 첫 임무 완료', t: '스킬 해금 순서', img: 'unlock.jpg', alt: '임무 완료 배너와 함께 두 번째 스킬이 열리는 화면',
         saw: '레벨 4, 6, 7에 스킬이 하나씩 열린다. 임무 1, 2, 3을 완료한 순간과 겹친다.',
         me: '완료 배너가 사라진 뒤 새 스킬을 따로 알려 준다.' },
@@ -110,7 +122,30 @@
         me: '무기를 고르면 바로 분해할 수 있는 버튼을 함께 보여 준다.' },
     ],
   };
+  // 게임 화면 사진 대신 공식 가격·보상 구조를 그림으로 보여 주는 카드
+  const FIG = (() => {
+    const t = (x, y, s, size = 20, color = '#e9ecf2', extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" ${extra}>${s}</text>`;
+    const box = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" ${extra}/>`;
+    const mid = 'text-anchor="middle"', bold = 'font-weight="800"', end = 'text-anchor="end"';
+    const svg = (label, body) => `<svg class="ds-fig" viewBox="0 0 640 360" role="img" aria-label="${label}">${body}</svg>`;
+    const week = [['이네즈 · 세레나 스킨', 1290], ['비에사 · 버니 · 밸비 스킨', 1690], ['글레이 스킨', 1890], ['계승자 스타터', 2400], ['계승자 스페셜', 3900]];
+    const skin = (y, lv) => t(40, y + 50, lv, 22, '#aeb5c3', bold) + box(150, y, 210, 84, '#1f3a33') + t(255, y + 51, '머리 스킨', 22, '#e9ecf2', mid + ' ' + bold)
+      + box(390, y, 210, 84, '#3b2d12') + t(495, y + 51, '몸 스킨', 22, '#e9ecf2', mid + ' ' + bold);
+    return {
+      first: svg('얼티밋 계승자 단품 2,200칼리버, 얼티밋 프레이나 스타터 번들 490칼리버', t(40, 74, '얼티밋 계승자 단품', 20, '#aeb5c3') + box(40, 90, 440, 54, '#4a5368') + t(600, 127, '2,200', 30, '#e9ecf2', end + ' ' + bold)
+        + t(40, 206, '얼티밋 프레이나 스타터 번들', 20, '#aeb5c3') + box(40, 222, 98, 54, '#f5b544') + t(158, 259, '78% 할인', 24, '#ffce72', bold) + t(600, 259, '490', 30, '#ffce72', end + ' ' + bold) + t(600, 326, '단위: 칼리버', 16, '#8a93a5', end)),
+      week: svg('계정 생성 7일 이내에 살 수 있는 신규 번들 가격', week.map(([n, v], i) => t(40, 62 + i * 58, n, 19, '#c9cfdb') + box(290, 40 + i * 58, v / 3900 * 220, 32, '#98c4ff') + t(600, 64 + i * 58, v.toLocaleString('ko-KR'), 22, '#e9ecf2', end + ' ' + bold)).join('') + t(600, 334, '단위: 칼리버', 16, '#8a93a5', end)),
+      winter: svg('윈터 패스 15레벨과 50레벨의 무료 머리 스킨과 프리미엄 몸 스킨', t(255, 66, '무료', 20, '#34c38f', mid + ' ' + bold) + t(495, 66, '프리미엄', 20, '#ffce72', mid + ' ' + bold) + skin(88, 'Lv.15') + skin(204, 'Lv.50')),
+      loop: svg('다이스 런과 홀리데이 상점이 서로 이어지는 구조', box(40, 126, 210, 108, '#1b2a44') + t(145, 188, '다이스 런', 24, '#e9ecf2', mid + ' ' + bold) + box(390, 126, 210, 108, '#3b2d12') + t(495, 188, '홀리데이 상점', 24, '#e9ecf2', mid + ' ' + bold)
+        + '<path d="M145 112C190 46 450 46 495 112" fill="none" stroke="#98c4ff" stroke-width="3"/><path d="M487 98l8 16 8-16" fill="none" stroke="#98c4ff" stroke-width="3"/>' + t(320, 48, '보상: 상점 토큰', 20, '#98c4ff', mid + ' ' + bold)
+        + '<path d="M495 248C450 314 190 314 145 248" fill="none" stroke="#ffce72" stroke-width="3"/><path d="M137 262l8-16 8 16" fill="none" stroke="#ffce72" stroke-width="3"/>' + t(320, 330, '임무: 상점 이용', 20, '#ffce72', mid + ' ' + bold)),
+    };
+  })();
   const observations={
+    'first':['낮은 가격으로 첫 결제의 부담 완화','다음 신규 번들이 1,290칼리버부터라 이어서 구매하기 부담스러움'],
+    'week':['초반 관심이 높을 때 구매를 결정하도록 유도','게임과 캐릭터를 충분히 알기 전에 골라야 함'],
+    'winter':['무료 보상으로 스킨을 알리고 나머지 구매 유도','무료 보상만으로는 머리와 몸 스킨 세트가 완성되지 않음'],
+    'loop':['한 이벤트의 보상이 다른 이벤트 참여로 이어지도록 설계','할 일이 두 이벤트에 나뉘어 있어 진행 상황을 파악하기 어려움'],
     'level.jpg':['임무 완료 보상으로 큰 성장감 제공','한꺼번에 올라 무엇이 강해졌는지 알기 어려움'],
     'setbonus.jpg':['같은 세트를 모으는 장비 수집 목표 제공','스킬 위주로 싸우면 세트 효과를 체감하기 어려움'],
     'boss.jpg':['강한 스킬로 보스전이 바로 끝나지 않도록 조절','도움말만으로 부하를 공격해야 한다는 점을 알기 어려움'],
@@ -130,7 +165,7 @@
     'bundle.jpg':['기간 한정 할인으로 묶음 구매 유도','이미 가진 구성품의 가치가 가격에 반영되는지 불명확'],
     'daily.jpg':['짧게 접속해도 초반에 보상을 체감하도록 설계','도전 완료가 패스 진행에 얼마나 기여하는지 확인이 어려움'],
     'collect.jpg':['여러 테마의 스킨을 모으도록 추가 구매 유도','첫 보상까지 필요한 구매 부담이 큼'],
-    'event.jpg':['첫 전투 후 본부에서 재접속 동기 제공','우편과 퀘스트가 겹쳐 다음 목표를 놓치기 쉬움'],
+    'event.jpg':['첫 전투 후 본부에서 재접속 동기 제공','안내가 겹쳐 다음 목표를 놓치기 쉽고, 늦게 시작하면 42일차 스킨을 받을 수 없음'],
     'boost.jpg':['첫 임무에 등장한 계승자를 성장 목표로 제시','초반 보상을 모르면 참여 가치를 가늠하기 어려움']
   };
   function play() {
@@ -138,7 +173,7 @@
     const timeline = P.notes.filter(x => x.seconds).sort((a,b) => a.seconds-b.seconds);
     const time = x => Math.floor(x.seconds/60)+'분 '+x.seconds%60+'초';
     const [first, second] = timeline;
-    return `<div class="pm-head"><h2 class="pm-title">플레이 기록</h2><span>직접 플레이 · ${P.notes.length}건</span></div>
+    return `<div class="pm-head"><h2 class="pm-title">플레이 기록</h2><span>직접 플레이 ${P.notes.filter(x => !x.official).length}건 · 공식 정보 ${P.notes.filter(x => x.official).length}건</span></div>
      <section id="event-line" class="ds-g" hidden>
      <div class="pm-label">신규 유저 플레이 기록</div>
      <h2 class="pm-title">이벤트 첫 노출 시점</h2>
@@ -147,10 +182,10 @@
      <div>${second.t}<b>${time(second)}</b></div></div>` : ''}
     </section>
     ${ks.length > 1 ? `<div class="ds-ph"><div class="ds-dtabs" role="group" aria-label="종류 고르기"><button type="button" class="ds-on" data-pk="">전체 ${P.notes.length}</button>${ks.map(([k, t, c]) => `<button type="button" data-pk="${k}">${t} ${c}</button>`).join('')}</div></div>` : ''}
-    ${P.groups.map(([title, kinds]) => `<h3 class="ds-pgt">${title}</h3><div class="ds-pg">${P.notes.filter(x => kinds.includes(x.k)).map(x => `<article class="ds-g ds-pc${x.wide ? ' ds-pw' : ''}" data-k="${x.k}"><img src="img/play/${x.img}" alt="${x.alt}">
+    ${P.groups.map(([title, kinds]) => `<h3 class="ds-pgt">${title}</h3><div class="ds-pg">${P.notes.filter(x => kinds.includes(x.k)).map(x => `<article class="ds-g ds-pc${x.wide ? ' ds-pw' : ''}" data-k="${x.k}">${x.fig ? FIG[x.fig] : `<img src="img/play/${x.img}" alt="${x.alt}">`}
       <div class="ds-pcb"><div class="ds-pk"><span class="ds-chip ds-c">${P.kinds[x.k]}</span>${x.where || '시작 후 ' + time(x)}</div><h3>${x.t}</h3>
-      <dl class="ds-pl"><dt>관찰</dt><dd>${x.saw}</dd><dt class="ds-ok">설계 의도 추정</dt><dd>${observations[x.img]?.[0]||'검토 중'}</dd>
-      <dt class="ds-dn">개선 여지</dt><dd>${observations[x.img]?.[1]||'검토 중'}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
+      <dl class="ds-pl"><dt>관찰</dt><dd>${x.saw}</dd><dt class="ds-ok">설계 의도 추정</dt><dd>${observations[x.img || x.fig]?.[0]||'검토 중'}</dd>
+      <dt class="ds-dn">개선 여지</dt><dd>${observations[x.img || x.fig]?.[1]||'검토 중'}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
       <div class="ds-me"><span class="ds-lb">적용 아이디어</span>${x.me}</div></div></article>`).join('')}</div>`).join('')}`;
   }
   view.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return;
