@@ -38,6 +38,22 @@
   const PLAY = {
     kinds: { shop: '상점', pass: '패스', event: '이벤트' },
     notes: [
+      { k: 'pass', where: '배틀패스 구매 화면', t: '배틀패스 3단계 가격', img: 'pass.jpg', alt: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버 구매 화면',
+        saw: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버. 번들은 정가 3,000에서 할인하며 25레벨을 포함한다. 프리미엄은 520칼리버(10,800원)로 살 수 있다.',
+        good: '단계마다 더해지는 혜택을 한 화면에서 비교할 수 있다.',
+        me: '혜택 아이콘 옆에 이름을 함께 보여 준다.' },
+      { k: 'shop', where: '상점 · 한정 번들', t: '한정 번들 할인', img: 'bundle.jpg', alt: '할인 중인 한정 번들 6종',
+        saw: '한정 번들 6종을 20~41% 할인한다. 할인 폭이 가장 큰 상품은 첫눈 축제 번들로, 5,100에서 2,990칼리버다.',
+        good: '정가, 할인가, 남은 기간을 카드 한 장에서 확인할 수 있다.',
+        me: '할인율을 숫자로 표시하고, 이미 가진 구성품만큼 가격을 뺀다.' },
+      { k: 'pass', where: '배틀패스 · 일일 도전', t: '일일 도전 보너스', img: 'daily.jpg', alt: '일일 도전 6개와 보너스 경험치',
+        saw: '하루 도전은 6개다. 보너스 경험치는 2개째 80,000, 4개째 60,000, 6개째 30,000이다.',
+        good: '보너스의 47%를 2개째에 받아, 짧게 접속해도 진행이 쌓인다.',
+        me: '2개를 끝낸 직후 패스 레벨이 얼마나 올랐는지 보여 준다.' },
+      { k: 'event', where: '로비 · 이벤트 목록', t: '누적 구매 이벤트', img: 'collect.jpg', alt: '겨울 콜렉션 누적 구매 이벤트 설명',
+        saw: '겨울 스킨 3개 테마의 주요 스킨 10세트를 모두 가지면 1,000칼리버 할인 쿠폰을 준다.',
+        good: '대상 스킨 목록을 이벤트 창에서 바로 확인할 수 있다.',
+        me: '3세트, 6세트, 10세트로 보상을 나눠 중간 구매에도 혜택을 준다.' },
       { k: 'event', seconds: 1472, t: '출석 이벤트', img: 'event.jpg', alt: '본부 도착 직후 열린 출석 이벤트 화면',
         saw: '본부에 도착하면 열린다. 1일차 보상을 받고, 우편과 퀘스트 안내가 함께 나온다. 이벤트 목록에 누적 구매 이벤트도 있다.',
         good: '첫 임무 중에는 이벤트 창이 없어 조작과 전투에 집중할 수 있다.',
@@ -50,7 +66,7 @@
   };
   function play() {
     const P = PLAY, ks = Object.entries(P.kinds).map(([k, t]) => [k, t, P.notes.filter(x => x.k === k).length]).filter(x => x[2]);
-    const timeline = [...P.notes].sort((a,b) => a.seconds-b.seconds);
+    const timeline = P.notes.filter(x => x.seconds).sort((a,b) => a.seconds-b.seconds);
     const time = x => Math.floor(x.seconds/60)+'분 '+x.seconds%60+'초';
     const [first, second] = timeline;
     return `<section class="ds-g">
@@ -62,7 +78,7 @@
     </section>
     ${ks.length > 1 ? `<div class="ds-ph"><div class="ds-dtabs" role="group" aria-label="종류 고르기"><button type="button" class="ds-on" data-pk="">전체 ${P.notes.length}</button>${ks.map(([k, t, c]) => `<button type="button" data-pk="${k}">${t} ${c}</button>`).join('')}</div></div>` : ''}
     <div class="ds-pg">${P.notes.map(x => `<article class="ds-g ds-pc" data-k="${x.k}"><img src="img/play/${x.img}" alt="${x.alt}">
-      <div class="ds-pcb"><div class="ds-pk"><span class="ds-chip ds-c">${P.kinds[x.k]}</span>시작 후 ${time(x)}</div><h3>${x.t}</h3>
+      <div class="ds-pcb"><div class="ds-pk"><span class="ds-chip ds-c">${P.kinds[x.k]}</span>${x.where || '시작 후 ' + time(x)}</div><h3>${x.t}</h3>
       <dl class="ds-pl"><dt>관찰</dt><dd>${x.saw}</dd><dt class="ds-ok">장점</dt><dd>${x.good}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
       <div class="ds-me"><span class="ds-lb">적용 아이디어</span>${x.me}</div></div></article>`).join('')}</div>`;
   }
