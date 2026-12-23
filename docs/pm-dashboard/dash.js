@@ -36,8 +36,12 @@
 
   // ---------- 직접 플레이(#play): 새로 본 것은 notes 맨 위에 한 덩어리씩 더한다. BM·이벤트만 (shop·pass·event)
   const PLAY = {
-    kinds: { shop: '상점', pass: '패스', event: '이벤트' },
+    kinds: { shop: '상점', pass: '패스', event: '이벤트', grow: '성장', fight: '전투', guide: '안내' },
+    groups: [['상점·패스·이벤트', ['shop', 'pass', 'event']], ['성장·전투·안내', ['grow', 'fight', 'guide']]],
     notes: [
+      { k: 'pass', wide: true, where: '배틀패스 메인 화면', t: '배틀패스 진행 현황', img: 'progress.jpg', alt: '패스 9레벨, 도전 진행도, 업그레이드 버튼이 있는 배틀패스 화면',
+        saw: '배틀패스는 캐릭터 레벨 1부터 열려 있다. 패스 레벨, 도전 진행도, 유료 혜택이 한 화면에 나온다.',
+        me: '지금 레벨에서 업그레이드하면 바로 받는 보상을 버튼 옆에 보여 준다.' },
       { k: 'pass', where: '배틀패스 구매 화면', t: '배틀패스 3단계 가격', img: 'pass.jpg', alt: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버 구매 화면',
         saw: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버. 번들은 정가 3,000에서 할인하며 25레벨을 포함한다. 프리미엄은 520칼리버(10,800원)로 살 수 있다.',
         good: '단계마다 더해지는 혜택을 한 화면에서 비교할 수 있다.',
@@ -62,9 +66,42 @@
         saw: '얼티밋 버니를 키우는 법을 익히는 성장 지원 이벤트다. 대상은 마스터리 랭크 20 이하다.',
         good: '첫 임무에 나온 버니와 이어지는 캐릭터를 목표로 보여 준다. 쓰던 빌드는 따로 저장하라고 미리 안내한다.',
         me: '첫 단계 보상을 먼저 보여 준다.' },
+      { k: 'grow', where: '킹스턴 · 첫 임무 완료', t: '스킬 해금 순서', img: 'unlock.jpg', alt: '임무 완료 배너와 함께 두 번째 스킬이 열리는 화면',
+        saw: '레벨 4, 6, 7에 스킬이 하나씩 열린다. 임무 1, 2, 3을 완료한 순간과 겹친다.',
+        me: '완료 배너가 사라진 뒤 새 스킬을 따로 알려 준다.' },
+      { k: 'grow', where: '인벤토리 · 추천 장비', t: '초반 무료 장비 지급', img: 'gear.jpg', alt: 'DPS가 2,682에서 19,685로 오르는 추천 장비 장착 창',
+        saw: '레벨 10에 추천 장비로 바꾸면 DPS가 2,682에서 19,685로 7.3배 오른다. 무기 강화 기능은 아직 잠겨 있다.',
+        me: '성장 상품은 무기 강화가 열린 뒤에 보여 준다.' },
+      { k: 'grow', where: '인벤토리 · 반응로', t: '반응로 장착 비교', img: 'reactor.jpg', alt: '스킬 위력이 237 오르는 반응로 비교 창',
+        saw: '반응로를 고르면 스킬 위력이 99에서 336으로 오르는 것을 초록 화살표로 보여 준다. 모듈 창에는 효과만 나온다.',
+        me: '모듈 창에도 장착 전후 수치를 보여 준다.' },
+      { k: 'fight', where: '킹스턴 · 통신 중계기', t: '60초 방어 임무', img: 'defend.jpg', alt: '남은 시간 23초, 장치 내구도 66%인 방어 임무 화면',
+        saw: '장치 내구도가 58%까지 떨어졌지만 캐릭터 체력은 줄지 않았다. 30명 중 10명을 처치하고 시간을 버텨 성공했다.',
+        me: '처치 수에 따라 추가 보상을 준다.' },
+      { k: 'fight', where: '무너진 극장 · 야전 발전시설', t: '6단계 전장 임무', img: 'generator.jpg', alt: '발전기에 폭탄을 붙이는 임무 화면',
+        saw: '적 처치, 폭탄 운반, 발전기 파괴, 정예병 처치까지 6단계를 4분 36초에 완료했다. 발전기 A와 B의 진행 방식은 같다.',
+        me: '발전기 B에는 다른 적이나 목표를 넣는다.' },
+      { k: 'fight', where: '레픽 · 과출력 스킬', t: '스킬 지속 시간 표시', img: 'skill.jpg', alt: '과출력 효과의 시작, 종료 직전, 재사용 가능, 종료 화면',
+        saw: '과출력 효과는 약 11초 이어지고, 약 10초 반 뒤에 다시 쓸 수 있다. 끝나기 직전 아이콘이 주황색으로 깜빡인다.',
+        me: '조준점 가까이에 남은 시간을 보여 준다.' },
+      { k: 'guide', where: '무너진 극장 · 임무 시작', t: '구역과 임무 이름', img: 'zone.jpg', alt: '퀘스트 목록과 벌거스 야전 발전시설 임무 창',
+        saw: '퀘스트에는 구역 이름 ‘무너진 극장’, 임무 창에는 시설 이름 ‘벌거스 야전 발전시설’이 나온다.',
+        me: '임무 창에 구역 이름과 연결된 퀘스트를 함께 보여 준다.' },
+      { k: 'guide', where: '인벤토리 · 마스터리 랭크', t: '랭크 업 안내', img: 'rank.jpg', alt: '마스터리 랭크 1부터 5까지의 혜택 화면',
+        saw: '‘랭크 업 가능’을 누르면 랭크별 혜택이 나온다. 이 화면에는 랭크를 올리는 버튼이 없다.',
+        me: '랭크를 올리는 장소로 가는 버튼을 넣는다.' },
     ],
   };
   const observations={
+    'progress.jpg':['무료 진행 중에 업그레이드 혜택을 계속 노출','지금 업그레이드할 때 받는 보상을 한눈에 알기 어려움'],
+    'unlock.jpg':['새 스킬을 바로 다음 임무에서 써 보도록 설계','배너, 보상, 대사가 겹쳐 스킬 해금을 놓치기 쉬움'],
+    'gear.jpg':['초반에 막히지 않도록 전투력을 크게 보강','직접 얻은 장비의 가치와 강화의 필요성을 느끼기 어려움'],
+    'reactor.jpg':['장착 전에 성장 폭을 바로 확인하도록 설계','모듈은 전후 비교가 없어 고르기 어려움'],
+    'defend.jpg':['캐릭터가 쓰러지는 부담 없이 긴장감 제공','시간만 버티면 성공해 처치 목표의 의미가 약함'],
+    'generator.jpg':['적을 강하게 하는 대신 할 일을 늘려 단조로움 완화','같은 과정을 두 번 반복해 지루해지기 쉬움'],
+    'skill.jpg':['효과가 끝나기 전에 다시 써서 강화를 이어 가도록 설계','적을 조준하는 동안 작은 아이콘을 확인하기 어려움'],
+    'zone.jpg':['구역 안에서 여러 임무를 고르도록 구성','두 이름이 달라 도착하고도 목적지를 찾기 어려움'],
+    'rank.jpg':['다음 랭크 혜택으로 성장 동기 제공','랭크를 올리는 방법을 이 화면에서 알 수 없음'],
     'pass.jpg':['혜택과 레벨에 따라 구매 선택지 확대','아이콘만으로 단계별 혜택을 구분하기 어려움'],
     'bundle.jpg':['기간 한정 할인으로 묶음 구매 유도','이미 가진 구성품의 가치가 가격에 반영되는지 불명확'],
     'daily.jpg':['짧게 접속해도 초반에 보상을 체감하도록 설계','도전 완료가 패스 진행에 얼마나 기여하는지 확인이 어려움'],
@@ -77,7 +114,7 @@
     const timeline = P.notes.filter(x => x.seconds).sort((a,b) => a.seconds-b.seconds);
     const time = x => Math.floor(x.seconds/60)+'분 '+x.seconds%60+'초';
     const [first, second] = timeline;
-    return `<div class="pm-head"><h2 class="pm-title">상점·패스·이벤트 플레이 기록</h2><span>직접 플레이 · ${P.notes.length}건</span></div>
+    return `<div class="pm-head"><h2 class="pm-title">플레이 기록</h2><span>직접 플레이 · ${P.notes.length}건</span></div>
      <section id="event-line" class="ds-g" hidden>
      <div class="pm-label">신규 유저 플레이 기록</div>
      <h2 class="pm-title">이벤트 첫 노출 시점</h2>
@@ -86,16 +123,17 @@
      <div>${second.t}<b>${time(second)}</b></div></div>` : ''}
     </section>
     ${ks.length > 1 ? `<div class="ds-ph"><div class="ds-dtabs" role="group" aria-label="종류 고르기"><button type="button" class="ds-on" data-pk="">전체 ${P.notes.length}</button>${ks.map(([k, t, c]) => `<button type="button" data-pk="${k}">${t} ${c}</button>`).join('')}</div></div>` : ''}
-    <div class="ds-pg">${P.notes.map(x => `<article class="ds-g ds-pc" data-k="${x.k}"><img src="img/play/${x.img}" alt="${x.alt}">
+    ${P.groups.map(([title, kinds]) => `<h3 class="ds-pgt">${title}</h3><div class="ds-pg">${P.notes.filter(x => kinds.includes(x.k)).map(x => `<article class="ds-g ds-pc${x.wide ? ' ds-pw' : ''}" data-k="${x.k}"><img src="img/play/${x.img}" alt="${x.alt}">
       <div class="ds-pcb"><div class="ds-pk"><span class="ds-chip ds-c">${P.kinds[x.k]}</span>${x.where || '시작 후 ' + time(x)}</div><h3>${x.t}</h3>
       <dl class="ds-pl"><dt>관찰</dt><dd>${x.saw}</dd><dt class="ds-ok">설계 의도 추정</dt><dd>${observations[x.img]?.[0]||'검토 중'}</dd>
       <dt class="ds-dn">개선 여지</dt><dd>${observations[x.img]?.[1]||'검토 중'}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
-      <div class="ds-me"><span class="ds-lb">적용 아이디어</span>${x.me}</div></div></article>`).join('')}</div>`;
+      <div class="ds-me"><span class="ds-lb">적용 아이디어</span>${x.me}</div></div></article>`).join('')}</div>`).join('')}`;
   }
   view.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return;
     $('event-line').hidden=b.dataset.pk!=='event';
     b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('ds-on', x === b));
-    view.querySelectorAll('.ds-pc').forEach(c => { c.hidden = !!b.dataset.pk && c.dataset.k !== b.dataset.pk; }); });
+    view.querySelectorAll('.ds-pc').forEach(c => { c.hidden = !!b.dataset.pk && c.dataset.k !== b.dataset.pk; });
+    view.querySelectorAll('.ds-pgt').forEach(h => { h.hidden = h.nextElementSibling.hidden = !h.nextElementSibling.querySelector('.ds-pc:not([hidden])'); }); });
 
   // ---------- 리뷰 키워드 (여러 언어)
   const KW = [
