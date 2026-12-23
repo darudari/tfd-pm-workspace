@@ -557,7 +557,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
    POS=[['새 무기·계승자 재미',/뇌명|넬|썬더클랩|이네스|모네|글레이|빌드|얼티밋|창/],['드롭·보상 만족',/드롭|나왔|스파키|도파민|수익/],['전반적 개선',/좋아졌|최고|좋네/]];
   const group=(key,T)=>{const out=T.map(([n,re,sre])=>({n,re,sre,c:0,langs:new Set(),q:[]})),etc={n:'기타',c:0,langs:new Set(),q:[]};
    S.forEach(({t})=>t[key].forEach(([m,x])=>{const g=out.find(o=>o.re.test(x))||etc;g.c++;g.langs.add(t.lang);if(g.q.length<2)g.q.push(x)}));return[...out.filter(g=>g.c).sort((a,b)=>b.c-a.c),etc].filter(g=>g.c)};
-  tp=S.reduce((a,x)=>a+x.t.pos.length,0),tn=S.reduce((a,x)=>a+x.t.neg.length,0),tc=S.reduce((a,x)=>a+x.t.n,0);
+  const tp=S.reduce((a,x)=>a+x.t.pos.length,0),tn=S.reduce((a,x)=>a+x.t.neg.length,0),tc=S.reduce((a,x)=>a+x.t.n,0);
   const classified=tp+tn, share=classified?Math.round(tn/classified*100):null;
   // 10건 미만은 방향 판단 보류.
 
@@ -585,10 +585,10 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
     }
   }
   const draw=(id,G,tot,cls)=>{const b=$(id);b.textContent='';const mx=Math.max(1,...G.map(g=>g.c));G.forEach(g=>{const r=el('div','srth '+cls),h=el('div','h'),bar=el('div','t'),i=el('i');i.style.width=g.c/mx*100+'%';bar.append(i);
-    h.append(el('b','',g.n));{const VL=window.__vocLines||[];let rk=0;for(let j=1;j<VL.length-1;j++)if(g.sre&&g.sre.test(VL[j])){rk=j;break}if(rk)h.append(el('span','both',`Steam 불만 ${rk}위`));else if(g.sre&&VL.length)h.append(el('span','only','방송 주요 주제'))}
+    h.append(el('b','',g.n));
     r.append(h,bar,el('div','n',`${g.c}건 · ${Math.round(g.c/tot*100)}%`));r.title=g.q.map(x=>`“${x}”`).join('\n');b.append(r)})};
   draw('srneg2',group('neg',NEG),tn||1,'neg');draw('srpos2',group('pos',POS),tp||1,'pos')}
- fetch('voc.json').then(r=>r.ok?r.json():null).catch(()=>null).then(v=>{window.__vocLines=v&&v.lines&&v.lines.length>2?v.lines.map(x=>String(x).replace(/<[^>]+>/g,'')):[];renderSum()});
+
   fetch('stream_tr.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(j&&j.streams){TRS=j.streams;window.__STR=TRS;dispatchEvent(new Event('stream-tr'));fillTab();pick();show();renderSum()}})}}
 
 // ---- 방송 반응 탭: 실시간 방송 알림 ----

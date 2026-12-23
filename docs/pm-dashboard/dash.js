@@ -230,15 +230,16 @@
     const rows = {};
     (S.competitors || []).forEach(e => {
       const cat = BMCAT[e.bm_type], v = num(e.change7_pp);
-      if (!cat || v == null) return;
+      if (!cat || cat === '시즌 시작' || v == null) return;
       (rows[cat] = rows[cat] || []).push({ g: e.game, v, l: BMLAB[e.event] || String(e.event).slice(0, 6), ev: e.event });
     });
     const find = (g, l) => Object.values(rows).flat().find(p => p.g === g && p.l === l);
     const t144 = find('퍼스트 디센던트', '1.4.4'), t145 = find('퍼스트 디센던트', '1.4.5'), ive = find('PUBG', 'IVE');
     const fill = t => t.replace('{tfd144}', t144 ? `<strong class="ds-ok">${pp(t144.v)}</strong>` : '—').replace('{tfd145}', t145 ? `<strong class="ds-dn">${pp(t145.v)}</strong>` : '—').replace('{ive}', ive ? `<strong class="ds-ok">${pp(ive.v)}</strong>` : '—');
     const ORDER = ['협업 스킨', '한정 번들·상점', '이벤트 패스'].filter(k => rows[k]);
-    const games = new Set(Object.values(rows).flat().map(p => p.g));
-    const all = Object.values(rows).flat().map(p => p.v), lo = Math.min(-2, Math.floor(Math.min(...all))), hi = Math.max(10, Math.ceil((Math.max(...all)+1)/2)*2);
+    const visible = ORDER.flatMap(k=>rows[k]);
+    const games = new Set(visible.map(p=>p.g));
+    const all = visible.map(p=>p.v), lo = Math.min(-2, Math.floor(Math.min(...all))), hi = Math.max(10, Math.ceil((Math.max(...all)+1)/2)*2);
     const x0 = 150, x1 = 780, X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
     let h = '',mobile='';
     const H = 40 + ORDER.length * 68 + 14 + 30;
