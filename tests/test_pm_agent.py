@@ -10,9 +10,9 @@ import pm_agent  # noqa: E402
 def good(ev):
     r = ev["patch_effects"]["변경 종류별 영향"][1]
     return {"summary": "최근 리뷰 비추천이 늘고 있어요.",
-            "risks": [{"title": "유료 상품 성능 논란", "action": "판매 일정 분리", "text": f"이런 패치는 비추천이 {r['영향 %p']}%p 늘었어요."},
-                      {"title": "보상 감소", "action": "기존 보상과 비교", "text": "보상 수치를 확인해요."},
-                      {"title": "과제 반복", "action": "주간 과제 횟수 조정", "text": "반복 횟수를 확인해요."}],
+            "risks": [{"title": "유료 상품 성능 논란", "reason": "판매 일정 확정 전에 조정할 수 있습니다.", "action": "판매 일정 분리", "text": f"이런 패치는 비추천이 {r['영향 %p']}%p 늘었어요."},
+                      {"title": "보상 감소", "reason": "재발 가능성이 있습니다.", "action": "기존 보상과 비교", "text": "보상 수치를 확인해요."},
+                      {"title": "과제 반복", "reason": "지속 여부를 관찰합니다.", "action": "주간 과제 횟수 조정", "text": "반복 횟수를 확인해요."}],
             "judgment": "외형 위주 상품으로 가요.", "level": "주의", "level_reason": "유료 상품이 있어요."}
 
 
@@ -86,3 +86,27 @@ def test_priority_actions_are_required_and_grounded():
     item = good(ev)
     item["risks"][0]["title"] = "부담이 큰지?"
     assert not pm_agent.check(item, ev, {})[0]
+
+
+def test_priority_reason_must_be_distinct_and_grounded():
+    ev = {"patch_effects": {"변경 종류별 영향": [{}, {"영향 %p": 9.7}]}}
+    for reason in (None, "", "  ", "가"*101, "판매 일정 분리"):
+        item = good(ev)
+        item["risks"][0]["reason"] = reason
+        assert not pm_agent.check(item, ev, {})[0]
+    item = good(ev)
+    item["risks"][0]["reason"] = "지난주 불만이 98765건이어서 우선합니다."
+    assert pm_agent.check(item, ev, {})[1] == ["98765"]
+
+
+def test_review_periods_and_recommendations(monkeypatch, tmp_path):
+    monkeypatch.setattr(pm_agent, "DASH", tmp_path)
+    monkeypatch.setattr(pm_agent, "today", lambda: "2026-12-23")
+    reviews = [{"d": f"2026-12-{d:02}", "t": "battle pass", "up": up}
+               for d, up in [(2, True), (3, False), (16, True), (17, False),
+                             (23, True), (23, None), (24, False)]]
+    (tmp_path / "reviews.json").write_text(json.dumps(reviews), encoding="utf-8")
+    ev = pm_agent.t_reviews({}, {})
+    assert ev["리뷰 수"] == ev["비교 기간 리뷰 수"] == 2
+    assert ev["추천 건수"] == ev["비추천 건수"] == 1
+    assert ev["비추천 %"] == ev["그 전 14일 비추천 %"] == 50

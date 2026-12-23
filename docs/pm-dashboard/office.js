@@ -83,7 +83,9 @@ if (view) {
   if (!issues.length && nodes.length) lines.push({ t: `자동 수집 ${nodes.length}개 모두 정상이에요` });
 
   // 사업 PM AI 에이전트가 오늘 쓴 판단 (agent.json)
-  fetch('agent.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(A => { if (A?.level && A.summary) lines.unshift({ w: A.level === '높음' ? 1 : 0, t: A.summary }); }).catch(() => {});
+  window.pmBrief.data.then(A => {
+    if (A?.level && A.summary && !A.stale) lines.unshift({ w: A.level === '높음' ? 1 : 0, t: A.summary });
+  });
   const tag = $('oftag'), tagt = $('oftagt');
   let li = 0;
   const say = () => {

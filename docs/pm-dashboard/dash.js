@@ -18,7 +18,7 @@
   // ---------- 대시보드 첫 화면 'BM 반응 비교' (#dash). 다른 회사 사업 PM이 읽는 화면 (2026-12-22 지민 결정)
   // 과거 사례 해설과 자동 갱신되는 지표를 구분한다.
   const BM = {
-    title: '라이브 서비스 주요 지표',
+    title: '접속 현황과 스팀 리뷰 반응',
     follow: ['외형만 담은 상품', '퍼디 1.4.4 판타지 외형 번들 {tfd144} · 배그 IVE 협업 스킨 {ive}'],
     avoid: ['확률·성장 이벤트와 유료 상품을 같은 날 출시', '성장 경쟁이 있는 게임에서는 확률을 판매하는 것으로 받아들여질 수 있다. 퍼디 1.4.5 {tfd145}, 비추천 리뷰 중 과금 언급 5% → 23%.'],
     ours: ['성능 관련 상품은 확률 이벤트와 다른 주에 출시한다', '유료 상품은 외형부터 시작한다. 퍼디는 2주 차이로 {tfd144}, {tfd145}.'],
@@ -107,15 +107,23 @@
     const now = st[st.length - 1] || [today, 0];
     const curM = now[0].slice(0, 7), mon = st.filter(r => r[0].startsWith(curM));
     const monAvg = mon.length ? Math.round(mon.reduce((a, r) => a + r[1], 0) / mon.length) : 0;
-    // 리뷰: 최근 11일 vs 그 전 30일
-    const lastD = R.reduce((m, v) => v.d > m ? v.d : m, '') || today, a0 = addD(lastD, -10), b0 = addD(a0, -30), b1 = addD(a0, -1);
-    const rec = R.filter(v => v.d >= a0), pre = R.filter(v => v.d >= b0 && v.d <= b1);
-    const rate = (arr, re) => arr.length ? arr.filter(v => re.test(v.t)).length / arr.length * 100 : 0;
-    const kw = KW.map(([name, re, c]) => { const a = rate(rec, re), b = rate(pre, re); return { name, c, a, b, n: rec.filter(v => re.test(v.t)).length, x: b && rec.length ? a / b : null }; });
+    // Steam 추천 여부는 리뷰 전체의 평가. 키워드 언급 자체에 감정을 부여하지 않는다.
+    const valid = R.filter(r=>typeof r?.up==='boolean' && typeof r.t==='string' &&
+      /^\d{4}-\d{2}-\d{2}$/.test(r.d) && r.d<=today && Number.isFinite(day(r.d)));
+    const lastD = valid.reduce((m, v) => v.d > m ? v.d : m, '') || today;
+    const a0 = addD(lastD,-10), b0 = addD(a0,-30), b1 = addD(a0,-1);
+    const rec = valid.filter(v=>v.d>=a0), pre=valid.filter(v=>v.d>=b0 && v.d<=b1);
+    const group=(xs,re)=>{
+      const hits=xs.filter(r=>re.test(r.t));
+      const pos=hits.filter(r=>r.up).length;
+      return {n:hits.length, pos, neg:hits.length-pos, pct:xs.length?100*hits.length/xs.length:null};
+    };
+    const kw=KW.map(([name,re])=>({name,cur:group(rec,re),prev:group(pre,re)}));
+    const periods={a0,lastD,b0,b1,rec:rec.length,pre:pre.length};
     const ups = (D.updates || []), lastUp = ups[ups.length - 1] || ['', ''];
     const rbm = B.warroom?.ops?.pay || [];
     const m2=rbm.at(-1), m1=rbm.at(-2);
-    return { ccu, last, now, monAvg, curM, kw, lastUp, m1, m2 };
+    return { ccu, last, now, monAvg, curM, kw, periods, lastUp, m1, m2 };
   }
 
   function chart(c) {
@@ -147,7 +155,7 @@
   // ---------- 대시보드 첫 화면: 상품 종류별 출시 뒤 7일 비추천 변화 (게임끼리 비교)
   // 주요 지표 4개 (대시보드·판단 노트가 같이 쓴다)
   function kpis(c) {
-    const kwTop=c.kw.slice().sort((a,b)=>b.a-a.a)[0];
+    const kwTop=c.kw.slice().sort((a,b)=>b.cur.n-a.cur.n)[0];
     const post=VOC?.compare?.post;
     const rate=m=>m?.reviews?m.neg/m.reviews*100:null;
     const m=rate(c.m2), prev=rate(c.m1);
@@ -156,7 +164,7 @@
       ['Steam 동접', c.now[1]?n(c.now[1])+'명':'–', c.now[1]?md(c.now[0])+' 수집':'집계 중'],
       ['월간 비추천 비율',m==null?'–':m.toFixed(1)+'%', (c.m2?.month||'')+(diff==null?'':' · 전월 대비 '+(diff>0?'+':'')+diff.toFixed(1)+'%p')],
       ['패치 후 비추천 리뷰',post?.reviews?post.neg+' / '+post.reviews+'건':'–',post?VOC.version+' · '+post.range:'집계 중'],
-      ['최근 11일 주요 키워드',kwTop.n?kwTop.name:'–',kwTop.n?'리뷰 언급률 '+kwTop.a.toFixed(1)+'%':'언급 자료 부족']
+      ['최근 11일 주요 키워드',kwTop.cur.n?kwTop.name:'–',kwTop.cur.n?'추천 '+kwTop.cur.pos+'건 · 비추천 '+kwTop.cur.neg+'건':'언급 자료 부족']
     ];
     return '<div class="ds-kpis">'+cards.map(([l,v,d])=>`<div class="ds-kpi"><div class="ds-k">${safe(l)}</div><div class="ds-v">${safe(v)}</div><div class="ds-s">${safe(d)}</div></div>`).join('')+'</div>';
   }
@@ -240,14 +248,16 @@
     const card = (cls, icon, head, [b, p], draft) => `<div class="ds-bt ds-${cls}"><div class="ds-bth">${icon} ${head}${draft ? '<span class="ds-ex">초안</span>' : ''}</div><b>${b}</b><p>${fill(p)}</p></div>`;
     const P = BM.pair;
     return `<section class="ds-g ds-now"><h2 class="ds-ttl">${BM.title}</h2>${kpis(c)}</section>
+   ${AG?.dash && AG.dash_at >= addD(today, -7) ? `<section class="ds-g ds-agl"><b>${AG.stale||AG.dash_at!==today?'이전 분석':'AI 분석'}</b><p>${esc(AG.dash)}</p></section>` : ''}
    <section class="ds-g"><div class="pm-head"><h3>추천·비추천 리뷰 주요 주제</h3><a href="#overview">업데이트 분석 →</a></div>
      <div class="pm-two"><div class="pm-negative">${topics('neg')}</div><div class="pm-positive">${topics('pos')}</div></div></section>
    ${responses()}
+   ${mentions(c)}
    <section class="ds-g pm-head"><div><div class="pm-label">다음 업데이트 검토 사항</div>
      <p>${safe(AG?.risks?.[0]?.action || AG?.judgment || '검토안 작성 대기 중')}${AG?.stale?' · 이전 분석':''}</p></div>
      <a href="#fdpm">판단 노트 보기 →</a></section>
    <h2 class="pm-title">유료 상품별 유저 반응</h2>
-   ${AG?.dash && AG.dash_at >= addD(today, -7) ? `<section class="ds-g ds-agl"><b>${AG.stale||AG.dash_at!==today?'이전 분석':'AI 분석'}</b><p>${esc(AG.dash)}</p></section>` : ''}
+
    <div class="ds-bmain">
     <section class="ds-g"><div class="ds-lab">상품 유형별 출시 후 7일 비추천 비율 변화 (%p)</div>
      <svg width="100%" viewBox="0 0 800 ${H}" role="img" aria-label="상품 종류별 출시 뒤 7일 비추천 변화">${h}</svg>
@@ -270,33 +280,49 @@
    </div>`;
   }
 
+  // 한 리뷰에 같은 단어가 여러 번 있어도 주제별 1건. 기간별 전체 리뷰가 분모다.
+  function mentions(c) {
+    const p=c.periods;
+    if(!p.rec) return '<section class="ds-g"><h3>키워드별 리뷰 언급률</h3><p>리뷰 집계 대기 중</p></section>';
+    const items=c.kw.slice().sort((a,b)=>
+      (b.cur.pct-(b.prev.pct??0))-(a.cur.pct-(a.prev.pct??0)));
+    const pct=r=>r.pct==null?'–':r.pct.toFixed(1)+'%';
+    return `<section class="ds-g pm-mentions">
+      <div class="pm-head"><h3>키워드별 리뷰 언급률</h3>
+      <span>직전 30일 ${md(p.b0)}~${md(p.b1)} · ${p.pre}건　→　최근 11일 ${md(p.a0)}~${md(p.lastD)} · ${p.rec}건</span></div>
+      <div class="pm-mrow pm-mhead"><span>키워드</span><span>전체 리뷰 언급률</span><span>최근 11일 언급 리뷰</span></div>
+      ${items.map(({name,prev,cur})=>`<div class="pm-mrow">
+        <b>${name}</b><span>${pct(prev)} → <b>${pct(cur)}</b></span>
+        <div class="pm-split"><span>추천 ${cur.pos}건</span>
+        <i aria-hidden="true">${cur.n?`<i style="width:${100*cur.pos/cur.n}%"></i><i style="width:${100*cur.neg/cur.n}%"></i>`:''}</i>
+        <span>비추천 ${cur.neg}건</span></div></div>`).join('')}
+    </section>`;
+  }
+
   function decision(c) {
     const upcoming=tasks.filter(([date,,done])=>!done&&date>=today);
     const days=upcoming.length?Math.round((day(upcoming[0][0])-day(today))/864e5):null;
-    const kw=c.kw.slice().sort((a,b)=>(b.x??-1)-(a.x??-1));
-    const max=Math.max(1,...kw.map(k=>k.x||0));
-    return `<section class="ds-g"><div class="pm-label">${AG?.stale?'이전 분석':'AI 대응 제안'}</div>
+    return `<section class="ds-g"><div class="pm-label">${AG?.stale?'이전 분석 · ':''}${safe(AG?.source||'검토 중')}</div>
        <h2 class="pm-title">다음 업데이트 대응 방향</h2><p>${safe(AG?.judgment||'검증된 제안 대기 중')}</p></section>
       <div class="pm-decision">
-       <section class="ds-g"><h3>주요 불만 및 키워드 언급 변화</h3><div class="pm-two">
-        <div>${topics('neg')}</div>
-        <div><div class="pm-label">직전 30일 대비 최근 11일 언급률</div>
-          ${kw.map(k=>`<div class="pm-row"><span>${k.name}</span>
-            <i class="pm-level" style="width:${100*(k.x||0)/max}%"></i>
-            <b>${k.x==null?'–':k.x.toFixed(1)+'배'}</b></div>`).join('')}</div>
-       </div></section>
+       <section class="ds-g"><h3>PM 우선순위 판단 기준</h3>
+         <dl class="pm-rules">${window.pmBrief.criteria.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+       </section>
        <section class="ds-g"><h3>다음 검토 일정</h3>
          <div class="pm-label">${days==null?'등록된 일정 없음':days?'D-'+days:'오늘'}</div>
          <ul class="ds-todo">${upcoming.map(([d,t])=>`<li><em>${md(d)}</em>${t}</li>`).join('')}</ul>
          <p>${AG?.next&&!AG.stale?'다음 공지 버전 '+safe(AG.next):'다음 패치 일정 미정'}</p>
        </section></div>
-      <section class="ds-g pm-head"><div><div class="pm-label">PM 판단 기준</div>
-       <p>자주 나오는 불만은 플레이 흐름부터 살핍니다. 언급률이 급증한 주제는 패치와 상품 출시 일정에 맞춰 원문을 비교합니다.</p></div></section>
+      <h2 class="pm-title">항목별 근거와 검토안</h2>
       <div class="pm-cards">${(AG?.risks||[]).map((r,i)=>`<section class="ds-g">
          <div class="pm-label">0${i+1} · ${safe(AG.date)}</div><h3>${safe(r.title)}</h3>
-         <p>${safe(r.text)}</p>${r.action?`<div class="ds-me"><span class="ds-lb">검토안</span>${safe(r.action)}</div>`:''}</section>`).join('')}</div>
+         <p>${safe(r.text)}</p>
+         ${r.reason?`<p class="pm-reason"><b>우선순위 선정 이유</b>${safe(r.reason)}</p>`:''}
+         ${r.action?`<div class="ds-me"><span class="ds-lb">검토안</span>${safe(r.action)}</div>`:''}</section>`).join('')}</div>
+      ${mentions(c)}
+      <section class="ds-g"><h3>패치 후 비추천 리뷰 주요 주제</h3><div class="pm-negative">${topics('neg')}</div></section>
       <section class="ds-g pm-head"><div><div class="pm-label">재검토 조건</div>
-        <p>다음 패치 후 주요 불만 순위가 바뀌면 언급 건수와 플레이 시간별 반응을 다시 비교합니다.</p></div>
+        <p>언급률이 오르면 추천·비추천 리뷰 원문을 나눠 읽습니다. 같은 불만이 패치 후 14일에도 이어지면 대응 순위를 다시 정합니다.</p></div>
         <a href="#overview">업데이트 분석 →</a></section>
       <section class="ds-g"><div class="ds-lab">월평균 동접 및 업데이트 후 7일 비추천 비율 변화</div>
         <svg width="100%" viewBox="0 0 900 240" role="img" aria-label="월평균 동접과 업데이트 시점">${chart(c)}</svg>

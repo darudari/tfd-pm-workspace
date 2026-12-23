@@ -71,14 +71,18 @@ def t_ccu(B, D):
 
 def t_reviews(B, D, days=7):
     R = json.loads((DASH / "reviews.json").read_text(encoding="utf-8"))
-    since = (datetime.now(KST) - timedelta(days=days)).strftime("%Y-%m-%d")
-    prev = (datetime.now(KST) - timedelta(days=days * 3)).strftime("%Y-%m-%d")
-    cur = [r for r in R if r.get("d", "") >= since]
+    end = datetime.strptime(today(), "%Y-%m-%d").date()
+    since = (end - timedelta(days=days - 1)).isoformat()
+    prev = (end - timedelta(days=days * 3 - 1)).isoformat()
+    R = [r for r in R if isinstance(r.get("up"), bool)]
+    cur = [r for r in R if since <= r.get("d", "") <= end.isoformat()]
     old = [r for r in R if prev <= r.get("d", "") < since]
     neg = lambda xs: round(sum(1 for r in xs if not r.get("up")) / len(xs) * 100) if xs else None
     pick = lambda xs, up, k: [{"추천": up, "플레이시간": r.get("h"), "언어": r.get("lang"), "글": str(r.get("t", ""))[:220]}
                               for r in sorted([r for r in xs if bool(r.get("up")) == up], key=lambda r: -len(str(r.get("t", ""))))[:k]]
     return {"기간": f"최근 {days}일", "리뷰 수": len(cur), "비추천 %": neg(cur),
+            "추천 건수": sum(r["up"] for r in cur), "비추천 건수": sum(not r["up"] for r in cur),
+            "비교 기간 리뷰 수": len(old),
             f"그 전 {days * 2}일 비추천 %": neg(old), "비추천 리뷰 예시": pick(cur, False, 25), "추천 리뷰 예시": pick(cur, True, 10)}
 
 
@@ -189,6 +193,7 @@ RULES = """규칙:
 - 한국어 업무 보고서 문체. 본문은 짧은 '~합니다/~했습니다' 문장, 제목과 검토안은 명사형. 영어 약어·전문용어 대신 쉬운 말.
 - 숫자는 아래 근거에 있는 숫자만 그대로 써요. 계산해서 새 숫자를 만들지 마요.
 - 회사 이름, 사람 이름, 논문·외부 자료 이름은 쓰지 마요. 게임 이름도 '우리 게임'이라고 써요.
+- 추천 여부는 리뷰 전체 평가입니다. 키워드 언급 증가를 불만 증가로 해석하지 마세요. 추천·비추천을 구분해 원문 맥락과 부정 표현을 살피세요. 발췌 예시를 전체 건수로 확대하지 마세요.
 - 같이 일어난 일을 원인으로 단정하지 마세요. 무엇이 불확실한지, 무엇을 비교할지 구체적으로 쓰세요.
 - 표본 수, 비교 대상 수, 분석 방법, 데이터 출처, 작성 시점은 쓰지 마요. 지표와 판단만 써요."""
 
@@ -202,7 +207,7 @@ def plan(key, ctx):
 오늘 판단에 꼭 필요한 도구를 3~6개 골라. JSON으로만 답해: {{"tools": ["이름", ...], "why": "한 문장"}}"""
     m, j = ask(p, key)
     picked = [t for t in j.get("tools", []) if t in TOOLS] or list(TOOLS)
-    for must in ("reviews", "patch_effects") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
+    for must in ("reviews", "patch_effects", "calendar") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
         if must not in picked:
             picked.append(must)
     return m, picked, j.get("why", "")
@@ -212,7 +217,7 @@ def fixmsg(fix):
     if not fix:
         return ""
     if fix == ["형식 오류"]:
-        return "지난번 글은 형식이나 길이가 맞지 않았어. 요약 60자 안팎, 리스크 제목 20자 안팎, 근거 한 문장과 별도 action 검토안으로 다시 써."
+        return "지난번 글은 형식이나 길이가 맞지 않았어. 요약 60자 안팎, 리스크 제목 20자 안팎, 근거 text, 선정 이유 reason, 검토안 action을 각각 별도 항목으로 다시 써."
     return "지난번 글에서 근거에 없는 숫자가 나왔어: " + ", ".join(fix) + ". 이 숫자를 빼거나 근거의 숫자로 고쳐서 다시 써."
 
 
@@ -223,12 +228,18 @@ def write(key, ctx, evidence, fix=None):
 근거(도구 결과): {json.dumps(evidence, ensure_ascii=False)}
 {RULES}
 {fixmsg(fix)}
-서로 다른 검토 사항을 최대 3개 선정하고, 영향 범위와 근거의 강도, 반복 여부, 예정된 일정과의 관련성을 고려해 중요한 순서로 배열하세요.
+사업 PM의 판단 기준에 따라 근거가 있는 검토 사항을 1~3개만 고르고 우선순위순으로 배열하세요.
+- 사업 영향도: 구매 결정이나 반복 플레이에 어떤 영향을 줄 수 있는지.
+- 이슈 지속성: 패치 후 7일·14일 변화가 이어지는지. 관측하지 않은 기간은 판단하지 마세요.
+- 재발 가능성: 과거 유사한 상품이나 패치에서 같은 문제가 있었는지.
+- 대응 시급성: 지금 조정하지 않으면 출시 후 변경이 어려운지.
+각 reason에는 근거가 있는 기준을 적용해 왜 이 순서로 검토하는지 쉬운 한 문장으로 설명하세요. 최빈 불만과 1순위가 다르면 차이를 설명하세요. 근거와 검토안을 반복하지 마세요.
+일정이 미정이면 판매나 출시를 가정으로 명시하고, 그 가정이 틀릴 때 먼저 볼 다른 항목을 judgment에 적으세요.
 현재 관찰과 과거 사례를 구분하고 과거 사례는 해당 버전이나 시점을 명시하세요. 표본이 적으면 전체 반응으로 일반화하지 마세요.
 각 검토안은 실제로 할 수 있는 조치나 비교 대상을 쓰고 ‘확인 필요’는 쓰지 마세요. 예정된 일정이 없으면 날짜를 추측하지 마세요.
 JSON으로만 답해:
 {{"summary": "핵심 지표 변화와 먼저 볼 이슈 한 문장 (60자 안팎)",
-  "risks": [{{"title": "검토 대상과 위험을 담은 명사형 소제목 (20자 안팎)", "text": "관찰한 사실과 근거 한 문장", "action": "실행 가능한 검토안 (40자 안팎)"}}],
+  "risks": [{{"title": "검토 대상과 위험을 담은 명사형 소제목 (20자 안팎)", "text": "관찰한 사실과 근거 한 문장", "reason": "우선순위 선정 이유 한 문장 (50자 안팎)", "action": "실행 가능한 검토안 (40자 안팎)"}}],
   "judgment": "최우선 대응과 우선순위를 바꿀 조건을 두 문장 이내로 제안",
   "level": "낮음|주의|높음",
   "level_reason": "위험도 이유 한 문장",
@@ -256,12 +267,14 @@ def check(out, evidence, ctx):
             and isinstance(out.get("level_reason", ""), str)
             and out.get("level") in ("낮음", "주의", "높음")):
         return False, []
-    fields = {"title": 30, "text": 160, "action": 80}
+    fields = {"title": 30, "text": 160, "reason": 100, "action": 80}
     if not all(isinstance(r, dict) and all(valid(r, k, limit) for k, limit in fields.items())
                for r in risks):
         return False, []
     ok = len({r["title"].strip() for r in risks}) == len(risks) and all(
-        not re.search(r"(?:는지|인지|[?？])$", r["title"].strip()) for r in risks)
+        not re.search(r"(?:는지|인지|[?？])$", r["title"].strip())
+        and r["reason"].strip() not in {r[k].strip() for k in ("title", "text", "action")}
+        for r in risks)
     text = " ".join([out["summary"], out["judgment"], out.get("level_reason", "")] +
                     [r[k] for r in risks for k in fields])
     bad = sorted(n for n in numbers(text) if n not in have and

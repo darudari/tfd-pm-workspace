@@ -23,21 +23,33 @@ const SV=PV||(O.risk&&O.risk.version)||'1.4.11';
 const SEASON={no:+(SV.split('.')[1]||4),ver:SV};
 // 핵심 지표 (실제 데이터)
 {
- const K=$('lkpi'), h=E('h3','lh3big','시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중');
- h.append(Object.assign(E('a','pm-detail','대시보드 보기 →'),{href:'#dash'}));
- const p=E('p','lins lai'), label=E('b',null,'AI 요약'), summary=E('span',null,'분석을 불러오는 중…');
- summary.id='lnow';p.append(label,summary);
+ $('pm-version').textContent='시즌 '+SEASON.no+' · '+SEASON.ver+' 운영 중';
+ const K=$('lkpi'), h=E('div','pm-head'), src=E('span','pm-source');
+ h.append(E('h2',null,'다음 업데이트 우선 검토 사항'),src);
+ const queue=E('ol','pm-queue');
+ queue.setAttribute('aria-live','polite');
+ queue.append(E('li',null,'검토 사항을 불러오는 중…'));
+ const nav=E('nav','pm-routes');
+ nav.setAttribute('aria-label','분석 바로가기');
+ for(const [href,name,topic,scope] of [
+   ['#dash','대시보드','패치별 유저 반응','패치 전후 비추천 비율과 상품별 반응 비교'],
+   ['#biz','사업 KPI','접속·판매 지표 변화','시즌별 동접 추이와 Steam 판매 순위 확인'],
+   ['#overview','업데이트 분석','주요 불만과 호평','패치 내용과 유저의 플레이 시간별 리뷰 비교']
+ ]){
+   const a=Object.assign(E('a'),{href});
+   a.append(E('b',null,topic),E('span',null,scope),E('em',null,name+' →'));nav.append(a);
+ }
  const grid=E('div','lkg');
  const stats=[
    [Number(L.slice(5))+'월 평균 동접',fmt(last[1])+'명'],
    ['전월 대비 동접',mom!=null?sg(mom)+'%':'–'],
    ['경쟁작 중 동접 순위',rank?(rivals.length+1)+'개 중 '+rank+'위':'–'],
-   ['월간 비추천 비율',pay?.reviews?(pay.neg/pay.reviews*100).toFixed(1)+'%':'–']
+   [(pay?.month ? Number(pay.month.slice(5))+'월 ' : '')+'비추천 비율',pay?.reviews?(pay.neg/pay.reviews*100).toFixed(1)+'%':'–']
  ];
  for(const [title,value] of stats){
    const cell=E('div','lk1');cell.append(E('p','lkl',title),E('p','lkv2',value));grid.append(cell);
  }
- K.append(h,p,grid);
+ K.append(nav,h,queue,grid);
  const months=$('pm-months');
  if(months){
    const series=(O.pay||[]).filter(r=>r.reviews).slice(-4);
@@ -50,29 +62,47 @@ const SEASON={no:+(SV.split('.')[1]||4),ver:SV};
    }
  }
  const X=$('lrisk');
- X.append(E('h2','lrh','다음 업데이트 우선 검토 사항'));
+ X.append(E('h2','lrh','항목별 근거와 검토안'));
  window.pmBrief.data.then(a=>{
+   queue.replaceChildren();
    if(!a) {
-     summary.textContent='검증된 요약이 아직 없습니다.';
+     queue.append(E('li',null,'검토 사항 집계 중 · 아래에서 지표와 리뷰를 확인할 수 있습니다.'));
      X.append(E('p',null,'데이터 집계 후 검토 사항을 표시합니다.'));
      return;
    }
    const stale=a.stale||a.version!==SV;
-   label.textContent=stale?'이전 요약':'AI 요약';
-   summary.textContent=a.summary||a.risks[0].title;
+   src.textContent=(stale?'이전 분석 · ':'')+a.source;
    const ul=E('ol','pm-priorities');
    a.risks.forEach((r,i)=>{
+     const rank=String(i+1).padStart(2,'0');
      const row=E('li'), title=E('h3');
-     title.append(E('strong',null,String(i+1).padStart(2,'0')),document.createTextNode(r.title));
+     row.id='pm-priority-'+i;
+     row.tabIndex=-1;
+     title.append(E('strong',null,rank),document.createTextNode(r.title));
      row.append(title,E('p',null,r.text));
+     if(r.reason){
+       const why=E('p','pm-reason');
+       why.append(E('b',null,'우선순위 선정 이유'),document.createTextNode(r.reason));row.append(why);
+     }
      if(r.action){
        const action=E('p','pm-action');
        action.append(E('b',null,'검토안'),document.createTextNode(r.action));row.append(action);
      }
      ul.append(row);
+     const item=E('li'), jump=E('button');
+     jump.type='button';
+     jump.setAttribute('aria-controls',row.id);
+     jump.append(E('strong',null,rank),E('span',null,r.title),E('small',null,'근거 보기 ↓'));
+     jump.onclick=()=>{
+       row.focus({preventScroll:true});
+       row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+     };
+     item.append(jump);
+     if(i===0 && r.reason)item.append(E('p',null,r.reason));
+     queue.append(item);
    });
    const j=E('div','lrj');
-   j.append(E('b',null,'PM 대응 제안'),E('p',null,a.judgment),
+   j.append(E('b',null,a.source==='PM 편집'?'PM 대응 제안':'AI 대응 제안'),E('p',null,a.judgment),
      E('p','lrm',(stale?'이전 분석 · ':'')+'위험도 '+a.level+' · '+(a.at||a.date)+' 기준'),
      Object.assign(E('a','pm-detail','판단 노트 보기 →'),{href:'#fdpm'}));
    X.append(ul,j);

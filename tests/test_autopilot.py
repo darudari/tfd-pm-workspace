@@ -163,7 +163,7 @@ def test_agent_live_tool_ignores_stale_check(monkeypatch):
 
 
 def test_agent_rejects_text_too_long_for_screen():
-    out = {"summary": "가" * 120, "risks": [{"title": title, "text": "b", "action": "검토안"} for title in ("a", "b", "c")], "judgment": "c", "level": "주의"}
+    out = {"summary": "가" * 120, "risks": [{"title": title, "text": "b", "reason": "출시 전 검토", "action": "검토안"} for title in ("a", "b", "c")], "judgment": "c", "level": "주의"}
     ok, bad = pm_agent.check(out, {}, {})
     assert not ok and bad == []
     out["summary"] = "짧은 요약이에요."
@@ -231,5 +231,8 @@ def test_rival_chart_line_continues_through_award_period():
 
 def test_page_title_and_report_link():
     h = (ROOT / "docs" / "pm-dashboard" / "index.html").read_text(encoding="utf-8")
-    assert "<title>퍼스트 디센던트 AI 에이전트</title>" in h
+    assert "<title>퍼스트 디센던트 · 업데이트 의사결정 AI 에이전트</title>" in h
+    assert '<h1 class="lbgoal">업데이트 의사결정 AI 에이전트</h1>' in h
+    lounge = (ROOT / "docs" / "pm-dashboard" / "lounge.js").read_text(encoding="utf-8")
+    assert all(link in lounge for link in ("#dash", "#biz", "#overview", "#fdpm"))
     assert 'class="ofrep" href="#report"' in h
