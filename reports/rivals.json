@@ -1,6 +1,6 @@
 {
- "built_at_utc": "2026-12-23 16:00",
- "today_utc": "2026-12-23",
+ "built_at_utc": "2026-12-24 06:01",
+ "today_utc": "2026-12-24",
  "how_to_read": "규모가 달라 변화율만 비교. change = 업데이트 직후 비추천 비율 - 직전 14일 비추천 비율(%p). volume = 직후 하루 평균 리뷰 수 / 직전 하루 평균. 스팀 어워드 기간이 끼면 계산하지 않음.",
  "games": [
   {
@@ -17,8 +17,8 @@
    "measured14": 9,
    "median_volume7_x": 1.0,
    "ccu_days": 13,
-   "ccu_last": 3219,
-   "ccu_change_pct": 10.7,
+   "ccu_last": 1984,
+   "ccu_change_pct": -31.8,
    "reactions": [
     {
      "date": "2026-02-05",
@@ -143,10 +143,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-06",
-     35.7
-    ],
     [
      "2025-12-07",
      31.5
@@ -1670,6 +1666,10 @@
     [
      "2026-12-22",
      30.3
+    ],
+    [
+     "2026-12-23",
+     29.8
     ]
    ],
    "ach_date": "2026-12-24",
@@ -1693,8 +1693,8 @@
    "measured14": 2,
    "median_volume7_x": 5.5,
    "ccu_days": 10,
-   "ccu_last": 12230,
-   "ccu_change_pct": 10.8,
+   "ccu_last": 13651,
+   "ccu_change_pct": 23.7,
    "reactions": [
     {
      "date": "2026-05-21",
@@ -1720,10 +1720,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-06",
-     53.9
-    ],
     [
      "2025-12-07",
      52.4
@@ -3247,6 +3243,10 @@
     [
      "2026-12-22",
      22.0
+    ],
+    [
+     "2026-12-23",
+     21.8
     ]
    ],
    "ach_date": "2026-12-24",
@@ -3270,8 +3270,8 @@
    "measured14": 1,
    "median_volume7_x": 0.7,
    "ccu_days": 10,
-   "ccu_last": 72810,
-   "ccu_change_pct": -18.9,
+   "ccu_last": 57873,
+   "ccu_change_pct": -35.5,
    "reactions": [
     {
      "date": "2026-10-07",
@@ -3291,16 +3291,12 @@
      "after7_pct": 13.6,
      "change7_pp": null,
      "volume7_x": null,
-     "after14_pct": null,
+     "after14_pct": 13.2,
      "change14_pp": null,
      "volume14_x": null
     }
    ],
    "series": [
-    [
-     "2025-12-06",
-     9.0
-    ],
     [
      "2025-12-07",
      9.0
@@ -4824,6 +4820,10 @@
     [
      "2026-12-22",
      13.1
+    ],
+    [
+     "2026-12-23",
+     13.2
     ]
    ],
    "ach_date": "2026-12-24",
@@ -4841,14 +4841,14 @@
    "median_gap_days": 21,
    "hotfixes_year": 0,
    "news_from": "2025-05-19",
-   "median_change7_pp": -0.5,
+   "median_change7_pp": 0.8,
    "median_change14_pp": -2.3,
    "worse14": 4,
    "measured14": 9,
-   "median_volume7_x": 1.2,
+   "median_volume7_x": 1.3,
    "ccu_days": 10,
-   "ccu_last": 6757,
-   "ccu_change_pct": 71.1,
+   "ccu_last": 4784,
+   "ccu_change_pct": 21.1,
    "reactions": [
     {
      "date": "2026-04-20",
@@ -4953,19 +4953,15 @@
      "date": "2026-12-16",
      "title": "[TUY8S4.1] Polar Light Event, Central Park Updates & More",
      "before_pct": 28.4,
-     "after7_pct": null,
-     "change7_pp": null,
-     "volume7_x": null,
+     "after7_pct": 31.8,
+     "change7_pp": 3.5,
+     "volume7_x": 1.36,
      "after14_pct": null,
      "change14_pp": null,
      "volume14_x": null
     }
    ],
    "series": [
-    [
-     "2025-12-06",
-     23.1
-    ],
     [
      "2025-12-07",
      22.1
@@ -6489,6 +6485,10 @@
     [
      "2026-12-22",
      27.5
+    ],
+    [
+     "2026-12-23",
+     26.5
     ]
    ],
    "ach_date": "2026-12-24",
@@ -6512,8 +6512,8 @@
    "measured14": 22,
    "median_volume7_x": 1.0,
    "ccu_days": 10,
-   "ccu_last": 4152,
-   "ccu_change_pct": 130.8,
+   "ccu_last": 3390,
+   "ccu_change_pct": 88.4,
    "reactions": [
     {
      "date": "2026-01-15",
@@ -6759,10 +6759,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-06",
-     49.9
-    ],
     [
      "2025-12-07",
      51.5
@@ -8286,6 +8282,10 @@
     [
      "2026-12-22",
      52.8
+    ],
+    [
+     "2026-12-23",
+     52.3
     ]
    ],
    "ach_date": "2026-12-24",
@@ -8299,30 +8299,19 @@
    "appid": "2139460",
    "short": "OH",
    "name": "Once Human",
-   "updates": 24,
-   "median_gap_days": 14,
+   "updates": 23,
+   "median_gap_days": 14.0,
    "hotfixes_year": 0,
    "news_from": "2025-07-02",
-   "median_change7_pp": 0.3,
+   "median_change7_pp": -0.5,
    "median_change14_pp": 0.2,
-   "worse14": 13,
-   "measured14": 21,
+   "worse14": 12,
+   "measured14": 20,
    "median_volume7_x": 1.1,
    "ccu_days": 10,
-   "ccu_last": 12652,
-   "ccu_change_pct": -8.8,
+   "ccu_last": 8577,
+   "ccu_change_pct": -38.2,
    "reactions": [
-    {
-     "date": "2025-12-23",
-     "title": "Version 2.2.4 Update Announcement (December 23)",
-     "before_pct": 11.6,
-     "after7_pct": 21.3,
-     "change7_pp": 9.7,
-     "volume7_x": 0.65,
-     "after14_pct": 20.5,
-     "change14_pp": 8.9,
-     "volume14_x": 0.63
-    },
     {
      "date": "2026-01-07",
      "title": "Version 2.2.5 Update Announcement (January 7)",
@@ -8569,19 +8558,15 @@
      "date": "2026-12-16",
      "title": "Version 3.2.3 Update Announcement (December 16 PT)",
      "before_pct": 14.6,
-     "after7_pct": null,
-     "change7_pp": null,
-     "volume7_x": null,
+     "after7_pct": 5.9,
+     "change7_pp": -8.7,
+     "volume7_x": 2.17,
      "after14_pct": null,
      "change14_pp": null,
      "volume14_x": null
     }
    ],
    "series": [
-    [
-     "2025-12-06",
-     22.5
-    ],
     [
      "2025-12-07",
      22.8
@@ -10104,6 +10089,10 @@
     ],
     [
      "2026-12-22",
+     8.4
+    ],
+    [
+     "2026-12-23",
      8.4
     ]
    ],
