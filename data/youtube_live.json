@@ -1,8 +1,27 @@
 {
- "checked_at_kst": "2026-12-24T20:43",
+ "checked_at_kst": "2026-12-25T03:57",
  "query": "퍼스트 디센던트|The First Descendant",
- "lives": [],
+ "lives": [
+  {
+   "video_id": "QpOi7ZDtnm4",
+   "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+   "channel": "ISR👑Princess👑AEL",
+   "lang": "en",
+   "viewers": 4,
+   "started": "2026-12-24T18:40:39Z",
+   "url": "https://www.youtube.com/watch?v=QpOi7ZDtnm4"
+  }
+ ],
  "alerts": [
+  {
+   "at_kst": "2026-12-25T03:57",
+   "video_id": "QpOi7ZDtnm4",
+   "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+   "channel": "ISR👑Princess👑AEL",
+   "viewers": 4,
+   "url": "https://www.youtube.com/watch?v=QpOi7ZDtnm4",
+   "slack": "건너뜀(DISCORD_WEBHOOK_URL 없음)"
+  },
   {
    "at_kst": "2026-12-19T23:55",
    "video_id": "DjCv4itDBTw",

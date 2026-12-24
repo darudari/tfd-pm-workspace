@@ -1,0 +1,666 @@
+{
+ "generated": "20261224-192744",
+ "summary_engine": "규칙 기반",
+ "summary": "**SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT** : 평균 시청자 5명, 채팅 2개. 분위기는 긍정 우세(긍정 50%, 부정 0%). 가장 많이 언급된 평가 항목은 뚜렷한 항목 없음, 자주 나온 단어는 doing, im, hey, how, everyone, good.\n- 19분 시청자 급증: 4→5명 (+25%) / 키워드 \n- 22분~23분 시청자 급증: 4→6명 (+50%) / 키워드 \n- 24분~25분 시청자 이탈: 6→3명 (-50%) / 키워드 ",
+ "streams": [
+  {
+   "summary": {
+    "video_id": "QpOi7ZDtnm4",
+    "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+    "channel": "ISR👑Princess👑AEL",
+    "status": "라이브",
+    "start_ts": 1798137639.0,
+    "last_error": "",
+    "chat_enabled": true,
+    "minutes_observed": 30,
+    "total_chats": 2,
+    "unique_chatters": 1,
+    "avg_viewers": 5,
+    "peak_viewers": 9,
+    "current_viewers": 6,
+    "pos_ratio": 0.5,
+    "neg_ratio": 0.0,
+    "hype_ratio": 0.0,
+    "question_ratio": 0.0,
+    "support_events": 0,
+    "top_words": [
+     [
+      "doing",
+      2
+     ],
+     [
+      "im",
+      2
+     ],
+     [
+      "hey",
+      1
+     ],
+     [
+      "how",
+      1
+     ],
+     [
+      "everyone",
+      1
+     ],
+     [
+      "good",
+      1
+     ],
+     [
+      "see",
+      1
+     ],
+     [
+      "mean",
+      1
+     ],
+     [
+      "but",
+      1
+     ],
+     [
+      "not",
+      1
+     ],
+     [
+      "giving",
+      1
+     ],
+     [
+      "up",
+      1
+     ]
+    ],
+    "categories": []
+   },
+   "timeline": [
+    {
+     "minute": 17,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 18,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 19,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 20,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 21,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 22,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 23,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 24,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 3,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 25,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 26,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 27,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 3,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 28,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 29,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 30,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 31,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 32,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 33,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 34,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 35,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 36,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 37,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "hey",
+      "how",
+      "everyone",
+      "doing"
+     ],
+     "categories": {},
+     "samples": [
+      "hey how everyone doing"
+     ]
+    },
+    {
+     "minute": 38,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 39,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 40,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 41,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 42,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 43,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 44,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 45,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 5,
+     "pos_ratio": 1.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "im",
+      "doing",
+      "good",
+      "see",
+      "mean"
+     ],
+     "categories": {},
+     "samples": [
+      "im doing good i see what u mean but im not giving up"
+     ]
+    },
+    {
+     "minute": 46,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    }
+   ],
+   "moments": [
+    {
+     "minute": 19,
+     "kind": "시청자 급증",
+     "detail": "4→5명 (+25%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 19,
+     "end": 19,
+     "label": "19분"
+    },
+    {
+     "minute": 22,
+     "kind": "시청자 급증",
+     "detail": "4→6명 (+50%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 22,
+     "end": 23,
+     "label": "22분~23분"
+    },
+    {
+     "minute": 24,
+     "kind": "시청자 이탈",
+     "detail": "6→3명 (-50%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 24,
+     "end": 25,
+     "label": "24분~25분"
+    },
+    {
+     "minute": 26,
+     "kind": "시청자 급증",
+     "detail": "3→4명 (+33%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 26,
+     "end": 26,
+     "label": "26분"
+    },
+    {
+     "minute": 27,
+     "kind": "시청자 이탈",
+     "detail": "4→3명 (-25%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 27,
+     "end": 27,
+     "label": "27분"
+    },
+    {
+     "minute": 29,
+     "kind": "시청자 급증",
+     "detail": "3→6명 (+100%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 29,
+     "end": 30,
+     "label": "29분~30분"
+    },
+    {
+     "minute": 31,
+     "kind": "시청자 이탈",
+     "detail": "6→4명 (-33%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 31,
+     "end": 32,
+     "label": "31분~32분"
+    },
+    {
+     "minute": 34,
+     "kind": "시청자 급증",
+     "detail": "4→5명 (+25%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 34,
+     "end": 35,
+     "label": "34분~35분"
+    },
+    {
+     "minute": 37,
+     "kind": "시청자 급증",
+     "detail": "5→8명 (+60%)",
+     "keywords": [
+      "hey",
+      "how",
+      "everyone",
+      "doing"
+     ],
+     "categories": {},
+     "samples": [
+      "hey how everyone doing"
+     ],
+     "start": 37,
+     "end": 38,
+     "label": "37분~38분"
+    },
+    {
+     "minute": 39,
+     "kind": "시청자 이탈",
+     "detail": "8→5명 (-38%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 39,
+     "end": 40,
+     "label": "39분~40분"
+    },
+    {
+     "minute": 42,
+     "kind": "시청자 급증",
+     "detail": "5→6명 (+20%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 42,
+     "end": 43,
+     "label": "42분~43분"
+    },
+    {
+     "minute": 45,
+     "kind": "시청자 이탈",
+     "detail": "6→5명 (-17%)",
+     "keywords": [
+      "im",
+      "doing",
+      "good",
+      "see",
+      "mean"
+     ],
+     "categories": {},
+     "samples": [
+      "im doing good i see what u mean but im not giving up"
+     ],
+     "start": 45,
+     "end": 45,
+     "label": "45분"
+    }
+   ]
+  }
+ ]
+}
