@@ -21,7 +21,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Team Cherry"
   ],
@@ -35,11 +35,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg?t=1797001238",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 17,
+  "last_top": "2026-12-26",
+  "last_week_rank": 22,
   "name": "Hollow Knight: Silksong",
-  "new_rank": 96,
-  "peak_today": 45022,
+  "new_rank": 92,
+  "peak_today": 44419,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -50,6 +50,7 @@
    "Team Cherry"
   ],
   "release": "2025-09-04",
+  "release_text": "4 Sep, 2025",
   "sellers": {
    "KR": 96,
    "US": 96
@@ -77,14 +78,14 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Nimble Neuron"
   ],
   "first_seen": "2026-12-19",
   "genres": [],
   "group": "기타",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049590/cc407c5386e0374e0dca503419847562a53bfbf0/header.jpg?t=1794879050",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049590/cfcafba40ff95f0f2aebeb2095c6ba70b69116cb/header.jpg?t=1798015185",
   "is_free": true,
   "kr_auto": "Nimble Neuron",
   "kr_note": "님블뉴런",
@@ -92,13 +93,14 @@
   "last_top": "",
   "name": "Eternal Return",
   "name_ko": "이터널 리턴",
-  "new_rank": 7,
+  "new_rank": 13,
   "publishers": [
    "Nimble Neuron",
    "SapStaR Games",
    "KRAFTON, Inc."
   ],
   "release": "2023-07-19",
+  "release_text": "19 Jul, 2023",
   "search": "Eternal Return",
   "sellers": {},
   "status": "active",
@@ -128,7 +130,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Re-Logic"
   ],
@@ -143,10 +145,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg?t=1792530636",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 30,
+  "last_top": "2026-12-26",
+  "last_week_rank": 29,
   "name": "Terraria",
-  "peak_today": 47093,
+  "peak_today": 46801,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -157,13 +159,14 @@
    "Re-Logic"
   ],
   "release": "2011-05-16",
+  "release_text": "16 May, 2011",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 21,
+  "top_rank": 20,
   "type": "game"
  },
  "108600": {
@@ -185,7 +188,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "The Indie Stone"
   ],
@@ -200,11 +203,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/header.jpg?t=1794338497",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 39,
   "name": "Project Zomboid",
-  "new_rank": 43,
-  "peak_today": 45588,
+  "new_rank": 34,
+  "peak_today": 46331,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -215,13 +218,14 @@
    "The Indie Stone"
   ],
   "release": "2013-11-08",
+  "release_text": "8 Nov, 2013",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 39,
+  "top_rank": 38,
   "type": "game"
  },
  "1086940": {
@@ -256,7 +260,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Larian Studios"
   ],
@@ -270,11 +274,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/48a2fcbda8565bb45025e98fd8ebde8a7203f6a0/header.jpg?t=1797422384",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 46,
+  "last_top": "2026-12-26",
+  "last_week_rank": 45,
   "name": "Baldur's Gate 3",
-  "new_rank": 11,
-  "peak_today": 44474,
+  "new_rank": 8,
+  "peak_today": 42000,
   "price": {
    "currency": "KRW",
    "discount": 35,
@@ -285,6 +289,7 @@
    "Larian Studios"
   ],
   "release": "2023-08-03",
+  "release_text": "3 Aug, 2023",
   "sellers": {
    "KR": 9,
    "US": 9
@@ -322,7 +327,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "CD PROJEKT RED"
   ],
@@ -334,11 +339,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/e9047d8ec47ae3d94bb8b464fb0fc9e9972b4ac7/header.jpg?t=1794474878",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 24,
+  "last_top": "2026-12-26",
+  "last_week_rank": 25,
   "name": "Cyberpunk 2077",
-  "new_rank": 5,
-  "peak_today": 57709,
+  "new_rank": 4,
+  "peak_today": 58549,
   "price": {
    "currency": "KRW",
    "discount": 70,
@@ -349,6 +354,7 @@
    "CD PROJEKT RED"
   ],
   "release": "2020-12-09",
+  "release_text": "9 Dec, 2020",
   "sellers": {
    "KR": 12,
    "US": 12
@@ -386,7 +392,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "CREATIVE ASSEMBLY",
    "Feral Interactive"
@@ -397,14 +403,14 @@
    "Strategy"
   ],
   "group": "전략",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg?t=1795791045",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/9811833f414031062ba0ce03a76cf4a585be7842/header.jpg?t=1797961329",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 90,
+  "last_top": "2026-12-26",
+  "last_week_rank": 88,
   "name": "Total War: WARHAMMER III",
-  "new_rank": 83,
-  "peak_today": 27387,
+  "new_rank": 84,
+  "peak_today": 27731,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -416,6 +422,7 @@
    "Feral Interactive"
   ],
   "release": "2022-02-16",
+  "release_text": "16 Feb, 2022",
   "sellers": {
    "KR": 86,
    "US": 86
@@ -425,7 +432,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 79,
+  "top_rank": 81,
   "type": "game"
  },
  "1144200": {
@@ -444,7 +451,7 @@
    "Steam Cloud"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "VOID Interactive"
   ],
@@ -458,11 +465,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/2b44644b033a996a9efb95051bb01809215d0d23/header.jpg?t=1796328284",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 98,
   "name": "Ready or Not",
-  "new_rank": 44,
-  "peak_today": 16431,
+  "new_rank": 37,
+  "peak_today": 16890,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -473,6 +480,7 @@
    "VOID Interactive"
   ],
   "release": "2023-12-13",
+  "release_text": "13 Dec, 2023",
   "sellers": {
    "KR": 36,
    "US": 36
@@ -482,7 +490,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 77,
+  "top_rank": 75,
   "type": "game"
  },
  "1172470": {
@@ -504,7 +512,7 @@
    "DualSense Controller Support"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Respawn"
   ],
@@ -518,15 +526,15 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/4219c147f1e094297c726d537518babba7f3ae2d/header.jpg?t=1794958367",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 8,
   "name": "Apex Legends™",
-  "new_rank": 16,
-  "peak_today": 204289,
+  "peak_today": 200389,
   "publishers": [
    "Electronic Arts"
   ],
   "release": "2020-11-04",
+  "release_text": "4 Nov, 2020",
   "sellers": {
    "KR": 17,
    "US": 17
@@ -555,7 +563,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Rockstar Games"
   ],
@@ -568,11 +576,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg?t=1759502961",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 25,
+  "last_top": "2026-12-26",
+  "last_week_rank": 26,
   "name": "Red Dead Redemption 2",
-  "new_rank": 12,
-  "peak_today": 59381,
+  "new_rank": 11,
+  "peak_today": 60329,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -583,6 +591,7 @@
    "Rockstar Games"
   ],
   "release": "2019-12-05",
+  "release_text": "5 Dec, 2019",
   "sellers": {
    "KR": 18,
    "US": 18
@@ -608,7 +617,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "24 Entertainment"
   ],
@@ -619,25 +628,26 @@
    "Massively Multiplayer",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/5857b2eed59cad31bea023c1b59fbb7c7064e222/header.jpg?t=1796268728",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 47,
+  "last_top": "2026-12-26",
+  "last_week_rank": 48,
   "name": "NARAKA: BLADEPOINT",
-  "peak_today": 75967,
+  "peak_today": 73274,
   "publishers": [
    "NetEase Games "
   ],
   "release": "2021-08-11",
+  "release_text": "11 Aug, 2021",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 33,
+  "top_rank": 34,
   "type": "game"
  },
  "1203620": {
@@ -663,7 +673,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Keen Games GmbH"
   ],
@@ -677,10 +687,10 @@
   "group": "액션 RPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203620/731368301f231d622bd0b1e34afd2afcd86a1dcf/header.jpg?t=1797346238",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "Enshrouded",
-  "new_rank": 36,
+  "new_rank": 47,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -691,6 +701,7 @@
    "Keen Games GmbH"
   ],
   "release": "2026-10-15",
+  "release_text": "15 Oct, 2026",
   "sellers": {
    "KR": 55,
    "US": 55
@@ -716,7 +727,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Maxis"
   ],
@@ -731,15 +742,16 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg?t=1796320862",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 61,
+  "last_top": "2026-12-26",
+  "last_week_rank": 63,
   "name": "The Sims™ 4",
-  "new_rank": 86,
-  "peak_today": 28629,
+  "new_rank": 78,
+  "peak_today": 24210,
   "publishers": [
    "Electronic Arts"
   ],
   "release": "2020-06-18",
+  "release_text": "18 Jun, 2020",
   "sellers": {
    "KR": 74,
    "US": 74
@@ -749,7 +761,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 60,
+  "top_rank": 69,
   "type": "game"
  },
  "1245620": {
@@ -774,7 +786,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "FromSoftware, Inc."
   ],
@@ -787,11 +799,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg?t=1790290043",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 66,
+  "last_top": "2026-12-26",
+  "last_week_rank": 64,
   "name": "ELDEN RING",
-  "new_rank": 3,
-  "peak_today": 41400,
+  "new_rank": 1,
+  "peak_today": 43008,
   "price": {
    "currency": "KRW",
    "discount": 35,
@@ -803,6 +815,7 @@
    "Bandai Namco Entertainment"
   ],
   "release": "2022-02-24",
+  "release_text": "24 Feb, 2022",
   "sellers": {
    "KR": 4,
    "US": 4
@@ -812,7 +825,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 47,
+  "top_rank": 44,
   "type": "game"
  },
  "1281930": {
@@ -829,7 +842,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "TML Team"
   ],
@@ -845,22 +858,23 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1281930/header.jpg?t=1793819597",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 74,
+  "last_top": "2026-12-26",
+  "last_week_rank": 72,
   "name": "tModLoader",
-  "peak_today": 37330,
+  "peak_today": 37202,
   "publishers": [
    "Re-Logic",
    "TML Team"
   ],
   "release": "2020-05-16",
+  "release_text": "16 May, 2020",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 50,
+  "top_rank": 49,
   "type": "mod"
  },
  "1304930": {
@@ -944,11 +958,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg?t=1708624856",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": -1,
+  "last_top": "2026-12-26",
+  "last_week_rank": 188,
   "name": "Sons Of The Forest",
-  "new_rank": 91,
-  "peak_today": 28818,
+  "new_rank": 82,
+  "peak_today": 28654,
   "price": {
    "currency": "KRW",
    "discount": 73,
@@ -997,7 +1011,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "CAPCOM Co., Ltd."
   ],
@@ -1010,10 +1024,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/header.jpg?t=1796962430",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 60,
+  "last_top": "2026-12-26",
+  "last_week_rank": 50,
   "name": "Street Fighter™ 6",
-  "peak_today": 32221,
+  "peak_today": 31754,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1024,13 +1038,14 @@
    "CAPCOM Co., Ltd."
   ],
   "release": "2023-06-01",
+  "release_text": "1 Jun, 2023",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 63,
+  "top_rank": 58,
   "type": "game"
  },
  "1366800": {
@@ -1046,7 +1061,7 @@
    "Steam Cloud"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "CenterPoint Gaming"
   ],
@@ -1062,10 +1077,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1366800/f6bb77affd6c1eaa557ad3513909a12f79624674/header.jpg?t=1796511671",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 67,
+  "last_top": "2026-12-26",
+  "last_week_rank": 62,
   "name": "Crosshair X",
-  "peak_today": 46586,
+  "peak_today": 42603,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1076,13 +1091,14 @@
    "CenterPoint Gaming"
   ],
   "release": "2020-08-17",
+  "release_text": "17 Aug, 2020",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 64,
+  "top_rank": 65,
   "type": "game"
  },
  "1422450": {
@@ -1091,7 +1107,7 @@
    "Multi-player"
   ],
   "coming_soon": true,
-  "details_at": "2026-12-25",
+  "details_at": "2026-12-26",
   "developers": [
    "Valve"
   ],
@@ -1103,10 +1119,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/aa249c5e8cc8f90941bd1dbdc311773cd1afe065/header.jpg?t=1790716179",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 7,
   "name": "Deadlock",
-  "peak_today": 203085,
+  "peak_today": 182586,
   "publishers": [
    "Valve"
   ],
@@ -1140,7 +1156,7 @@
    "Remote Play Together"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Hazelight Studios"
   ],
@@ -1153,11 +1169,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg?t=1796999535",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 107,
+  "last_top": "2026-12-26",
+  "last_week_rank": 113,
   "name": "It Takes Two",
-  "new_rank": 49,
-  "peak_today": 42371,
+  "new_rank": 48,
+  "peak_today": 41260,
   "price": {
    "currency": "KRW",
    "discount": 80,
@@ -1168,6 +1184,7 @@
    "Electronic Arts"
   ],
   "release": "2021-03-25",
+  "release_text": "25 Mar, 2021",
   "sellers": {
    "KR": 29,
    "US": 29
@@ -1194,7 +1211,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "KONAMI"
   ],
@@ -1208,22 +1225,23 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449850/c3f87e2374fab93f9f05661493bdf4e43ea70776/header.jpg?t=1793252158",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 50,
+  "last_top": "2026-12-26",
+  "last_week_rank": 53,
   "name": "Yu-Gi-Oh! Master Duel",
-  "new_rank": 55,
-  "peak_today": 15031,
+  "new_rank": 71,
+  "peak_today": 14723,
   "publishers": [
    "KONAMI"
   ],
   "release": "2022-01-18",
+  "release_text": "18 Jan, 2022",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 59,
+  "top_rank": 56,
   "type": "game"
  },
  "1599340": {
@@ -1248,7 +1266,7 @@
    "Partial Controller Support"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Smilegate RPG"
   ],
@@ -1260,7 +1278,7 @@
    "RPG",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1599340/header.jpg?t=1763571534",
   "is_free": true,
   "kr_auto": "Smilegate RPG",
@@ -1273,6 +1291,7 @@
    "Amazon Game Studios"
   ],
   "release": "2022-02-11",
+  "release_text": "Feb 11, 2022",
   "search": "Lost Ark",
   "sellers": {},
   "status": "active",
@@ -1302,7 +1321,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Pocketpair"
   ],
@@ -1317,11 +1336,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/191f80e09e0374234a87a87a6a258f7f9a7c1eeb/header_alt_assets_4.jpg?t=1797307552",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 32,
+  "last_top": "2026-12-26",
+  "last_week_rank": 35,
   "name": "Palworld",
-  "new_rank": 27,
-  "peak_today": 69913,
+  "new_rank": 20,
+  "peak_today": 69090,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -1332,6 +1351,7 @@
    "Pocketpair"
   ],
   "release": "2026-07-09",
+  "release_text": "9 Jul, 2026",
   "sellers": {
    "KR": 72,
    "US": 72
@@ -1341,7 +1361,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 38,
+  "top_rank": 39,
   "type": "game"
  },
  "1627720": {
@@ -1366,7 +1386,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NEOWIZ"
   ],
@@ -1385,6 +1405,7 @@
   "last_top": "",
   "name": "Lies of P",
   "name_ko": "P의 거짓 (Lies of P)",
+  "new_rank": 95,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1395,6 +1416,7 @@
    "NEOWIZ"
   ],
   "release": "2023-09-18",
+  "release_text": "18 Sep, 2023",
   "search": "Lies of P",
   "sellers": {},
   "status": "active",
@@ -1426,7 +1448,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "KONAMI"
   ],
@@ -1440,21 +1462,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1665460/86619d0fb7126b3d5276004175f9a62181223c0f/header.jpg?t=1796263208",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 52,
   "name": "eFootball™",
-  "peak_today": 18730,
+  "peak_today": 25627,
   "publishers": [
    "KONAMI"
   ],
   "release": "2021-09-29",
+  "release_text": "29 Sep, 2021",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 51,
+  "top_rank": 52,
   "type": "game"
  },
  "1808500": {
@@ -1477,7 +1500,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Embark Studios"
   ],
@@ -1486,13 +1509,14 @@
    "Action"
   ],
   "group": "온라인 액션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/11ddff01a57313a3cc3fa0b74dc78a13b3a3fce1/header_alt_assets_11.jpg?t=1796894673",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/04baafaf64a5aa5f46ecda5d71889a4848dc0628/header.jpg?t=1796894673",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 43,
+  "last_top": "2026-12-26",
+  "last_week_rank": 44,
   "name": "ARC Raiders",
-  "peak_today": 43335,
+  "new_rank": 93,
+  "peak_today": 39104,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1503,6 +1527,7 @@
    "Embark Studios"
   ],
   "release": "2025-10-30",
+  "release_text": "30 Oct, 2025",
   "sellers": {
    "KR": 95,
    "US": 95
@@ -1512,7 +1537,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 44,
+  "top_rank": 45,
   "type": "game"
  },
  "1818450": {
@@ -1534,7 +1559,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "EXBO"
   ],
@@ -1545,18 +1570,19 @@
    "RPG",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1818450/03ac3c6b881ac2c344fb465bfec8a707d24f33a9/header.jpg?t=1797021203",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 86,
+  "last_top": "2026-12-26",
+  "last_week_rank": 85,
   "name": "STALZONE",
-  "peak_today": 34383,
+  "peak_today": 33492,
   "publishers": [
    "EXBO"
   ],
   "release": "2022-12-09",
+  "release_text": "9 Dec, 2022",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -1580,7 +1606,7 @@
    "Surround Sound"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "BULKHEAD"
   ],
@@ -1592,14 +1618,14 @@
    "Simulation",
    "Early Access"
   ],
-  "group": "MMO",
+  "group": "시뮬레이션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1867240/59d4daf753bd5d982e6675f7eee363bc817c574e/header.jpg?t=1794488577",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 54,
   "name": "WARDOGS",
-  "peak_today": 37787,
+  "peak_today": 30413,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -1610,13 +1636,14 @@
    "Team17"
   ],
   "release": "2026-09-10",
+  "release_text": "10 Sep, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 54,
+  "top_rank": 60,
   "type": "game"
  },
  "1868140": {
@@ -1634,7 +1661,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "MINTROCKET"
   ],
@@ -1654,7 +1681,7 @@
   "last_top": "",
   "name": "DAVE THE DIVER",
   "name_ko": "데이브 더 다이버",
-  "new_rank": 95,
+  "new_rank": 86,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -1665,6 +1692,7 @@
    "MINTROCKET"
   ],
   "release": "2023-06-28",
+  "release_text": "28 Jun, 2023",
   "search": "DAVE THE DIVER",
   "sellers": {},
   "status": "active",
@@ -1678,7 +1706,7 @@
   "appid": "1905180",
   "categories": [],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "OBS Project"
   ],
@@ -1691,21 +1719,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1905180/header.jpg?t=1788207455",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 56,
+  "last_top": "2026-12-26",
+  "last_week_rank": 57,
   "name": "OBS Studio",
-  "peak_today": 31194,
+  "peak_today": 30489,
   "publishers": [
    "OBS Project"
   ],
   "release": "2022-03-21",
+  "release_text": "21 Mar, 2022",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 58,
+  "top_rank": 55,
   "type": "game"
  },
  "1938090": {
@@ -1737,7 +1766,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Treyarch",
    "Raven Software",
@@ -1756,14 +1785,15 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg?t=1797617946",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 13,
   "name": "Call of Duty®",
-  "peak_today": 72007,
+  "peak_today": 74802,
   "publishers": [
    "Activision"
   ],
   "release": "2022-10-27",
+  "release_text": "27 Oct, 2022",
   "sellers": {
    "KR": 79,
    "US": 79
@@ -1773,7 +1803,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 14,
+  "top_rank": 13,
   "type": "game"
  },
  "1943950": {
@@ -1836,7 +1866,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "ProjectMoon"
   ],
@@ -1848,22 +1878,23 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1973530/header.jpg?t=1797596506",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 21,
+  "last_top": "2026-12-26",
+  "last_week_rank": 15,
   "name": "Limbus Company",
-  "new_rank": 1,
-  "peak_today": 44651,
+  "new_rank": 12,
+  "peak_today": 80061,
   "publishers": [
    "ProjectMoon"
   ],
   "release": "2023-02-26",
+  "release_text": "26 Feb, 2023",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 23,
+  "top_rank": 15,
   "type": "game"
  },
  "2016590": {
@@ -1879,7 +1910,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "IRONMACE"
   ],
@@ -1903,6 +1934,7 @@
    "IRONMACE"
   ],
   "release": "2024-06-07",
+  "release_text": "7 Jun, 2024",
   "search": "Dark and Darker",
   "sellers": {},
   "status": "active",
@@ -1927,7 +1959,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Morefun Studios"
   ],
@@ -1940,22 +1972,26 @@
    "Strategy",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2073620/eccc13f9398a6af599a78ec7a437d6540f43a3c5/header.jpg?t=1797596315",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-24",
-  "last_week_rank": 93,
+  "last_top": "2026-12-26",
+  "last_week_rank": 94,
   "name": "Arena Breakout: Infinite",
-  "peak_today": 22197,
+  "peak_today": 20826,
   "publishers": [
    "Morefun Studios"
   ],
   "release": "2025-09-15",
+  "release_text": "15 Sep, 2025",
   "sellers": {},
-  "status": "watch",
+  "status": "active",
   "store_cc": "KR",
-  "tiers": [],
+  "tiers": [
+   "top"
+  ],
+  "top_rank": 100,
   "type": "game"
  },
  "2073850": {
@@ -1977,7 +2013,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Embark Studios"
   ],
@@ -1990,21 +2026,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2073850/4b0efa1275c8cedc030209eb174af726a5ca1776/header.jpg?t=1796896659",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 88,
+  "last_top": "2026-12-26",
+  "last_week_rank": 84,
   "name": "THE FINALS",
-  "peak_today": 15010,
+  "peak_today": 12181,
   "publishers": [
    "Embark Studios"
   ],
   "release": "2023-12-07",
+  "release_text": "7 Dec, 2023",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 96,
+  "top_rank": 97,
   "type": "game"
  },
  "2074920": {
@@ -2024,7 +2061,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NEXON Games Co., Ltd."
   ],
@@ -2048,6 +2085,7 @@
    "NEXON"
   ],
   "release": "2024-06-30",
+  "release_text": "30 Jun, 2024",
   "search": "The First Descendant",
   "sellers": {},
   "status": "active",
@@ -2067,7 +2105,7 @@
    "Steam Trading Cards"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NEXON Korea Corporation"
   ],
@@ -2080,7 +2118,7 @@
    "RPG",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/216150/a06685b416c4ac44844b95f58dcbf2afebe8dcb4/header.jpg?t=1796950813",
   "is_free": true,
   "kr_auto": "Nexon America Inc.",
@@ -2093,6 +2131,7 @@
    "Nexon America Inc."
   ],
   "release": "2012-08-09",
+  "release_text": "Aug 9, 2012",
   "search": "MapleStory",
   "sellers": {
    "KR": 41,
@@ -2193,11 +2232,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/header.jpg?t=1796377677",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 104,
   "name": "Warhammer 40,000: Space Marine 2",
-  "new_rank": 97,
-  "peak_today": 17196,
+  "new_rank": 90,
+  "peak_today": 17290,
   "price": {
    "currency": "KRW",
    "discount": 76,
@@ -2218,7 +2257,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 90,
+  "top_rank": 89,
   "type": "game"
  },
  "218620": {
@@ -2277,12 +2316,9 @@
   "release": "2013-08-13",
   "release_text": "13 Aug, 2013",
   "sellers": {},
-  "status": "active",
+  "status": "watch",
   "store_cc": "KR",
-  "tiers": [
-   "top"
-  ],
-  "top_rank": 98,
+  "tiers": [],
   "type": "game"
  },
  "221100": {
@@ -2301,7 +2337,7 @@
    "Valve Anti-Cheat enabled"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Bohemia Interactive"
   ],
@@ -2311,14 +2347,14 @@
    "Adventure",
    "Massively Multiplayer"
   ],
-  "group": "MMO",
+  "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221100/header.jpg?t=1792059745",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 72,
+  "last_top": "2026-12-26",
+  "last_week_rank": 69,
   "name": "DayZ",
-  "peak_today": 47792,
+  "peak_today": 43131,
   "price": {
    "currency": "KRW",
    "discount": 55,
@@ -2329,13 +2365,14 @@
    "Bohemia Interactive"
   ],
   "release": "2018-12-13",
+  "release_text": "13 Dec, 2018",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 72,
+  "top_rank": 74,
   "type": "game"
  },
  "2246340": {
@@ -2365,7 +2402,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "CAPCOM Co., Ltd."
   ],
@@ -2379,11 +2416,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg?t=1797310963",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 53,
+  "last_top": "2026-12-26",
+  "last_week_rank": 55,
   "name": "Monster Hunter Wilds",
-  "new_rank": 30,
-  "peak_today": 38184,
+  "new_rank": 41,
+  "peak_today": 37774,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -2394,6 +2431,7 @@
    "CAPCOM Co., Ltd."
   ],
   "release": "2025-02-27",
+  "release_text": "27 Feb, 2025",
   "sellers": {
    "KR": 57,
    "US": 57
@@ -2403,7 +2441,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 61,
+  "top_rank": 59,
   "type": "game"
  },
  "2272360": {
@@ -2429,7 +2467,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "KING Art"
   ],
@@ -2439,14 +2477,14 @@
    "Strategy"
   ],
   "group": "전략",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1796889810",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2272360/f50a309da98ef75cbdae400a7d492e36314ce415/header.jpg?t=1797861289",
   "is_free": false,
-  "last_new": "2026-12-25",
-  "last_top": "2026-12-25",
-  "last_week_rank": 69,
+  "last_new": "2026-12-26",
+  "last_top": "2026-12-26",
+  "last_week_rank": 70,
   "name": "Warhammer 40,000: Dawn of War IV",
-  "new_rank": 53,
-  "peak_today": 17896,
+  "new_rank": 72,
+  "peak_today": 14277,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -2457,6 +2495,7 @@
    "Deep Silver"
   ],
   "release": "2026-12-03",
+  "release_text": "3 Dec, 2026",
   "sellers": {
    "KR": 25,
    "US": 25
@@ -2467,7 +2506,7 @@
    "top",
    "new"
   ],
-  "top_rank": 94,
+  "top_rank": 99,
   "type": "game"
  },
  "227300": {
@@ -2498,7 +2537,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "SCS Software"
   ],
@@ -2511,11 +2550,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/9a81dc3126c56637297b654f9dcac057cfd79b77/header.jpg?t=1797325380",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 34,
   "name": "Euro Truck Simulator 2",
-  "new_rank": 39,
-  "peak_today": 46516,
+  "new_rank": 35,
+  "peak_today": 45924,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -2526,6 +2565,7 @@
    "SCS Software"
   ],
   "release": "2012-10-12",
+  "release_text": "12 Oct, 2012",
   "sellers": {
    "KR": 40,
    "US": 40
@@ -2571,10 +2611,10 @@
   "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2288340/13dea8084135fd130605b78189c82e39bf944c35/header.jpg?t=1797548492",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "ACE COMBAT 8: WINGS OF THEVE",
-  "new_rank": 38,
+  "new_rank": 32,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -2613,7 +2653,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "GIANTS Software"
   ],
@@ -2625,10 +2665,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/c2a205133d23cd24faf3c152d972a1d0177661b8/header.jpg?t=1793106374",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 82,
+  "last_top": "2026-12-26",
+  "last_week_rank": 83,
   "name": "Farming Simulator 25",
-  "peak_today": 38883,
+  "peak_today": 33011,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -2639,13 +2679,14 @@
    "GIANTS Software"
   ],
   "release": "2024-11-12",
+  "release_text": "12 Nov, 2024",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 76,
+  "top_rank": 77,
   "type": "game"
  },
  "230410": {
@@ -2678,7 +2719,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Digital Extremes"
   ],
@@ -2692,15 +2733,16 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/230410/5d14c0d5b8f09af3b7ee5f84aea51c1e0a357076/header.jpg?t=1796961151",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 12,
   "name": "Warframe",
   "new_rank": 15,
-  "peak_today": 79954,
+  "peak_today": 79300,
   "publishers": [
    "Digital Extremes"
   ],
   "release": "2013-03-25",
+  "release_text": "25 Mar, 2013",
   "sellers": {
    "KR": 14,
    "US": 14
@@ -2740,7 +2782,7 @@
    "Surround Sound"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Blizzard Entertainment, Inc."
   ],
@@ -2753,14 +2795,15 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/32426bd27ad8b76d17a19452ffb56f327a1b7fec/header_alt_assets_24.jpg?t=1797461827",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 18,
+  "last_top": "2026-12-26",
+  "last_week_rank": 19,
   "name": "Overwatch®",
-  "peak_today": 49779,
+  "peak_today": 48482,
   "publishers": [
    "Blizzard Entertainment, Inc."
   ],
   "release": "2023-08-10",
+  "release_text": "Aug 10, 2023",
   "sellers": {
    "KR": 44,
    "US": 44
@@ -2770,7 +2813,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 20,
+  "top_rank": 22,
   "type": "game"
  },
  "236390": {
@@ -2803,7 +2846,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Gaijin Entertainment"
   ],
@@ -2814,19 +2857,20 @@
    "Simulation",
    "Free To Play"
   ],
-  "group": "MMO",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/92ca5ee1aeb1752e3efbf0e88db6c4c6aa02bcae/header.jpg?t=1797412150",
+  "group": "시뮬레이션",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236390/92ca5ee1aeb1752e3efbf0e88db6c4c6aa02bcae/header.jpg?t=1798181521",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 10,
   "name": "War Thunder",
-  "new_rank": 13,
-  "peak_today": 111040,
+  "new_rank": 16,
+  "peak_today": 112240,
   "publishers": [
    "Gaijin Network Ltd"
   ],
   "release": "2013-08-15",
+  "release_text": "15 Aug, 2013",
   "sellers": {
    "KR": 13,
    "US": 13
@@ -2861,7 +2905,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Studio Wildcard",
    "Grove Street Games",
@@ -2876,14 +2920,14 @@
    "RPG",
    "Early Access"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2399830/d934813ca531af0fce69fe36bc972f1c90d1aa19/header.jpg?t=1797457053",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 84,
+  "last_top": "2026-12-26",
+  "last_week_rank": 76,
   "name": "ARK: Survival Ascended",
-  "peak_today": 36700,
+  "peak_today": 33439,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -2895,6 +2939,7 @@
    "Snail Games USA"
   ],
   "release": "2023-10-25",
+  "release_text": "25 Oct, 2023",
   "sellers": {
    "KR": 35,
    "US": 35
@@ -2904,7 +2949,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 85,
+  "top_rank": 84,
   "type": "game"
  },
  "2429640": {
@@ -2933,7 +2978,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NC",
    "FirstSpark Games"
@@ -2946,7 +2991,7 @@
    "RPG",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2429640/497cc638fa3186f1aeefddaff89eaaf6f0c2e7dd/header.jpg?t=1794461500",
   "is_free": true,
   "kr_note": "엔씨소프트",
@@ -2958,6 +3003,7 @@
    "NC"
   ],
   "release": "2024-10-01",
+  "release_text": "1 Oct, 2024",
   "search": "THRONE AND LIBERTY",
   "sellers": {},
   "status": "active",
@@ -2982,7 +3028,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Kunos Simulazioni"
   ],
@@ -2997,10 +3043,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244210/header.jpg?t=1793288663",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 83,
+  "last_top": "2026-12-26",
+  "last_week_rank": 82,
   "name": "Assetto Corsa",
-  "peak_today": 13775,
+  "peak_today": 14104,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -3011,13 +3057,14 @@
    "505 Games"
   ],
   "release": "2014-12-19",
+  "release_text": "19 Dec, 2014",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 78,
+  "top_rank": 73,
   "type": "game"
  },
  "2456740": {
@@ -3029,7 +3076,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "inZOI Studio"
   ],
@@ -3059,6 +3106,7 @@
    "KRAFTON, Inc."
   ],
   "release": "2025-03-27",
+  "release_text": "27 Mar, 2025",
   "search": "inZOI",
   "sellers": {},
   "status": "active",
@@ -3095,7 +3143,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Playground Games"
   ],
@@ -3106,14 +3154,14 @@
    "Sports"
   ],
   "group": "시뮬레이션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg?t=1797379308",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/27abb1584a118d50d0e3950fd48d557c51981db7/header.jpg?t=1797379308",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 68,
+  "last_top": "2026-12-26",
+  "last_week_rank": 60,
   "name": "Forza Horizon 6",
   "new_rank": 28,
-  "peak_today": 18903,
+  "peak_today": 26437,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -3124,6 +3172,7 @@
    "Xbox Game Studios"
   ],
   "release": "2026-05-18",
+  "release_text": "18 May, 2026",
   "sellers": {
    "KR": 24,
    "US": 24
@@ -3133,7 +3182,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 62,
+  "top_rank": 51,
   "type": "game"
  },
  "2507950": {
@@ -3156,7 +3205,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Team Jade"
   ],
@@ -3167,25 +3216,26 @@
    "Massively Multiplayer",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2507950/9fc49ea59dfef12281d3c0d5da699f2a2e6dba67/header_alt_assets_17.jpg?t=1797576480",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 36,
   "name": "Delta Force",
-  "peak_today": 80063,
+  "peak_today": 79214,
   "publishers": [
    "TiMi Studio Group"
   ],
   "release": "2024-12-04",
+  "release_text": "4 Dec, 2024",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 41,
+  "top_rank": 40,
   "type": "game"
  },
  "250900": {
@@ -3203,7 +3253,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Nicalis, Inc.",
    "Edmund McMillen"
@@ -3216,10 +3266,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/250900/header.jpg?t=1731977365",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 27,
   "name": "The Binding of Isaac: Rebirth",
-  "peak_today": 37792,
+  "peak_today": 38398,
   "price": {
    "currency": "KRW",
    "discount": 67,
@@ -3230,6 +3280,7 @@
    "Nicalis, Inc."
   ],
   "release": "2014-11-04",
+  "release_text": "4 Nov, 2014",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -3264,7 +3315,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "The Fun Pimps"
   ],
@@ -3281,10 +3332,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/251570/header.jpg?t=1797530681",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 93,
+  "last_top": "2026-12-26",
+  "last_week_rank": 91,
   "name": "7 Days to Die",
-  "peak_today": 25889,
+  "peak_today": 26139,
   "price": {
    "currency": "KRW",
    "discount": 45,
@@ -3295,13 +3346,14 @@
    "The Fun Pimps Entertainment LLC"
   ],
   "release": "2024-07-25",
+  "release_text": "25 Jul, 2024",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 92,
+  "top_rank": 94,
   "type": "game"
  },
  "252490": {
@@ -3331,7 +3383,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Facepunch Studios"
   ],
@@ -3343,15 +3395,15 @@
    "Massively Multiplayer",
    "RPG"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg?t=1781536981",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 26,
+  "last_top": "2026-12-26",
+  "last_week_rank": 23,
   "name": "Rust",
-  "new_rank": 94,
-  "peak_today": 108378,
+  "new_rank": 51,
+  "peak_today": 116043,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -3362,6 +3414,7 @@
    "Facepunch Studios"
   ],
   "release": "2018-02-08",
+  "release_text": "8 Feb, 2018",
   "sellers": {
    "KR": 26,
    "US": 26
@@ -3404,7 +3457,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Psyonix LLC"
   ],
@@ -3419,21 +3472,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/f7e14a6463d87a6820d25cdaff177b7ffe459dfc/header_alt_assets_18.jpg?t=1797529800",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 44,
+  "last_top": "2026-12-26",
+  "last_week_rank": 43,
   "name": "Rocket League®",
-  "peak_today": 30095,
+  "peak_today": 24426,
   "publishers": [
    "Psyonix LLC"
   ],
   "release": "2015-07-06",
+  "release_text": "6 Jul, 2015",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 48,
+  "top_rank": 50,
   "type": "game"
  },
  "2582960": {
@@ -3497,7 +3551,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "TaleWorlds Entertainment"
   ],
@@ -3513,11 +3567,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/261550/header.jpg?t=1797001968",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 63,
+  "last_top": "2026-12-26",
+  "last_week_rank": 66,
   "name": "Mount & Blade II: Bannerlord",
-  "new_rank": 68,
-  "peak_today": 44927,
+  "new_rank": 65,
+  "peak_today": 45146,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -3528,6 +3582,7 @@
    "TaleWorlds Entertainment"
   ],
   "release": "2022-10-25",
+  "release_text": "25 Oct, 2022",
   "sellers": {
    "KR": 63,
    "US": 63
@@ -3577,11 +3632,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2622380/header.jpg?t=1791488960",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 117,
+  "last_top": "2026-12-26",
+  "last_week_rank": 116,
   "name": "ELDEN RING NIGHTREIGN",
-  "new_rank": 73,
-  "peak_today": 30742,
+  "new_rank": 75,
+  "peak_today": 32034,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -3603,7 +3658,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 95,
+  "top_rank": 90,
   "type": "game"
  },
  "2686570": {
@@ -3674,7 +3729,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Grinding Gear Games"
   ],
@@ -3686,18 +3741,19 @@
    "RPG",
    "Free To Play"
   ],
-  "group": "MMO",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797031047",
+  "group": "MMORPG",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg?t=1797984923",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 4,
   "name": "Path of Exile 2",
-  "peak_today": 477631,
+  "peak_today": 425430,
   "publishers": [
    "Grinding Gear Games"
   ],
   "release": "2026-12-11",
+  "release_text": "Dec 11, 2026",
   "sellers": {
    "KR": 2,
    "US": 2
@@ -3726,7 +3782,7 @@
    "Remote Play on TV"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Rockstar North"
   ],
@@ -3739,21 +3795,22 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg?t=1765387725",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 33,
+  "last_top": "2026-12-26",
+  "last_week_rank": 31,
   "name": "Grand Theft Auto V Legacy",
-  "peak_today": 65306,
+  "peak_today": 64040,
   "publishers": [
    "Rockstar Games"
   ],
   "release": "2015-04-13",
+  "release_text": "13 Apr, 2015",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 36,
+  "top_rank": 35,
   "type": "game"
  },
  "2767030": {
@@ -3775,7 +3832,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NetEase Games"
   ],
@@ -3790,19 +3847,20 @@
    "Strategy",
    "Free To Play"
   ],
-  "group": "MMO",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1796983207",
+  "group": "MMORPG",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2767030/f106388f368f46b5c6d70831968a5d7e79665efb/header_alt_assets_11.jpg?t=1798186226",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 15,
+  "last_top": "2026-12-26",
+  "last_week_rank": 14,
   "name": "Marvel Rivals",
-  "new_rank": 60,
-  "peak_today": 77589,
+  "new_rank": 59,
+  "peak_today": 78842,
   "publishers": [
    "NetEase Games"
   ],
   "release": "2024-12-05",
+  "release_text": "5 Dec, 2024",
   "sellers": {
    "KR": 19,
    "US": 19
@@ -3844,7 +3902,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Battlefield Studios"
   ],
@@ -3856,10 +3914,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2807960/c12d12ce3c7d217398d3fcad77427bfc9d57c570/header.jpg?t=1796745552",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 40,
+  "last_top": "2026-12-26",
+  "last_week_rank": 41,
   "name": "Battlefield™ 6",
-  "peak_today": 31903,
+  "peak_today": 33380,
   "price": {
    "currency": "KRW",
    "discount": 75,
@@ -3870,6 +3928,7 @@
    "Electronic Arts"
   ],
   "release": "2025-10-10",
+  "release_text": "10 Oct, 2025",
   "sellers": {
    "KR": 47,
    "US": 47
@@ -3955,7 +4014,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "BeamNG"
   ],
@@ -3969,10 +4028,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/284160/17f8af1312bc48e6cd90e5fb639d4981682af260/header.jpg?t=1797333371",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 29,
+  "last_top": "2026-12-26",
+  "last_week_rank": 32,
   "name": "BeamNG.drive",
-  "peak_today": 31893,
+  "peak_today": 32139,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -3983,13 +4042,14 @@
    "BeamNG"
   ],
   "release": "2015-05-29",
+  "release_text": "29 May, 2015",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 34,
+  "top_rank": 33,
   "type": "game"
  },
  "2868840": {
@@ -4013,7 +4073,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Mega Crit"
   ],
@@ -4027,11 +4087,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2868840/b0958d387dc366211e0f353443710cfcf9fdb020/header.jpg?t=1797608977",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 9,
   "name": "Slay the Spire 2",
-  "new_rank": 19,
-  "peak_today": 117735,
+  "new_rank": 21,
+  "peak_today": 119800,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -4042,6 +4102,7 @@
    "Mega Crit"
   ],
   "release": "2026-03-05",
+  "release_text": "5 Mar, 2026",
   "sellers": {
    "KR": 43,
    "US": 43
@@ -4143,7 +4204,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Firaxis Games",
    "Aspyr (Mac)",
@@ -4157,10 +4218,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/45313f1ddb68c91c639ae4c9c6938e7dcf214b82/header.jpg?t=1797456354",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 71,
+  "last_top": "2026-12-26",
+  "last_week_rank": 68,
   "name": "Sid Meier’s Civilization® VI",
-  "peak_today": 37276,
+  "new_rank": 98,
+  "peak_today": 38427,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -4173,13 +4235,14 @@
    "Aspyr (Linux)"
   ],
   "release": "2016-10-20",
+  "release_text": "20 Oct, 2016",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 65,
+  "top_rank": 67,
   "type": "game"
  },
  "291550": {
@@ -4208,7 +4271,7 @@
    "Remote Play Together"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Blue Mammoth Games"
   ],
@@ -4219,24 +4282,25 @@
    "Free To Play"
   ],
   "group": "온라인 액션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/291550/7245c29fd18d60653b045b58de68aa8c4e097b1c/header_alt_assets_14.jpg?t=1796849878",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/291550/7245c29fd18d60653b045b58de68aa8c4e097b1c/header_alt_assets_15.jpg?t=1796849878",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 65,
+  "last_top": "2026-12-26",
+  "last_week_rank": 67,
   "name": "Brawlhalla",
-  "peak_today": 13970,
+  "peak_today": 13022,
   "publishers": [
    "Ubisoft"
   ],
   "release": "2017-10-17",
+  "release_text": "17 Oct, 2017",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 73,
+  "top_rank": 72,
   "type": "game"
  },
  "292030": {
@@ -4265,7 +4329,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "CD PROJEKT RED"
   ],
@@ -4277,10 +4341,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/4b5b1ba5061b8a992cc69ac58b4245434edb4296/header.jpg?t=1797005586",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 57,
+  "last_top": "2026-12-26",
+  "last_week_rank": 59,
   "name": "The Witcher 3: Wild Hunt — Remastered",
-  "peak_today": 26358,
+  "peak_today": 26551,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -4291,13 +4355,14 @@
    "CD PROJEKT RED"
   ],
   "release": "2015-05-18",
+  "release_text": "18 May, 2015",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 68,
+  "top_rank": 70,
   "type": "game"
  },
  "294100": {
@@ -4318,7 +4383,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Ludeon Studios"
   ],
@@ -4332,11 +4397,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/76e0613b8197327299d5dbabb0a7fd7828a689a2/header.jpg?t=1782756789",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 76,
+  "last_top": "2026-12-26",
+  "last_week_rank": 75,
   "name": "RimWorld",
-  "new_rank": 29,
-  "peak_today": 31439,
+  "new_rank": 26,
+  "peak_today": 32109,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -4347,13 +4412,14 @@
    "Ludeon Studios"
   ],
   "release": "2018-10-17",
+  "release_text": "17 Oct, 2018",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 80,
+  "top_rank": 78,
   "type": "game"
  },
  "322170": {
@@ -4369,7 +4435,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "RobTop Games"
   ],
@@ -4382,10 +4448,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322170/header.jpg?t=1775300400",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 20,
+  "last_top": "2026-12-26",
+  "last_week_rank": 17,
   "name": "Geometry Dash",
-  "peak_today": 57582,
+  "peak_today": 53845,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -4396,13 +4462,14 @@
    "RobTop Games"
   ],
   "release": "2014-12-22",
+  "release_text": "22 Dec, 2014",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 15,
+  "top_rank": 16,
   "type": "game"
  },
  "322330": {
@@ -4436,7 +4503,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Klei Entertainment"
   ],
@@ -4453,10 +4520,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/8f41bb4a25f7f77460894b82356e61e66541cf5b/header_alt_assets_48.jpg?t=1797535746",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 42,
   "name": "Don't Starve Together",
-  "peak_today": 54256,
+  "peak_today": 52851,
   "price": {
    "currency": "KRW",
    "discount": 67,
@@ -4467,13 +4534,14 @@
    "Klei Entertainment"
   ],
   "release": "2016-04-21",
+  "release_text": "21 Apr, 2016",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 35,
+  "top_rank": 36,
   "type": "game"
  },
  "3240220": {
@@ -4494,7 +4562,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Rockstar North"
   ],
@@ -4508,11 +4576,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg?t=1781187782",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 22,
+  "last_top": "2026-12-26",
+  "last_week_rank": 18,
   "name": "Grand Theft Auto V Enhanced",
-  "new_rank": 23,
-  "peak_today": 84934,
+  "new_rank": 14,
+  "peak_today": 83588,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -4523,6 +4591,7 @@
    "Rockstar Games"
   ],
   "release": "2025-03-04",
+  "release_text": "4 Mar, 2025",
   "sellers": {
    "KR": 21,
    "US": 21
@@ -4532,7 +4601,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 22,
+  "top_rank": 23,
   "type": "game"
  },
  "3241660": {
@@ -4555,7 +4624,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "semiwork"
   ],
@@ -4568,11 +4637,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg?t=1796910897",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 41,
+  "last_top": "2026-12-26",
+  "last_week_rank": 40,
   "name": "R.E.P.O.",
-  "new_rank": 70,
-  "peak_today": 30686,
+  "new_rank": 55,
+  "peak_today": 30072,
   "price": {
    "currency": "KRW",
    "discount": 35,
@@ -4583,6 +4652,7 @@
    "semiwork"
   ],
   "release": "2025-02-26",
+  "release_text": "26 Feb, 2025",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -4610,7 +4680,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Square Enix",
    "LANCARSE Ltd."
@@ -4622,10 +4692,10 @@
   "group": "RPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3259780/710da43babb2043f9f6ad0e50023e31167d94708/header.jpg?t=1796385715",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "FINAL FANTASY RESONANCE",
-  "new_rank": 88,
+  "new_rank": 80,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -4636,6 +4706,7 @@
    "Square Enix"
   ],
   "release": "2026-10-22",
+  "release_text": "22 Oct, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -4662,7 +4733,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Pearl Abyss"
   ],
@@ -4672,7 +4743,7 @@
    "Adventure"
   ],
   "group": "싱글 액션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1795743151",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3321460/236f3814be7a97d86831800691b6096d449222a8/header.jpg?t=1798107232",
   "is_free": false,
   "kr_auto": "Pearl Abyss",
   "kr_note": "펄어비스",
@@ -4680,7 +4751,7 @@
   "last_top": "",
   "name": "Crimson Desert Enhanced",
   "name_ko": "붉은사막 Enhanced",
-  "new_rank": 9,
+  "new_rank": 6,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -4691,6 +4762,7 @@
    "Pearl Abyss"
   ],
   "release": "2026-03-19",
+  "release_text": "19 Mar, 2026",
   "search": "Crimson Desert",
   "sellers": {
    "KR": 37,
@@ -4720,7 +4792,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "LEVEL5 Inc."
   ],
@@ -4731,10 +4803,10 @@
   "group": "어드벤처",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3384600/7ca8815e48a947c0b2890a56fb115f03d1cf02c9/header.jpg?t=1797579352",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "Professor Layton and the New World of Steam",
-  "new_rank": 48,
+  "new_rank": 50,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -4745,6 +4817,7 @@
    "LEVEL5 Inc."
   ],
   "release": "2026-12-09",
+  "release_text": "9 Dec, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -4774,7 +4847,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NC"
   ],
@@ -4786,18 +4859,19 @@
    "RPG",
    "Free To Play"
   ],
-  "group": "MMO",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/027b2394776a86e6a089bfc6acf7ea9e538cfdca/header.jpg?t=1797429672",
+  "group": "MMORPG",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3393110/cad086f42fce376b052365dded7db230c5defab2/header.jpg?t=1797805377",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 38,
   "name": "AION 2",
-  "peak_today": 90658,
+  "peak_today": 81213,
   "publishers": [
    "NC"
   ],
   "release": "2026-10-05",
+  "release_text": "Oct 5, 2026",
   "sellers": {
    "KR": 3,
    "US": 3
@@ -4807,7 +4881,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 45,
+  "top_rank": 47,
   "type": "game"
  },
  "3405690": {
@@ -4837,7 +4911,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "EA Canada",
    "EA Romania"
@@ -4851,10 +4925,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405690/2d96aa1b06e453cd62dae9029d412f19e61932c3/header.jpg?t=1789751159",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 62,
+  "last_top": "2026-12-26",
+  "last_week_rank": 65,
   "name": "EA SPORTS FC™ 26",
-  "peak_today": 19410,
+  "peak_today": 20461,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -4865,13 +4939,14 @@
    "Electronic Arts"
   ],
   "release": "2025-09-25",
+  "release_text": "25 Sep, 2025",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 69,
+  "top_rank": 64,
   "type": "game"
  },
  "3419430": {
@@ -4891,7 +4966,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Irox Games"
   ],
@@ -4903,25 +4978,26 @@
    "Simulation",
    "Free To Play"
   ],
-  "group": "MMO",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3419430/086adf69c18cb8094ad0a7e5ddf0e88548d04aa2/header_alt_assets_2.jpg?t=1796896761",
+  "group": "시뮬레이션",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3419430/086adf69c18cb8094ad0a7e5ddf0e88548d04aa2/header_alt_assets_2.jpg?t=1797847132",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 51,
   "name": "Bongo Cat",
-  "peak_today": 197298,
+  "peak_today": 198383,
   "publishers": [
    "Irox Games"
   ],
   "release": "2025-03-05",
+  "release_text": "5 Mar, 2025",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 52,
+  "top_rank": 62,
   "type": "game"
  },
  "3432860": {
@@ -5009,7 +5085,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "SHIFT UP Corporation"
   ],
@@ -5028,7 +5104,7 @@
   "last_top": "",
   "name": "Stellar Blade™",
   "name_ko": "스텔라 블레이드™",
-  "new_rank": 59,
+  "new_rank": 56,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -5039,6 +5115,7 @@
    "PlayStation Publishing LLC (excluding China)"
   ],
   "release": "2025-06-11",
+  "release_text": "11 Jun, 2025",
   "search": "Stellar Blade",
   "sellers": {},
   "status": "active",
@@ -5060,7 +5137,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "KURO GAMES"
   ],
@@ -5072,25 +5149,26 @@
    "Free To Play"
   ],
   "group": "액션 RPG",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/e8eba9795ee09675873ba60232a7ddcc4f222ad9/header.jpg?t=1794439536",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/0824607929996717a3e4a2506668567fbef60517/header.jpg?t=1797895525",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 81,
+  "last_top": "2026-12-26",
+  "last_week_rank": 79,
   "name": "Wuthering Waves",
-  "new_rank": 34,
-  "peak_today": 21174,
+  "new_rank": 49,
+  "peak_today": 18758,
   "publishers": [
    "KURO GAMES"
   ],
   "release": "2025-04-28",
+  "release_text": "28 Apr, 2025",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 55,
+  "top_rank": 61,
   "type": "game"
  },
  "3527290": {
@@ -5110,7 +5188,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Team PEAK"
   ],
@@ -5124,11 +5202,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg?t=1797261619",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 96,
+  "last_top": "2026-12-26",
+  "last_week_rank": 92,
   "name": "PEAK",
-  "new_rank": 85,
-  "peak_today": 17031,
+  "new_rank": 69,
+  "peak_today": 16479,
   "price": {
    "currency": "KRW",
    "discount": 38,
@@ -5140,13 +5218,14 @@
    "Evil Landfall?"
   ],
   "release": "2025-06-16",
+  "release_text": "16 Jun, 2025",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 75,
+  "top_rank": 76,
   "type": "game"
  },
  "3557620": {
@@ -5161,7 +5240,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NEXON Games"
   ],
@@ -5186,6 +5265,7 @@
    "NEXON Korea"
   ],
   "release": "2025-07-03",
+  "release_text": "3 Jul, 2025",
   "search": "Blue Archive",
   "sellers": {},
   "status": "active",
@@ -5215,7 +5295,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Ubisoft Montreal"
   ],
@@ -5228,15 +5308,16 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/f9fa77ab29e5e5b1f034ef5ab74858cdfba05e00/header_alt_assets_30.jpg?t=1797341176",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 11,
   "name": "Tom Clancy's Rainbow Six Siege",
-  "new_rank": 42,
-  "peak_today": 93345,
+  "new_rank": 53,
+  "peak_today": 84656,
   "publishers": [
    "Ubisoft"
   ],
   "release": "2015-12-01",
+  "release_text": "1 Dec, 2015",
   "sellers": {
    "KR": 27,
    "US": 27
@@ -5263,7 +5344,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "SHIFT UP Corporation"
   ],
@@ -5291,6 +5372,7 @@
    "PlayStation Publishing LLC (excluding China)"
   ],
   "release": "2025-06-11",
+  "release_text": "11 Jun, 2025",
   "search": "Goddess of Victory: NIKKE",
   "sellers": {},
   "status": "active",
@@ -5332,7 +5414,6 @@
   "last_top": "2026-12-22",
   "last_week_rank": 105,
   "name": "ASTRONEER",
-  "new_rank": 100,
   "peak_today": 21391,
   "price": {
    "currency": "KRW",
@@ -5368,7 +5449,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Team Cherry"
   ],
@@ -5382,10 +5463,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/3c3489495136b26b34f8a9543c7f5645b99d388c/header.jpg?t=1776125684",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 80,
+  "last_top": "2026-12-26",
+  "last_week_rank": 78,
   "name": "Hollow Knight",
-  "peak_today": 20893,
+  "peak_today": 21665,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -5396,13 +5477,14 @@
    "Team Cherry"
   ],
   "release": "2017-02-24",
+  "release_text": "24 Feb, 2017",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 70,
+  "top_rank": 68,
   "type": "game"
  },
  "3678970": {
@@ -5419,7 +5501,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Nugem Studio",
    "Tesseract Studio"
@@ -5432,20 +5514,21 @@
    "Free To Play"
   ],
   "group": "RPG",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3678970/be640d1ea4db8d9139069e3799d8d4553f0c2131/header.jpg?t=1796086586",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3678970/b48de3f04a98b775ffddf46616cb864bbf6c0a3d/header_alt_assets_2.jpg?t=1797832032",
   "is_free": true,
   "kr_auto": "Smilegate STOVE",
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 75,
+  "last_top": "2026-12-26",
+  "last_week_rank": 74,
   "name": "TBH: Task Bar Hero",
   "name_ko": "TBH: 태스크바 히어로",
-  "peak_today": 69615,
+  "peak_today": 68985,
   "publishers": [
    "Nugem Studio",
    "Smilegate STOVE"
   ],
   "release": "2026-05-27",
+  "release_text": "27 May, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -5453,7 +5536,7 @@
    "kr",
    "top"
   ],
-  "top_rank": 84,
+  "top_rank": 83,
   "type": "game"
  },
  "3681780": {
@@ -5532,7 +5615,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Behaviour Interactive Inc."
   ],
@@ -5541,14 +5624,14 @@
    "Action"
   ],
   "group": "온라인 액션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1796752952",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg?t=1797955144",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 14,
+  "last_top": "2026-12-26",
+  "last_week_rank": 16,
   "name": "Dead by Daylight",
-  "new_rank": 17,
-  "peak_today": 59109,
+  "new_rank": 19,
+  "peak_today": 56530,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -5559,6 +5642,7 @@
    "Behaviour Interactive Inc."
   ],
   "release": "2016-06-14",
+  "release_text": "14 Jun, 2016",
   "sellers": {
    "KR": 33,
    "US": 33
@@ -5568,7 +5652,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 13,
+  "top_rank": 14,
   "type": "game"
  },
  "3932890": {
@@ -5591,7 +5675,7 @@
    "Surround Sound"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Battlestate Games"
   ],
@@ -5602,15 +5686,15 @@
    "RPG",
    "Simulation"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/4e3ee96a0776b20386d03290a7ad524d34d32d0e/header.jpg?t=1797599382",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 99,
+  "last_top": "2026-12-26",
+  "last_week_rank": 95,
   "name": "Escape from Tarkov",
-  "new_rank": 24,
-  "peak_today": 32968,
+  "new_rank": 22,
+  "peak_today": 33984,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -5621,6 +5705,7 @@
    "Battlestate Games"
   ],
   "release": "2025-11-15",
+  "release_text": "15 Nov, 2025",
   "sellers": {
    "KR": 42,
    "US": 42
@@ -5630,7 +5715,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 100,
+  "top_rank": 96,
   "type": "game"
  },
  "394360": {
@@ -5649,7 +5734,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Paradox Development Studio"
   ],
@@ -5662,11 +5747,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/67bbd0057627fc2244793bcdd09260c2539499cf/header.jpg?t=1797594898",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 48,
+  "last_top": "2026-12-26",
+  "last_week_rank": 47,
   "name": "Hearts of Iron IV",
-  "new_rank": 47,
-  "peak_today": 43284,
+  "new_rank": 44,
+  "peak_today": 44506,
   "price": {
    "currency": "KRW",
    "discount": 70,
@@ -5677,6 +5762,7 @@
    "Paradox Interactive"
   ],
   "release": "2016-06-06",
+  "release_text": "6 Jun, 2016",
   "sellers": {
    "KR": 83,
    "US": 83
@@ -5719,7 +5805,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Facepunch Studios"
   ],
@@ -5733,10 +5819,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4000/header.jpg?t=1796661749",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 49,
   "name": "Garry's Mod",
-  "peak_today": 32397,
+  "peak_today": 29339,
   "price": {
    "currency": "KRW",
    "discount": 50,
@@ -5747,13 +5833,14 @@
    "Valve"
   ],
   "release": "2006-11-29",
+  "release_text": "29 Nov, 2006",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 49,
+  "top_rank": 48,
   "type": "game"
  },
  "4001890": {
@@ -5793,7 +5880,7 @@
   "last_top": "2026-12-21",
   "last_week_rank": 108,
   "name": "How to Fish",
-  "new_rank": 63,
+  "new_rank": 52,
   "peak_today": 19967,
   "price": {
    "currency": "KRW",
@@ -5831,7 +5918,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "WOORE"
   ],
@@ -5841,15 +5928,15 @@
    "Massively Multiplayer",
    "Sports"
   ],
-  "group": "MMO",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/575425a9ac423c5ed45be5018cbef6e937ec3aa7/header.jpg?t=1797502013",
+  "group": "스포츠·레이싱",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4004820/575425a9ac423c5ed45be5018cbef6e937ec3aa7/header.jpg?t=1797905992",
   "is_free": false,
   "kr_auto": "JOYCITY",
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "FreeStyle Football 2",
   "name_ko": "프리스타일 풋볼 2",
-  "new_rank": 81,
+  "new_rank": 96,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -5860,6 +5947,7 @@
    "JOYCITY"
   ],
   "release": "2026-12-03",
+  "release_text": "3 Dec, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -5881,7 +5969,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Cozy Lives"
   ],
@@ -5897,7 +5985,7 @@
   "last_top": "2026-12-23",
   "last_week_rank": 98,
   "name": "Dressmaker",
-  "new_rank": 84,
+  "new_rank": 68,
   "peak_today": 15712,
   "price": {
    "currency": "KRW",
@@ -5909,6 +5997,7 @@
    "Free Lives"
   ],
   "release": "2026-09-21",
+  "release_text": "21 Sep, 2026",
   "sellers": {
    "KR": 89,
    "US": 89
@@ -5947,7 +6036,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "EA CANADA",
    "EA Romania"
@@ -5961,11 +6050,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4080220/ff6a3779f1ca83aae8ad3878454f6c11008ea24d/header.jpg?t=1797596813",
   "is_free": false,
   "last_new": "2026-12-23",
-  "last_top": "2026-12-25",
-  "last_week_rank": 35,
+  "last_top": "2026-12-26",
+  "last_week_rank": 33,
   "name": "EA SPORTS FC™ 27",
-  "new_rank": 25,
-  "peak_today": 62157,
+  "new_rank": 23,
+  "peak_today": 59223,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -5976,6 +6065,7 @@
    "Electronic Arts"
   ],
   "release": "2026-09-24",
+  "release_text": "24 Sep, 2026",
   "sellers": {
    "KR": 7,
    "US": 7
@@ -6009,7 +6099,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "S-GAME Studio"
   ],
@@ -6021,12 +6111,12 @@
   "group": "액션 RPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4115450/7f882f889630270d3d3fb93825ac6f55b55e7a6c/header.jpg?t=1793261976",
   "is_free": false,
-  "last_new": "2026-12-25",
-  "last_top": "2026-12-25",
-  "last_week_rank": 45,
+  "last_new": "2026-12-26",
+  "last_top": "2026-12-26",
+  "last_week_rank": 46,
   "name": "Phantom Blade Zero",
-  "new_rank": 45,
-  "peak_today": 44122,
+  "new_rank": 38,
+  "peak_today": 43127,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -6037,6 +6127,7 @@
    "S-GAME Publishing"
   ],
   "release": "2026-10-28",
+  "release_text": "28 Oct, 2026",
   "sellers": {
    "KR": 46,
    "US": 46
@@ -6068,7 +6159,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Pawprint Studio"
   ],
@@ -6082,18 +6173,19 @@
    "Strategy",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4126040/f2b4f7746305a58ed8025206aea05f4ab61aad97/header.jpg?t=1796994190",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 73,
   "name": "Aniimo",
-  "peak_today": 15290,
+  "peak_today": 17831,
   "publishers": [
    "Pawprint Studio"
   ],
   "release": "2026-09-15",
+  "release_text": "15 Sep, 2026",
   "sellers": {
    "KR": 90,
    "US": 90
@@ -6103,7 +6195,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 89,
+  "top_rank": 92,
   "type": "game"
  },
  "413150": {
@@ -6126,7 +6218,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "ConcernedApe"
   ],
@@ -6140,11 +6232,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg?t=1786554168",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 28,
   "name": "Stardew Valley",
-  "new_rank": 41,
-  "peak_today": 105359,
+  "new_rank": 33,
+  "peak_today": 103294,
   "price": {
    "currency": "KRW",
    "discount": 40,
@@ -6155,6 +6247,7 @@
    "ConcernedApe"
   ],
   "release": "2016-02-26",
+  "release_text": "26 Feb, 2016",
   "sellers": {
    "KR": 23,
    "US": 23
@@ -6164,7 +6257,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 16,
+  "top_rank": 17,
   "type": "game"
  },
  "4150720": {
@@ -6182,7 +6275,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Alliance Arts",
    "WHO YOU"
@@ -6196,12 +6289,12 @@
   "group": "어드벤처",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596",
   "is_free": false,
-  "last_new": "2026-12-25",
-  "last_top": "2026-12-25",
-  "last_week_rank": 16,
+  "last_new": "2026-12-26",
+  "last_top": "2026-12-26",
+  "last_week_rank": 21,
   "name": "Drunken Goddess Reflux",
   "new_rank": 10,
-  "peak_today": 23166,
+  "peak_today": 21950,
   "price": {
    "currency": "KRW",
    "discount": 0,
@@ -6212,6 +6305,7 @@
    " Alliance Arts"
   ],
   "release": "2026-12-08",
+  "release_text": "8 Dec, 2026",
   "sellers": {
    "KR": 20,
    "US": 20
@@ -6222,7 +6316,7 @@
    "top",
    "new"
   ],
-  "top_rank": 40,
+  "top_rank": 41,
   "type": "game"
  },
  "4155970": {
@@ -6284,7 +6378,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "COGNOSPHERE PTE. LTD."
   ],
@@ -6299,22 +6393,23 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4162040/7fbfc23ba3a4d9600cc9ad13a62e1e1c4d46e879/header_alt_assets_4.jpg?t=1797493626",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 85,
+  "last_top": "2026-12-26",
+  "last_week_rank": 87,
   "name": "Zenless Zone Zero",
-  "new_rank": 66,
-  "peak_today": 6912,
+  "new_rank": 57,
+  "peak_today": 7155,
   "publishers": [
    "COGNOSPHERE PTE. LTD."
   ],
   "release": "2026-06-16",
+  "release_text": "16 Jun, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 99,
+  "top_rank": 98,
   "type": "game"
  },
  "4262460": {
@@ -6331,7 +6426,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Kefir"
   ],
@@ -6344,18 +6439,19 @@
    "Free To Play",
    "Early Access"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg?t=1795595062",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 6,
   "name": "ROB RUN",
-  "peak_today": 380250,
+  "peak_today": 324095,
   "publishers": [
    "Kefir"
   ],
   "release": "2026-11-04",
+  "release_text": "4 Nov, 2026",
   "sellers": {
    "KR": 8,
    "US": 8
@@ -6379,7 +6475,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Wallpaper Engine Team"
   ],
@@ -6396,10 +6492,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/431960/header.jpg?t=1796771493",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 5,
   "name": "Wallpaper Engine",
-  "peak_today": 111934,
+  "peak_today": 112194,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -6410,6 +6506,7 @@
    "Wallpaper Engine Team"
   ],
   "release": "2018-11-16",
+  "release_text": "16 Nov, 2018",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -6434,7 +6531,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Questing Goose Studio"
   ],
@@ -6446,13 +6543,13 @@
    "Strategy"
   ],
   "group": "RPG",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/8e4007011f88fe325fc27b05f676420682c8c6fd/header_alt_assets_3.jpg?t=1797226482",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4348910/837d8597c8e8f6c8f75c4b35fc435d780803a922/header.jpg?t=1798042675",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 55,
+  "last_top": "2026-12-26",
+  "last_week_rank": 56,
   "name": "Probably Stolen - Cyberpunk Shopkeeper Sim",
-  "peak_today": 43330,
+  "peak_today": 44397,
   "price": {
    "currency": "KRW",
    "discount": 10,
@@ -6463,13 +6560,14 @@
    "tinyBuild"
   ],
   "release": "2026-10-28",
+  "release_text": "28 Oct, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 67,
+  "top_rank": 57,
   "type": "game"
  },
  "438100": {
@@ -6493,7 +6591,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "VRChat Inc."
   ],
@@ -6507,19 +6605,20 @@
    "Free To Play",
    "Early Access"
   ],
-  "group": "MMO",
+  "group": "시뮬레이션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438100/header.jpg?t=1796663735",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 31,
+  "last_top": "2026-12-26",
+  "last_week_rank": 30,
   "name": "VRChat",
-  "new_rank": 79,
-  "peak_today": 57206,
+  "new_rank": 97,
+  "peak_today": 60212,
   "publishers": [
    "VRChat Inc."
   ],
   "release": "2017-02-01",
+  "release_text": "1 Feb, 2017",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -6553,7 +6652,7 @@
    "Remote Play on Tablet"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Valve"
   ],
@@ -6566,14 +6665,15 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/440/header.jpg?t=1757348372",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 23,
+  "last_top": "2026-12-26",
+  "last_week_rank": 24,
   "name": "Team Fortress 2",
-  "peak_today": 122182,
+  "peak_today": 122988,
   "publishers": [
    "Valve"
   ],
   "release": "2007-10-10",
+  "release_text": "10 Oct, 2007",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -6612,7 +6712,7 @@
    "HDR available"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Infinity Ward",
    "Beenox",
@@ -6630,10 +6730,10 @@
   "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4435490/0c492be3204835d71e8b454b6eb1817f8ff68c0d/header.jpg?t=1797360964",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "Call of Duty®: Modern Warfare® 4",
-  "new_rank": 2,
+  "new_rank": 3,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -6644,6 +6744,7 @@
    "Activision"
   ],
   "release": "2026-10-22",
+  "release_text": "22 Oct, 2026",
   "sellers": {
    "KR": 11,
    "US": 11
@@ -6681,7 +6782,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Sports Interactive"
   ],
@@ -6694,12 +6795,12 @@
   "group": "전략",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4530370/32b41d18ffaac3d2e1dc1a9c3915538db0ba3fca/header.jpg?t=1796173149",
   "is_free": false,
-  "last_new": "2026-12-25",
-  "last_top": "2026-12-25",
-  "last_week_rank": 59,
+  "last_new": "2026-12-26",
+  "last_top": "2026-12-26",
+  "last_week_rank": 58,
   "name": "Football Manager 27",
-  "new_rank": 6,
-  "peak_today": 59273,
+  "new_rank": 7,
+  "peak_today": 59434,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -6710,6 +6811,7 @@
    "SEGA"
   ],
   "release": "2026-11-10",
+  "release_text": "10 Nov, 2026",
   "sellers": {
    "KR": 51,
    "US": 51
@@ -6720,7 +6822,7 @@
    "top",
    "new"
   ],
-  "top_rank": 57,
+  "top_rank": 63,
   "type": "game"
  },
  "4570720": {
@@ -6747,7 +6849,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Hound13 Inc."
   ],
@@ -6765,7 +6867,7 @@
   "last_top": "",
   "name": "DragonSword : Awakening",
   "name_ko": "드래곤소드 : 어웨이크닝",
-  "new_rank": 78,
+  "new_rank": 79,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -6776,6 +6878,7 @@
    "Hound13 Inc."
   ],
   "release": "2026-07-22",
+  "release_text": "22 Jul, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -6800,7 +6903,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Bethesda Game Studios"
   ],
@@ -6812,10 +6915,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg?t=1786648247",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 58,
+  "last_top": "2026-12-26",
+  "last_week_rank": 61,
   "name": "The Elder Scrolls V: Skyrim Special Edition",
-  "peak_today": 30196,
+  "peak_today": 27410,
   "price": {
    "currency": "KRW",
    "discount": 80,
@@ -6826,13 +6929,14 @@
    "Bethesda Softworks"
   ],
   "release": "2016-10-27",
+  "release_text": "27 Oct, 2016",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 56,
+  "top_rank": 54,
   "type": "game"
  },
  "5019180": {
@@ -6858,7 +6962,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Smilegate"
   ],
@@ -6882,6 +6986,7 @@
    "Smilegate STOVE"
   ],
   "release": "2026-10-28",
+  "release_text": "28 Oct, 2026",
   "search": "Epic Seven",
   "sellers": {},
   "status": "active",
@@ -6912,7 +7017,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Dubster Games"
   ],
@@ -6924,12 +7029,12 @@
   "group": "캐주얼",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5099290/3e685d2a2a8486df03dd001edf581a792597ff5a/header.jpg?t=1797259176",
   "is_free": false,
-  "last_new": "2026-12-25",
-  "last_top": "2026-12-25",
-  "last_week_rank": 171,
+  "last_new": "2026-12-26",
+  "last_top": "2026-12-26",
+  "last_week_rank": 160,
   "name": "Dub Night Live",
-  "new_rank": 22,
-  "peak_today": 17264,
+  "new_rank": 24,
+  "peak_today": 24227,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -6940,6 +7045,7 @@
    "Dubster Games"
   ],
   "release": "2026-10-13",
+  "release_text": "13 Oct, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -6947,7 +7053,7 @@
    "top",
    "new"
   ],
-  "top_rank": 93,
+  "top_rank": 80,
   "type": "game"
  },
  "5228920": {
@@ -6985,10 +7091,10 @@
   "group": "시뮬레이션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5228920/8c57f18ab6a1940b328584fe5556f4c87839e1a0/header.jpg?t=1797788708",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "Brick by Brick: Tidy Up the Small Town!",
-  "new_rank": 92,
+  "new_rank": 88,
   "price": {
    "currency": "KRW",
    "discount": 38,
@@ -7076,7 +7182,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    " Golden Horn Studios"
   ],
@@ -7087,9 +7193,9 @@
    "Simulation"
   ],
   "group": "시뮬레이션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1797358832",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5266240/6e64e2135375ddf7752b8eec770c07ae3db718c1/header_alt_assets_0.jpg?t=1798126810",
   "is_free": false,
-  "last_new": "2026-12-25",
+  "last_new": "2026-12-26",
   "last_top": "",
   "name": "Potato Please",
   "new_rank": 87,
@@ -7103,6 +7209,7 @@
    " Golden Horn Studios"
   ],
   "release": "2026-11-03",
+  "release_text": "3 Nov, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -7134,7 +7241,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "DragDrop Games"
   ],
@@ -7149,12 +7256,12 @@
   "group": "전략",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5335510/92148a3acf42721ec2e3fc3791b958d60f8686b9/header_alt_assets_0.jpg?t=1797545746",
   "is_free": false,
-  "last_new": "2026-12-25",
-  "last_top": "2026-12-25",
-  "last_week_rank": 178,
+  "last_new": "2026-12-26",
+  "last_top": "2026-12-26",
+  "last_week_rank": 149,
   "name": "Moon Sweepers",
-  "new_rank": 64,
-  "peak_today": 29585,
+  "new_rank": 70,
+  "peak_today": 24273,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -7165,6 +7272,7 @@
    "DragDrop Games"
   ],
   "release": "2026-10-23",
+  "release_text": "23 Oct, 2026",
   "sellers": {
    "KR": 84,
    "US": 84
@@ -7175,7 +7283,7 @@
    "top",
    "new"
   ],
-  "top_rank": 81,
+  "top_rank": 86,
   "type": "game"
  },
  "534380": {
@@ -7198,7 +7306,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Techland"
   ],
@@ -7212,11 +7320,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/534380/header.jpg?t=1797615303",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 106,
+  "last_top": "2026-12-26",
+  "last_week_rank": 99,
   "name": "Dying Light 2 Stay Human: Reloaded Edition",
-  "new_rank": 82,
-  "peak_today": 25106,
+  "new_rank": 89,
+  "peak_today": 24692,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -7227,6 +7335,7 @@
    "Techland"
   ],
   "release": "2022-02-03",
+  "release_text": "3 Feb, 2022",
   "sellers": {
    "KR": 38,
    "US": 38
@@ -7236,7 +7345,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 97,
+  "top_rank": 95,
   "type": "game"
  },
  "550": {
@@ -7278,7 +7387,7 @@
    "Steam Timeline"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Valve"
   ],
@@ -7290,10 +7399,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg?t=1772742214",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 37,
   "name": "Left 4 Dead 2",
-  "peak_today": 51084,
+  "peak_today": 51712,
   "price": {
    "currency": "KRW",
    "discount": 80,
@@ -7304,6 +7413,7 @@
    "Valve"
   ],
   "release": "2009-11-16",
+  "release_text": "16 Nov, 2009",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -7357,7 +7467,7 @@
   "last_top": "2026-12-23",
   "last_week_rank": 108,
   "name": "World of Warships",
-  "new_rank": 62,
+  "new_rank": 60,
   "peak_today": 15839,
   "publishers": [
    "Wargaming Group Limited"
@@ -7400,7 +7510,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Arrowhead Game Studios"
   ],
@@ -7412,11 +7522,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/99c6a0ff44e7460b1c501ea6feefc34129c91a44/header.jpg?t=1796723888",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 19,
+  "last_top": "2026-12-26",
+  "last_week_rank": 20,
   "name": "HELLDIVERS™ 2",
   "new_rank": 18,
-  "peak_today": 47761,
+  "peak_today": 45034,
   "price": {
    "currency": "KRW",
    "discount": 25,
@@ -7427,6 +7537,7 @@
    "PlayStation Publishing LLC"
   ],
   "release": "2024-02-08",
+  "release_text": "8 Feb, 2024",
   "sellers": {
    "KR": 16,
    "US": 16
@@ -7436,7 +7547,7 @@
   "tiers": [
    "top"
   ],
-  "top_rank": 17,
+  "top_rank": 21,
   "type": "game"
  },
  "570": {
@@ -7455,7 +7566,7 @@
    "Steam Timeline"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Valve"
   ],
@@ -7469,15 +7580,16 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=1796860592",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 2,
   "name": "Dota 2",
-  "new_rank": 35,
-  "peak_today": 769977,
+  "new_rank": 42,
+  "peak_today": 774351,
   "publishers": [
    "Valve"
   ],
   "release": "2013-07-09",
+  "release_text": "9 Jul, 2013",
   "sellers": {
    "KR": 5,
    "US": 5
@@ -7506,7 +7618,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "PUBG Corporation"
   ],
@@ -7517,22 +7629,23 @@
    "Massively Multiplayer",
    "Free To Play"
   ],
-  "group": "MMO",
+  "group": "온라인 액션",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1796284799",
   "is_free": true,
   "kr_auto": "KRAFTON, Inc.",
   "kr_note": "크래프톤",
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 3,
   "name": "PUBG: BATTLEGROUNDS",
   "name_ko": "PUBG: BATTLEGROUNDS",
-  "new_rank": 4,
-  "peak_today": 841541,
+  "new_rank": 5,
+  "peak_today": 891468,
   "publishers": [
    "KRAFTON, Inc."
   ],
   "release": "2017-12-21",
+  "release_text": "21 Dec, 2017",
   "search": "PUBG: BATTLEGROUNDS",
   "sellers": {
    "KR": 15,
@@ -7561,7 +7674,7 @@
    "Partial Controller Support"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Pearl Abyss"
   ],
@@ -7573,7 +7686,7 @@
    "RPG",
    "Strategy"
   ],
-  "group": "MMO",
+  "group": "MMORPG",
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582660/7444f5736514ea31b50493dd82c045b6789b185f/header.jpg?t=1797551783",
   "is_free": false,
   "kr_auto": "Pearl Abyss",
@@ -7586,6 +7699,7 @@
    "Pearl Abyss"
   ],
   "release": "2017-05-24",
+  "release_text": "May 24, 2017",
   "search": "Black Desert",
   "sellers": {},
   "status": "active",
@@ -7612,7 +7726,7 @@
    "Remote Play on TV"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Crytek"
   ],
@@ -7621,13 +7735,13 @@
    "Action"
   ],
   "group": "온라인 액션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/594650/1e6f264ef2f81aa8c323cb9deba1cc4764a52488/header_alt_assets_30.jpg?t=1797515530",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/594650/d5d1e845fe58a0cd8f9add1b8a8063c8bf38f176/header_alt_assets_31.jpg?t=1797515530",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 79,
+  "last_top": "2026-12-26",
+  "last_week_rank": 81,
   "name": "Hunt: Showdown 1896",
-  "peak_today": 26788,
+  "peak_today": 26546,
   "price": {
    "currency": "KRW",
    "discount": 60,
@@ -7638,13 +7752,14 @@
    "Crytek"
   ],
   "release": "2019-08-27",
+  "release_text": "27 Aug, 2019",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 88,
+  "top_rank": 93,
   "type": "game"
  },
  "714010": {
@@ -7720,7 +7835,7 @@
    "Steam Timeline"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Valve"
   ],
@@ -7733,15 +7848,16 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg?t=1793054556",
   "is_free": true,
   "last_new": "",
-  "last_top": "2026-12-25",
+  "last_top": "2026-12-26",
   "last_week_rank": 1,
   "name": "Counter-Strike 2",
-  "new_rank": 8,
-  "peak_today": 1311476,
+  "new_rank": 9,
+  "peak_today": 1255940,
   "publishers": [
    "Valve"
   ],
   "release": "2012-08-21",
+  "release_text": "21 Aug, 2012",
   "sellers": {
    "KR": 1,
    "US": 1
@@ -7781,7 +7897,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Kinetic Games"
   ],
@@ -7792,13 +7908,13 @@
    "Early Access"
   ],
   "group": "온라인 액션",
-  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/b43d958e243f086ae7c1903d17e30cc9edd0baaa/header_alt_assets_15.jpg?t=1796737201",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/9f617245bf09c19f65607dcba43c7805f636c223/header_alt_assets_16.jpg?t=1797955639",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 77,
+  "last_top": "2026-12-26",
+  "last_week_rank": 80,
   "name": "Phasmophobia",
-  "peak_today": 15122,
+  "peak_today": 10904,
   "price": {
    "currency": "KRW",
    "discount": 30,
@@ -7809,13 +7925,14 @@
    "Kinetic Games"
   ],
   "release": "2020-09-18",
+  "release_text": "18 Sep, 2020",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 83,
+  "top_rank": 88,
   "type": "game"
  },
  "813780": {
@@ -7846,7 +7963,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "World's Edge",
    "Forgotten Empires",
@@ -7863,10 +7980,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg?t=1790623375",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 87,
+  "last_top": "2026-12-26",
+  "last_week_rank": 86,
   "name": "Age of Empires II: Definitive Edition",
-  "peak_today": 22093,
+  "peak_today": 21239,
   "price": {
    "currency": "KRW",
    "discount": 33,
@@ -7877,6 +7994,7 @@
    "Xbox Game Studios"
   ],
   "release": "2019-11-14",
+  "release_text": "14 Nov, 2019",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
@@ -7910,7 +8028,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Iron Gate AB"
   ],
@@ -7925,10 +8043,11 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/df65cafab20dae97a243c7cc988e8bf959e4b906/header.jpg?t=1791544831",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 70,
+  "last_top": "2026-12-26",
+  "last_week_rank": 71,
   "name": "Valheim",
-  "peak_today": 32852,
+  "new_rank": 91,
+  "peak_today": 26228,
   "price": {
    "currency": "KRW",
    "discount": 20,
@@ -7939,13 +8058,14 @@
    "Coffee Stain Publishing"
   ],
   "release": "2026-09-09",
+  "release_text": "9 Sep, 2026",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 74,
+  "top_rank": 79,
   "type": "game"
  },
  "960090": {
@@ -7962,7 +8082,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "Ninja Kiwi"
   ],
@@ -7974,10 +8094,10 @@
   "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960090/header.jpg?t=1782123772",
   "is_free": false,
   "last_new": "",
-  "last_top": "2026-12-25",
-  "last_week_rank": 78,
+  "last_top": "2026-12-26",
+  "last_week_rank": 77,
   "name": "Bloons TD 6",
-  "peak_today": 12163,
+  "peak_today": 11210,
   "price": {
    "currency": "KRW",
    "discount": 65,
@@ -7988,13 +8108,14 @@
    "Ninja Kiwi"
   ],
   "release": "2018-12-17",
+  "release_text": "17 Dec, 2018",
   "sellers": {},
   "status": "active",
   "store_cc": "KR",
   "tiers": [
    "top"
   ],
-  "top_rank": 86,
+  "top_rank": 85,
   "type": "game"
  },
  "960170": {
@@ -8013,7 +8134,7 @@
    "Family Sharing"
   ],
   "coming_soon": false,
-  "details_at": "2026-12-19",
+  "details_at": "2026-12-26",
   "developers": [
    "NEOWIZ"
   ],
@@ -8031,7 +8152,7 @@
   "last_top": "",
   "name": "DJMAX RESPECT V",
   "name_ko": "DJMAX RESPECT V",
-  "new_rank": 26,
+  "new_rank": 27,
   "price": {
    "currency": "KRW",
    "discount": 90,
@@ -8042,6 +8163,7 @@
    "NEOWIZ"
   ],
   "release": "2020-03-11",
+  "release_text": "11 Mar, 2020",
   "sellers": {
    "KR": 99,
    "US": 99
