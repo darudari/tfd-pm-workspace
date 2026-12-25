@@ -1,54 +1,54 @@
 {
- "built_kst": "2026-12-25 03:58",
+ "built_kst": "2026-12-26 03:52",
  "how": "게임마다 최근 Steam 리뷰 1000건 중 15자 이상인 리뷰에서 키워드가 나온 비율(%). 여러 언어 키워드.",
  "games": [
   {
    "appid": "2074920",
    "name": "퍼스트 디센던트",
-   "n": 697,
-   "combat_pct": 18.7,
-   "cosmetic_pct": 12.6,
+   "n": 695,
+   "combat_pct": 18.3,
+   "cosmetic_pct": 12.5,
    "from": "2026-10-10"
   },
   {
    "appid": "2139460",
    "name": "원스 휴먼",
-   "n": 609,
+   "n": 605,
    "combat_pct": 11.7,
-   "cosmetic_pct": 6.1,
-   "from": "2026-12-14"
-  },
-  {
-   "appid": "578080",
-   "name": "배틀그라운드",
-   "n": 329,
-   "combat_pct": 4.6,
-   "cosmetic_pct": 5.2,
-   "from": "2026-12-21"
+   "cosmetic_pct": 6.6,
+   "from": "2026-12-15"
   },
   {
    "appid": "2073850",
    "name": "더 파이널스",
    "n": 728,
-   "combat_pct": 20.2,
+   "combat_pct": 20.3,
    "cosmetic_pct": 4.5,
-   "from": "2026-12-09"
+   "from": "2026-12-10"
+  },
+  {
+   "appid": "578080",
+   "name": "배틀그라운드",
+   "n": 319,
+   "combat_pct": 3.1,
+   "cosmetic_pct": 3.8,
+   "from": "2026-12-23"
   },
   {
    "appid": "230410",
    "name": "워프레임",
-   "n": 671,
-   "combat_pct": 10.7,
+   "n": 666,
+   "combat_pct": 9.9,
    "cosmetic_pct": 3.6,
-   "from": "2026-12-17"
+   "from": "2026-12-18"
   },
   {
    "appid": "1172470",
    "name": "에이펙스 레전드",
-   "n": 495,
-   "combat_pct": 9.3,
-   "cosmetic_pct": 3.2,
-   "from": "2026-12-17"
+   "n": 477,
+   "combat_pct": 8.4,
+   "cosmetic_pct": 3.4,
+   "from": "2026-12-18"
   }
  ]
 }
