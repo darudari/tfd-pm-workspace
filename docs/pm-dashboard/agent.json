@@ -1,5 +1,5 @@
 {
- "status": "ok",
+ "status": "failed",
  "date": "2026-12-25",
  "at": "2026-12-25 04:15",
  "model": "gemini-3.8-flash",
@@ -58,5 +58,7 @@
  "dash": "장르 내 긍정률 순위는 46위로 낮아 과거 8.3%p 상승했던 패스 반발 사례를 살펴 상품 구성을 점검할 시점입니다.",
  "dash_at": "2026-12-25",
  "alerted": [],
- "basis": "1.4.12"
+ "basis": "1.4.12",
+ "error": "gemini-flash-latest: HTTP 429",
+ "tried_at": "2026-12-26 01:29"
 }
