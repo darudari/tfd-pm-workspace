@@ -1,5 +1,5 @@
 {
- "status": "ok",
+ "status": "failed",
  "date": "2026-12-26",
  "at": "2026-12-26 03:56",
  "model": "gemini-3.8-flash",
@@ -64,5 +64,7 @@
  "dash": "장르 내 동접 순위는 8위이나 긍정률은 58%에 그쳐 유료 패스 반응 관리가 중요합니다.",
  "dash_at": "2026-12-26",
  "alerted": [],
- "basis": "1.4.12"
+ "basis": "1.4.12",
+ "error": "gemini-flash-latest: HTTP 503",
+ "tried_at": "2026-12-27 00:24"
 }
