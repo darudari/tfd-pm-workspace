@@ -1,5 +1,5 @@
 {
- "status": "ok",
+ "status": "failed",
  "date": "2026-12-27",
  "at": "2026-12-27 03:00",
  "model": "gemini-3.8-flash",
@@ -56,5 +56,7 @@
  "dash": "장르 내 긍정률은 58%로 낮은 편이나, 2026-10-01 한정 번들 당시 비추천 변화는 -0.1%p로 안정적이었습니다.",
  "dash_at": "2026-12-27",
  "alerted": [],
- "basis": "1.4.12"
+ "basis": "1.4.12",
+ "error": "gemini-flash-latest: HTTP 429",
+ "tried_at": "2026-12-28 05:30"
 }
