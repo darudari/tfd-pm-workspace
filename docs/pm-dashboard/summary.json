@@ -1,5 +1,5 @@
 {
- "built_at_kst": "2026-12-28T11:03:32+09:00",
+ "built_at_kst": "2026-12-28T15:30:28+09:00",
  "how_to_read": "비추천 비율 단위는 %, change는 %p. rank7/rank14는 같은 게임 평소 날짜 대비 순위(0~100), 둘 다 90 이상이면 '평소보다 나빠짐'. 적용일 당일은 전후 양쪽에서 뺌. 우리 게임은 updates 값을 쓴다(앞뒤 182일과 비교). competitors 안의 우리 게임 행은 2026-06 이후 날짜와 비교해 순위가 조금 다르다.",
  "updates": [
   {
@@ -1260,8 +1260,8 @@
   },
   {
    "month": "2026-12",
-   "reviews": 251,
-   "negative_pct": 30.7,
+   "reviews": 254,
+   "negative_pct": 31.1,
    "top_languages": [
     "english",
     "schinese",

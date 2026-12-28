@@ -58,10 +58,10 @@
  "alerted": [],
  "basis": "1.4.12",
  "error": "gemini-flash-latest: HTTP 429",
- "tried_at": "2026-12-28 11:02",
+ "tried_at": "2026-12-28 15:31",
  "tries": {
   "date": "2026-12-28",
   "basis": "1.4.12",
-  "n": 1
+  "n": 2
  }
 }
