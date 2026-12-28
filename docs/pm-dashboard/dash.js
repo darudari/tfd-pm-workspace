@@ -102,7 +102,7 @@
 
   const today = window.pmBrief.today;
 
-  let S = null, R = null, NX = [], MIX = null, AG = null, VOC = null, RP = null, done = false;
+  let S = null, R = null, NX = [], MIX = null, AG = null, VOC = null, RP = null, SHOP = null, done = false;
   const load = () => Promise.all([
     fetch('summary.json').then(r => r.json()).catch(() => ({})),
     fetch('reviews.json').then(r => r.json()).catch(() => []),
@@ -111,8 +111,10 @@
     window.pmBrief.data,
     fetch('voc.json').then(r=>r.json()).catch(()=>null),
     window.pmBrief.reports,
-    fetch('play.json').then(r=>r.json()).catch(()=>null)
-  ]).then(([s,r,x,m,a,v,rp,pl])=>{
+    fetch('play.json').then(r=>r.json()).catch(()=>null),
+    fetch('shop.json').then(r=>r.ok?r.json():null).catch(()=>null)
+  ]).then(([s,r,x,m,a,v,rp,pl,sh])=>{
+    SHOP=sh;
     PLAY.notes=pl?.notes||[];
     S=s||{}; R=Array.isArray(r)?r:[]; NX=x?.games||[]; MIX=m; AG=a; VOC=v; RP=rp;
   });
@@ -213,6 +215,40 @@
       comparison('업데이트 전후 비추천 비율 변화','Steam · 직전 14일 대비',['직후 7일','직후 14일'],rows,'%p');
   }
 
+  // ---------- 판매 중인 유료 상품: shop.json (scripts/shop_bm.py가 공식 공지를 매일 읽는다). 끝난 상품은 날짜로 저절로 빠진다
+  function shop() {
+    if (!SHOP) return '';
+    // 종료일이 아직 없는 상품은 판매 시작 뒤 5주까지만 보여 준다
+    const live = x => x.start && x.start <= today && (x.end ? x.end >= today : addD(x.start, 35) >= today);
+    const left = x => Math.round((day(x.end) - day(today)) / 864e5);
+    const dd = x => !x.end ? '종료일 확인 전' : left(x) ? 'D-' + left(x) : '오늘 종료';
+    const cost = v => v == null ? '가격 확인 전' : n(v);
+    const items = (SHOP.items || []).filter(live), passes = (SHOP.passes || []).filter(live), offers = (SHOP.offers || []).filter(live);
+    const byEnd = (a, b) => (a.end || '').localeCompare(b.end || '') || (b.price || 0) - (a.price || 0);
+    const bundles = items.filter(x => x.cat === '특가 번들').sort(byEnd);
+    const skins = items.filter(x => /한정/.test(x.sub) && x.cat !== '특가 번들');
+    if (!bundles.length && !passes.length && !skins.length) return '';
+    const range = xs => { const p = xs.map(x => x.price).filter(v => v != null); if (!p.length) return '가격 확인 전'; const a = Math.min(...p), b = Math.max(...p); return (a === b ? n(a) : n(a) + '~' + n(b)) + ' 칼리버'; };
+    const dated = [...bundles, ...skins].filter(x => x.end).sort(byEnd), next = dated[0];
+    const tiles = [
+      ['한정 번들', bundles.length + '종', bundles.length ? range(bundles) : '판매 없음'],
+      ['한정 스킨', skins.length + '종', skins.length ? range(skins) : '판매 없음'],
+      ['다음 판매 종료', next ? md(next.end) : '–', next ? dd(next) + ' · ' + dated.filter(x => x.end === next.end).length + '종' : '종료일 확인 전'],
+      ['구매 유도 이벤트', offers.length + '건', offers[0] ? offers[0].benefit + ' · ' + dd(offers[0]) : '진행 없음']];
+    const all = bundles.filter(x => x.end), t0 = all.reduce((m, x) => x.start < m ? x.start : m, today), t1 = all.reduce((m, x) => x.end > m ? x.end : m, addD(today, 14));
+    const X = d => 100 * (day(d) - day(t0)) / (day(t1) - day(t0));
+    const fresh = x => x.start >= addD(today, -7) ? '<i class="sh-new">신규</i>' : '';
+    return `<section class="ds-g sh"><div class="pm-head"><h3>판매 중인 유료 상품</h3><a href="https://tfd.nexon.com/ko/support/items" target="_blank" rel="noopener">공식 판매 상품 →</a></div>
+     <div class="ds-kpis">${tiles.map(([l, v, d]) => `<div class="ds-kpi"><div class="ds-k">${l}</div><div class="ds-v">${safe(v)}</div><div class="ds-s">${safe(d)}</div></div>`).join('')}</div>
+     ${passes.length ? `<div class="sh-ps">${passes.map(p => `<div class="sh-p"><div class="sh-ph"><b>${safe(p.name)}</b>${fresh(p)}<span>${md(p.start)}~${p.end ? md(p.end) : ''} · ${dd(p)}</span></div>
+      <div class="sh-t">${(p.tiers || []).length ? p.tiers.map(t => `<div><span>${safe(t.name)}</span><b>${n(t.price)}<small> 칼리버</small></b></div>`).join('') : '<div><span>유료 업그레이드</span><b class="sh-na">가격 확인 전</b></div>'}</div>
+      ${(p.rewards || []).length ? `<p>주요 유료 보상: ${safe(p.rewards.join(', '))}</p>` : ''}</div>`).join('')}</div>` : ''}
+     ${bundles.length ? `<div class="sh-r sh-h"><span>한정 번들</span><span class="sh-ax" aria-hidden="true"><em style="left:0">${md(t0)}</em><em class="sh-td" style="left:${X(today)}%">오늘</em><em style="left:100%">${md(t1)}</em></span><span>종료</span><span>칼리버</span></div>
+     ${bundles.map(x => `<div class="sh-r"><span class="sh-n"><b>${safe(x.name)}</b>${fresh(x)}${x.contains ? `<small>${safe(x.contains)}</small>` : ''}</span>
+      <span class="sh-b" aria-hidden="true" style="--now:${X(today)}%">${x.end ? `<i style="left:${X(x.start)}%;width:${X(x.end) - X(x.start)}%"></i>` : ''}</span>
+      <span class="sh-e">${x.end ? md(x.end) + `<small${left(x) <= 7 ? ' class="ds-dn"' : ''}>${dd(x)}</small>` : '<small>확인 전</small>'}</span><span class="sh-c${x.price == null ? ' sh-na' : ''}">${cost(x.price)}</span></div>`).join('')}` : ''}</section>`;
+  }
+
   function bm(c) {
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
@@ -251,7 +287,7 @@
     const card = (cls, icon, head, [b, p], draft) => `<div class="ds-bt ds-${cls}"><div class="ds-bth">${icon} ${head}${draft ? '<span class="ds-ex">초안</span>' : ''}</div><b>${b}</b><p>${fill(p)}</p></div>`;
     const P = BM.pair;
     const first=AG?.risks?.[0];
-    return `<div id="release-strip"></div>${responses()}
+    return `<div id="release-strip"></div>${shop()}${responses()}
     <section class="ds-g product-chart"><div class="pm-head"><h3>유료 상품 유형별 비추천 비율 변화</h3>
       <span>출시 직전 14일 대비 직후 7일</span></div>
       ${all.length?`<div class="product-full"><svg width="100%" viewBox="0 0 800 ${H}" role="img" aria-label="유료 상품별 출시 후 7일 비추천 비율 변화">${h}</svg>

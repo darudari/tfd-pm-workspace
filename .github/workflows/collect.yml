@@ -42,6 +42,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/patch_risk.py && python scripts/paid_updates.py
+      - name: Shop   # 공식 공지에서 새 유료 상품·패스를 읽는다. AI(제미나이 무료 등급)는 새 공지에만 최대 2번
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/shop_bm.py
       - name: Rivals   # 비교 루트슈터 5종: 날짜별 추천·비추천 수, 공지 제목, 동접 (config/rivals.csv)
         continue-on-error: true
         run: python scripts/rival.py
@@ -65,7 +71,7 @@ jobs:
         run: |
           git config user.name "tfd-collector-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports/rivals.json reports/tfd_history.csv reports/summary.json reports/patch_risk.json reports/paid_updates.csv config/warroom_calendar.csv config/tfd_updates.csv
+          git add data reports/rivals.json reports/tfd_history.csv reports/summary.json reports/patch_risk.json reports/paid_updates.csv config/warroom_calendar.csv config/tfd_updates.csv docs/pm-dashboard/shop.json
           if git diff --cached --quiet; then
             echo "변경 없음"
           else
