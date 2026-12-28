@@ -57,11 +57,11 @@
  "dash_at": "2026-12-27",
  "alerted": [],
  "basis": "1.4.12",
- "error": "gemini-flash-latest: HTTP 429",
- "tried_at": "2026-12-28 15:31",
+ "error": "시간 제한 (마지막 응답: gemini-flash-latest: The read operation timed out)",
+ "tried_at": "2026-12-29 04:43",
  "tries": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "basis": "1.4.12",
-  "n": 2
+  "n": 1
  }
 }
