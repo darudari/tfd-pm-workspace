@@ -36,7 +36,8 @@ def games():
 
 
 def fetch(country):
-    q = {"context": {"language": "english", "country_code": country}, "page_start": 0, "page_count": 100}
+    # country_code는 context 밖에도 있어야 나라별 순위가 온다. context에만 넣으면 전 세계 순위가 온다
+    q = {"country_code": country, "context": {"language": "english", "country_code": country}, "page_start": 0, "page_count": 100}
     url = URL + "?" + urllib.parse.urlencode({"input_json": json.dumps(q)})
     req = urllib.request.Request(url, headers={"User-Agent": "tfd-update-tracker"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -46,7 +47,7 @@ def fetch(country):
 def main():
     want = games()
     have = {(r["week_start"], r["country"]) for r in read_csv(OUT)}
-    new = []
+    new, seen = [], {}
     for c in COUNTRIES:
         try:
             resp = fetch(c)
@@ -57,6 +58,12 @@ def main():
         week = dt.datetime.fromtimestamp(int(start), dt.timezone.utc).date().isoformat() if start else ""
         ranks = resp.get("ranks") or []
         print(f"{c}: 주 {week or '?'} · 순위 {len(ranks)}개")
+        order = tuple(str(x.get("appid") or (x.get("item") or {}).get("id") or "") for x in ranks)
+        if order and order in seen:  # 두 나라 순위표가 똑같으면 나라 지정이 안 먹힌 것이라 저장하지 않는다
+            print(f"{c}: {seen[order]}와 순위표가 같아 저장하지 않음")
+            new = [r for r in new if r["country"] != seen[order]]
+            continue
+        seen[order] = c
         if not week or (week, c) in have:
             continue
         for x in ranks:

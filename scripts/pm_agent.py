@@ -4,18 +4,20 @@
   1) 계획: 오늘 상황을 보고 어떤 도구(데이터)를 볼지 AI가 고른다
   2) 조사: 고른 도구를 실행해 실제 숫자·리뷰·패치노트를 모은다
   3) 작성: 모은 근거로 요약·리스크 3개·판단·경고 수준을 쓴다
-  4) 검증: 글에 나온 숫자가 근거에 실제로 있는지 확인. 틀리면 한 번 고쳐 쓰게 하고, 그래도 틀리면 이전 글을 둔다
+  4) 검증: 글에 나온 숫자가 근거에 실제로 있는지, 리뷰 한 건이나 플레이 노트만으로 고른 항목이 없는지 확인. 틀리면 한 번 고쳐 쓰게 하고, 그래도 틀리면 이전 글을 둔다
   5) 경고: 위험도가 '높음'이면 디스코드로 한 번 알린다 (패치마다 한 번)
 
 사용법:  python scripts/pm_agent.py            (GEMINI_API_KEY 가 없으면 아무것도 안 하고 끝남)
          AGENT_FORCE=1 python scripts/pm_agent.py  (오늘 이미 썼어도 다시 씀)
 비용: 제미나이 API 무료 등급. 하루 한 번(패치가 새로 나오면 그때도 한 번), 호출 3~4번.
+실패: 하루 두 번 실패하면 그날은 더 시도하지 않고 이전 글을 둔다 (새 패치노트가 들어오면 다시 센다).
 """
 import glob
 import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
@@ -27,6 +29,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DASH = ROOT / "docs" / "pm-dashboard"
 OUT = DASH / "agent.json"
 KST = timezone(timedelta(hours=9))
+MAX_TRIES = 2  # 하루에 시도하는 횟수
+BUDGET = 400  # 초. 작업 제한(8분) 전에 스스로 멈춰야 실패 기록이 남고 바로 다시 시도하지 않는다
 
 
 # ---------- 데이터 읽기 (대시보드가 이미 만들어 둔 묶음을 그대로 씀)
@@ -80,10 +84,13 @@ def t_reviews(B, D, days=7):
     neg = lambda xs: round(sum(1 for r in xs if not r.get("up")) / len(xs) * 100) if xs else None
     pick = lambda xs, up, k: [{"추천": up, "플레이시간": r.get("h"), "언어": r.get("lang"), "글": str(r.get("t", ""))[:220]}
                               for r in sorted([r for r in xs if bool(r.get("up")) == up], key=lambda r: -len(str(r.get("t", ""))))[:k]]
+    bads, goods = pick(cur, False, 25), pick(cur, True, 10)
+    for i, x in enumerate(bads + goods, 1):
+        x["번호"] = i
     return {"기간": f"최근 {days}일", "리뷰 수": len(cur), "비추천 %": neg(cur),
             "추천 건수": sum(r["up"] for r in cur), "비추천 건수": sum(not r["up"] for r in cur),
             "비교 기간 리뷰 수": len(old),
-            f"그 전 {days * 2}일 비추천 %": neg(old), "비추천 리뷰 예시": pick(cur, False, 25), "추천 리뷰 예시": pick(cur, True, 10)}
+            f"그 전 {days * 2}일 비추천 %": neg(old), "비추천 리뷰 예시": bads, "추천 리뷰 예시": goods}
 
 
 def t_patch_notes(B, D):
@@ -163,6 +170,13 @@ def t_live(B, D):
             "방송": [{"제목": v.get("title"), "시청자": v.get("viewers")} for v in (L.get("lives") or [])[:5]]}
 
 
+def t_play_notes(B, D):
+    """플레이 노트 탭과 같은 파일. 직접 플레이하며 본 것이라 유저 전체 반응이 아니다."""
+    P = json.loads((DASH / "play.json").read_text(encoding="utf-8"))["notes"]
+    return {"설명": "직접 플레이하며 확인한 상점·패스·이벤트·성장·전투 화면. 유저 전체의 반응이 아님",
+            "카드": [{"제목": x["t"], "관찰": x["saw"], "개선 여지": x.get("gap", ""), "적용 아이디어": x["me"]} for x in P]}
+
+
 def t_calendar(B, D):
     t = today()
     return {"다가오는 일정": [c for c in (B.get("warroom") or {}).get("calendar", []) if c.get("date", "") >= t][:8]}
@@ -180,6 +194,7 @@ TOOLS = {
     "bm_reaction": (t_bm_reaction, "유료 상품 종류별로 출시 뒤 7일 비추천이 얼마나 달라졌는지 (비교 게임 포함)"),
     "looter": (t_looter, "같은 장르(루터 슈터) 안에서 우리 게임의 동접·긍정률 순위"),
     "live": (t_live, "지금 진행 중인 유튜브 방송"),
+    "play_notes": (t_play_notes, "직접 플레이 기록: 상점·패스·이벤트·성장·전투 화면에서 본 것과 개선 여지, 적용 아이디어"),
     "calendar": (t_calendar, "다가오는 패치·판매·휴일 일정"),
 }
 
@@ -207,7 +222,7 @@ def plan(key, ctx):
 오늘 판단에 꼭 필요한 도구를 3~6개 골라. JSON으로만 답해: {{"tools": ["이름", ...], "why": "한 문장"}}"""
     m, j = ask(p, key)
     picked = [t for t in j.get("tools", []) if t in TOOLS] or list(TOOLS)
-    for must in ("reviews", "patch_effects", "calendar") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
+    for must in ("reviews", "patch_effects", "calendar", "play_notes") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
         if must not in picked:
             picked.append(must)
     return m, picked, j.get("why", "")
@@ -216,6 +231,8 @@ def plan(key, ctx):
 def fixmsg(fix):
     if not fix:
         return ""
+    if fix[0].startswith("근거 부족"):
+        return "지난번 글의 검토 사항 중 근거가 약한 것이 있어: " + ", ".join(fix) + ". 같은 내용의 리뷰가 두 건 이상이거나 다른 지표가 뒷받침하는 항목으로 바꿔서 다시 써."
     if fix == ["형식 오류"]:
         return "지난번 글은 형식이나 길이가 맞지 않았어. 요약 60자 안팎, 리스크 제목 20자 안팎, 근거 text, 선정 이유 reason, 검토안 action을 각각 별도 항목으로 다시 써."
     return "지난번 글에서 근거에 없는 숫자가 나왔어: " + ", ".join(fix) + ". 이 숫자를 빼거나 근거의 숫자로 고쳐서 다시 써."
@@ -234,12 +251,14 @@ def write(key, ctx, evidence, fix=None):
 - 재발 가능성: 과거 유사한 상품이나 패치에서 같은 문제가 있었는지.
 - 대응 시급성: 지금 조정하지 않으면 출시 후 변경이 어려운지.
 각 reason에는 근거가 있는 기준을 적용해 왜 이 순서로 검토하는지 쉬운 한 문장으로 설명하세요. 최빈 불만과 1순위가 다르면 차이를 설명하세요. 근거와 검토안을 반복하지 마세요.
+리뷰 한 건에만 나온 의견은 검토 사항으로 고르지 마세요. reviews를 근거로 쓰면 같은 내용의 리뷰 번호를 두 개 이상 review_ids에 적으세요.
+play_notes에 같은 문제를 다룬 카드가 있으면 그 관찰과 적용 아이디어를 text나 action에 반영하고 카드 제목을 play에 그대로 적으세요. 관련 카드가 없으면 비워 두세요. play_notes만으로 고른 항목은 쓰지 말고, 유저 전체의 반응처럼 쓰지 마세요.
 일정이 미정이면 판매나 출시를 가정으로 명시하고, 그 가정이 틀릴 때 먼저 볼 다른 항목을 judgment에 적으세요.
 현재 관찰과 과거 사례를 구분하고 과거 사례는 해당 버전이나 시점을 명시하세요. 표본이 적으면 전체 반응으로 일반화하지 마세요.
 각 검토안은 실제로 할 수 있는 조치나 비교 대상을 쓰고 ‘확인 필요’는 쓰지 마세요. 예정된 일정이 없으면 날짜를 추측하지 마세요.
 JSON으로만 답해:
 {{"summary": "핵심 지표 변화와 먼저 볼 이슈 한 문장 (60자 안팎)",
-  "risks": [{{"title": "검토 대상과 위험을 담은 명사형 소제목 (20자 안팎)", "text": "관찰한 사실과 근거 한 문장", "reason": "우선순위 선정 이유 한 문장 (50자 안팎)", "action": "실행 가능한 검토안 (40자 안팎)"}}],
+  "risks": [{{"title": "검토 대상과 위험을 담은 명사형 소제목 (20자 안팎)", "text": "관찰한 사실과 근거 한 문장", "reason": "우선순위 선정 이유 한 문장 (50자 안팎)", "action": "실행 가능한 검토안 (40자 안팎)", "basis": ["근거로 쓴 도구 이름"], "review_ids": [리뷰 번호], "play": ["관련 플레이 노트 카드 제목, 많아야 2개"]}}],
   "judgment": "최우선 대응과 우선순위를 바꿀 조건을 두 문장 이내로 제안",
   "level": "낮음|주의|높음",
   "level_reason": "위험도 이유 한 문장",
@@ -282,6 +301,30 @@ def check(out, evidence, ctx):
     return ok, bad
 
 
+def weak(out, evidence):
+    """근거가 약한 검토 사항의 제목: 근거 도구가 없거나, 리뷰가 두 건 미만이거나, 플레이 노트뿐인 것."""
+    ids = {x.get("번호") for k in ("비추천 리뷰 예시", "추천 리뷰 예시") for x in (evidence.get("reviews") or {}).get(k, [])}
+    as_list = lambda v: v if isinstance(v, list) else []  # noqa: E731
+    bad = []
+    for r in out["risks"]:
+        basis = {b for b in as_list(r.get("basis")) if isinstance(b, str) and b in evidence}
+        cited = {i for i in as_list(r.get("review_ids")) if isinstance(i, int) and i in ids}
+        if not basis - {"play_notes"} or ("reviews" in basis and len(cited) < 2):
+            bad.append(f"근거 부족: {r['title']}")
+    return bad
+
+
+def published(risks, evidence):
+    """화면에 내보낼 칸만 남긴다. 플레이 노트는 실제로 있는 카드 제목만 최대 2개."""
+    titles = {c["제목"] for c in (evidence.get("play_notes") or {}).get("카드", [])}
+    out = []
+    for r in risks[:3]:
+        play = r.get("play") if isinstance(r.get("play"), list) else []
+        play = list(dict.fromkeys(t for t in play if isinstance(t, str) and t in titles))[:2]
+        out.append({**{k: r[k] for k in ("title", "text", "reason", "action")}, "play": play})
+    return out
+
+
 def check_dash(text, evidence):
     """대시보드 한 줄은 대시보드 근거에 있는 숫자만 쓴다. 맞지 않으면 None (홈 글은 그대로 나간다)."""
     text = " ".join(str(text or "").split())
@@ -303,12 +346,22 @@ def main():
         print("오늘 이미 썼음: 건너뜀")
         return 0
     tried = prev.get("tried_at")
+    t = prev.get("tries") or {}
+    tries = t.get("n", 0) if t.get("date") == today() and t.get("basis") == basis else 0
+    if not os.environ.get("AGENT_FORCE") and tries >= MAX_TRIES:
+        print(f"오늘 {tries}번 실패했음: 더 시도하지 않음")
+        return 0
     if not os.environ.get("AGENT_FORCE") and prev.get("status") == "failed" and tried and \
             datetime.now(KST) - datetime.strptime(tried, "%Y-%m-%d %H:%M").replace(tzinfo=KST) < timedelta(hours=2):
         print("2시간 안에 실패했음: 한도 아끼려고 건너뜀")
         return 0
     ctx = {"오늘": today(), "운영 중 버전": cur, "다음 패치": nxt or "아직 공지 없음"}
+    # 시도하기 전에 먼저 적어 둔다. 작업이 도중에 끊겨도 횟수에 들어간다
+    prev.update({"status": "failed", "error": "끝나지 않음", "tries": {"date": today(), "basis": basis, "n": tries + 1},
+                 "tried_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M")})
+    OUT.write_text(json.dumps(prev, ensure_ascii=False, indent=1), encoding="utf-8")
     log = []
+    gemini.DEADLINE = time.monotonic() + BUDGET
     try:
         model, picked, why = plan(key, ctx)
         log.append({"step": "계획", "tools": picked, "why": why})
@@ -321,10 +374,14 @@ def main():
         log.append({"step": "조사", "tools": list(evidence)})
         model, out = write(key, ctx, evidence)
         ok, bad = check(out, evidence, ctx)
+        if ok and not bad:
+            bad = weak(out, evidence)
         if bad or not ok:
             log.append({"step": "검증", "result": "다시 씀", "bad_numbers": bad})
             model, out = write(key, ctx, evidence, fix=bad or ["형식 오류"])
             ok, bad = check(out, evidence, ctx)
+            if ok and not bad:
+                bad = weak(out, evidence)
         log.append({"step": "검증", "result": "통과" if ok and not bad else "실패", "bad_numbers": bad})
         if not ok or bad:
             raise RuntimeError("검증 실패: 이전 글 유지")
@@ -337,7 +394,7 @@ def main():
     new_dash = check_dash(out.get("dash"), evidence)
     dash = new_dash or prev.get("dash")  # 검증을 못 넘으면 지난 한 줄을 날짜와 함께 그대로 둔다
     res = {"status": "ok", "date": today(), "at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "model": model,
-           "version": cur, "next": nxt, "summary": out["summary"], "risks": out["risks"][:3], "judgment": out["judgment"],
+           "version": cur, "next": nxt, "summary": out["summary"], "risks": published(out["risks"], evidence), "judgment": out["judgment"],
            "level": out["level"], "level_reason": out.get("level_reason", ""), "steps": log,
            "dash": dash, "dash_at": today() if dash == new_dash and dash else prev.get("dash_at"),
            "alerted": prev.get("alerted", []), "basis": basis}

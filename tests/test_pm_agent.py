@@ -10,9 +10,9 @@ import pm_agent  # noqa: E402
 def good(ev):
     r = ev["patch_effects"]["변경 종류별 영향"][1]
     return {"summary": "최근 리뷰 비추천이 늘고 있어요.",
-            "risks": [{"title": "유료 상품 성능 논란", "reason": "판매 일정 확정 전에 조정할 수 있습니다.", "action": "판매 일정 분리", "text": f"이런 패치는 비추천이 {r['영향 %p']}%p 늘었어요."},
-                      {"title": "보상 감소", "reason": "재발 가능성이 있습니다.", "action": "기존 보상과 비교", "text": "보상 수치를 확인해요."},
-                      {"title": "과제 반복", "reason": "지속 여부를 관찰합니다.", "action": "주간 과제 횟수 조정", "text": "반복 횟수를 확인해요."}],
+            "risks": [{"title": "유료 상품 성능 논란", "reason": "판매 일정 확정 전에 조정할 수 있습니다.", "action": "판매 일정 분리", "basis": ["patch_effects"], "text": f"이런 패치는 비추천이 {r['영향 %p']}%p 늘었어요."},
+                      {"title": "보상 감소", "reason": "재발 가능성이 있습니다.", "action": "기존 보상과 비교", "basis": ["patch_effects"], "text": "보상 수치를 확인해요."},
+                      {"title": "과제 반복", "reason": "지속 여부를 관찰합니다.", "action": "주간 과제 횟수 조정", "basis": ["patch_effects"], "text": "반복 횟수를 확인해요."}],
             "judgment": "외형 위주 상품으로 가요.", "level": "주의", "level_reason": "유료 상품이 있어요."}
 
 
@@ -110,3 +110,55 @@ def test_review_periods_and_recommendations(monkeypatch, tmp_path):
     assert ev["리뷰 수"] == ev["비교 기간 리뷰 수"] == 2
     assert ev["추천 건수"] == ev["비추천 건수"] == 1
     assert ev["비추천 %"] == ev["그 전 14일 비추천 %"] == 50
+
+
+def test_single_review_or_play_note_alone_is_weak():
+    ev = {"reviews": {"비추천 리뷰 예시": [{"번호": 1}, {"번호": 2}], "추천 리뷰 예시": []}, "play_notes": {}, "looter": {}}
+    risk = lambda **k: {"risks": [{"title": "검토", **k}]}
+    assert pm_agent.weak(risk(basis=["reviews"], review_ids=[1]), ev)
+    assert pm_agent.weak(risk(basis=["reviews", "looter"], review_ids=[1, 1, 99]), ev)
+    assert pm_agent.weak(risk(basis=["play_notes"]), ev) and pm_agent.weak(risk(), ev)
+    assert not pm_agent.weak(risk(basis=["reviews"], review_ids=[1, 2]), ev)
+    assert not pm_agent.weak(risk(basis=["looter", "play_notes"]), ev)
+
+
+def test_weak_item_is_rewritten(monkeypatch, tmp_path):
+    def one_review(p):
+        out = good(evidence_from(p))
+        out["risks"][0].update(basis=["reviews"], review_ids=[1])
+        return out
+    calls, out = run(monkeypatch, tmp_path, [{"tools": []}, one_review, lambda p: good(evidence_from(p))])
+    assert out["status"] == "ok" and len(calls) == 3 and "근거가 약한" in calls[2]
+
+
+def test_play_notes_reach_prompt_and_only_real_titles_are_published(monkeypatch, tmp_path):
+    title = pm_agent.t_play_notes({}, {})["카드"][0]["제목"]
+
+    def with_play(p):
+        out = good(evidence_from(p))
+        out["risks"][0]["play"] = [title, "없는 카드", title]
+        return out
+    calls, out = run(monkeypatch, tmp_path, [{"tools": []}, with_play])
+    assert title in calls[1] and out["risks"][0]["play"] == [title]
+    assert set(out["risks"][0]) == {"title", "text", "reason", "action", "play"}
+
+
+def test_stops_after_two_failures_a_day(monkeypatch, tmp_path):
+    def boom(prompt, key):
+        calls.append(prompt)
+        raise RuntimeError("HTTP 429")
+    calls, out = [], tmp_path / "agent.json"
+    monkeypatch.setattr(pm_agent, "ask", boom)
+    monkeypatch.setattr(pm_agent, "OUT", out)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.delenv("AGENT_FORCE", raising=False)
+    for _ in range(4):
+        assert pm_agent.main() == 0
+        j = json.loads(out.read_text(encoding="utf-8"))
+        j["tried_at"] = "2026-01-01 00:00"  # 2시간 간격은 지난 것으로 본다
+        out.write_text(json.dumps(j), encoding="utf-8")
+    assert len(calls) == 2 and j["tries"]["n"] == 2 and j["status"] == "failed"
+    j["tries"]["date"] = "2026-01-01"  # 다음 날은 다시 시도
+    out.write_text(json.dumps(j), encoding="utf-8")
+    pm_agent.main()
+    assert len(calls) == 3

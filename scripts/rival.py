@@ -231,6 +231,9 @@ def reactions(rows, updates):
             r[f"after{n}_pct"] = round(a[0], 1) if a else None
             r[f"change{n}_pp"] = round(a[0] - b[0], 1) if a and b else None
             r[f"volume{n}_x"] = round((a[1] / n) / (b[1] / 14), 2) if a and b and b[1] else None
+        # 앞뒤 14일이 비교하지 않는 기간과 겹쳐 결과가 없는 업데이트는 기다려도 나오지 않는다
+        if r["change7_pp"] is None and any(s <= day + 14 * DAY and e >= day - 14 * DAY for s, e in EXCLUDE):
+            r["excluded"] = True
         out.append(r)
     return out
 

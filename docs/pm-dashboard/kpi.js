@@ -22,7 +22,7 @@ const sd=A.steam_daily||[],sd0=sd[0],sd1=sd[sd.length-1];
 const posAll=sd1?sd1.pos/sd1.total*100:null,newN=sd1&&sd0?sd1.total-sd0.total:0,newPos=newN?(sd1.pos-sd0.pos)/newN*100:null;
 const daily=A.daily||[],dAvg=daily.length?daily.reduce((s,r)=>s+r.players,0)/daily.length:null;
 const react=D.react[D.react.length-1],R=D.risk&&D.risk.latest;
-const ts=((A.rev||{}).steam_top_sellers||[]);const tsT=Array.isArray(ts)?ts.filter(r=>r.game==='TFD'):[];
+const ts=((A.rev||{}).steam_top_sellers||[]);const tsNew=Array.isArray(ts)?ts.map(r=>r.week_start).sort().at(-1):null;const tsT=Array.isArray(ts)?ts.filter(r=>r.game==='TFD'&&r.week_start===tsNew):[];
 const tsWeek=tsT.length?tsT[0].week_start:null,tsTxt=tsT.length?tsT.map(r=>r.country+' '+(r.rank?r.rank+'위':'100위 밖')).join(' · '):'수집 전';
 const pv=((A.plan||{}).voice||[]).filter(r=>r.neg_pay_pct!=null&&r.reviews>=200),pvL=pv[pv.length-1],pvP=pv[pv.length-2];
 const RE=(A.plan||{}).rev_est,usd=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v<1000?'$'+Math.round(v):'$'+Math.round(v/1000)+'k';
@@ -101,12 +101,13 @@ function revPanel(){const el=$('krev');if(!el||!RE||!RE.rows)return;el.replaceCh
 (()=>{
  const metrics=$('btodo'),prev=ym(last,-1);
  const change=get=>get(prev)&&get(last)!=null?'전월 대비 '+sg(Number(((get(last)/get(prev)-1)*100).toFixed(1)))+'%':'전월 자료 없음';
- const sales=tsT.length&&tsT.every(r=>!r.rank)?'100위 밖':tsTxt;
+ const CN={US:'미국',KR:'한국'},inTop=tsT.filter(r=>r.rank),outTop=tsT.filter(r=>!r.rank).map(r=>(CN[r.country]||r.country)+' 100위 밖');
+ const sales=inTop.length?inTop.map(r=>(CN[r.country]||r.country)+' '+r.rank+'위').join(' · '):tsT.length?'100위 밖':'';
  metrics.className='review-metrics'; metrics.replaceChildren();
  for(const [title,v,desc] of [
    [Number(last.slice(5))+'월 평균 동시접속자',fmt(avg(last))+'명',change(avg)],
    [Number(last.slice(5))+'월 최고 동시접속자',fmt(pk(last))+'명',change(pk)],
-   ['주간 판매 순위',sales||'집계 중',tsT.map(r=>r.country).join(' · ')+' '+(tsWeek||'')],
+   ['주간 판매 순위',sales||'집계 중',(inTop.length?outTop.concat(tsWeek||''):[tsT.map(r=>r.country).join(' · ')+' '+(tsWeek||'')]).join(' · ')],
    ['최근 30일 추천 비율',rc?rc.pct.toFixed(1)+'%':'집계 중',rp&&rc?'이전 30일 대비 '+sg(Number((rc.pct-rp.pct).toFixed(1)))+'%p':'']
  ]){
    const tile=E('div');tile.append(E('span',null,title),E('strong',null,v),E('small',null,desc));metrics.append(tile);

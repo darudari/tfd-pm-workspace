@@ -34,105 +34,11 @@
   const BMNAME = { '퍼스트 디센던트': '퍼스트 디센던트', PUBG: '배틀그라운드', 'Apex Legends': '에이펙스 레전드', Warframe: '워프레임', 'THE FINALS': '더 파이널스' };
   const BMLAB = { 'Black Market 2026': '블랙마켓', '주술회전 협업': '주술회전', 'IVE 협업': 'IVE', '스트리트 파이터 6 협업': '스파6', '고질라 협업 + 이벤트 패스': '고질라', '시즌 11': 'S11', '시즌 12 대형 개편': 'S12', 'Styanax 프라임 + Jade Shadows': 'Styanax', 'Citrine 프라임 + Iceblade': 'Citrine', '업데이트 1.4.4': '1.4.4', '업데이트 1.4.5': '1.4.5' };
 
-  // ---------- 직접 플레이(#play): 새로 본 것은 notes 맨 위에 한 덩어리씩 더한다. BM·이벤트만 (shop·pass·event)
+  // ---------- 직접 플레이(#play): 새로 본 것은 play.json 맨 위에 한 덩어리씩 더한다. BM·이벤트만 (shop·pass·event)
   const PLAY = {
     kinds: { shop: '상점', pass: '패스', event: '이벤트', grow: '성장', fight: '전투', guide: '안내' },
     groups: [['상점·패스·이벤트', ['shop', 'pass', 'event']], ['성장·전투·안내', ['grow', 'fight', 'guide']]],
-    notes: [
-      { k: 'pass', wide: true, where: '배틀패스 메인 화면', t: '배틀패스 진행 현황', img: 'progress.jpg', alt: '패스 9레벨, 도전 진행도, 업그레이드 버튼이 있는 배틀패스 화면',
-        saw: '배틀패스는 캐릭터 레벨 1부터 열려 있다. 패스 레벨, 도전 진행도, 유료 혜택이 한 화면에 나온다.',
-        me: '지금 레벨에서 업그레이드하면 바로 받는 보상을 버튼 옆에 보여 준다.' },
-      { k: 'pass', where: '배틀패스 구매 화면', t: '배틀패스 3단계 가격', img: 'pass.jpg', alt: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버 구매 화면',
-        saw: '프리미엄 500, 얼티밋 1,000, 얼티밋 번들 2,000칼리버. 번들은 정가 3,000에서 할인하며 25레벨을 포함한다. 프리미엄은 520칼리버(10,800원)로 살 수 있고, 패스 레벨을 올리면 최대 300칼리버를 돌려받는다.',
-        good: '단계마다 더해지는 혜택을 한 화면에서 비교할 수 있다.',
-        me: '혜택 아이콘 옆에 이름을 함께 보여 준다.' },
-      { k: 'shop', where: '상점 · 한정 번들', t: '한정 번들 할인', img: 'bundle.jpg', alt: '할인 중인 한정 번들 6종',
-        saw: '한정 번들 6종을 20~41% 할인한다. 스킨 2세트 번들은 20%, 6세트인 첫눈 축제 번들은 41%로 5,100에서 2,990칼리버가 된다.',
-        good: '정가, 할인가, 남은 기간을 카드 한 장에서 확인할 수 있다.',
-        me: '할인율을 숫자로 표시하고, 이미 가진 구성품만큼 가격을 뺀다.' },
-      { k: 'pass', where: '배틀패스 · 일일 도전', t: '일일 도전 보너스', img: 'daily.jpg', alt: '일일 도전 6개와 보너스 경험치',
-        saw: '하루 도전은 6개다. 보너스 경험치는 2개째 80,000, 4개째 60,000, 6개째 30,000이다.',
-        good: '보너스의 47%를 2개째에 받아, 짧게 접속해도 진행이 쌓인다.',
-        me: '2개를 끝낸 직후 패스 레벨이 얼마나 올랐는지 보여 준다.' },
-      { k: 'event', where: '로비 · 이벤트 목록', t: '누적 구매 이벤트', img: 'collect.jpg', alt: '겨울 콜렉션 누적 구매 이벤트 설명',
-        saw: '겨울 스킨 3개 테마의 주요 스킨 10세트를 모두 가지면 1,000칼리버 할인 쿠폰을 준다. 번들 3개로 모으면 6,140칼리버(약 12만~14만 원)이고, 쿠폰은 한정 번들에만 쓸 수 있다.',
-        good: '대상 스킨 목록을 이벤트 창에서 바로 확인할 수 있다.',
-        me: '3세트, 6세트, 10세트로 보상을 나눠 중간 구매에도 혜택을 준다.' },
-      { k: 'event', seconds: 1472, t: '출석 이벤트', img: 'event.jpg', alt: '본부 도착 직후 열린 출석 이벤트 화면',
-        saw: '본부에 도착하면 열린다. 1일차 보상을 받고, 우편과 퀘스트 안내가 함께 나온다. 49일 동안 49일치 보상을 주며, 42일차 보상은 이네즈 스킨이다.',
-        good: '첫 임무 중에는 이벤트 창이 없어 조작과 전투에 집중할 수 있다.',
-        me: '퀘스트 안내가 끝난 뒤 이벤트를 보여 주고, 늦게 시작한 유저에게는 따라잡기 출석을 준다.' },
-      { k: 'event', seconds: 1481, t: '부스트 패스', img: 'boost.jpg', alt: '부스트 패스 설명 화면',
-        saw: '얼티밋 버니를 키우는 법을 익히는 성장 지원 이벤트다. 대상은 마스터리 랭크 20 이하다.',
-        good: '첫 임무에 나온 버니와 이어지는 캐릭터를 목표로 보여 준다. 쓰던 빌드는 따로 저장하라고 미리 안내한다.',
-        me: '첫 단계 보상을 먼저 보여 준다.' },
-      { k: 'shop', official: true, where: '공식 상점 · 초보자', t: '첫 결제 상품', fig: 'first',
-        saw: '얼티밋 계승자는 단품 2,200칼리버다. 얼티밋 프레이나 스타터 번들은 펫과 부스트를 더해 490칼리버이고, 계정당 한 번 살 수 있다.',
-        me: '첫 구매 뒤에는 500~1,000칼리버 상품을 이어서 추천한다.' },
-      { k: 'shop', official: true, where: '공식 상점 · 초보자', t: '신규 유저 7일 한정 번들', fig: 'week',
-        saw: '신규 번들 8종은 계정을 만든 지 7일 안에만 살 수 있다. 가격은 1,290~3,900칼리버다.',
-        me: '계정 생성일 대신 첫 본부 도착이나 캐릭터 레벨을 기준으로 판매 기간을 시작한다.' },
-      { k: 'pass', official: true, where: '공식 안내 · 윈터 패스', t: '윈터 패스 스킨 보상', fig: 'winter',
-        saw: '15레벨과 50레벨에서 머리 스킨은 무료, 같은 테마의 몸 스킨은 프리미엄 보상이다. 프리미엄은 1,000칼리버다.',
-        me: '무료 보상만으로 완성되는 스킨 세트를 하나 넣는다.' },
-      { k: 'event', official: true, where: '공식 안내 · 홀리데이 이벤트', t: '이벤트 간 연결', fig: 'loop',
-        saw: '다이스 런 임무에 홀리데이 상점 이용이 있고, 다이스 런 보상으로 상점 토큰을 준다. 적 처치로 얻는 토큰은 하루 1,000개까지다.',
-        me: '두 이벤트의 오늘 할 일과 토큰 수를 한 화면에 보여 준다.' },
-      { k: 'grow', where: '킹스턴 · 첫 임무 완료', t: '스킬 해금 순서', img: 'unlock.jpg', alt: '임무 완료 배너와 함께 두 번째 스킬이 열리는 화면',
-        saw: '레벨 4, 6, 7에 스킬이 하나씩 열린다. 임무 1, 2, 3을 완료한 순간과 겹친다.',
-        me: '완료 배너가 사라진 뒤 새 스킬을 따로 알려 준다.' },
-      { k: 'grow', where: '인벤토리 · 추천 장비', t: '초반 무료 장비 지급', img: 'gear.jpg', alt: 'DPS가 2,682에서 19,685로 오르는 추천 장비 장착 창',
-        saw: '레벨 10에 추천 장비로 바꾸면 DPS가 2,682에서 19,685로 7.3배 오르고, 무기 강화 기능은 아직 잠겨 있다. 레벨 30에는 레벨 40 무기를 받아 무기별 DPS가 다시 3배 이상이 된다.',
-        me: '성장 상품은 무기 강화가 열린 뒤에 보여 준다.' },
-      { k: 'grow', where: '인벤토리 · 반응로', t: '반응로 장착 비교', img: 'reactor.jpg', alt: '스킬 위력이 237 오르는 반응로 비교 창',
-        saw: '반응로를 고르면 스킬 위력이 99에서 336으로 오르는 것을 초록 화살표로 보여 준다. 모듈 창에는 효과만 나온다.',
-        me: '모듈 창에도 장착 전후 수치를 보여 준다.' },
-      { k: 'grow', where: '잠든 계곡 · 임무 완료', t: '한 번에 오른 9레벨', img: 'level.jpg', alt: '레벨 28 달성과 함께 네 스킬이 Lv.4로 오른 화면',
-        saw: '경험치 부스트를 쓰고 임무를 완료하자 레벨이 19에서 28로 올랐다. 스킬 4개도 동시에 Lv.4가 됐다.',
-        me: '임무 결과 화면에 레벨이 오르며 달라진 능력을 정리해 준다.' },
-      { k: 'grow', where: '인벤토리 · 외장 부품', t: '외장 부품 세트 효과', img: 'setbonus.jpg', alt: '숙련 사수 4개 세트 효과 화면',
-        saw: '숙련 사수 4개를 모으면 총기 치명타 확률, 총기 공격력, 약점 배율이 오른다. 세트 효과가 모두 총기에 붙는다.',
-        me: '스킬을 자주 쓰는 유저에게는 스킬 세트를 먼저 추천한다.' },
-      { k: 'grow', where: '알비온 · 연구소', t: '두 번째 캐릭터 버니', img: 'bunny.jpg', alt: '버니를 사용할 수 있게 된 화면',
-        saw: '재료를 모으면 버니 연구는 9초 만에 끝난다. 같은 화면의 모네는 13시간 36분, 얼티밋 헤일리는 30시간이 걸린다.',
-        me: '버니를 얻은 직후 바로 써 볼 수 있는 짧은 임무를 준다.' },
-      { k: 'grow', where: '인벤토리 · 모듈', t: '모듈 강화와 추천 장착', img: 'module.jpg', alt: '추천 모듈 장착 버튼이 있는 무기 모듈 화면',
-        saw: '교육에서 처음 강화한 모듈의 수치는 0.225에서 0.242로 오른다. 모듈 화면에는 자동으로 끼워 주는 추천 장착 버튼이 있다.',
-        me: '첫 강화 재료를 넉넉히 주고, 강화 전후 전투력을 함께 보여 준다.' },
-      { k: 'fight', where: '킹스턴 · 통신 중계기', t: '60초 방어 임무', img: 'defend.jpg', alt: '남은 시간 23초, 장치 내구도 66%인 방어 임무 화면',
-        saw: '장치 내구도가 58%까지 떨어졌지만 캐릭터 체력은 줄지 않았다. 30명 중 10명을 처치하고 시간을 버텨 성공했다.',
-        me: '처치 수에 따라 추가 보상을 준다.' },
-      { k: 'fight', where: '무너진 극장 · 야전 발전시설', t: '6단계 전장 임무', img: 'generator.jpg', alt: '발전기에 폭탄을 붙이는 임무 화면',
-        saw: '적 처치, 폭탄 운반, 발전기 파괴, 정예병 처치까지 6단계를 4분 36초에 완료했다. 발전기 A와 B의 진행 방식은 같다.',
-        me: '발전기 B에는 다른 적이나 목표를 넣는다.' },
-      { k: 'fight', where: '레픽 · 과출력 스킬', t: '스킬 지속 시간 표시', img: 'skill.jpg', alt: '과출력 효과의 시작, 종료 직전, 재사용 가능, 종료 화면',
-        saw: '과출력 효과는 약 11초 이어지고, 약 10초 반 뒤에 다시 쓸 수 있다. 끝나기 직전 아이콘이 주황색으로 깜빡인다.',
-        me: '조준점 가까이에 남은 시간을 보여 준다.' },
-      { k: 'fight', where: '잠든 계곡 · 첫 보스', t: '보스 면역 해제', img: 'boss.jpg', alt: '보스와 부하들이 하얀 선으로 이어진 면역 상태 화면',
-        saw: '약 52초의 보스전 중 약 40초가 면역이었다. 도움말은 약점 공략을 안내했지만, 면역은 선으로 이어진 부하가 맞았을 때 풀렸다. 다음 보스 카론도 선이 모두 사라지자 면역이 풀렸다.',
-        me: '보스 체력 막대 아래에 면역 해제 조건을 보여 준다.' },
-      { k: 'fight', where: '레픽 · 견인 수류탄', t: '스킬 조합', img: 'combo.jpg', alt: '견인 수류탄이 적을 한곳으로 끌어모으는 화면',
-        saw: '견인 수류탄으로 적 5명을 모은 뒤 수류탄 투척으로 한꺼번에 처치했다.',
-        me: '스킬을 처음 얻을 때 함께 쓰기 좋은 스킬을 알려 준다.' },
-      { k: 'fight', where: '침투 작전 · 전장 임무', t: '임무별 전투 구성', img: 'stages.jpg', alt: '매지스터 연구지에서 목표 대상 19명 중 11명을 처치한 화면',
-        saw: '임무 3개에 전투 단계가 15번 나온다. 대부분 정해진 수의 적을 처치하는 방식이다.',
-        me: '처치 단계 일부를 퍼즐이나 운반 목표로 바꾼다.' },
-      { k: 'fight', where: '불모지 · 벌거스 전략 초소', t: '임무 구역 이탈', img: 'leave.jpg', alt: '임무 구역 이탈로 5초 뒤 실패한다는 경고 화면',
-        saw: '초소 임무를 완료하면 근처에서 새 판이 다시 시작된다. 적에게 쓰러진 적은 없지만, 구역을 벗어나 두 번 실패했다.',
-        me: '새 판은 참여 버튼을 누른 유저에게만 시작하고, 구역 경계를 바닥에 표시한다.' },
-      { k: 'guide', where: '무너진 극장 · 임무 시작', t: '구역과 임무 이름', img: 'zone.jpg', alt: '퀘스트 목록과 벌거스 야전 발전시설 임무 창',
-        saw: '퀘스트에는 구역 이름 ‘무너진 극장’, 임무 창에는 시설 이름 ‘벌거스 야전 발전시설’이 나온다.',
-        me: '임무 창에 구역 이름과 연결된 퀘스트를 함께 보여 준다.' },
-      { k: 'guide', where: '인벤토리 · 마스터리 랭크', t: '랭크 업 안내', img: 'rank.jpg', alt: '마스터리 랭크 1부터 5까지의 혜택 화면',
-        saw: '‘랭크 업 가능’ 알림이 먼저 뜨지만, 메인 퀘스트를 끝낸 뒤 ‘태초의 손’에서 올릴 수 있다. 혜택 화면에는 올리는 버튼이 없다. 이후 쌓인 경험치로 랭크 2에서 6까지 연달아 올렸다.',
-        me: '랭크를 올릴 수 있을 때 알림을 띄우고, 올리는 장소로 안내한다.' },
-      { k: 'guide', where: '알비온 · 새 지역 해금', t: '새 지역 진입 과정', img: 'region.jpg', alt: '신규 필드 불모지가 열린 본부 화면',
-        saw: '불모지, 버니, 마스터리 랭크 6이 본부에 머문 약 10분 동안 전투 없이 차례로 열렸다.',
-        me: '불모지를 연 뒤 첫 임무를 먼저 하고, 연구와 랭크는 다음 본부 방문 때 안내한다.' },
-      { k: 'guide', where: '인벤토리 · 무기', t: '장비 분해 방법', img: 'salvage.jpg', alt: '잡동사니로 지정한 무기 목록과 분해 버튼',
-        saw: '무기를 잡동사니로 지정해야 분해 버튼이 켜진다. 지정한 무기 26개를 한 번에 분해했다.',
-        me: '무기를 고르면 바로 분해할 수 있는 버튼을 함께 보여 준다.' },
-    ],
+    notes: [], // play.json: 판단 에이전트(scripts/pm_agent.py)도 같은 파일을 읽는다
   };
   // 게임 화면 사진 대신 공식 가격·보상 구조를 그림으로 보여 주는 카드
   const FIG = (() => {
@@ -153,37 +59,6 @@
         + '<path d="M495 248C450 314 190 314 145 248" fill="none" stroke="#ffce72" stroke-width="3"/><path d="M137 262l8-16 8 16" fill="none" stroke="#ffce72" stroke-width="3"/>' + t(320, 330, '임무: 상점 이용', 20, '#ffce72', mid + ' ' + bold)),
     };
   })();
-  const observations={
-    'bunny.jpg':['두 번째 캐릭터를 일찍 주어 캐릭터 수집의 재미를 알림','다음 캐릭터부터 연구 시간이 크게 늘어 흐름이 끊기기 쉬움'],
-    'module.jpg':['강화를 직접 해 보게 하고 어려운 선택은 자동으로 해결','첫 강화의 수치 변화가 작아 성장을 체감하기 어려움'],
-    'leave.jpg':['기다림 없이 다른 유저와 바로 반복하도록 설계','지나가던 중에도 임무가 시작되고 실패할 수 있음'],
-    'region.jpg':['새 지역에 가기 전 성장 준비를 마치도록 구성','새 기능이 몰리고 전투 없는 시간이 길어짐'],
-    'first':['낮은 가격으로 첫 결제의 부담 완화','다음 신규 번들이 1,290칼리버부터라 이어서 구매하기 부담스러움'],
-    'week':['초반 관심이 높을 때 구매를 결정하도록 유도','게임과 캐릭터를 충분히 알기 전에 골라야 함'],
-    'winter':['무료 보상으로 스킨을 알리고 나머지 구매 유도','무료 보상만으로는 머리와 몸 스킨 세트가 완성되지 않음'],
-    'loop':['한 이벤트의 보상이 다른 이벤트 참여로 이어지도록 설계','할 일이 두 이벤트에 나뉘어 있어 진행 상황을 파악하기 어려움'],
-    'level.jpg':['임무 완료 보상으로 큰 성장감 제공','한꺼번에 올라 무엇이 강해졌는지 알기 어려움'],
-    'setbonus.jpg':['같은 세트를 모으는 장비 수집 목표 제공','스킬 위주로 싸우면 세트 효과를 체감하기 어려움'],
-    'boss.jpg':['강한 스킬로 보스전이 바로 끝나지 않도록 조절','도움말만으로 부하를 공격해야 한다는 점을 알기 어려움'],
-    'combo.jpg':['적을 모아 한 번에 처치하는 재미 제공','스킬을 함께 쓰는 방법을 스스로 찾아야 함'],
-    'stages.jpg':['짧은 전투를 이어 붙여 임무 진행감 제공','장소가 달라도 할 일이 비슷해 반복적으로 느껴짐'],
-    'salvage.jpg':['아끼는 장비를 실수로 분해하지 않도록 방지','지정 단계를 모르면 분해 버튼이 꺼진 이유를 알기 어려움'],
-    'progress.jpg':['무료 진행 중에 업그레이드 혜택을 계속 노출','지금 업그레이드할 때 받는 보상을 한눈에 알기 어려움'],
-    'unlock.jpg':['새 스킬을 바로 다음 임무에서 써 보도록 설계','배너, 보상, 대사가 겹쳐 스킬 해금을 놓치기 쉬움'],
-    'gear.jpg':['초반에 막히지 않도록 전투력을 크게 보강','직접 얻은 장비의 가치와 강화의 필요성을 느끼기 어려움'],
-    'reactor.jpg':['장착 전에 성장 폭을 바로 확인하도록 설계','모듈은 전후 비교가 없어 고르기 어려움'],
-    'defend.jpg':['캐릭터가 쓰러지는 부담 없이 긴장감 제공','시간만 버티면 성공해 처치 목표의 의미가 약함'],
-    'generator.jpg':['적을 강하게 하는 대신 할 일을 늘려 단조로움 완화','같은 과정을 두 번 반복해 지루해지기 쉬움'],
-    'skill.jpg':['효과가 끝나기 전에 다시 써서 강화를 이어 가도록 설계','적을 조준하는 동안 작은 아이콘을 확인하기 어려움'],
-    'zone.jpg':['구역 안에서 여러 임무를 고르도록 구성','두 이름이 달라 도착하고도 목적지를 찾기 어려움'],
-    'rank.jpg':['다음 랭크 혜택으로 성장 동기 제공','알림이 뜨는 시점과 실제로 올릴 수 있는 시점이 다름'],
-    'pass.jpg':['혜택과 레벨에 따라 구매 선택지 확대','아이콘만으로 단계별 혜택을 구분하기 어려움'],
-    'bundle.jpg':['기간 한정 할인으로 묶음 구매 유도','이미 가진 구성품의 가치가 가격에 반영되는지 불명확'],
-    'daily.jpg':['짧게 접속해도 초반에 보상을 체감하도록 설계','도전 완료가 패스 진행에 얼마나 기여하는지 확인이 어려움'],
-    'collect.jpg':['여러 테마의 스킨을 모으도록 추가 구매 유도','첫 보상까지 필요한 구매 부담이 큼'],
-    'event.jpg':['첫 전투 후 본부에서 재접속 동기 제공','안내가 겹쳐 다음 목표를 놓치기 쉽고, 늦게 시작하면 42일차 스킨을 받을 수 없음'],
-    'boost.jpg':['첫 임무에 등장한 계승자를 성장 목표로 제시','초반 보상을 모르면 참여 가치를 가늠하기 어려움']
-  };
   function play() {
     const P = PLAY, ks = Object.entries(P.kinds).map(([k, t]) => [k, t, P.notes.filter(x => x.k === k).length]).filter(x => x[2]);
     const timeline = P.notes.filter(x => x.seconds).sort((a,b) => a.seconds-b.seconds);
@@ -200,8 +75,8 @@
     ${ks.length > 1 ? `<div class="ds-ph"><div class="ds-dtabs" role="group" aria-label="종류 고르기"><button type="button" class="ds-on" data-pk="">전체 ${P.notes.length}</button>${ks.map(([k, t, c]) => `<button type="button" data-pk="${k}">${t} ${c}</button>`).join('')}</div></div>` : ''}
     ${P.groups.map(([title, kinds]) => `<h3 class="ds-pgt">${title}</h3><div class="ds-pg">${P.notes.filter(x => kinds.includes(x.k)).map(x => `<article class="ds-g ds-pc${x.wide ? ' ds-pw' : ''}" data-k="${x.k}">${x.fig ? FIG[x.fig] : `<img src="img/play/${x.img}" alt="${x.alt}">`}
       <div class="ds-pcb"><div class="ds-pk"><span class="ds-chip ds-c">${P.kinds[x.k]}</span>${x.where || '시작 후 ' + time(x)}</div><h3>${x.t}</h3>
-      <dl class="ds-pl"><dt>관찰</dt><dd>${x.saw}</dd><dt class="ds-ok">설계 의도 추정</dt><dd>${observations[x.img || x.fig]?.[0]||'검토 중'}</dd>
-      <dt class="ds-dn">개선 여지</dt><dd>${observations[x.img || x.fig]?.[1]||'검토 중'}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
+      <dl class="ds-pl"><dt>관찰</dt><dd>${x.saw}</dd><dt class="ds-ok">설계 의도 추정</dt><dd>${x.why||'검토 중'}</dd>
+      <dt class="ds-dn">개선 여지</dt><dd>${x.gap||'검토 중'}</dd></dl>${x.feel ? `<div class="ds-q">${x.feel}<small>플레이하며 든 생각</small></div>` : ''}
       <div class="ds-me"><span class="ds-lb">적용 아이디어</span>${x.me}</div></div></article>`).join('')}</div>`).join('')}`;
   }
   view.addEventListener('click', e => { const b = e.target.closest('[data-pk]'); if (!b) return;
@@ -235,8 +110,10 @@
     fetch('bm_mix.json').then(r => r.json()).catch(() => null),
     window.pmBrief.data,
     fetch('voc.json').then(r=>r.json()).catch(()=>null),
-    window.pmBrief.reports
-  ]).then(([s,r,x,m,a,v,rp])=>{
+    window.pmBrief.reports,
+    fetch('play.json').then(r=>r.json()).catch(()=>null)
+  ]).then(([s,r,x,m,a,v,rp,pl])=>{
+    PLAY.notes=pl?.notes||[];
     S=s||{}; R=Array.isArray(r)?r:[]; NX=x?.games||[]; MIX=m; AG=a; VOC=v; RP=rp;
   });
 
@@ -279,12 +156,12 @@
     pts.forEach(([d, v]) => h += `<circle cx="${X(d)}" cy="${Y(v)}" r="3.5" fill="#0a0d13" stroke="#f5b544" stroke-width="2"/><text x="${X(d)}" y="232" font-size="11" fill="#8a93a5" text-anchor="middle">${+d.slice(5, 7)}월</text>`);
     // 업데이트 표시: summary.json의 큰 업데이트(7일 비추천 변화) + 아직 측정 전인 최신 업데이트
     const lo = pts[0][0].slice(0, 7) + '-01';
-    const ev = (S.updates || []).filter(u => u.date >= lo).map(u => [u.date, u.version + (u.season_start ? ' 시즌 시작' : ''), u.change7_pp === '' || u.change7_pp == null ? null : +u.change7_pp])
+    const ev = (S.updates || []).filter(u => u.date >= lo).map(u => [u.date, u.version + (u.season_start ? ' 시즌 시작' : ''), u.change7_pp === '' || u.change7_pp == null ? null : +u.change7_pp, u.excluded])
       .filter((e, i, a) => e[2] == null ? i === a.length - 1 : e[2] >= 3); // 비추천이 3%p 넘게 오른 업데이트 + 최신 1개
     if (c.lastUp[1] && !ev.some(e => e[0] === c.lastUp[1])) ev.push([c.lastUp[1], c.lastUp[0], null]);
-    ev.forEach(([d, name, ch]) => {
+    ev.forEach(([d, name, ch, ex]) => {
       const x = X(d), col = ch == null ? '#8a93a5' : ch >= 15 ? '#ff7a59' : ch >= 5 ? '#e0a106' : '#8a93a5';
-      h += `<line x1="${x}" x2="${x}" y1="38" y2="210" stroke="${col}" stroke-dasharray="3 4" opacity=".7"/><rect x="${x - 44}" y="4" width="88" height="34" rx="8" fill="#0f141d" stroke="${col}" stroke-opacity=".7"/><text x="${x}" y="18" font-size="10" fill="#cfd5e0" text-anchor="middle">${name}</text><text x="${x}" y="32" font-size="11" font-weight="800" fill="${col}" text-anchor="middle">${ch == null ? '측정 중' : '비추천 ' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%p'}</text>`;
+      h += `<line x1="${x}" x2="${x}" y1="38" y2="210" stroke="${col}" stroke-dasharray="3 4" opacity=".7"/><rect x="${x - 44}" y="4" width="88" height="34" rx="8" fill="#0f141d" stroke="${col}" stroke-opacity=".7"/><text x="${x}" y="18" font-size="10" fill="#cfd5e0" text-anchor="middle">${name}</text><text x="${x}" y="32" font-size="11" font-weight="800" fill="${col}" text-anchor="middle">${ch == null ? (ex ? '비교 제외' : '측정 중') : '비추천 ' + (ch > 0 ? '+' : '') + ch.toFixed(1) + '%p'}</text>`;
     });
     const top = pts.reduce((m, q) => q[1] > m[1] ? q : m, pts[0]), low = c.last;
     h += `<text x="${X(top[0]) - 12}" y="${Y(top[1]) + 4}" font-size="11" fill="#ffd27a" font-weight="700" text-anchor="end">${n(top[1])} 정점</text>`;
@@ -449,6 +326,12 @@
       check:'패치 전후 난이도 관련 리뷰를 플레이 시간대별로 구분합니다. 숙련자의 지루함과 초반 이용자의 진행 부담이 함께 줄었는지 확인합니다.'
     }
   };
+  // 검토 항목과 이어진 플레이 노트. 에이전트는 카드 제목만 고르고 내용은 play.json 원문을 쓴다.
+  function playRefs(r) {
+    const hit=(r.play||[]).map(t=>PLAY.notes.find(x=>x.t===t)).filter(Boolean).slice(0,2);
+    if(!hit.length) return '';
+    return `<div class="play-refs"><div class="pm-head"><div class="pm-label">직접 플레이에서 확인한 내용</div><a href="#play">플레이 노트 →</a></div><div class="play-grid">${hit.map(x=>`<div class="play-ref">${x.img?`<img src="img/play/${safe(x.img)}" alt="${safe(x.alt)}">`:FIG[x.fig]||''}<div><b>${safe(x.t)}</b><p>${safe(x.gap||x.saw)}</p><p class="idea"><span>적용 아이디어</span>${safe(x.me)}</p></div></div>`).join('')}</div></div>`;
+  }
   function decision() {
     const brief=window.pmBrief;
     const archive=(brief.archive&&AG?.source==='AI 제안')||!AG;
@@ -471,7 +354,7 @@
       <div class="note-tabs" role="group" aria-label="검토할 항목">${tabs}</div>
       <section class="ds-g"><div class="pm-head"><h3>우선순위 선정 근거</h3>
       ${pass?'<a href="#report" data-report="1.4.5">1.4.5 결과 리포트 보기 →</a>':'<a href="#overview">업데이트 분석 →</a>'}</div>
-      ${values}<p>${safe(chosen.text)}</p></section>
+      ${values}<p>${safe(chosen.text)}</p>${playRefs(chosen)}</section>
       ${option?`<section class="ds-g"><h3>대안별 기대 효과와 위험 요소</h3>
        <div class="option-row option-head"><span>검토 대안</span><span>기대 효과</span><span>위험 요소</span></div>
        ${option.options.map(([k,a,b],index)=>`<div class="option-row ${index===1?'preferred':''}"><b>${k}${index===1?'　추천':''}</b><span>${a}</span><span>${b}</span></div>`).join('')}</section>`:''}
