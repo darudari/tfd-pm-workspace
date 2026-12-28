@@ -100,3 +100,21 @@ def test_agent_reads_shop_but_not_as_only_basis(monkeypatch, tmp_path):
     r = {"title": "윈터 패스 가격", "basis": ["shop"]}
     assert pm_agent.weak({"risks": [r]}, ev) == ["근거 부족: 윈터 패스 가격"]
     assert pm_agent.weak({"risks": [{**r, "basis": ["shop", "bm_reaction"]}]}, ev) == []
+
+
+def test_rule_result_saved_before_ai(monkeypatch, tmp_path):
+    import json
+    out = tmp_path / "shop.json"
+    monkeypatch.setattr(shop_bm, "OUT", out)
+    monkeypatch.setattr(shop_bm, "PRICES", tmp_path / "none.json")
+    monkeypatch.setattr(shop_bm, "fetch", lambda: [{**N[0], "date": shop_bm.datetime.now(shop_bm.KST).strftime("%Y-%m-%d")}])
+    monkeypatch.setattr(shop_bm.gemini, "available", lambda: True)
+    monkeypatch.setattr(shop_bm.gemini, "DEADLINE", None)
+    seen = []
+
+    def ask(*a):
+        seen.append(len(json.loads(out.read_text(encoding="utf-8"))["items"]))  # AI를 부르는 순간 이미 저장돼 있다
+        assert shop_bm.gemini.DEADLINE
+        return "fake", GOOD
+    monkeypatch.setattr(shop_bm.gemini, "ask_json", ask)
+    assert shop_bm.main() == 0 and seen == [2]

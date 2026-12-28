@@ -15,6 +15,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -29,6 +30,7 @@ APP = 2074920
 FEED = f"https://store.steampowered.com/events/ajaxgetpartnereventspageable/?clan_accountid=0&appid={APP}&offset=0&count=50&l=koreana"
 KST = timezone(timedelta(hours=9))
 MAX_AI = 2
+BUDGET = 200       # 초. 작업 제한(5분) 전에 AI 호출을 스스로 멈춘다
 AI_DAYS = 30      # 이보다 오래된 공지는 AI로 다시 읽지 않는다
 KEEP_DAYS = 120   # 끝난 상품을 파일에 남겨 두는 기간
 
@@ -274,11 +276,17 @@ def main():
     load = lambda p: json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}  # noqa: E731
     old = load(OUT)
     ask = (lambda p: gemini.ask_json(p, SYSTEM, 0)[1]) if gemini.available() else None
-    new = build(fetch(), old, load(PRICES), datetime.now(KST).strftime("%Y-%m-%d"), ask)
+    notices, prices, day = fetch(), load(PRICES), datetime.now(KST).strftime("%Y-%m-%d")
+    save = lambda d: OUT.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")  # noqa: E731
+    new = build(notices, old, prices, day)
     if not new["items"]:
         print("상품을 하나도 못 읽음: 예전 파일을 그대로 둔다")
         return 1
-    OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    save(new)  # AI가 느리거나 작업이 끊겨도 규칙으로 읽은 상품은 남는다
+    if ask:
+        gemini.DEADLINE = time.monotonic() + BUDGET
+        new = build(notices, new, prices, day, ask)
+        save(new)
     fresh = {key(x["name"]) for x in new["items"]} - {key(x["name"]) for x in old.get("items", [])}
     print(f"상품 {len(new['items'])}개 (새로 {len(fresh)}개) · 패스 {len(new['passes'])} · 구매 이벤트 {len(new['offers'])}")
     return 0
