@@ -63,3 +63,40 @@ def test_known_price_and_end_notice():
 def test_same_pass_other_name():
     d = shop_bm.merge_passes([{"name": "시즌 배틀패스", "start": "2027-03-04"}], [{"name": "유산", "start": "2027-03-04", "end": "2027-06-01"}])
     assert d == [{"name": "시즌 배틀패스", "start": "2027-03-04", "end": "2027-06-01"}]
+
+
+SHOP = {"items": [{"name": "겨울 번들", "cat": "특가 번들", "sub": "한정 번들", "start": "2026-12-24", "end": "2027-01-02", "price": 1750},
+                  {"name": "옛 번들", "cat": "특가 번들", "sub": "한정 번들", "start": "2026-11-17", "end": "2026-12-17", "price": 1000},
+                  {"name": "종료일 모르는 옛 번들", "cat": "특가 번들", "sub": "한정 번들", "start": "2026-10-01"}],
+        "passes": [{"name": "윈터 패스", "start": "2026-12-17", "end": "2027-01-21", "tiers": [{"name": "프리미엄", "price": 1000}]}], "offers": []}
+
+
+def test_on_sale_only_live():
+    got = shop_bm.on_sale(SHOP, "2026-12-28")
+    assert [x["name"] for x in got["bundles"]] == ["겨울 번들"] and len(got["passes"]) == 1
+
+
+def test_weekly_report_mentions_sale():
+    import datetime as dt
+
+    import weekly_pm_report as w
+    s = w.shop_summary(SHOP, dt.date(2026, 12, 28))
+    m = {"tfd_ccu_7d": {}, "tfd_ccu_monthly_recent": [], "shop_on_sale": s}
+    text = w.rule_summary(m)
+    assert "윈터 패스(12/17~1/21), 한정 번들 1종" in text and "12/24 겨울 번들 판매 시작 (1,750칼리버)" in text
+    assert "판매 종료(1/2)" in text and "옛 번들" not in text
+    assert not w.numbers_ok(text, m)
+
+
+def test_agent_reads_shop_but_not_as_only_basis(monkeypatch, tmp_path):
+    import json
+
+    import pm_agent
+    (tmp_path / "shop.json").write_text(json.dumps(SHOP), encoding="utf-8")
+    monkeypatch.setattr(pm_agent, "DASH", tmp_path)
+    monkeypatch.setattr(pm_agent, "today", lambda: "2026-12-28")
+    ev = {"shop": pm_agent.t_shop({}, {}), "bm_reaction": {}}
+    assert ev["shop"]["패스"][0]["가격"] == {"프리미엄": 1000}
+    r = {"title": "윈터 패스 가격", "basis": ["shop"]}
+    assert pm_agent.weak({"risks": [r]}, ev) == ["근거 부족: 윈터 패스 가격"]
+    assert pm_agent.weak({"risks": [{**r, "basis": ["shop", "bm_reaction"]}]}, ev) == []

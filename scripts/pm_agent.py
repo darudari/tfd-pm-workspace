@@ -24,6 +24,7 @@ from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gemini  # noqa: E402
+import shop_bm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DASH = ROOT / "docs" / "pm-dashboard"
@@ -177,6 +178,19 @@ def t_play_notes(B, D):
             "카드": [{"제목": x["t"], "관찰": x["saw"], "개선 여지": x.get("gap", ""), "적용 아이디어": x["me"]} for x in P]}
 
 
+def t_shop(B, D):
+    """대시보드 '판매 중인 유료 상품'과 같은 파일. 모르는 가격·종료일은 '확인 전'으로 알려 추측하지 않게 한다."""
+    f = DASH / "shop.json"
+    if not f.exists():
+        return {"참고": "판매 상품 자료 없음"}
+    S = shop_bm.on_sale(json.loads(f.read_text(encoding="utf-8")), today())
+    base = lambda x: {"이름": x["name"], "시작": x["start"], "종료": x.get("end") or "확인 전"}  # noqa: E731
+    return {"설명": "우리 게임에서 오늘 실제로 판매 중인 유료 상품. 가격 단위는 칼리버. 매출이나 구매자 수는 알 수 없음",
+            "패스": [{**base(x), "가격": {t["name"]: t["price"] for t in x.get("tiers", [])} or "확인 전"} for x in S["passes"]],
+            "한정 번들": [{**base(x), "가격": x.get("price") or "확인 전", "구성": x.get("contains", "")} for x in S["bundles"]],
+            "구매 유도 이벤트": [{**base(x), "혜택": x.get("benefit", "")} for x in S["offers"]]}
+
+
 def t_calendar(B, D):
     t = today()
     return {"다가오는 일정": [c for c in (B.get("warroom") or {}).get("calendar", []) if c.get("date", "") >= t][:8]}
@@ -195,6 +209,7 @@ TOOLS = {
     "looter": (t_looter, "같은 장르(루터 슈터) 안에서 우리 게임의 동접·긍정률 순위"),
     "live": (t_live, "지금 진행 중인 유튜브 방송"),
     "play_notes": (t_play_notes, "직접 플레이 기록: 상점·패스·이벤트·성장·전투 화면에서 본 것과 개선 여지, 적용 아이디어"),
+    "shop": (t_shop, "지금 판매 중인 패스·한정 번들의 가격과 종료일, 구매 유도 이벤트"),
     "calendar": (t_calendar, "다가오는 패치·판매·휴일 일정"),
 }
 
@@ -222,7 +237,7 @@ def plan(key, ctx):
 오늘 판단에 꼭 필요한 도구를 3~6개 골라. JSON으로만 답해: {{"tools": ["이름", ...], "why": "한 문장"}}"""
     m, j = ask(p, key)
     picked = [t for t in j.get("tools", []) if t in TOOLS] or list(TOOLS)
-    for must in ("reviews", "patch_effects", "calendar", "play_notes") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
+    for must in ("reviews", "patch_effects", "calendar", "play_notes", "shop") + DASH_TOOLS:  # 리스크 판단과 대시보드 한 줄 분석의 최소 근거
         if must not in picked:
             picked.append(must)
     return m, picked, j.get("why", "")
@@ -253,7 +268,8 @@ def write(key, ctx, evidence, fix=None):
 각 reason에는 근거가 있는 기준을 적용해 왜 이 순서로 검토하는지 쉬운 한 문장으로 설명하세요. 최빈 불만과 1순위가 다르면 차이를 설명하세요. 근거와 검토안을 반복하지 마세요.
 리뷰 한 건에만 나온 의견은 검토 사항으로 고르지 마세요. reviews를 근거로 쓰면 같은 내용의 리뷰 번호를 두 개 이상 review_ids에 적으세요.
 play_notes에 같은 문제를 다룬 카드가 있으면 그 관찰과 적용 아이디어를 text나 action에 반영하고 카드 제목을 play에 그대로 적으세요. 관련 카드가 없으면 비워 두세요. play_notes만으로 고른 항목은 쓰지 말고, 유저 전체의 반응처럼 쓰지 마세요.
-일정이 미정이면 판매나 출시를 가정으로 명시하고, 그 가정이 틀릴 때 먼저 볼 다른 항목을 judgment에 적으세요.
+유료 상품을 다룰 때는 shop에 있는 지금 판매 중인 상품의 이름·가격·종료일을 근거로 쓰세요. 이미 판매 중인 상품을 앞으로 나올 상품처럼 가정하지 말고, 종료 전에 할 수 있는 조치와 다음 상품에 반영할 조치를 구분하세요. shop은 판매 목록일 뿐이니 유저 반응이나 매출의 근거로 쓰지 마세요.
+다음 상품의 일정이 미정이면 판매나 출시를 가정으로 명시하고, 그 가정이 틀릴 때 먼저 볼 다른 항목을 judgment에 적으세요.
 현재 관찰과 과거 사례를 구분하고 과거 사례는 해당 버전이나 시점을 명시하세요. 표본이 적으면 전체 반응으로 일반화하지 마세요.
 각 검토안은 실제로 할 수 있는 조치나 비교 대상을 쓰고 ‘확인 필요’는 쓰지 마세요. 예정된 일정이 없으면 날짜를 추측하지 마세요.
 JSON으로만 답해:
@@ -307,9 +323,10 @@ def weak(out, evidence):
     as_list = lambda v: v if isinstance(v, list) else []  # noqa: E731
     bad = []
     for r in out["risks"]:
+        # 판매 목록은 반응 근거가 아니라서 혼자서는 근거로 치지 않는다
         basis = {b for b in as_list(r.get("basis")) if isinstance(b, str) and b in evidence}
         cited = {i for i in as_list(r.get("review_ids")) if isinstance(i, int) and i in ids}
-        if not basis - {"play_notes"} or ("reviews" in basis and len(cited) < 2):
+        if not basis - {"play_notes", "shop"} or ("reviews" in basis and len(cited) < 2):
             bad.append(f"근거 부족: {r['title']}")
     return bad
 

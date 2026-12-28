@@ -261,6 +261,15 @@ def build(notices, old, prices, today, ask=None):
             "read": {k: v for k, v in seen.items() if k in ids}}
 
 
+def on_sale(shop, today):
+    """오늘 판매 중인 상품만. 화면(dash.js의 shop)과 같은 기준: 종료일을 모르면 판매 시작 뒤 5주까지."""
+    late = lambda s: (datetime.strptime(s, "%Y-%m-%d") + timedelta(days=35)).strftime("%Y-%m-%d")  # noqa: E731
+    live = lambda x: x.get("start") and x["start"] <= today and (x.get("end") or late(x["start"])) >= today  # noqa: E731
+    got = {k: [x for x in shop.get(k, []) if live(x)] for k in ("items", "passes", "offers")}
+    got["bundles"] = [x for x in got["items"] if x["cat"] == "특가 번들"]
+    return got
+
+
 def main():
     load = lambda p: json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}  # noqa: E731
     old = load(OUT)
