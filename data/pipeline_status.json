@@ -1,5 +1,5 @@
 {
- "checked_at_kst": "2026-12-28 08:14",
+ "checked_at_kst": "2026-12-28 10:50",
  "columns": [
   "수집원",
   "실행·검사",
@@ -162,9 +162,9 @@
    "id": "summary",
    "label": "업데이트 분석 요약",
    "col": 2,
-   "status": "stale",
-   "last": "2026-12-16",
-   "age_days": 12,
+   "status": "ok",
+   "last": "2026-12-28",
+   "age_days": 0,
    "count": null,
    "unit": "",
    "from": [
@@ -224,9 +224,7 @@
    ],
    "note": "make_dashboard.py",
    "fix": "",
-   "upstream_issue": [
-    "업데이트 분석 요약"
-   ]
+   "upstream_issue": []
   },
   {
    "id": "chatbot",

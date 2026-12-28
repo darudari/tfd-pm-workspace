@@ -230,3 +230,11 @@ body:has(#view-dash:not([hidden])) .ofback{display:none}
 @media(min-width:1101px){#view-dash .ds-pw{grid-column:1/-1;flex-direction:row}#view-dash .ds-pw>img{width:50%;align-self:center}}
 @media(max-width:1100px){#view-dash .ds-pg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#view-dash .ds-pt b,#view-dash .ds-px span:last-child{width:124px}#view-dash .ds-pt :is(i,b){padding:8px 10px;font-size:12px}#view-dash .ds-pcb{padding:16px 18px 18px}#view-dash .ds-ph .ds-dtabs{flex-wrap:wrap;border-radius:22px}#view-dash .ds-ph button{padding:7px 12px}}
+
+.play-refs{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff14}
+.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.play-ref{display:grid;grid-template-columns:200px 1fr;gap:14px;padding:12px;border-radius:12px;background:#ffffff08}
+.play-ref img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.play-ref p{margin:6px 0 0;font-size:14px;line-height:1.55}
+.play-ref .idea span{display:block;color:#ffce72;font-size:12px;font-weight:700}
+@media(max-width:760px){.play-grid,.play-ref{grid-template-columns:1fr}}

@@ -128,7 +128,8 @@
      "volume7_x": null,
      "after14_pct": null,
      "change14_pp": null,
-     "volume14_x": null
+     "volume14_x": null,
+     "excluded": true
     },
     {
      "date": "2026-12-10",
@@ -139,7 +140,8 @@
      "volume7_x": null,
      "after14_pct": 30.2,
      "change14_pp": null,
-     "volume14_x": null
+     "volume14_x": null,
+     "excluded": true
     }
    ],
    "series": [
@@ -3293,7 +3295,8 @@
      "volume7_x": null,
      "after14_pct": 13.2,
      "change14_pp": null,
-     "volume14_x": null
+     "volume14_x": null,
+     "excluded": true
     }
    ],
    "series": [
@@ -8541,7 +8544,8 @@
      "volume7_x": null,
      "after14_pct": null,
      "change14_pp": null,
-     "volume14_x": null
+     "volume14_x": null,
+     "excluded": true
     },
     {
      "date": "2026-12-02",
@@ -8552,7 +8556,8 @@
      "volume7_x": null,
      "after14_pct": 14.8,
      "change14_pp": null,
-     "volume14_x": null
+     "volume14_x": null,
+     "excluded": true
     },
     {
      "date": "2026-12-16",

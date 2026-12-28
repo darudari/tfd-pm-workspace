@@ -18,6 +18,7 @@ import csv
 import datetime as dt
 import json
 
+from compare_games import EXCLUDE
 from review_window import KST, ROOT, load
 
 R = ROOT / "reports"
@@ -32,12 +33,19 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
+def excluded(date, days=14):
+    """직전 14일이나 직후 14일이 '비교하지 않는 기간'(스팀 어워드 등)과 겹치면 True. 기다려도 결과가 나오지 않는다."""
+    day, w = dt.date.fromisoformat(date), dt.timedelta(days=days)
+    return any(a in ("*", "2074920") and s <= day + w and e >= day - w for a, s, e in EXCLUDE)
+
+
 def main():
     updates = []
     for r in rows("tfd_history.csv"):
         tag = TAGS / f"{r['version']}.json"
         t = json.loads(tag.read_text(encoding="utf-8")) if tag.exists() else {}
-        updates.append({**r, "season_start": t.get("season_start"), "summary": t.get("summary"),
+        updates.append({**r, "season_start": t.get("season_start"),
+                        "excluded": not r["change7_pp"] and excluded(r["date"]), "summary": t.get("summary"),
                         "top3": t.get("top3"), "source": f"reports/tfd_history.csv, data/tfd_history/tags/{r['version']}.json"})
 
     cards = [{k: c[k] for k in ("id", "verdict", "grade", "bm", "title")} | {"source": "reports/cards.json"}

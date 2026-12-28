@@ -54,6 +54,9 @@ jobs:
         env:
           BUNGIE_API_KEY: ${{ secrets.BUNGIE_API_KEY }}
         run: python scripts/bungie.py
+      - name: Update summary   # 화면과 에이전트가 읽는 업데이트 분석 요약
+        continue-on-error: true
+        run: python scripts/build_summary.py
       - name: Pipeline status
         if: always()
         run: python scripts/pipeline_status.py
@@ -62,7 +65,7 @@ jobs:
         run: |
           git config user.name "tfd-collector-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data reports/rivals.json reports/tfd_history.csv reports/patch_risk.json reports/paid_updates.csv config/warroom_calendar.csv config/tfd_updates.csv
+          git add data reports/rivals.json reports/tfd_history.csv reports/summary.json reports/patch_risk.json reports/paid_updates.csv config/warroom_calendar.csv config/tfd_updates.csv
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

@@ -635,7 +635,7 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
  const short=t=>{let x=t.replace(/\(.*?\)/g,'').replace(/\s*(추가|도입|개편|출시|신설)$/,'').trim();return x.length>20?x.slice(0,19)+'…':x};
  function render(){const S=window.__sum||null,RV=window.__rev||null;const rx=T.reactions||[];const meas=rx.filter(r=>r.change7_pp!=null);const last=meas[meas.length-1],latest=rx[rx.length-1];const sm=v=>S&&S.updates?S.updates.find(u=>u.version===nm(v)):null;
   const a=$('o3a_b');a.innerHTML='';
-  if(latest&&latest!==last){const p=el('div','o3chip');p.innerHTML=`<b>${nm(latest.title)}</b><span class="muted2">${latest.date.slice(5).replace('-','/')}</span><span class="pill wait">측정 중</span>`;a.append(p)}
+  if(latest&&latest!==last){const p=el('div','o3chip');p.innerHTML=`<b>${nm(latest.title)}</b><span class="muted2">${latest.date.slice(5).replace('-','/')}</span><span class="pill wait">${latest.excluded?'비교 제외':'측정 중'}</span>`;a.append(p)}
   if(last){const s=sm(last.title),[vc,vt]=verdict(last,s),v=nm(last.title);
    const dd=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
    let topic=null,tb=0,ta=0,vb=null,va=null;
@@ -704,8 +704,8 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
   const done=u.change7_pp!=null;
   let h=`<p>${v} 이후 리뷰 <b>${A.length}건</b> · 비추천 <b class="${pa>pb?'up':'dn'}">${pa}%</b> <span class="muted2">(직전 2주 ${pb}%)</span></p>`;
   const VS=window.__voc;if(VS&&VS.version===v){h=(VS.lines&&VS.lines.length?`<ul class="vlist">${VS.lines.map(x=>`<li>${x}</li>`).join('')}</ul>`+(VS.voc_take?`<p class="vtake"><span>현재 상태</span>${VS.voc_take}</p>`:''):`<p class="vtext">${VS.text}</p>`)+h.replace('<p>','<p class="vstat">')}else{if(tops.length)h+=`<p>주요 불만 ${tops.map(([k,n])=>`<b>${k}</b> ${n}건`).join(' · ')}</p>`;if(q)h+=`<p class="vq">“${q.t.replace(/\s+/g,' ')}” <span class="muted2">${q.h.toLocaleString()}시간</span></p>`}
-  h+=`<p class="vmeta">${done?'측정 완료':'측정 중 · 7일 결과 '+md(dd(u.date,8))}${A.length<30?' · 표본 적음':''}</p>`;
-  $('vsum').innerHTML=h;{const vp=$('vpatch');if(vp&&VS&&VS.patch&&VS.version===v){vp.hidden=false;vp.innerHTML=`<p class="vh">${v} 업데이트 내용 <span class="muted2">${md(u.date)}</span></p><ul class="vlist">${VS.patch.map(x=>`<li>${x}</li>`).join('')}</ul>${VS.patch_take?`<p class="vtake"><span>방향성</span>${VS.patch_take}</p>`:''}`}}{const vh=document.querySelector('.voc .vh');if(vh)vh.innerHTML=`VOC 요약 ${done?'':'<span class="pill wait">측정 중</span>'}`;}const m=$('vmore');if(m)m.onclick=e=>{e.preventDefault();$('ov3').scrollIntoView({behavior:'smooth',block:'start'})}}).catch(()=>{$('vsum').textContent='리뷰 데이터를 불러오지 못했어요'})})();
+  h+=`<p class="vmeta">${done?'측정 완료':u.excluded?'비교 제외 · 스팀 어워드 기간':'측정 중 · 7일 결과 '+md(dd(u.date,8))}${A.length<30?' · 표본 적음':''}</p>`;
+  $('vsum').innerHTML=h;{const vp=$('vpatch');if(vp&&VS&&VS.patch&&VS.version===v){vp.hidden=false;vp.innerHTML=`<p class="vh">${v} 업데이트 내용 <span class="muted2">${md(u.date)}</span></p><ul class="vlist">${VS.patch.map(x=>`<li>${x}</li>`).join('')}</ul>${VS.patch_take?`<p class="vtake"><span>방향성</span>${VS.patch_take}</p>`:''}`}}{const vh=document.querySelector('.voc .vh');if(vh)vh.innerHTML=`VOC 요약 ${done?'':`<span class="pill wait">${u.excluded?'비교 제외':'측정 중'}</span>`}`;}const m=$('vmore');if(m)m.onclick=e=>{e.preventDefault();$('ov3').scrollIntoView({behavior:'smooth',block:'start'})}}).catch(()=>{$('vsum').textContent='리뷰 데이터를 불러오지 못했어요'})})();
 
 // ---- 한눈에 보기: VOC 모니터링 (최근 업데이트 기준) ----
 (()=>{if(!$('mon'))return;const G=D.rival&&D.rival.games&&D.rival.games[0];if(!G)return;const rx=G.reactions||[],u=rx[rx.length-1],pu=rx[rx.length-2];if(!u)return;
@@ -790,10 +790,10 @@ async function getJson(name){const res=await fetch(name);if(!res.ok)throw new Er
  fetch('reports.json').then(r=>r.ok?r.json():null).catch(()=>null).then(RP=>{if(!RP){$('rpbody').innerHTML='<p class="muted2">리포트 없음</p>';return}
   const md=d=>d.slice(5).replace('-','/'),sg=x=>(x>0?'+':'')+x;let cur=RP.order.find(v=>RP.items[v]) || RP.order[0];
   const draw=()=>{
-   $('rpsel').innerHTML=[...RP.order,'누적 패턴'].map(v=>`<button class="rpc${v===cur?' on':''}" data-v="${v}">${v}${!RP.items[v]&&v!=='누적 패턴'?' · 집계 중':''}</button>`).join('');
+   $('rpsel').innerHTML=[...RP.order,'누적 패턴'].map(v=>`<button class="rpc${v===cur?' on':''}" data-v="${v}">${v}${!RP.items[v]&&v!=='누적 패턴'?' · '+((RP.pending||{})[v]?.startsWith('비교 제외')?'비교 제외':'집계 중'):''}</button>`).join('');
    $('rpsel').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.v;draw()});
    const it=RP.items[cur];if($('rpold'))$('rpold').hidden=cur!=='누적 패턴';if(cur==='누적 패턴'){$('rpbody').innerHTML='';return}
-   if(!it){$('rpbody').innerHTML=`<div class="rphead"><h2>${cur}</h2><span class="pill wait pbig">측정 중</span></div><div class="panel rpwait"><b>리포트 집계 중</b></div>`;return}
+   if(!it){const why=(RP.pending||{})[cur]||'',ex=why.startsWith('비교 제외');$('rpbody').innerHTML=`<div class="rphead"><h2>${cur}</h2><span class="pill wait pbig">${ex?'비교 제외':'측정 중'}</span></div><div class="panel rpwait"><b>${ex?why:'리포트 집계 중'}</b></div>`;return}
    const I=it,S=I.steam,topics=I.topics.slice().sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]));
    const mx=Math.max(1,...topics.flatMap(row=>row.slice(1,3)));
    const metric=(title,value,diff,count)=>`<div><span>${title} 비추천 비율</span><strong>${value==null?'–':value.toFixed(1)+'%'}</strong>
