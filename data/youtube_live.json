@@ -1,8 +1,45 @@
 {
- "checked_at_kst": "2026-12-29T21:49",
+ "checked_at_kst": "2026-12-30T06:21",
  "query": "퍼스트 디센던트|The First Descendant",
- "lives": [],
+ "lives": [
+  {
+   "video_id": "OVdQZtipKNw",
+   "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+   "channel": "ISR👑Princess👑AEL",
+   "lang": "en",
+   "viewers": 7,
+   "started": "2026-12-29T20:04:36Z",
+   "url": "https://www.youtube.com/watch?v=OVdQZtipKNw"
+  },
+  {
+   "video_id": "pI5gd3DaEM0",
+   "title": "Raven 🖤🍒✨ Campo de batalla \"pruebas\" • The First Descendant ",
+   "channel": "♡ AlyaNix 🖤",
+   "lang": "es-MX",
+   "viewers": 1,
+   "started": "2026-12-29T21:06:52Z",
+   "url": "https://www.youtube.com/watch?v=pI5gd3DaEM0"
+  }
+ ],
  "alerts": [
+  {
+   "at_kst": "2026-12-30T06:21",
+   "video_id": "pI5gd3DaEM0",
+   "title": "Raven 🖤🍒✨ Campo de batalla \"pruebas\" • The First Descendant ",
+   "channel": "♡ AlyaNix 🖤",
+   "viewers": 1,
+   "url": "https://www.youtube.com/watch?v=pI5gd3DaEM0",
+   "slack": "건너뜀(DISCORD_WEBHOOK_URL 없음)"
+  },
+  {
+   "at_kst": "2026-12-30T06:21",
+   "video_id": "OVdQZtipKNw",
+   "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+   "channel": "ISR👑Princess👑AEL",
+   "viewers": 7,
+   "url": "https://www.youtube.com/watch?v=OVdQZtipKNw",
+   "slack": "건너뜀(DISCORD_WEBHOOK_URL 없음)"
+  },
   {
    "at_kst": "2026-12-29T08:52",
    "video_id": "ruEVaXOM1KI",
