@@ -1,52 +1,52 @@
 {
  "date": "2026-12-28",
  "engine": "규칙 기반",
- "text": "**한 줄 요약**: 🔴 주의 · 최근 7일 동접이 지난주보다 29.7% 줄었어요 (3,483명 → 2,448명)\n**지금 상황**\n- 월 평균 동접: 11월 3,260명 (전월 3,385명) · 9월 6,121명 이후 계속 하락\n- 경쟁작 대비: Borderlands 4와 비슷한 규모 (위로는 Warframe 59,635명, Destiny 2 13,164명, Once Human 9,087명)\n- Steam 주간 판매 순위(12/15 주): TFD 미국 100위 밖 · 한국 29위 (참고: Warframe 7위)\n**이번 주 있었던 일**\n- 12/22 인게임 이벤트 안내\n**유저 반응 (선행지표)**\n- 가장 최근 측정한 1.4.5 업데이트 후 7일간 Steam 비추천 비율이 8.3%p 늘었어요 · 역대 업데이트 중 나쁜 쪽 상위 8%\n- 최근 패치 1.4.12 위험도 예측: 낮음 (위험 신호 없음)\n**다음 주 확인할 것**\n- 1.4.11 업데이트(12/10) 이후 동접 변화",
+ "text": "**한 줄 요약**: 🔴 주의 · 최근 7일 동접이 지난주보다 7.4% 줄었어요 (3,055명 → 2,829명)\n**지금 상황**\n- 월 평균 동접: 11월 3,260명 (전월 3,385명) · 9월 6,121명 이후 계속 하락\n- 경쟁작 대비: Borderlands 4와 비슷한 규모 (위로는 Warframe 65,772명, Destiny 2 14,376명, Once Human 10,833명)\n- Steam 주간 판매 순위(12/15 주): TFD 미국 100위 밖 · 한국 29위 (참고: Warframe 7위)\n**이번 주 있었던 일**\n- 12/22 인게임 이벤트 안내\n**유저 반응 (선행지표)**\n- 가장 최근 측정한 1.4.5 업데이트 후 7일간 Steam 비추천 비율이 8.3%p 늘었어요 · 역대 업데이트 중 나쁜 쪽 상위 8%\n- 최근 패치 1.4.12 위험도 예측: 낮음 (위험 신호 없음)\n**다음 주 확인할 것**\n- 1.4.11 업데이트(12/10) 이후 동접 변화",
  "sent_at": "2026-12-28 16:29",
  "metrics": {
   "date": "2026-12-28",
   "tfd_ccu_7d": {
    "days_now": 7,
-   "days_prev": 6,
-   "avg_now": 2448,
-   "avg_prev": 3483,
-   "change_pct": -29.7
+   "days_prev": 5,
+   "avg_now": 2829,
+   "avg_prev": 3055,
+   "change_pct": -7.4
   },
   "rival_ccu_7d": {
    "Destiny 2": {
     "days_now": 7,
-    "days_prev": 6,
-    "avg_now": 13164,
-    "avg_prev": 13450,
-    "change_pct": -2.1
+    "days_prev": 5,
+    "avg_now": 14376,
+    "avg_prev": 15017,
+    "change_pct": -4.3
    },
    "Warframe": {
     "days_now": 7,
-    "days_prev": 6,
-    "avg_now": 59635,
-    "avg_prev": 83660,
-    "change_pct": -28.7
+    "days_prev": 5,
+    "avg_now": 65772,
+    "avg_prev": 72161,
+    "change_pct": -8.9
    },
    "The Division 2": {
     "days_now": 7,
-    "days_prev": 6,
-    "avg_now": 4710,
-    "avg_prev": 6276,
-    "change_pct": -25.0
+    "days_prev": 5,
+    "avg_now": 6020,
+    "avg_prev": 6068,
+    "change_pct": -0.8
    },
    "Borderlands 4": {
     "days_now": 7,
-    "days_prev": 6,
-    "avg_now": 3724,
-    "avg_prev": 3050,
-    "change_pct": 22.1
+    "days_prev": 5,
+    "avg_now": 4717,
+    "avg_prev": 3125,
+    "change_pct": 50.9
    },
    "Once Human": {
     "days_now": 7,
-    "days_prev": 6,
-    "avg_now": 9087,
-    "avg_prev": 13906,
-    "change_pct": -34.7
+    "days_prev": 5,
+    "avg_now": 10833,
+    "avg_prev": 11692,
+    "change_pct": -7.3
    }
   },
   "tfd_ccu_monthly_recent": [
