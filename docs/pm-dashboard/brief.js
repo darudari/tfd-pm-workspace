@@ -50,6 +50,9 @@ window.pmBrief = (() => {
   }
   const editorial={source:'PM 검토 기록',version:'1.4.12',date:'2026-12-23',risks:previous,
     judgment:'패스 판매가 예정돼 있다면 무료 보상을 먼저 알리고 성장 이벤트와 판매 일정을 나눕니다. 판매 계획이 없다면 가방 정리로 전투가 끊기는 구간부터 점검합니다.'};
+  // AI 글은 보통 새벽에 바뀐다. 하루 넘게 밀리면 PM 검토 기록을 먼저 보여 주고, AI 글은 버튼으로 연다.
+  const late=a=>Boolean(a) && Date.parse(today)-Date.parse(a.date) > 864e5;
+  data.then(a=>{if(late(a))api.archive=true;});
   const api={today,data,criteria,reports,versions,selected:0,archive:false,editorial};
   return api;
 })();

@@ -30,20 +30,33 @@ MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 OUT = ROOT / "reports" / "weekly"
 PAID_WORDS = re.compile(r"pass|bundle|sale|discount|collab|package|shop|store|패스|번들|할인|콜라보", re.I)
 
+MIN_SLOTS = 4  # 두 주에 같이 있는 시간대가 이보다 적으면 변화율을 내지 않는다
 
-def ccu_window(rows, today):
-    """하루 한 번 모은 순간 동접 -> 최근 7일·직전 7일 평균과 변화율. 날짜가 모자라면 있는 만큼."""
-    pts = {}
-    for r in rows:
-        if r.get("current_players"):
-            pts[r["date"]] = int(r["current_players"])
+
+def ccu_window(samples, appid, today):
+    """3시간마다 모은 동접 -> 최근 7일·직전 7일 평균과 변화율.
+    동접은 낮과 밤이 두 배 가까이 다르다. 두 주에 모두 있는 시간대(3시간 칸)끼리만 칸 평균을 내서 비교한다."""
     d = lambda k: (today - dt.timedelta(days=k)).isoformat()  # noqa: E731
-    cur = [v for k, v in pts.items() if d(7) < k <= d(0)]
-    prev = [v for k, v in pts.items() if d(14) < k <= d(7)]
-    out = {"days_now": len(cur), "days_prev": len(prev),
-           "avg_now": round(mean(cur)) if cur else None, "avg_prev": round(mean(prev)) if prev else None}
-    if cur and prev:
-        out["change_pct"] = round((mean(cur) / mean(prev) - 1) * 100, 1)
+    now, prev, days_now, days_prev = {}, {}, set(), set()
+    for r in samples:
+        if r["appid"] != str(appid) or not r.get("players"):
+            continue
+        day, clock = r["collected_at_kst"].split()
+        if d(7) < day <= d(0):
+            slots, days = now, days_now
+        elif d(14) < day <= d(7):
+            slots, days = prev, days_prev
+        else:
+            continue
+        days.add(day)
+        slots.setdefault(int(clock[:2]) // 3, []).append(int(r["players"]))
+    out = {"days_now": len(days_now), "days_prev": len(days_prev)}
+    same = now.keys() & prev.keys()
+    if len(same) >= MIN_SLOTS:
+        a, b = (mean(mean(x[k]) for k in same) for x in (now, prev))
+        out.update({"avg_now": round(a), "avg_prev": round(b), "change_pct": round((a / b - 1) * 100, 1)})
+    else:
+        out.update({"avg_now": round(mean(map(mean, now.values()))) if now else None, "avg_prev": None})
     return out
 
 
@@ -60,10 +73,11 @@ def shop_summary(shop, today):
 
 def metrics(today):
     m = {"date": today.isoformat()}
-    m["tfd_ccu_7d"] = ccu_window(read_csv(ROOT / "data" / "steam" / "daily_summary.csv"), today)
+    samples = read_csv(ROOT / "data" / "steam" / "ccu_samples.csv")
+    m["tfd_ccu_7d"] = ccu_window(samples, "2074920", today)
     rivals = {}
     for r in read_csv(ROOT / "config" / "rivals.csv"):
-        rivals[r["name"]] = ccu_window(read_csv(ROOT / "data" / "rivals" / r["appid"] / "daily_summary.csv"), today)
+        rivals[r["name"]] = ccu_window(samples, r["appid"], today)
     m["rival_ccu_7d"] = rivals
     monthly = read_csv(ROOT / "data" / "external" / "tfd_ccu_monthly.csv")[-4:]
     m["tfd_ccu_monthly_recent"] = [{"month": r["month"], "avg": int(r["avg"])} for r in monthly]
