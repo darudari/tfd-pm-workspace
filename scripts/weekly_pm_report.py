@@ -24,6 +24,7 @@ from statistics import mean
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from common import KST, claude_enabled, read_csv  # noqa: E402
+import shop_bm  # noqa: E402
 
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 OUT = ROOT / "reports" / "weekly"
@@ -44,6 +45,17 @@ def ccu_window(rows, today):
     if cur and prev:
         out["change_pct"] = round((mean(cur) / mean(prev) - 1) * 100, 1)
     return out
+
+
+def shop_summary(shop, today):
+    """오늘 판매 중인 패스·한정 번들과 최근 7일에 새로 나온 것. 가격 단위는 칼리버."""
+    S = shop_bm.on_sale(shop, today.isoformat())
+    week = (today - dt.timedelta(days=7)).isoformat()
+    row = lambda x: {"name": x["name"], "start": x["start"], "end": x.get("end")}  # noqa: E731
+    return {"passes": [row(x) for x in S["passes"]], "bundle_count": len(S["bundles"]),
+            "new_bundles_7d": [{**row(x), "price": x.get("price")} for x in S["bundles"] if x["start"] > week],
+            "ends_next_7d": [row(x) for x in S["passes"] + S["bundles"]
+                             if x.get("end") and x["end"] <= (today + dt.timedelta(days=7)).isoformat()]}
 
 
 def metrics(today):
@@ -70,6 +82,9 @@ def metrics(today):
     if paid:
         p = paid[-1]
         m["latest_paid_update"] = {"version": p["version"], "date": p["date"], "kind": p["kind"], "items": p["items"]}
+    sf = ROOT / "docs" / "pm-dashboard" / "shop.json"
+    if sf.exists():
+        m["shop_on_sale"] = shop_summary(json.loads(sf.read_text(encoding="utf-8")), today)
     ts = read_csv(ROOT / "data" / "steam" / "topsellers.csv")
     if ts:
         wk = max(r["week_start"] for r in ts)
@@ -102,6 +117,7 @@ SYSTEM = """당신은 라이브 서비스 게임 '퍼스트 디센던트'(TFD)�
 - 데이터가 모자라면(예: days_now가 7보다 작음) 그렇다고 짧게 적습니다.
 - rank_vs_usual은 순위가 아니라 백분위이니 '위'로 쓰지 않습니다. '역대 업데이트 중 나쁜 쪽 상위 (worst_top_pct)%'로 씁니다.
 - 데이터에 없는 효과(예: 유료화 효과 약화)나 원인은 단정하지 않습니다.
+- shop_on_sale이 있으면 판매 중인 패스 이름과 기간, 한정 번들 수를 '지금 상황'에 한 줄, new_bundles_7d가 있으면 '이번 주 있었던 일'에 한 줄 씁니다. 판매 목록일 뿐이니 매출이나 반응으로 해석하지 않습니다.
 - 동접(동시 접속자)이 주인공이고, 유저 반응(비추천)은 선행지표로만 씁니다.
 - 아래 형식만 출력합니다. 각 줄은 짧게, 전체 14줄 이내. 영어 약어(CCU, pp)는 쓰지 않습니다.
 
@@ -214,14 +230,27 @@ def rule_summary(m):
             extra = f" (참고: {best['game']} {best['rank']}위)" if best else ""
             lines.append(f"- Steam 주간 판매 순위({_md(ts['week_start'])} 주): TFD {where}{extra}")
 
+    shop = m.get("shop_on_sale") or {}
+    if shop.get("passes") or shop.get("bundle_count"):
+        ps = [f"{p['name']}({_md(p['start'])}~{_md(p['end']) if p.get('end') else ''})" for p in shop["passes"]]
+        bs = [f"한정 번들 {shop['bundle_count']}종"] if shop["bundle_count"] else []
+        lines.append(f"- 판매 중인 유료 상품: {', '.join(ps + bs)}")
+
     # 이번 주 있었던 일
     news = m.get("news_last_7d") or []
     pri = lambda n: 0 if re.search(r"update|hotfix|out now|season|pass|업데이트|시즌|패스", n["title"], re.I) else 1  # noqa: E731
     keep = sorted((n for n in news if not re.search(r"crackdown|abusive|schedule|제재|예정", n["title"], re.I)),
                   key=lambda n: (pri(n), n["date"]))[:3]
     keep.sort(key=lambda n: n["date"])
-    if keep:
+    fresh = shop.get("new_bundles_7d") or []
+    if keep or fresh:
         lines.append("**이번 주 있었던 일**")
+        for day in sorted({x["start"] for x in fresh}):
+            xs = [x for x in fresh if x["start"] == day]
+            cost = [x["price"] for x in xs if x.get("price")]
+            span = f" ({min(cost):,}~{max(cost):,}칼리버)" if len(cost) > 1 else f" ({cost[0]:,}칼리버)" if cost else ""
+            more = f" 등 {len(xs)}종" if len(xs) > 1 else ""
+            lines.append(f"- {_md(day)} {max(xs, key=lambda x: x.get('price') or 0)['name']}{more} 판매 시작{span}")
         for n in keep:
             mark = " (유료/이벤트)" if n.get("paid_or_event") else ""
             lines.append(f"- {_md(n['date'])} {ko_title(n['title'])}{mark}")
@@ -250,6 +279,9 @@ def rule_summary(m):
         lines.append(f"- {ko_title(nxt[-1]['title']).replace(' 예정', '')} 이후 동접·비추천 변화")
     elif lu:
         lines.append(f"- {lu['version']} 업데이트({_md(lu['date'])}) 이후 동접 변화")
+    if shop.get("ends_next_7d"):
+        e = shop["ends_next_7d"]
+        lines.append(f"- {e[0]['name']}{f' 등 {len(e)}종' if len(e) > 1 else ''} 판매 종료({_md(min(x['end'] for x in e))}) 전후 동접 변화")
     if "change_pct" not in c:
         lines.append("- 동접 데이터가 1주일 넘게 쌓이면 지난주 대비 증감이 자동으로 들어가요")
     return "\n".join(lines)
