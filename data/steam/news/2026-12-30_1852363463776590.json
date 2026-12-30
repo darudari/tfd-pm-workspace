@@ -1,0 +1,16 @@
+{
+ "appid": 2074920,
+ "author": "lmx3711",
+ "contents": "[h3][b]Greetings, Descendants.[/b][/h3][p][/p][p]We would like to inform you about the details for The First Descendant Hotfix 1.4.12d.[/p][p][/p][p]This patch will be applied without a client update, allowing immediate access without additional downloads.[/p][p]For Descendants currently in-game, please return to the title screen and reconnect to apply the patch.[/p][p][/p][p][b]■ Patch Date[/b][/p][p]- PST 12.29.2026 (Tue) 17:55 [/p][p][/p][p][b]■ Platforms[/b][/p][p]- Steam, XBOX, PS5[/p][p][/p][p][b]■ Patch Details[/b][/p][p]- Fixed an issue where server transfers would intermittently fail when moving between zones.[/p][p][/p][p]Thank you.[/p]",
+ "date": 1798596244,
+ "feed_type": 1,
+ "feedlabel": "Community Announcements",
+ "feedname": "steam_community_announcements",
+ "gid": "1852363463776590",
+ "is_external_url": true,
+ "tags": [
+  "patchnotes"
+ ],
+ "title": "The First Descendant Hotfix 1.4.12d",
+ "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463776590"
+}
