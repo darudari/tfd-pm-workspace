@@ -75,11 +75,11 @@
  "dash_at": "2026-12-31",
  "alerted": [],
  "basis": "1.4.12",
- "error": "gemini-flash-latest: HTTP 503",
+ "error": "시간 제한 (마지막 응답: gemini-3.8-flash: The read operation timed out)",
  "tries": {
   "date": "2027-01-01",
   "basis": "1.4.12",
-  "n": 1
+  "n": 2
  },
- "tried_at": "2027-01-01 00:46"
+ "tried_at": "2027-01-01 02:53"
 }
