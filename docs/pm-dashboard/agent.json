@@ -1,5 +1,5 @@
 {
- "status": "ok",
+ "status": "failed",
  "date": "2026-12-31",
  "at": "2026-12-31 01:39",
  "model": "gemini-3.8-flash",
@@ -74,5 +74,12 @@
  "dash": "장르 내 동접 순위는 9위이나 긍정률은 58%로 낮아 유료 상품 운영 방식의 점검이 필요합니다.",
  "dash_at": "2026-12-31",
  "alerted": [],
- "basis": "1.4.12"
+ "basis": "1.4.12",
+ "error": "gemini-flash-latest: HTTP 503",
+ "tries": {
+  "date": "2027-01-01",
+  "basis": "1.4.12",
+  "n": 1
+ },
+ "tried_at": "2027-01-01 00:46"
 }
