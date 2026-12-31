@@ -1,6 +1,6 @@
 {
- "built_at_utc": "2026-12-30 16:30",
- "today_utc": "2026-12-30",
+ "built_at_utc": "2026-12-31 06:16",
+ "today_utc": "2026-12-31",
  "how_to_read": "규모가 달라 변화율만 비교. change = 업데이트 직후 비추천 비율 - 직전 14일 비추천 비율(%p). volume = 직후 하루 평균 리뷰 수 / 직전 하루 평균. 스팀 어워드 기간이 끼면 계산하지 않음.",
  "games": [
   {
@@ -9,7 +9,7 @@
    "name": "퍼스트 디센던트",
    "updates": 11,
    "median_gap_days": 30.5,
-   "hotfixes_year": 33,
+   "hotfixes_year": 32,
    "news_from": "2025-10-24",
    "median_change7_pp": 6.3,
    "median_change14_pp": 3.5,
@@ -17,8 +17,8 @@
    "measured14": 9,
    "median_volume7_x": 1.0,
    "ccu_days": 20,
-   "ccu_last": 2994,
-   "ccu_change_pct": 2.9,
+   "ccu_last": 2429,
+   "ccu_change_pct": -16.5,
    "reactions": [
     {
      "date": "2026-02-05",
@@ -145,10 +145,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-13",
-     32.9
-    ],
     [
      "2025-12-14",
      33.2
@@ -1672,6 +1668,10 @@
     [
      "2026-12-29",
      31.7
+    ],
+    [
+     "2026-12-30",
+     30.8
     ]
    ],
    "ach_date": "2026-12-31",
@@ -1695,8 +1695,8 @@
    "measured14": 2,
    "median_volume7_x": 5.5,
    "ccu_days": 17,
-   "ccu_last": 13500,
-   "ccu_change_pct": 22.3,
+   "ccu_last": 15120,
+   "ccu_change_pct": 37.0,
    "reactions": [
     {
      "date": "2026-05-21",
@@ -1722,10 +1722,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-13",
-     47.8
-    ],
     [
      "2025-12-14",
      47.7
@@ -3249,6 +3245,10 @@
     [
      "2026-12-29",
      19.3
+    ],
+    [
+     "2026-12-30",
+     18.4
     ]
    ],
    "ach_date": "2026-12-31",
@@ -3272,8 +3272,8 @@
    "measured14": 1,
    "median_volume7_x": 0.7,
    "ccu_days": 17,
-   "ccu_last": 65272,
-   "ccu_change_pct": -27.3,
+   "ccu_last": 53862,
+   "ccu_change_pct": -40.0,
    "reactions": [
     {
      "date": "2026-10-07",
@@ -3300,10 +3300,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-13",
-     8.7
-    ],
     [
      "2025-12-14",
      8.9
@@ -4827,6 +4823,10 @@
     [
      "2026-12-29",
      11.8
+    ],
+    [
+     "2026-12-30",
+     11.3
     ]
    ],
    "ach_date": "2026-12-31",
@@ -4845,13 +4845,13 @@
    "hotfixes_year": 0,
    "news_from": "2025-05-19",
    "median_change7_pp": 0.8,
-   "median_change14_pp": -2.3,
+   "median_change14_pp": -1.6,
    "worse14": 4,
-   "measured14": 9,
+   "measured14": 10,
    "median_volume7_x": 1.3,
    "ccu_days": 17,
-   "ccu_last": 6265,
-   "ccu_change_pct": 58.6,
+   "ccu_last": 4542,
+   "ccu_change_pct": 15.0,
    "reactions": [
     {
      "date": "2026-04-20",
@@ -4959,16 +4959,12 @@
      "after7_pct": 31.8,
      "change7_pp": 3.5,
      "volume7_x": 1.36,
-     "after14_pct": null,
-     "change14_pp": null,
-     "volume14_x": null
+     "after14_pct": 27.3,
+     "change14_pp": -1.0,
+     "volume14_x": 1.28
     }
    ],
    "series": [
-    [
-     "2025-12-13",
-     19.7
-    ],
     [
      "2025-12-14",
      19.6
@@ -6492,6 +6488,10 @@
     [
      "2026-12-29",
      28.0
+    ],
+    [
+     "2026-12-30",
+     27.3
     ]
    ],
    "ach_date": "2026-12-31",
@@ -6515,8 +6515,8 @@
    "measured14": 22,
    "median_volume7_x": 1.0,
    "ccu_days": 17,
-   "ccu_last": 5503,
-   "ccu_change_pct": 205.9,
+   "ccu_last": 4581,
+   "ccu_change_pct": 154.6,
    "reactions": [
     {
      "date": "2026-01-15",
@@ -6762,10 +6762,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-13",
-     49.9
-    ],
     [
      "2025-12-14",
      50.1
@@ -8289,6 +8285,10 @@
     [
      "2026-12-29",
      53.6
+    ],
+    [
+     "2026-12-30",
+     52.8
     ]
    ],
    "ach_date": "2026-12-31",
@@ -8309,11 +8309,11 @@
    "median_change7_pp": -0.5,
    "median_change14_pp": 0.2,
    "worse14": 12,
-   "measured14": 20,
+   "measured14": 21,
    "median_volume7_x": 1.1,
    "ccu_days": 17,
-   "ccu_last": 11670,
-   "ccu_change_pct": -15.9,
+   "ccu_last": 10230,
+   "ccu_change_pct": -26.3,
    "reactions": [
     {
      "date": "2026-01-07",
@@ -8566,9 +8566,9 @@
      "after7_pct": 5.9,
      "change7_pp": -8.7,
      "volume7_x": 2.17,
-     "after14_pct": null,
-     "change14_pp": null,
-     "volume14_x": null
+     "after14_pct": 6.9,
+     "change14_pp": -7.7,
+     "volume14_x": 1.53
     },
     {
      "date": "2026-12-30",
@@ -8583,10 +8583,6 @@
     }
    ],
    "series": [
-    [
-     "2025-12-13",
-     13.8
-    ],
     [
      "2025-12-14",
      13.6
@@ -10109,6 +10105,10 @@
     ],
     [
      "2026-12-29",
+     6.9
+    ],
+    [
+     "2026-12-30",
      6.9
     ]
    ],
