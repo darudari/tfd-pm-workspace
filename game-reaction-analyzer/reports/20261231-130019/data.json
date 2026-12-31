@@ -1,0 +1,1805 @@
+{
+ "generated": "20261231-130019",
+ "summary_engine": "규칙 기반",
+ "summary": "**【The First Descendant】【TFD】本年最後のTFD枠！ゆく年くる年年末SP！PS5 Live#477 ファーストディセンダント！HotFix1.4.12【TFD】** : 평균 시청자 81명, 채팅 105개. 분위기는 엇갈림(긍정 0%, 부정 0%). 가장 많이 언급된 평가 항목은 뚜렷한 항목 없음, 자주 나온 단어는 tfd, orz, illit.\n- 2:30 시청자 급증: 82→89명 (+9%) / 키워드 ",
+ "streams": [
+  {
+   "summary": {
+    "video_id": "abM9VcyyIX8",
+    "title": "【The First Descendant】【TFD】本年最後のTFD枠！ゆく年くる年年末SP！PS5 Live#477 ファーストディセンダント！HotFix1.4.12【TFD】",
+    "channel": "エ→ジェント☆みねを・mineoGAMECHANNEL(mineoTV)",
+    "status": "라이브",
+    "start_ts": 1798711419.0,
+    "last_error": "",
+    "chat_enabled": true,
+    "minutes_observed": 83,
+    "total_chats": 105,
+    "unique_chatters": 18,
+    "avg_viewers": 81,
+    "peak_viewers": 89,
+    "current_viewers": 74,
+    "pos_ratio": 0.0,
+    "neg_ratio": 0.0,
+    "hype_ratio": 0.0,
+    "question_ratio": 0.152,
+    "support_events": 0,
+    "top_words": [
+     [
+      "tfd",
+      2
+     ],
+     [
+      "orz",
+      1
+     ],
+     [
+      "illit",
+      1
+     ]
+    ],
+    "categories": []
+   },
+   "timeline": [
+    {
+     "minute": 65,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "orz"
+     ],
+     "categories": {},
+     "samples": [
+      "良いお年を",
+      "緑142モンハンと紫142アンリって……何であと1伸びないorz"
+     ]
+    },
+    {
+     "minute": 66,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 67,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんわー"
+     ]
+    },
+    {
+     "minute": 68,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ガキ使やらないのさみしぃー",
+      "つぎドーナツ使いたいです"
+     ]
+    },
+    {
+     "minute": 69,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 70,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 71,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 72,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 73,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 74,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "キャラめちゃふえてますやん"
+     ]
+    },
+    {
+     "minute": 75,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "たぶん記憶ではアルティメットユジンぐらいからやってないかも",
+      "いないよ"
+     ]
+    },
+    {
+     "minute": 76,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "激突てなんすか？"
+     ]
+    },
+    {
+     "minute": 77,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "選べないからいけない"
+     ]
+    },
+    {
+     "minute": 78,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ちょっとしゃべってくる"
+     ]
+    },
+    {
+     "minute": 79,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 80,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "グライは近接武器の範囲長くなるから使いやすい",
+      "約1年振りにやろうと思うんですがなにからやればいいですかね？"
+     ]
+    },
+    {
+     "minute": 81,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 82,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 83,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "セレナで基本周回できますか？",
+      "グライの1番が近接武器の範囲長くなる"
+     ]
+    },
+    {
+     "minute": 84,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "野良に混じれば、好きなキャラで周回しても文句言われないからだいじょうぶ"
+     ]
+    },
+    {
+     "minute": 85,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 86,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "キーラン終わったー",
+      "キーランでいいっすｗ"
+     ]
+    },
+    {
+     "minute": 87,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 88,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 89,
+     "chats": 3,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "このﾁｬｷﾝﾁｬｷﾝってスキルですか？",
+      "近接ネールはソロでカレルいったけど、1番がニンジャのバリア剝がせなくてあかんわってなった",
+      "それです！"
+     ]
+    },
+    {
+     "minute": 90,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "へー！ありがとうございます"
+     ]
+    },
+    {
+     "minute": 91,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ダイアは持ってました　イクシードは対象ミッションを周回してれば集まる感じですか？"
+     ]
+    },
+    {
+     "minute": 92,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "空中起動って何処でもグラップリングできんかったっけ？"
+     ]
+    },
+    {
+     "minute": 93,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんわ　今年も一年おお世話しました。ライネもお世話しますぜ　(冗談だぜｗ)",
+      "全然分からんすw"
+     ]
+    },
+    {
+     "minute": 94,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 95,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "2億8000千万しかない"
+     ]
+    },
+    {
+     "minute": 96,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "おけ。とりあえず今激突の一段階いってる"
+     ]
+    },
+    {
+     "minute": 97,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 98,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんはコンテンツ的には良いんだけど余りにも簡単に"
+     ]
+    },
+    {
+     "minute": 99,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 100,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 101,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 102,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "初心者には良いんだけど古参の人にはちょっと物足らない感じですよね自分もリリース直後からやってるんで"
+     ]
+    },
+    {
+     "minute": 103,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 104,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "浸食浄化実装時みたいな感じが欲しい",
+      "グレイブウォーカー硬い"
+     ]
+    },
+    {
+     "minute": 105,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ソロでいった",
+      "こんばんわ。皆さんファイトです。"
+     ]
+    },
+    {
+     "minute": 106,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "明日起きたら枕元にお年玉置いてないかなぁ"
+     ]
+    },
+    {
+     "minute": 107,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "それなりに難易度上げてパーテイーで楽しめるほうがいいような"
+     ]
+    },
+    {
+     "minute": 108,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "tfd"
+     ],
+     "categories": {},
+     "samples": [
+      "年末年始TFDできないので配信がありがたいです。やりたいなー。遅れた分は後でおっかで見ますー。"
+     ]
+    },
+    {
+     "minute": 109,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "自分もそれなりに課金してるんでね"
+     ]
+    },
+    {
+     "minute": 110,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "空中起動のおすすめユニット教えてちょ"
+     ]
+    },
+    {
+     "minute": 111,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あと5分で壁"
+     ]
+    },
+    {
+     "minute": 112,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ありがとう先生"
+     ]
+    },
+    {
+     "minute": 113,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "マスタリーランク32なったw"
+     ]
+    },
+    {
+     "minute": 114,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 115,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "終わったー",
+      "犬のレベルは何処で上げるんやったかな"
+     ]
+    },
+    {
+     "minute": 116,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ありがとう"
+     ]
+    },
+    {
+     "minute": 117,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "tfd"
+     ],
+     "categories": {},
+     "samples": [
+      "TFD続いてほしいんですよね課金もしてるし結構良いゲームだと思ってるんで",
+      "餌足りない"
+     ]
+    },
+    {
+     "minute": 118,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 119,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 120,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 121,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "特殊作戦の上の方のタスクが一個しか表示されてないのトラップです。条件スクロールできて面倒なはずです。",
+      "バイクはなんレベまであがるの？"
+     ]
+    },
+    {
+     "minute": 122,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "紅白ピンクレディーでてるはｗ"
+     ]
+    },
+    {
+     "minute": 123,
+     "chats": 4,
+     "unique_chatters": 4,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "この前激突1万超えてる人いた",
+      "同じく素材ないw",
+      "い、一万",
+      "こんばんは！"
+     ]
+    },
+    {
+     "minute": 124,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 125,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "そろそろワンコでシールド回復とか出てほしいね"
+     ]
+    },
+    {
+     "minute": 126,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 127,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "キャラは誰を優先して作った方がいい？",
+      "みねをさん的にコロシアムは成功だと思いますか？"
+     ]
+    },
+    {
+     "minute": 128,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "りょーかい",
+      "コロシアムはゴミコンテンツ、改良しないとゴミすぎです"
+     ]
+    },
+    {
+     "minute": 129,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "だって、まったくおもろくない"
+     ]
+    },
+    {
+     "minute": 130,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 131,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 132,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "illit"
+     ],
+     "categories": {},
+     "samples": [
+      "おっillit"
+     ]
+    },
+    {
+     "minute": 133,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ストームケージの品質400出たんですけど強いですか？"
+     ]
+    },
+    {
+     "minute": 134,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "色の割合と、スキル構成",
+      "キャラは誰ですか？"
+     ]
+    },
+    {
+     "minute": 135,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 136,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "リロードが遅く感じるから、リロードしなくて済む銃器ビルドだとずっと撃ち放題"
+     ]
+    },
+    {
+     "minute": 137,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "なかなかキャラ格差直すの大変そうだよね"
+     ]
+    },
+    {
+     "minute": 138,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "お疲れ様です隊長。"
+     ]
+    },
+    {
+     "minute": 139,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "今年も配信お疲れ様でした。また来年もよろしくお願いします",
+      "フレイナがいまいち調整だったからね"
+     ]
+    },
+    {
+     "minute": 140,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "本当は武器クリティカル上がる最強銃器ディーラーはヘイリーなんすけど無限弾ないすから使えないすからね。"
+     ]
+    },
+    {
+     "minute": 141,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 142,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 143,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "みねってます"
+     ]
+    },
+    {
+     "minute": 144,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 145,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 146,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 84,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "これだけキャラ増えると調整ってむずいところはあるけど新キャラ強くしすぎ感がある"
+     ]
+    },
+    {
+     "minute": 147,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 83,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 148,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 82,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "キーランは復権したよね近接イクシード出てから",
+      "バルビー使いなのでオンスロート5もいきますが他バルビーみないすね。"
+     ]
+    },
+    {
+     "minute": 149,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": 88,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "マルチ行ったらみんな強すぎる",
+      "ついて行くので必死や"
+     ]
+    },
+    {
+     "minute": 150,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 89,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "いまシグマいってる"
+     ]
+    },
+    {
+     "minute": 151,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 86,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "キーランはみねをさんを参考にさせてもらってますよ"
+     ]
+    },
+    {
+     "minute": 152,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 86,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 153,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 84,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 154,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 80,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "近接メインだとキーランが一番使いやすいかな"
+     ]
+    },
+    {
+     "minute": 155,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 82,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 156,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 85,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 157,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 80,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 158,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 83,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 159,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 160,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 161,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 80,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 162,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 79,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 163,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 164,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 76,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "みねりまくってます"
+     ]
+    },
+    {
+     "minute": 165,
+     "chats": 4,
+     "unique_chatters": 3,
+     "viewers": 76,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "蕎麦食べないといけないから抜けますー",
+      "でないですね",
+      "ありがとうございましたー",
+      "ありがとうでしたー"
+     ]
+    },
+    {
+     "minute": 166,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": 81,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "グライで行きます",
+      "レイヴン出来るまでは誰がよい？",
+      "レイブンでいきます"
+     ]
+    },
+    {
+     "minute": 167,
+     "chats": 5,
+     "unique_chatters": 2,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "けいしょうしゃ",
+      "ごめんなさい",
+      "被りましたね",
+      "グライが被ってたの"
+     ]
+    },
+    {
+     "minute": 168,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "イネスがらく",
+      "こんばんは〜壁間に合いますか？"
+     ]
+    },
+    {
+     "minute": 169,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 80,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "13〜15分ですね。さて皆さんの運を見せてもらいましょう。"
+     ]
+    },
+    {
+     "minute": 170,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 171,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 80,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "マップから激突いけないのはなぜ？"
+     ]
+    },
+    {
+     "minute": 172,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 80,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "選択できないんだなーこれが"
+     ]
+    },
+    {
+     "minute": 173,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 174,
+     "chats": 3,
+     "unique_chatters": 2,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.667,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "試練やってないからかな？",
+      "マップの右側にアイコンがたくさん縦に並んでて激突もそこにあると思いますがそれが選択できないのですかね？",
+      "アルビオン"
+     ]
+    },
+    {
+     "minute": 175,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 75,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "そうです。激突選択でなさきないんです"
+     ]
+    },
+    {
+     "minute": 176,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 74,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "それはアルビオンの機械からいった"
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "minute": 150,
+     "kind": "시청자 급증",
+     "detail": "82→89명 (+9%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [
+      "いまシグマいってる"
+     ],
+     "start": 150,
+     "end": 150,
+     "label": "2:30"
+    }
+   ]
+  }
+ ]
+}
