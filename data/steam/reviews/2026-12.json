@@ -2993,7 +2993,7 @@
   "review": "fuck this bum ass game",
   "updated": 1798568906,
   "voted_up": false,
-  "votes_up": 0
+  "votes_up": 1
  },
  "244994240": {
   "created": 1798600534,
@@ -3092,6 +3092,17 @@
   "review": "After 2.5 years of accumulated content and systems since the 1.0 release, TFD can be a bit overwhelming for new players. Once you get familiar with the game though, it's pretty addicting and fun. Gameplay is grindy but fun for me, and the impressive visuals and effects make combat more impactful. Obvious mention of the sexy badass girls and their skill sets as well. They keep adding new endgame content, new girls, and new skill sets for them. Everything can be played alone or in co-op, except for the new PvPvE content they just released. Negatives: (1) The game doesn't let you disable TAA and the result is a blurry mess in motion, but using DLAA seems to mostly fix this. You can try to apply a dlss override too, as the game uses the older dlss 3.7, and newer versions are less blurry (try 4.0 model K, or 4.5 model M on Performance preset). (2) The HUD is kind of cluttered, with no option to rescale it (at least in-game) or disable some of it from showing, aside from quest info. The whole HUD can be turned off entirely, however. (3) gameplay loop can feel repetitive.",
   "updated": 1798695405,
   "voted_up": true,
+  "votes_up": 0
+ },
+ "245083087": {
+  "created": 1798702015,
+  "first_seen": "2027-01-01",
+  "language": "english",
+  "playtime_at_review_min": 4169,
+  "playtime_forever_min": 4169,
+  "review": "This game could be peak if it ran smoother and didnt have $160 skins.",
+  "updated": 1798702015,
+  "voted_up": false,
   "votes_up": 0
  }
 }
