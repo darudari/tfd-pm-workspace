@@ -1,0 +1,1237 @@
+{
+ "generated": "20270101-215413",
+ "summary_engine": "규칙 기반",
+ "summary": "**SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT** : 평균 시청자 7명, 채팅 35개. 분위기는 긍정 우세(긍정 3%, 부정 0%). 가장 많이 언급된 평가 항목은 밸런스(4), 자주 나온 단어는 to, my, have, for, friend, is.\n- 1:12 시청자 이탈: 8→7명 (-12%) / 키워드 \n- 1:13~1:14 시청자 급증: 6→8명 (+33%) / 키워드 \n- 1:15~1:16 시청자 이탈: 8→6명 (-25%) / 키워드 haven, gotten, any, how",
+ "streams": [
+  {
+   "summary": {
+    "video_id": "tWYLC9HcI0I",
+    "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
+    "channel": "ISR👑Princess👑AEL",
+    "status": "라이브",
+    "start_ts": 1798834410.0,
+    "last_error": "",
+    "chat_enabled": true,
+    "minutes_observed": 40,
+    "total_chats": 35,
+    "unique_chatters": 3,
+    "avg_viewers": 7,
+    "peak_viewers": 13,
+    "current_viewers": 8,
+    "pos_ratio": 0.029,
+    "neg_ratio": 0.0,
+    "hype_ratio": 0.0,
+    "question_ratio": 0.0,
+    "support_events": 0,
+    "top_words": [
+     [
+      "to",
+      8
+     ],
+     [
+      "my",
+      6
+     ],
+     [
+      "have",
+      5
+     ],
+     [
+      "for",
+      4
+     ],
+     [
+      "friend",
+      4
+     ],
+     [
+      "is",
+      4
+     ],
+     [
+      "spend",
+      4
+     ],
+     [
+      "can",
+      4
+     ],
+     [
+      "thank",
+      3
+     ],
+     [
+      "being",
+      3
+     ],
+     [
+      "it",
+      3
+     ],
+     [
+      "damn",
+      3
+     ],
+     [
+      "just",
+      3
+     ],
+     [
+      "haven",
+      3
+     ],
+     [
+      "gotten",
+      3
+     ]
+    ],
+    "categories": [
+     [
+      "밸런스",
+      4
+     ]
+    ]
+   },
+   "timeline": [
+    {
+     "minute": 51,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "happy",
+      "new",
+      "years",
+      "princess"
+     ],
+     "categories": {},
+     "samples": [
+      "Happy New Years princess 🫶🏽"
+     ]
+    },
+    {
+     "minute": 52,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "thank",
+      "being",
+      "hope",
+      "have",
+      "wonderful"
+     ],
+     "categories": {
+      "밸런스": 1
+     },
+     "samples": []
+    },
+    {
+     "minute": 53,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 54,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "already",
+      "has",
+      "friend"
+     ],
+     "categories": {},
+     "samples": [
+      "already has friend 🫶🏽"
+     ]
+    },
+    {
+     "minute": 55,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "which",
+      "is"
+     ],
+     "categories": {},
+     "samples": [
+      "which is you 💐"
+     ]
+    },
+    {
+     "minute": 56,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 57,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 58,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "positivity",
+      "your",
+      "brings",
+      "my"
+     ],
+     "categories": {},
+     "samples": [
+      "your positivity brings my positivity"
+     ]
+    },
+    {
+     "minute": 59,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 60,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "gladly"
+     ],
+     "categories": {},
+     "samples": [
+      "gladly 🫶🏽"
+     ]
+    },
+    {
+     "minute": 61,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "hope",
+      "having",
+      "great",
+      "day"
+     ],
+     "categories": {
+      "밸런스": 1
+     },
+     "samples": [
+      "I hope you having a great day"
+     ]
+    },
+    {
+     "minute": 62,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "get",
+      "to",
+      "watch",
+      "stream",
+      "halfway"
+     ],
+     "categories": {},
+     "samples": [
+      "I get to watch you stream I'm halfway there 😊"
+     ]
+    },
+    {
+     "minute": 63,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 64,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "deal"
+     ],
+     "categories": {},
+     "samples": [
+      "deal ☺️"
+     ]
+    },
+    {
+     "minute": 65,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 66,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 67,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 68,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 69,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 70,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 71,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "damn",
+      "your",
+      "serena",
+      "is",
+      "just"
+     ],
+     "categories": {},
+     "samples": [
+      "damn your serena is just shredding"
+     ]
+    },
+    {
+     "minute": 72,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 7,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 73,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 74,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 75,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 76,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "haven",
+      "gotten",
+      "any",
+      "how",
+      "much"
+     ],
+     "categories": {},
+     "samples": [
+      "I haven't gotten any",
+      "how much have you spent"
+     ]
+    },
+    {
+     "minute": 77,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "haven",
+      "gotten",
+      "rated",
+      "weapon",
+      "in"
+     ],
+     "categories": {},
+     "samples": [
+      "I haven't gotten a 400 rated weapon in months",
+      "wait $3500 or £"
+     ]
+    },
+    {
+     "minute": 78,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "holy",
+      "moly",
+      "damn",
+      "wait",
+      "have"
+     ],
+     "categories": {},
+     "samples": [
+      "holy moly damn",
+      "wait have you been able to sell the weapons you had with max stats"
+     ]
+    },
+    {
+     "minute": 79,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 12,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 80,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "for",
+      "sure",
+      "ive",
+      "seen",
+      "sell"
+     ],
+     "categories": {
+      "밸런스": 1
+     },
+     "samples": [
+      "I'm sure ive seen you sell some god roll monster hunters for alot",
+      "people actually pay that much for it 👀"
+     ]
+    },
+    {
+     "minute": 81,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 82,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 7,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 83,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 7,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 84,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 10,
+     "pos_ratio": 1.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "haven",
+      "gotten",
+      "any",
+      "good",
+      "ones"
+     ],
+     "categories": {},
+     "samples": [
+      "I haven't gotten any good ones i don't think I'd spend the money"
+     ]
+    },
+    {
+     "minute": 85,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 9,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 86,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 7,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 87,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "yeah",
+      "thats",
+      "true"
+     ],
+     "categories": {},
+     "samples": [
+      "yeah thats true"
+     ]
+    },
+    {
+     "minute": 88,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "only",
+      "buy",
+      "skins"
+     ],
+     "categories": {},
+     "samples": [
+      "I only buy the skins 🥲"
+     ]
+    },
+    {
+     "minute": 89,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "damn",
+      "50k",
+      "is",
+      "alot",
+      "of"
+     ],
+     "categories": {},
+     "samples": [
+      "damn 50K is alot of money"
+     ]
+    },
+    {
+     "minute": 90,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "yeah",
+      "know",
+      "don",
+      "think",
+      "spend"
+     ],
+     "categories": {},
+     "samples": [
+      "yeah I know i don't think I'd spend that on a gun tbh"
+     ]
+    },
+    {
+     "minute": 91,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 92,
+     "chats": 4,
+     "unique_chatters": 2,
+     "viewers": 7,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "ol",
+      "amiga",
+      "feliz",
+      "person",
+      "turqouise"
+     ],
+     "categories": {},
+     "samples": [
+      "olá 👋 amiga, Feliz 2027",
+      ":person-turqouise-waving:",
+      "like",
+      "exactly I'm technically going to spend my birthday with you in 14mins"
+     ]
+    },
+    {
+     "minute": 93,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 94,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "going",
+      "to",
+      "be",
+      "old",
+      "but"
+     ],
+     "categories": {},
+     "samples": [
+      "going to be old 🥲",
+      "but im glad I can spend it with you 😌"
+     ]
+    },
+    {
+     "minute": 95,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 4,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "happy",
+      "to",
+      "call",
+      "my",
+      "friend"
+     ],
+     "categories": {},
+     "samples": [
+      "I'm happy to call you my friend also 🧡"
+     ]
+    },
+    {
+     "minute": 96,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "thank",
+      "for",
+      "being",
+      "my",
+      "friend"
+     ],
+     "categories": {},
+     "samples": [
+      "thank you for being my friend 🥺"
+     ]
+    },
+    {
+     "minute": 97,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 5,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "so",
+      "can",
+      "when",
+      "have",
+      "time"
+     ],
+     "categories": {
+      "밸런스": 1
+     },
+     "samples": []
+    },
+    {
+     "minute": 98,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 6,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 99,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 7,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "we",
+      "can",
+      "let",
+      "me",
+      "just"
+     ],
+     "categories": {},
+     "samples": [
+      "we can let me just making something to snack on"
+     ]
+    },
+    {
+     "minute": 100,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 8,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "have",
+      "to",
+      "princess",
+      "is",
+      "my"
+     ],
+     "categories": {},
+     "samples": [
+      "have to Princess is my favorite 🧡",
+      "oi feliz 2027"
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "minute": 72,
+     "kind": "시청자 이탈",
+     "detail": "8→7명 (-12%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 72,
+     "end": 72,
+     "label": "1:12"
+    },
+    {
+     "minute": 73,
+     "kind": "시청자 급증",
+     "detail": "6→8명 (+33%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 73,
+     "end": 74,
+     "label": "1:13~1:14"
+    },
+    {
+     "minute": 75,
+     "kind": "시청자 이탈",
+     "detail": "8→6명 (-25%)",
+     "keywords": [
+      "haven",
+      "gotten",
+      "any",
+      "how",
+      "much"
+     ],
+     "categories": {},
+     "samples": [
+      "I haven't gotten any",
+      "how much have you spent"
+     ],
+     "start": 75,
+     "end": 76,
+     "label": "1:15~1:16"
+    },
+    {
+     "minute": 77,
+     "kind": "시청자 급증",
+     "detail": "6→8명 (+33%)",
+     "keywords": [
+      "haven",
+      "gotten",
+      "rated",
+      "weapon",
+      "in",
+      "holy"
+     ],
+     "categories": {},
+     "samples": [
+      "I haven't gotten a 400 rated weapon in months",
+      "wait $3500 or £",
+      "holy moly damn",
+      "wait have you been able to sell the weapons you had with max stats"
+     ],
+     "start": 77,
+     "end": 79,
+     "label": "1:17~1:19"
+    },
+    {
+     "minute": 81,
+     "kind": "시청자 이탈",
+     "detail": "12→8명 (-33%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 81,
+     "end": 83,
+     "label": "1:21~1:23"
+    },
+    {
+     "minute": 84,
+     "kind": "시청자 급증",
+     "detail": "7→10명 (+43%)",
+     "keywords": [
+      "haven",
+      "gotten",
+      "any",
+      "good",
+      "ones"
+     ],
+     "categories": {},
+     "samples": [
+      "I haven't gotten any good ones i don't think I'd spend the money"
+     ],
+     "start": 84,
+     "end": 85,
+     "label": "1:24~1:25"
+    },
+    {
+     "minute": 86,
+     "kind": "시청자 이탈",
+     "detail": "10→7명 (-30%)",
+     "keywords": [
+      "yeah",
+      "thats",
+      "true"
+     ],
+     "categories": {},
+     "samples": [
+      "yeah thats true"
+     ],
+     "start": 86,
+     "end": 87,
+     "label": "1:26~1:27"
+    },
+    {
+     "minute": 88,
+     "kind": "시청자 급증",
+     "detail": "7→8명 (+14%)",
+     "keywords": [
+      "only",
+      "buy",
+      "skins"
+     ],
+     "categories": {},
+     "samples": [
+      "I only buy the skins 🥲"
+     ],
+     "start": 88,
+     "end": 88,
+     "label": "1:28"
+    },
+    {
+     "minute": 89,
+     "kind": "시청자 이탈",
+     "detail": "8→6명 (-25%)",
+     "keywords": [
+      "damn",
+      "50k",
+      "is",
+      "alot",
+      "of",
+      "yeah"
+     ],
+     "categories": {},
+     "samples": [
+      "damn 50K is alot of money",
+      "yeah I know i don't think I'd spend that on a gun tbh"
+     ],
+     "start": 89,
+     "end": 91,
+     "label": "1:29~1:31"
+    },
+    {
+     "minute": 92,
+     "kind": "시청자 급증",
+     "detail": "5→7명 (+40%)",
+     "keywords": [
+      "ol",
+      "amiga",
+      "feliz",
+      "person",
+      "turqouise"
+     ],
+     "categories": {},
+     "samples": [
+      "olá 👋 amiga, Feliz 2027",
+      ":person-turqouise-waving:",
+      "like",
+      "exactly I'm technically going to spend my birthday with you in 14mins"
+     ],
+     "start": 92,
+     "end": 92,
+     "label": "1:32"
+    },
+    {
+     "minute": 94,
+     "kind": "시청자 이탈",
+     "detail": "7→6명 (-14%)",
+     "keywords": [
+      "going",
+      "to",
+      "be",
+      "old",
+      "but"
+     ],
+     "categories": {},
+     "samples": [
+      "going to be old 🥲",
+      "but im glad I can spend it with you 😌"
+     ],
+     "start": 94,
+     "end": 94,
+     "label": "1:34"
+    },
+    {
+     "minute": 96,
+     "kind": "시청자 이탈",
+     "detail": "6→5명 (-17%)",
+     "keywords": [
+      "thank",
+      "for",
+      "being",
+      "my",
+      "friend"
+     ],
+     "categories": {},
+     "samples": [
+      "thank you for being my friend 🥺"
+     ],
+     "start": 96,
+     "end": 96,
+     "label": "1:36"
+    },
+    {
+     "minute": 97,
+     "kind": "시청자 급증",
+     "detail": "4→5명 (+25%)",
+     "keywords": [
+      "so",
+      "can",
+      "when",
+      "have",
+      "time",
+      "we"
+     ],
+     "categories": {
+      "밸런스": 1
+     },
+     "samples": [
+      "we can let me just making something to snack on",
+      "have to Princess is my favorite 🧡",
+      "oi feliz 2027"
+     ],
+     "start": 97,
+     "end": 100,
+     "label": "1:37~1:40"
+    }
+   ]
+  }
+ ]
+}
