@@ -1,17 +1,7 @@
 {
- "checked_at_kst": "2027-01-01T05:57",
+ "checked_at_kst": "2027-01-01T21:57",
  "query": "퍼스트 디센던트|The First Descendant",
- "lives": [
-  {
-   "video_id": "BBzu8wiIq5s",
-   "title": "The First Descendant Новогодний стрим",
-   "channel": "Vicky Streams",
-   "lang": "ru",
-   "viewers": null,
-   "started": "2026-12-31T20:07:14Z",
-   "url": "https://www.youtube.com/watch?v=BBzu8wiIq5s"
-  }
- ],
+ "lives": [],
  "alerts": [
   {
    "at_kst": "2027-01-01T05:57",
