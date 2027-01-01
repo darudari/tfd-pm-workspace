@@ -53,5 +53,27 @@
   "updated": 1798780734,
   "voted_up": true,
   "votes_up": 0
+ },
+ "245157110": {
+  "created": 1798792292,
+  "first_seen": "2027-01-02",
+  "language": "russian",
+  "playtime_at_review_min": 370,
+  "playtime_forever_min": 374,
+  "review": "Eng is below.\r\nИграл в 2024-м. И вот 01.01.2027 решил попробовать снова. Через 3-4-5 минут после запуска выскакивает окно с ошибкой \"ngs d1130e01\". ИИ интернет-поисковика пишет, что античиту что-то не нравится. Но \"Нексон\" же приличная компания, ей не к лицу всякой черни рассказывать, что \"недопустимого\" они на компе нашли. Отключил АНК, торрент, \"демон тулс\", даже PoE Awakened trade. Включил обратно проверку подписи драйверов (вроде). Шиш там, всё равно не запускается.\r\n\r\nHad been playing at 2024. Now wanted to try again 01.01.2027. Getting ngs d1130e01 error after 3-4-5 minutes after loading. AI of internet seach states that the anti-cheat found something \"invalind\" on my PC. Though Nexon is well-known facility, it's below their tier to explain to user what they've found on their PC. Shuted down AHK, torrent, Daemon tools, even PoE Awakened trade. Turned on cheking of drivers signatures (or whatever - I guess). No good, doesn't work.",
+  "updated": 1798792292,
+  "voted_up": false,
+  "votes_up": 0
+ },
+ "245169091": {
+  "created": 1798807473,
+  "first_seen": "2027-01-02",
+  "language": "schinese",
+  "playtime_at_review_min": 682,
+  "playtime_forever_min": 848,
+  "review": "进主城，掉帧，玩儿的时间久，掉帧。这游戏就靠奶子和屁股了，剩下啥也没有",
+  "updated": 1798807473,
+  "voted_up": false,
+  "votes_up": 0
  }
 }
