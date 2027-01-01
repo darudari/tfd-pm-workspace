@@ -9,5 +9,49 @@
   "updated": 1798730938,
   "voted_up": false,
   "votes_up": 0
+ },
+ "245120864": {
+  "created": 1798744480,
+  "first_seen": "2027-01-01",
+  "language": "english",
+  "playtime_at_review_min": 596,
+  "playtime_forever_min": 828,
+  "review": "Its if Warframe and Destiny had a kid. Seems like most paywall things are just cosmetics or skipping the grind. Not a bad game overall, worth a try.",
+  "updated": 1798744480,
+  "voted_up": true,
+  "votes_up": 0
+ },
+ "245132040": {
+  "created": 1798756968,
+  "first_seen": "2027-01-01",
+  "language": "english",
+  "playtime_at_review_min": 1170,
+  "playtime_forever_min": 1196,
+  "review": "good",
+  "updated": 1798756968,
+  "voted_up": true,
+  "votes_up": 0
+ },
+ "245136921": {
+  "created": 1798762958,
+  "first_seen": "2027-01-01",
+  "language": "english",
+  "playtime_at_review_min": 3074,
+  "playtime_forever_min": 3074,
+  "review": "I don't really play looter-shooters much, but I actually had a great time hunting the achievements in this one. Overall it's a pretty good game, though optimization is a bit rough in some spots.\r\n\r\nJust a heads up if you're downloading it: do NOT put this on an HDD. It streams assets and renders stuff in real time, so an HDD will completely ruin the experience. Definitely install it on an SSD.\r\n\r\nOne thing the devs really get right is keeping the graphics and upscaling tech up to date.",
+  "updated": 1798762958,
+  "voted_up": true,
+  "votes_up": 1
+ },
+ "245149256": {
+  "created": 1798780734,
+  "first_seen": "2027-01-01",
+  "language": "english",
+  "playtime_at_review_min": 19506,
+  "playtime_forever_min": 19526,
+  "review": "fun game gets to be slow but its great with friends",
+  "updated": 1798780734,
+  "voted_up": true,
+  "votes_up": 0
  }
 }
