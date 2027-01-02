@@ -1,0 +1,2061 @@
+{
+ "generated": "20270102-120734",
+ "summary_engine": "규칙 기반",
+ "summary": "**【The First Descendant】【TFD】明けましておめでとうございますの枠！今年もヨロシクSP！PS5 Live#478 ファーストディセンダント！HotFix1.4.12【TFD】** : 평균 시청자 72명, 채팅 89개. 분위기는 엇갈림(긍정 0%, 부정 0%). 가장 많이 언급된 평가 항목은 뚜렷한 항목 없음, 자주 나온 단어는 tfd, ff.\n- 1:50 시청자 이탈: 76→68명 (-11%) / 키워드 \n- 1:58 시청자 급증: 67→76명 (+13%) / 키워드 \n- 2:15 시청자 이탈: 72→66명 (-8%) / 키워드 ",
+ "streams": [
+  {
+   "summary": {
+    "video_id": "xtkeKAFFYsA",
+    "title": "【The First Descendant】【TFD】明けましておめでとうございますの枠！今年もヨロシクSP！PS5 Live#478 ファーストディセンダント！HotFix1.4.12【TFD】",
+    "channel": "エ→ジェント☆みねを・mineoGAMECHANNEL(mineoTV)",
+    "status": "라이브",
+    "start_ts": 1798883441.0,
+    "last_error": "",
+    "chat_enabled": true,
+    "minutes_observed": 74,
+    "total_chats": 89,
+    "unique_chatters": 19,
+    "avg_viewers": 72,
+    "peak_viewers": 79,
+    "current_viewers": 70,
+    "pos_ratio": 0.0,
+    "neg_ratio": 0.0,
+    "hype_ratio": 0.0,
+    "question_ratio": 0.09,
+    "support_events": 0,
+    "top_words": [
+     [
+      "tfd",
+      2
+     ],
+     [
+      "ff",
+      1
+     ]
+    ],
+    "categories": []
+   },
+   "timeline": [
+    {
+     "minute": 6,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あけましておめでとうございます。今年もよろしくお願いします"
+     ]
+    },
+    {
+     "minute": 7,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 8,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "明けましておめでとうございます"
+     ]
+    },
+    {
+     "minute": 9,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "今年もエージェント活動頑張ってください"
+     ]
+    },
+    {
+     "minute": 10,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "やってないですね",
+      "明けましておめでとうございます、時間ですよ"
+     ]
+    },
+    {
+     "minute": 11,
+     "chats": 3,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "ff"
+     ],
+     "categories": {},
+     "samples": [
+      "今はFF１４とポエと白銀の城とンイーやってます",
+      "エンドフィールドですねｗ"
+     ]
+    },
+    {
+     "minute": 12,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 13,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あけましておめでとうございます！動画久しぶりでは？と、言うか少なくなりましたね、投稿頻度"
+     ]
+    },
+    {
+     "minute": 14,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 15,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ハイボール何飲んでます？"
+     ]
+    },
+    {
+     "minute": 16,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "飲みますね～"
+     ]
+    },
+    {
+     "minute": 17,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "明日でお休みが終わります。いややー"
+     ]
+    },
+    {
+     "minute": 18,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 19,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "そんなに飲まんのでロバートブラウンです",
+      "ゲロッパ？"
+     ]
+    },
+    {
+     "minute": 20,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "良いですね～♪好きやわー",
+      "合ってるかわからんけどw"
+     ]
+    },
+    {
+     "minute": 21,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "仕事は大事よねー。早く10億円当たらんかなぁー笑",
+      "あけましておめでとうございます"
+     ]
+    },
+    {
+     "minute": 22,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 23,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "紫や緑が135以上の雷鳴でまてんけど？"
+     ]
+    },
+    {
+     "minute": 24,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 25,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.333,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんは",
+      "コロシアム、ビルド一緒なのに貢献度10万越えの人どうやってるのかって思いますね",
+      "紫特化にパルス分裂要らないの？"
+     ]
+    },
+    {
+     "minute": 26,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "おめでとうございます。年越し配信で言った気もする"
+     ]
+    },
+    {
+     "minute": 27,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんは🌛改めて明けましておめでとうございます。",
+      "パルス分裂はちょっと当たるのにディレイあるのと雑魚がいるとばらける"
+     ]
+    },
+    {
+     "minute": 28,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 29,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 30,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんみね～明けましておめでとうございます今年はひつじどしですね"
+     ]
+    },
+    {
+     "minute": 31,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "試練のグライ、上手くカード集めれて当たり所いいと60億でてた",
+      "みねをさん今年の目標は決まってる？ｗ"
+     ]
+    },
+    {
+     "minute": 32,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 33,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 34,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 35,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 36,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 37,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 38,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 39,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "今日の確率アップは激突5ですか❓"
+     ]
+    },
+    {
+     "minute": 40,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "なんで夜勤の日に来るかなー😭"
+     ]
+    },
+    {
+     "minute": 41,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "マジそれ‼️"
+     ]
+    },
+    {
+     "minute": 42,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 43,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 44,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんは！あけおめです！"
+     ]
+    },
+    {
+     "minute": 45,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 46,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 47,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "みねをさんが年越しライブで言ってたルーナに雷鳴持たせて遊んでみました。ゲージ貯めながら雷鳴振って、気づいた時には敵が居なくて雷鳴を素振りしてるっていうw"
+     ]
+    },
+    {
+     "minute": 48,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 49,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんは",
+      "あけおめおじさん"
+     ]
+    },
+    {
+     "minute": 50,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "シャレンは試練で使ってます。眩しいけど楽しいですよ。"
+     ]
+    },
+    {
+     "minute": 51,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "オーバーチャージエッジです"
+     ]
+    },
+    {
+     "minute": 52,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 53,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "15回やったら、やる気がでまてん"
+     ]
+    },
+    {
+     "minute": 54,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 55,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "振りですか",
+      "マイルストーンもう少しアイテム増やして欲しい。赤リング以降は、ただの修行になりそう。"
+     ]
+    },
+    {
+     "minute": 56,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんはー！",
+      "明けましておめでとうございます"
+     ]
+    },
+    {
+     "minute": 57,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "朝までですね"
+     ]
+    },
+    {
+     "minute": 58,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "給湯器は壊れたままですか❓",
+      "最悪なタイミングで；；"
+     ]
+    },
+    {
+     "minute": 59,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "夏場ならまだしも",
+      "探索作戦のフィギュア当たるといいですね"
+     ]
+    },
+    {
+     "minute": 60,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "だと思います"
+     ]
+    },
+    {
+     "minute": 61,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 62,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 63,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "パーティー募集でマスタリーランク1の人いたので新規増えてるんですかね"
+     ]
+    },
+    {
+     "minute": 64,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 65,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "激突っていつぐらいから挑戦するべきなんですかね",
+      "今同接どれくらいなんですかね"
+     ]
+    },
+    {
+     "minute": 66,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "そうなんですか！ありがとうございます"
+     ]
+    },
+    {
+     "minute": 67,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 68,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.5,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "もうチョット新しい所の説明ほしいですね",
+      "自分が弱いのが原因かもしれないのですが、バニーちゃんはボス戦得意ではない？"
+     ]
+    },
+    {
+     "minute": 69,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 70,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "🌸みねさん🌸皆さま🌼今晩は🌃✨🤗 後は❗️銃器ハリスで、試練が早いし💨強いですね😊👍"
+     ]
+    },
+    {
+     "minute": 71,
+     "chats": 2,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "明けましておめでとう🎍ございます🙇来年も❗️宜しくお願い致します🙏"
+     ]
+    },
+    {
+     "minute": 72,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ビームってあるんですね、範囲攻撃になるやつ使っていて雑魚戦は楽だなぁって思っていました"
+     ]
+    },
+    {
+     "minute": 73,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 74,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 75,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 76,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 77,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 78,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "tfd"
+     ],
+     "categories": {},
+     "samples": [
+      "みねをさんの配信が無かったらTFD続けられてない…本当に助かっております"
+     ]
+    },
+    {
+     "minute": 79,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 80,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 81,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 82,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 83,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 84,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 85,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 86,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 87,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 88,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 89,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 90,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 91,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 92,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 93,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 94,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 95,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 96,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 97,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 98,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "渋すぎ；；"
+     ]
+    },
+    {
+     "minute": 99,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 100,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "こんばんは😊初見です。先程はバルビーで参加させていただきました。ありがとうございました😊最近はバルビーあまり見かけませんね😭"
+     ]
+    },
+    {
+     "minute": 101,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 102,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 103,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 104,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 105,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": null,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 106,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": 73,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "ものすっごいポーズ",
+      "未だにバルビーハンマーアンビルで戦ってます😅紫のストームケージと併用と良いカード出たら何とかなります笑笑",
+      "こんばんは、マッチしましたw"
+     ]
+    },
+    {
+     "minute": 107,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 75,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "今ので2本出ましたよ！",
+      "聞かないほうが良かったのかもしれない"
+     ]
+    },
+    {
+     "minute": 108,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 76,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "うおおお"
+     ]
+    },
+    {
+     "minute": 109,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 110,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 68,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 111,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 112,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 113,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "1本じゃダメなんですか"
+     ]
+    },
+    {
+     "minute": 114,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 115,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あけおめワワワ😀"
+     ]
+    },
+    {
+     "minute": 116,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 67,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 117,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 118,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 76,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 119,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 120,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 121,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 68,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 122,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 69,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "独り者だから、正月暇😂"
+     ]
+    },
+    {
+     "minute": 123,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [
+      "tfd"
+     ],
+     "categories": {},
+     "samples": [
+      "TFDやりすぎて、食って寝てのループで3キロ太りました😥"
+     ]
+    },
+    {
+     "minute": 124,
+     "chats": 4,
+     "unique_chatters": 4,
+     "viewers": 69,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "それはちょっとじゃないんですよ",
+      "明けましておめでとうございます✨今年もよろしくお願いいたします🙇",
+      "日本酒爆飲みしてやばい😂",
+      "食べすぎが悪いんじゃなくて、おつまみが美味しすぎるのが悪いんだよね"
+     ]
+    },
+    {
+     "minute": 125,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "やばーい😥",
+      "新年早々よぱっばです😊"
+     ]
+    },
+    {
+     "minute": 126,
+     "chats": 3,
+     "unique_chatters": 3,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "尿酸値の次に血糖値上がるからやばーい😥",
+      "イク武器も正月休みですね",
+      "壁から赤ロケランしか出ません（笑）"
+     ]
+    },
+    {
+     "minute": 127,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 75,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あけましておめでとうございます"
+     ]
+    },
+    {
+     "minute": 128,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 75,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 129,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 74,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 1.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "アプデ前にライブか動画出すんじゃない？"
+     ]
+    },
+    {
+     "minute": 130,
+     "chats": 2,
+     "unique_chatters": 2,
+     "viewers": 75,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あけましておめでとうございます。今年も配信よろしくお願いします。",
+      "ドロップも正月休みかぁ"
+     ]
+    },
+    {
+     "minute": 131,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 78,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "あっあけましておめでとうございます！"
+     ]
+    },
+    {
+     "minute": 132,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 76,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 133,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 72,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 134,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "コロシアム、激突はグライ最強過ぎてワンチャンナーフされそうで怖い"
+     ]
+    },
+    {
+     "minute": 135,
+     "chats": 0,
+     "unique_chatters": 0,
+     "viewers": 66,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": []
+    },
+    {
+     "minute": 136,
+     "chats": 1,
+     "unique_chatters": 1,
+     "viewers": 70,
+     "pos_ratio": 0.0,
+     "neg_ratio": 0.0,
+     "hype_ratio": 0.0,
+     "question_ratio": 0.0,
+     "support_events": 0,
+     "top_words": [],
+     "categories": {},
+     "samples": [
+      "指パッチんで良い😀"
+     ]
+    }
+   ],
+   "moments": [
+    {
+     "minute": 110,
+     "kind": "시청자 이탈",
+     "detail": "76→68명 (-11%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 110,
+     "end": 110,
+     "label": "1:50"
+    },
+    {
+     "minute": 118,
+     "kind": "시청자 급증",
+     "detail": "67→76명 (+13%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 118,
+     "end": 118,
+     "label": "1:58"
+    },
+    {
+     "minute": 135,
+     "kind": "시청자 이탈",
+     "detail": "72→66명 (-8%)",
+     "keywords": [],
+     "categories": {},
+     "samples": [],
+     "start": 135,
+     "end": 135,
+     "label": "2:15"
+    }
+   ]
+  }
+ ]
+}

@@ -1,18 +1,27 @@
 {
- "checked_at_kst": "2027-01-02T06:24",
+ "checked_at_kst": "2027-01-02T20:37",
  "query": "퍼스트 디센던트|The First Descendant",
  "lives": [
   {
-   "video_id": "tWYLC9HcI0I",
-   "title": "SERENA & RAVEN 👑 BOOM BOOM! | THE FIRST DESCENDANT",
-   "channel": "ISR👑Princess👑AEL",
-   "lang": "en",
-   "viewers": 8,
-   "started": "2027-01-01T20:13:30Z",
-   "url": "https://www.youtube.com/watch?v=tWYLC9HcI0I"
+   "video_id": "xtkeKAFFYsA",
+   "title": "【The First Descendant】【TFD】明けましておめでとうございますの枠！今年もヨロシクSP！PS5 Live#478 ファーストディセンダント！HotFix1.4.12【TFD】",
+   "channel": "エ→ジェント☆みねを・mineoGAMECHANNEL(mineoTV)",
+   "lang": "ja",
+   "viewers": 73,
+   "started": "2027-01-02T09:50:41Z",
+   "url": "https://www.youtube.com/watch?v=xtkeKAFFYsA"
   }
  ],
  "alerts": [
+  {
+   "at_kst": "2027-01-02T20:37",
+   "video_id": "xtkeKAFFYsA",
+   "title": "【The First Descendant】【TFD】明けましておめでとうございますの枠！今年もヨロシクSP！PS5 Live#478 ファーストディセンダント！HotFix1.4.12【TFD】",
+   "channel": "エ→ジェント☆みねを・mineoGAMECHANNEL(mineoTV)",
+   "viewers": 73,
+   "url": "https://www.youtube.com/watch?v=xtkeKAFFYsA",
+   "slack": "건너뜀(DISCORD_WEBHOOK_URL 없음)"
+  },
   {
    "at_kst": "2027-01-02T06:24",
    "video_id": "tWYLC9HcI0I",
