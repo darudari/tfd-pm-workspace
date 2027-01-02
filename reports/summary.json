@@ -1,5 +1,5 @@
 {
- "built_at_kst": "2027-01-02T02:02:30+09:00",
+ "built_at_kst": "2027-01-02T15:13:02+09:00",
  "how_to_read": "비추천 비율 단위는 %, change는 %p. rank7/rank14는 같은 게임 평소 날짜 대비 순위(0~100), 둘 다 90 이상이면 '평소보다 나빠짐'. 적용일 당일은 전후 양쪽에서 뺌. 우리 게임은 updates 값을 쓴다(앞뒤 182일과 비교). competitors 안의 우리 게임 행은 2026-06 이후 날짜와 비교해 순위가 조금 다르다.",
  "updates": [
   {
@@ -515,7 +515,7 @@
    "after7_n": "88",
    "after7_pct": "40.9",
    "change7_pp": "3.0",
-   "rank7": "69",
+   "rank7": "68",
    "after14_n": "164",
    "after14_pct": "38.4",
    "change14_pp": "0.6",
@@ -563,7 +563,7 @@
    "after7_n": "133",
    "after7_pct": "37.6",
    "change7_pp": "6.7",
-   "rank7": "82",
+   "rank7": "81",
    "after14_n": "245",
    "after14_pct": "32.2",
    "change14_pp": "1.4",
@@ -1270,8 +1270,8 @@
   },
   {
    "month": "2027-01",
-   "reviews": 7,
-   "negative_pct": 42.9,
+   "reviews": 11,
+   "negative_pct": 54.5,
    "top_languages": [
     "english",
     "russian",
